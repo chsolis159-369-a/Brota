@@ -18,7 +18,7 @@ Seguridad y confort. La app tiene que verse seria y confiable (cuida datos y pla
 4. Todo texto cumple contraste AA (≥ 4,5) sobre su fondo; el borde de campos y controles (`bordeCampo`) llega a 3:1. Lo verifica `__tests__/tema.test.ts`.
 5. Objetivos táctiles de 48 px como mínimo. Con letra grande, los textos parten en varias líneas y las filas se apilan: nada se corta.
 6. Los textos salen de `src/i18n` (español rioplatense, con voseo). El diseño no inventa textos.
-7. El logo (plántula, D-28) no se modifica: es una imagen generada con `tools/marca/`.
+7. El logo (plántula, D-28, en su versión realista de D-37) no se modifica: es una imagen que genera `tools/marca/` a partir de `assets/marca/brota-foto.jpg`.
 
 ## Colores
 

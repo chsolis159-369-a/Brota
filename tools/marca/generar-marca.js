@@ -1,8 +1,13 @@
 #!/usr/bin/env node
 /**
- * Marca de BROTA (D-28): una plántula de cannabis de costado saliendo de la tierra, con acabado realista,
- * inspirada en la foto de referencia del usuario. Un solo diseño genera todo:
- *  - assets/marca/*.svg          originales vectoriales (ícono y plántula sola)
+ * Marca de BROTA: una plántula de cannabis de costado saliendo de la tierra.
+ * - D-28: el diseño se dibuja con código (geometria.js y dibujo.js).
+ * - D-37: la versión más realista que eligió el usuario, hecha en Google Stitch a partir de ese dibujo,
+ *   es una foto (assets/marca/brota-foto.jpg) y es la fuente del logo, los íconos y la pantalla de carga.
+ *   El ícono monocromático de Android necesita una silueta de un solo color: sale del dibujo, que tiene
+ *   la misma forma.
+ * Genera:
+ *  - assets/marca/*.svg          originales vectoriales del dibujo (ícono y plántula sola)
  *  - assets/images/logo.png      logo de la app (encabezado, bienvenida y avatar del guía)
  *  - assets/images/*.png         ícono de la app, ícono adaptable de Android (fondo, frente y
  *                                monocromático) y la imagen de la pantalla de carga
@@ -38,14 +43,37 @@ const SVGS = {
   'assets/marca/brota-plantula.svg': svg(enGrande),
 };
 
+/** Foto de la marca (D-37), 1024 × 1024. */
+const FOTO = path.join(RAIZ, 'assets', 'marca', 'brota-foto.jpg');
+const href = `data:image/jpeg;base64,${fs.readFileSync(FOTO).toString('base64')}`;
+const lienzo = (contenido) => `<svg xmlns="http://www.w3.org/2000/svg" width="${LADO}" height="${LADO}" viewBox="0 0 ${LADO} ${LADO}">${contenido}</svg>`;
+const foto = (x = 0, y = 0, lado = LADO, extra = '') => `<image x="${x}" y="${y}" width="${lado}" height="${lado}" preserveAspectRatio="xMidYMid slice" href="${href}"${extra}/>`;
+/**
+ * Lo que se ve de un ícono adaptable de Android son los 72 dp del centro de sus 108 dp (2/3 del lado; el
+ * resto es para el movimiento de los lanzadores): la foto entera entra justo en ese centro.
+ */
+const VISIBLE = Math.round((LADO * 2) / 3);
+const BORDE = (LADO - VISIBLE) / 2;
+
 /** [svg, ancho en px] de cada PNG. */
 const PNGS = {
-  'assets/images/icon.png': [SVGS['assets/marca/brota-icono.svg'], LADO],
-  'assets/images/logo.png': [svg(enIcono, { suelo: SUELO_ICONO, redondeado: true }), 512],
-  'assets/images/android-icon-background.png': [svg(null, { suelo: SUELO_ADAPTABLE }), LADO],
-  'assets/images/android-icon-foreground.png': [svg(enAdaptable), LADO],
+  // iOS y Android viejo: la foto entera (cada sistema le pone su máscara).
+  'assets/images/icon.png': [lienzo(foto()), LADO],
+  // Logo de la app: la foto con las esquinas redondeadas de siempre.
+  'assets/images/logo.png': [lienzo(`<defs><clipPath id="esquinas"><rect width="${LADO}" height="${LADO}" rx="230"/></clipPath></defs>${foto(0, 0, LADO, ' clip-path="url(#esquinas)"')}`), 512],
+  // Fondo: la foto en el centro visible y, alrededor, la misma foto ampliada y difuminada.
+  'assets/images/android-icon-background.png': [
+    lienzo(`<defs><filter id="difuso" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="28"/></filter></defs>${foto(-128, -128, LADO + 256, ' filter="url(#difuso)"')}${foto(BORDE, BORDE, VISIBLE)}`),
+    LADO,
+  ],
+  // Frente vacío: toda la imagen va en el fondo.
+  'assets/images/android-icon-foreground.png': [lienzo(''), LADO],
   'assets/images/android-icon-monochrome.png': [svg(enAdaptable, { mono: true }), LADO],
-  'assets/images/splash-icon.png': [svg(enAdaptable), LADO],
+  // Pantalla de carga: la foto en un círculo de 2/3 del lado (el que deja ver Android 12+).
+  'assets/images/splash-icon.png': [
+    lienzo(`<defs><clipPath id="circulo"><circle cx="${LADO / 2}" cy="${LADO / 2}" r="${VISIBLE / 2}"/></clipPath></defs>${foto(BORDE, BORDE, VISIBLE, ' clip-path="url(#circulo)"')}`),
+    LADO,
+  ],
 };
 
 function png(svgTexto, ancho) {
