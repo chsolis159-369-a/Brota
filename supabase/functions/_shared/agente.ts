@@ -14,6 +14,16 @@ export const MODELO_POR_DEFECTO = 'claude-sonnet-5-5';
  * verifica que el de Gratis coincida con el que muestra la app (src/reglas/dominio.ts).
  */
 export const LIMITE_DIARIO = { gratis: 6, pro: 30 } as const;
+/**
+ * Preguntas extra por ver un anuncio con recompensa, y anuncios como máximo por día (D-38). Una prueba
+ * verifica que coincidan con las de la app (src/reglas/dominio.ts).
+ */
+export const PREGUNTAS_POR_ANUNCIO = 2;
+export const ANUNCIOS_POR_DIA = 3;
+
+/** ¿El cuerpo pide sumar las preguntas de un anuncio visto en lugar de hacer una pregunta? */
+export const esPedidoDeAnuncio = (cuerpo: unknown): boolean =>
+  !!cuerpo && typeof cuerpo === 'object' && (cuerpo as Record<string, unknown>).accion === 'anuncio';
 export const MAX_PREGUNTA = 500;
 /** Mensajes previos del chat que se mandan como contexto (Pro). */
 export const MAX_HISTORIAL = 6;

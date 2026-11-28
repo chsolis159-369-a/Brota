@@ -60,7 +60,8 @@
     "items": [
       "Nous enregistrons ce que tu saisis : cultures, entrées, mesures, photos, progression et résultats d'examens.",
       "Tes cultures, entrées, mesures et ta progression restent sur ton téléphone. Les questions et les photos que tu envoies au guide passent par notre serveur et par le service d'intelligence artificielle uniquement pour te répondre : nous ne conservons pas les photos.",
-      "Tu peux supprimer ton compte et toutes les données depuis Réglages > Profil."
+      "Tu peux supprimer ton compte et toutes les données depuis Réglages > Profil.",
+      "Avec l'offre Gratuite, tu peux regarder des pubs Google AdMob pour avoir plus de questions pour le guide. Ce sont des pubs non personnalisées : nous n'utilisons pas tes données pour les choisir."
     ],
     "borrar": "Supprimer mon compte et toutes les données",
     "confirmarTexto": "Les cultures, le journal, la progression, les examens et les tâches seront supprimés de cet appareil. C'est irréversible.",
@@ -131,6 +132,13 @@
       "derivar": "Il vaut mieux le faire voir à un technicien ou à un agronome.",
       "noSe": "Je ne sais pas",
       "mandarFoto": "Envoyer une photo"
+    },
+    "anuncio": {
+      "boton": "Regarder une pub pour {{n}} questions de plus",
+      "cargando": "Chargement de la pub…",
+      "listo": "C'est fait : tu as {{n}} questions de plus pour aujourd'hui. Tu peux continuer.",
+      "tope": "Tu as déjà vu les {{n}} pubs du jour. Tes questions reviennent demain.",
+      "error": "Aucune pub n'est disponible pour l'instant. Réessaie dans un moment."
     }
   },
   "aprender": {

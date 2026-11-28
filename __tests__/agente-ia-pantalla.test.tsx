@@ -16,8 +16,16 @@ jest.setTimeout(20000);
 const mockPreguntar = jest.fn();
 jest.mock('@/servicios/agenteIA', () => {
   const real = jest.requireActual('@/servicios/agenteIA');
-  return { ...real, hayAgenteIA: () => true, preguntarAgenteIA: (...a: unknown[]) => mockPreguntar(...a) };
+  return {
+    ...real,
+    hayAgenteIA: () => true,
+    preguntarAgenteIA: (...a: unknown[]) => mockPreguntar(...a),
+    sumarPreguntasPorAnuncio: (...a: unknown[]) => mockSumar(...a),
+  };
 });
+const mockSumar = jest.fn();
+const mockAnuncio = jest.fn();
+jest.mock('@/servicios/anuncios', () => ({ verAnuncioConRecompensa: (...a: unknown[]) => mockAnuncio(...a) }));
 const mockFoto = jest.fn();
 jest.mock('@/servicios/fotoAgente', () => ({ fotoParaAnalizar: (...a: unknown[]) => mockFoto(...a) }));
 const FOTO = { uri: 'file:///cache/hoja.jpg', base64: '/9j/4AAQ', tipo: 'image/jpeg' };
@@ -28,6 +36,8 @@ jest.mock('expo-router', () => ({ useRouter: () => ({}), useLocalSearchParams: (
 beforeEach(async () => {
   mockPreguntar.mockReset();
   mockFoto.mockReset();
+  mockSumar.mockReset();
+  mockAnuncio.mockReset();
   const db = abrirBaseDePrueba();
   await migrar(db);
   await inicializarDatos(db);
@@ -80,6 +90,49 @@ describe('Agente con IA', () => {
     await render(<Agente />);
     await preguntar('¿Cuándo trasplanto?');
     expect(screen.getByText(/^Llegaste al límite de preguntas al guía por hoy/)).toBeTruthy();
+  });
+
+  it('en Gratis, al llegar al límite ofrece ver un anuncio que suma preguntas (D-38)', async () => {
+    mockPreguntar.mockRejectedValue(new ErrorAgente('limite'));
+    mockAnuncio.mockResolvedValue('recompensa');
+    mockSumar.mockResolvedValue({ extra: 2, restantes: 2 });
+    await render(<Agente />);
+    expect(screen.queryByTestId('ver-anuncio')).toBeNull();
+    await preguntar('¿Cuándo trasplanto?');
+    await fireEvent.press(screen.getByText('Ver un anuncio y sumar 2 preguntas'));
+    expect(mockAnuncio).toHaveBeenCalled();
+    expect(mockSumar).toHaveBeenCalled();
+    expect(screen.getByText('Listo: sumaste 2 preguntas más para hoy. Ya podés seguir preguntando.')).toBeTruthy();
+    expect(screen.queryByTestId('ver-anuncio')).toBeNull();
+  });
+
+  it('si el anuncio se cierra antes de terminar, no suma preguntas', async () => {
+    mockPreguntar.mockRejectedValue(new ErrorAgente('limite'));
+    mockAnuncio.mockResolvedValue('cerrado');
+    await render(<Agente />);
+    await preguntar('¿Cuándo trasplanto?');
+    await fireEvent.press(screen.getByTestId('ver-anuncio'));
+    expect(mockSumar).not.toHaveBeenCalled();
+    expect(screen.getByTestId('ver-anuncio')).toBeTruthy();
+  });
+
+  it('con los anuncios del día ya vistos, avisa y saca el botón', async () => {
+    mockPreguntar.mockRejectedValue(new ErrorAgente('limite'));
+    mockAnuncio.mockResolvedValue('recompensa');
+    mockSumar.mockRejectedValue(new ErrorAgente('tope_anuncios'));
+    await render(<Agente />);
+    await preguntar('¿Cuándo trasplanto?');
+    await fireEvent.press(screen.getByTestId('ver-anuncio'));
+    expect(screen.getByText('Ya viste los 3 anuncios de hoy. Mañana tenés tus preguntas de nuevo.')).toBeTruthy();
+    expect(screen.queryByTestId('ver-anuncio')).toBeNull();
+  });
+
+  it('en Pro no hay anuncios', async () => {
+    useApp.setState({ plan: 'pro' });
+    mockPreguntar.mockRejectedValue(new ErrorAgente('limite'));
+    await render(<Agente />);
+    await preguntar('¿Cuándo trasplanto?');
+    expect(screen.queryByTestId('ver-anuncio')).toBeNull();
   });
 
   it('saca una foto, la manda con la pregunta escrita y muestra el análisis', async () => {

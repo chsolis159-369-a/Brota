@@ -11,19 +11,22 @@ import { Logo } from '@/componentes/Logo';
 import { Pantalla } from '@/componentes/Pantalla';
 import { Tarjeta } from '@/componentes/Tarjeta';
 import { Texto } from '@/componentes/Texto';
-import { FOTO_AGENTE } from '@/config/flags';
+import { ANUNCIOS_AGENTE, FOTO_AGENTE } from '@/config/flags';
 import { PREGUNTAS_RAPIDAS, responder, type RespuestaAgente } from '@/reglas/agente';
 import { diasDeCultivo } from '@/reglas/cultivos';
+import { ANUNCIOS_POR_DIA, PREGUNTAS_POR_ANUNCIO } from '@/reglas/dominio';
 import { preguntasDeLaRonda, resumenReconocimiento } from '@/reglas/reconocimiento';
 import {
   ErrorAgente,
   hayAgenteIA,
   LIMITE_FOTOS_DIARIO,
   preguntarAgenteIA,
+  sumarPreguntasPorAnuncio,
   type CultivoContexto,
   type Foto,
   type Reconocimiento,
 } from '@/servicios/agenteIA';
+import { verAnuncioConRecompensa } from '@/servicios/anuncios';
 import { lluviaManana } from '@/servicios/clima';
 import { fotoParaAnalizar } from '@/servicios/fotoAgente';
 import { useApp, type MensajeChat } from '@/store/app';
@@ -84,6 +87,9 @@ export default function Agente() {
   const tips = t('tips', { returnObjects: true }) as string[];
   const [pregunta, setPregunta] = useState('');
   const [pensando, setPensando] = useState<false | 'texto' | 'foto'>(false);
+  // Al llegar al límite de preguntas en Gratis se ofrece ver un anuncio para sumar más (D-38).
+  const [ofrecerAnuncio, setOfrecerAnuncio] = useState(false);
+  const [viendoAnuncio, setViendoAnuncio] = useState(false);
   const conIA = hayAgenteIA();
   const conFotos = conIA && FOTO_AGENTE;
 
@@ -136,8 +142,32 @@ export default function Agente() {
               ? t('agente.foto.sinConexion')
               : `${t('agente.sinConexion')} ${textoRespuesta(respuestaPorReglas(texto))}`;
       useApp.getState().agregarAlChat({ de: 'agente', t: aviso });
+      if (motivo === 'limite' && plan === 'gratis' && ANUNCIOS_AGENTE) setOfrecerAnuncio(true);
     } finally {
       setPensando(false);
+    }
+  };
+
+  /** Muestra el anuncio y, si se vio completo, el servidor suma las preguntas de hoy (D-38). */
+  const verAnuncio = async () => {
+    if (viendoAnuncio) return;
+    setViendoAnuncio(true);
+    try {
+      const resultado = await verAnuncioConRecompensa();
+      if (resultado === 'cerrado') return;
+      if (resultado === 'error') {
+        useApp.getState().agregarAlChat({ de: 'agente', t: t('agente.anuncio.error') });
+        return;
+      }
+      const { extra } = await sumarPreguntasPorAnuncio();
+      useApp.getState().agregarAlChat({ de: 'agente', t: t('agente.anuncio.listo', { n: extra }) });
+      setOfrecerAnuncio(false);
+    } catch (e) {
+      const tope = e instanceof ErrorAgente && e.motivo === 'tope_anuncios';
+      useApp.getState().agregarAlChat({ de: 'agente', t: tope ? t('agente.anuncio.tope', { n: ANUNCIOS_POR_DIA }) : t('agente.anuncio.error') });
+      if (tope) setOfrecerAnuncio(false);
+    } finally {
+      setViendoAnuncio(false);
     }
   };
 
@@ -238,6 +268,16 @@ export default function Agente() {
           </View>
         );
       })()}
+      {ofrecerAnuncio && !pensando ? (
+        <Boton
+          texto={viendoAnuncio ? t('agente.anuncio.cargando') : t('agente.anuncio.boton', { n: PREGUNTAS_POR_ANUNCIO })}
+          variante="fantasma"
+          icono="anuncio"
+          onPress={() => void verAnuncio()}
+          disabled={viendoAnuncio}
+          testID="ver-anuncio"
+        />
+      ) : null}
       {pensando ? (
         <View style={estilos.filaAgente} accessibilityLiveRegion="polite">
           <Logo tamano={28} />

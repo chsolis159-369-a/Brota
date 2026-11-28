@@ -86,6 +86,8 @@ En la app (se incluyen en el bundle; no van secretos acá):
 | `EXPO_PUBLIC_SUPABASE_ANON_KEY` | Clave pública (anon) de Supabase |
 | `EXPO_PUBLIC_REVENUECAT_IOS_KEY` | Clave pública de RevenueCat para iOS |
 | `EXPO_PUBLIC_REVENUECAT_ANDROID_KEY` | Clave pública de RevenueCat para Android |
+| `EXPO_PUBLIC_ADMOB_REWARDED_ANDROID` | Bloque de anuncios con recompensa de AdMob para Android (D-38). Sin él se usan los de prueba de Google |
+| `EXPO_PUBLIC_ADMOB_REWARDED_IOS` | Bloque de anuncios con recompensa de AdMob para iOS (D-38). Sin él se usan los de prueba de Google |
 
 Solo en el servidor (secretos de las Edge Functions de Supabase, nunca en la app):
 

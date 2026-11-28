@@ -29,6 +29,9 @@ export const MAESTRO_REQUIERE_EXAMEN = true;
 export const LIMITE_GRATIS = 3;
 /** Preguntas por día al Agente en Gratis (D-34). El servidor aplica el mismo límite (LIMITE_DIARIO). */
 export const PREGUNTAS_AGENTE_GRATIS = 6;
+/** Anuncio con recompensa (D-38): preguntas extra por anuncio visto y anuncios como máximo por día. */
+export const PREGUNTAS_POR_ANUNCIO = 2;
+export const ANUNCIOS_POR_DIA = 3;
 
 export const PTS_REGISTRO = 2;
 export const PTS_MEDICION = 4;

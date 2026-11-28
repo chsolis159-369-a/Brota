@@ -61,7 +61,7 @@ Constantes: `PREGS_TEST=3`, `APROBAR_MODULO=2`, `BONUS_PERFECTO=15`, `TOPE_TAREA
 **Anti-trampa**: sorteo, hora de inicio, vencimiento, conteo de intentos, corrección y puntos de examen se resuelven en Edge Functions. El cliente nunca recibe las respuestas correctas antes de enviar las suyas. El servidor valida el entitlement `pro` con RevenueCat antes de iniciar el final y devuelve la corrección con explicaciones. Los exámenes requieren conexión. Los tests de módulo corren en el dispositivo y se sincronizan después.
 
 ## Agente (IA)
-Conserva las reglas del agente por reglas del prototipo: solo cultivo; nunca dosis, consumo ni venta; ante un problema grave sugerir consultar a un técnico; el historial del cultivo solo en Pro (se valida en el servidor). Límite diario: 6 preguntas en Gratis y 30 en Pro (D-34).
+Conserva las reglas del agente por reglas del prototipo: solo cultivo; nunca dosis, consumo ni venta; ante un problema grave sugerir consultar a un técnico; el historial del cultivo solo en Pro (se valida en el servidor). Límite diario: 6 preguntas en Gratis y 30 en Pro (D-34). En Gratis, cada anuncio con recompensa de AdMob visto completo suma 2 preguntas para ese día, hasta 3 anuncios (D-38); lo cuenta el servidor.
 
 ## Datos (Postgres con RLS: cada usuario ve solo lo suyo)
 `profiles`, `cultivos`, `registros`, `mediciones`, `tareas_hechas`, `ledger_dias`, `progreso_modulos` (mejor_aciertos, mejor_puntos), `examenes_intentos` (examen_id, inicio, fin, respuestas, porcentaje, aprobado), `examenes_estado` (mejor, aprobado, fecha, puntos), `constancias`, `feedback` (calificación, comentario, versión, errores recientes).
@@ -76,7 +76,7 @@ Migración inicial desde datos locales: reconstruir el ledger con los topes diar
 `onboarding_completo`, `cultivo_creado`, `registro_creado`, `modulo_test_fin`, `examen_inicio`, `examen_fin`, `paywall_visto`, `trial_iniciado`, `compra_ok`.
 
 ## Variables de entorno (documentadas en el README, sin valores)
-- App: `EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_ANON_KEY`, `EXPO_PUBLIC_REVENUECAT_IOS_KEY`, `EXPO_PUBLIC_REVENUECAT_ANDROID_KEY`.
+- App: `EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_ANON_KEY`, `EXPO_PUBLIC_REVENUECAT_IOS_KEY`, `EXPO_PUBLIC_REVENUECAT_ANDROID_KEY` y, para anuncios reales (D-38), `EXPO_PUBLIC_ADMOB_REWARDED_ANDROID` y `EXPO_PUBLIC_ADMOB_REWARDED_IOS`.
 - Solo servidor: `SUPABASE_SERVICE_ROLE_KEY`, `ANTHROPIC_API_KEY`, `REVENUECAT_SECRET_KEY` y, opcional, `KINDWISE_API_KEY` (plant.id, D-31).
 - Nunca commitear valores. `.env*` va en `.gitignore`.
 

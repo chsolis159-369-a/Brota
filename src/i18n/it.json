@@ -60,7 +60,8 @@
     "items": [
       "Salviamo ciò che inserisci: coltivazioni, registrazioni, misurazioni, foto, progressi e risultati degli esami.",
       "Le tue coltivazioni, registrazioni, misurazioni e progressi restano sul tuo telefono. Le domande e le foto che invii alla guida arrivano al nostro server e al servizio di intelligenza artificiale solo per risponderti: non conserviamo le foto.",
-      "Puoi eliminare il tuo account e tutti i dati da Impostazioni > Profilo."
+      "Puoi eliminare il tuo account e tutti i dati da Impostazioni > Profilo.",
+      "Nel piano Gratuito puoi guardare annunci di Google AdMob per avere più domande per la guida. Sono annunci non personalizzati: non usiamo i tuoi dati per sceglierli."
     ],
     "borrar": "Elimina il mio account e tutti i dati",
     "confirmarTexto": "Verranno eliminati coltivazioni, diario, progressi, esami e attività da questo dispositivo. Non si può annullare.",
@@ -131,6 +132,13 @@
       "derivar": "Conviene farlo vedere a un tecnico o a un agronomo.",
       "noSe": "Non lo so",
       "mandarFoto": "Invia foto"
+    },
+    "anuncio": {
+      "boton": "Guarda un annuncio e aggiungi {{n}} domande",
+      "cargando": "Caricamento dell'annuncio…",
+      "listo": "Fatto: hai aggiunto {{n}} domande per oggi. Puoi continuare a chiedere.",
+      "tope": "Hai già visto i {{n}} annunci di oggi. Domani hai di nuovo le tue domande.",
+      "error": "Non c'è un annuncio disponibile ora. Riprova tra poco."
     }
   },
   "aprender": {

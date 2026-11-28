@@ -50,6 +50,9 @@ const NUEVOS = new Set([
   ...Object.keys(hojasDe('configuracion')),
   ...Object.keys(hojasDe('terminos')),
   'privacidad.items.2',
+  // Anuncios con recompensa en el Agente, pedido del usuario (D-38).
+  ...['boton', 'cargando', 'listo', 'tope', 'error'].map((k) => `agente.anuncio.${k}`),
+  'privacidad.items.3',
 ]);
 
 /** Hojas de un objeto de textos, con su clave completa. */

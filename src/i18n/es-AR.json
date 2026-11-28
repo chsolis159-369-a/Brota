@@ -60,7 +60,8 @@
     "items": [
       "Guardamos lo que cargás: cultivos, registros, mediciones, fotos, progreso y resultados de exámenes.",
       "Tus cultivos, registros, mediciones y progreso quedan en tu teléfono. Las preguntas y las fotos que le mandás al guía viajan a nuestro servidor y al servicio de inteligencia artificial solo para responderte: no guardamos las fotos.",
-      "Podés borrar tu cuenta y todos los datos desde Configuración > Perfil."
+      "Podés borrar tu cuenta y todos los datos desde Configuración > Perfil.",
+      "En el plan Gratis podés ver anuncios de Google AdMob para sumar preguntas al guía. Son anuncios no personalizados: no usamos tus datos para elegirlos."
     ],
     "borrar": "Borrar mi cuenta y todos los datos",
     "confirmarTexto": "Se eliminan cultivos, bitácora, progreso, exámenes y tareas de este dispositivo. No se puede deshacer.",
@@ -131,6 +132,13 @@
       "derivar": "Conviene que lo vea un técnico o un ingeniero agrónomo.",
       "noSe": "No sé",
       "mandarFoto": "Mandar foto"
+    },
+    "anuncio": {
+      "boton": "Ver un anuncio y sumar {{n}} preguntas",
+      "cargando": "Cargando el anuncio…",
+      "listo": "Listo: sumaste {{n}} preguntas más para hoy. Ya podés seguir preguntando.",
+      "tope": "Ya viste los {{n}} anuncios de hoy. Mañana tenés tus preguntas de nuevo.",
+      "error": "No hay un anuncio disponible ahora. Probá de nuevo en un rato."
     }
   },
   "aprender": {

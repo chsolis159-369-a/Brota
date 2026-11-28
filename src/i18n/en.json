@@ -60,7 +60,8 @@
     "items": [
       "We store what you enter: crops, entries, measurements, photos, progress and exam results.",
       "Your crops, entries, measurements and progress stay on your phone. The questions and photos you send to the guide travel to our server and to the artificial intelligence service only to answer you: we don't keep the photos.",
-      "You can delete your account and all data from Settings > Profile."
+      "You can delete your account and all data from Settings > Profile.",
+      "On the Free plan you can watch Google AdMob ads to get more questions for the guide. They're non-personalized ads: we don't use your data to choose them."
     ],
     "borrar": "Delete my account and all data",
     "confirmarTexto": "Crops, grow log, progress, exams and tasks will be deleted from this device. This can't be undone.",
@@ -131,6 +132,13 @@
       "derivar": "It's best to have a specialist or an agronomist look at it.",
       "noSe": "I don't know",
       "mandarFoto": "Send photo"
+    },
+    "anuncio": {
+      "boton": "Watch an ad to get {{n}} more questions",
+      "cargando": "Loading the ad…",
+      "listo": "Done: you got {{n}} more questions for today. You can keep asking.",
+      "tope": "You've watched today's {{n}} ads. Your questions reset tomorrow.",
+      "error": "No ad is available right now. Try again in a while."
     }
   },
   "aprender": {

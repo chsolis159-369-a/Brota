@@ -7,6 +7,7 @@
  * - Reconoce con fotos y preguntas (D-31): responde con salida estructurada (texto, candidatos con su
  *   confianza, una pregunta con opciones, foto puntual, derivar). Si está KINDWISE_API_KEY, antes consulta
  *   el servicio plant.id con la foto y le pasa el resultado al modelo como un dato más.
+ * - Anuncios con recompensa (D-38): `{ accion: "anuncio" }` suma preguntas para hoy, con tope diario.
  * - Límite diario y memoria según el plan (D-34): Pro (entitlement `pro` de RevenueCat, H5) usa el historial
  *   de los cultivos y 30 preguntas por día; Gratis, los datos básicos y 6 preguntas por día.
  * Secretos (nunca en la app): ANTHROPIC_API_KEY, ANTHROPIC_MODEL (opcional), REVENUECAT_SECRET_KEY (H5),
@@ -18,7 +19,10 @@ import { createClient } from '@supabase/supabase-js';
 
 import {
   ESQUEMA_RESPUESTA,
+  ANUNCIOS_POR_DIA,
   LIMITE_DIARIO,
+  PREGUNTAS_POR_ANUNCIO,
+  esPedidoDeAnuncio,
   LIMITE_FOTOS_DIARIO,
   MODELO_POR_DEFECTO,
   NEGATIVA,
@@ -104,6 +108,25 @@ Deno.serve(async (req) => {
   } catch {
     return json({ error: 'pedido_invalido' }, 400);
   }
+  // Anuncio con recompensa visto (D-38): suma preguntas para hoy, con un tope de anuncios por día.
+  // En Pro no hay anuncios. Sin la verificación del lado del servidor de AdMob (pendiente para la cuenta
+  // real), un cliente modificado podría pedirlo sin ver el anuncio: el tope diario acota ese abuso.
+  if (esPedidoDeAnuncio(cuerpo)) {
+    if (await esPro(user.id).catch(() => false)) return json({ error: 'pro' }, 400);
+    const admin = createClient(url, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
+    const { data: anuncios, error: errorAnuncio } = await admin.rpc('agente_sumar_anuncio', {
+      p_usuario: user.id,
+      p_extra: PREGUNTAS_POR_ANUNCIO,
+      p_max_anuncios: ANUNCIOS_POR_DIA,
+    });
+    if (errorAnuncio) {
+      console.error('agente_sumar_anuncio', errorAnuncio.message);
+      return json({ error: 'servidor' }, 500);
+    }
+    if (anuncios === -1) return json({ error: 'tope_anuncios' }, 429);
+    return json({ extra: PREGUNTAS_POR_ANUNCIO, restantes: Math.max(0, ANUNCIOS_POR_DIA - Number(anuncios)) });
+  }
+
   const v = validarPedido(cuerpo);
   if (!v.ok) return json({ error: v.error }, 400);
 

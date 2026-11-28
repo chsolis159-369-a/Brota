@@ -8,7 +8,7 @@ export { LIMITE_FOTOS_DIARIO, MAX_PREGUNTAS_RECO } from '../../supabase/function
 
 /** Motivo por el que el Agente con IA no respondió. */
 export class ErrorAgente extends Error {
-  constructor(readonly motivo: 'limite' | 'limite_fotos' | 'sin_conexion') {
+  constructor(readonly motivo: 'limite' | 'limite_fotos' | 'sin_conexion' | 'tope_anuncios') {
     super(motivo);
   }
 }
@@ -63,4 +63,26 @@ export async function preguntarAgenteIA(pedido: PedidoAgente, cliente: SupabaseC
   }
   if (!data?.texto) throw new ErrorAgente('sin_conexion');
   return { texto: data.texto, reconocimiento: data.reconocimiento ?? null };
+}
+
+/**
+ * Avisa al servidor que se vio completo un anuncio con recompensa (D-38): suma preguntas para hoy. Devuelve
+ * cuántas sumó y cuántos anuncios quedan hoy. Lanza ErrorAgente('tope_anuncios') si ya se vieron los del
+ * día y ErrorAgente('sin_conexion') ante cualquier otra falla.
+ */
+export async function sumarPreguntasPorAnuncio(cliente: SupabaseClient | null = supabase): Promise<{ extra: number; restantes: number }> {
+  if (!cliente) throw new ErrorAgente('sin_conexion');
+  try {
+    await asegurarSesion(cliente);
+  } catch {
+    throw new ErrorAgente('sin_conexion');
+  }
+  const { data, error } = await cliente.functions.invoke<{ extra?: number; restantes?: number }>('agente', { body: { accion: 'anuncio' } });
+  if (error) {
+    const contexto = (error as { context?: ContextoError }).context;
+    if (contexto?.status === 429) throw new ErrorAgente('tope_anuncios');
+    throw new ErrorAgente('sin_conexion');
+  }
+  if (typeof data?.extra !== 'number') throw new ErrorAgente('sin_conexion');
+  return { extra: data.extra, restantes: data.restantes ?? 0 };
 }

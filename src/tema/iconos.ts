@@ -39,6 +39,7 @@ export const ICONOS = {
   privacidad: i('lock.shield', 'shield_lock'),
   ajustes: i('gearshape', 'settings'),
   terminos: i('doc.text', 'description'),
+  anuncio: i('play.rectangle', 'smart_display'),
   // Dónde está el cultivo (plantillas)
   interior: i('house', 'home'),
   exterior: i('sun.max', 'sunny'),
