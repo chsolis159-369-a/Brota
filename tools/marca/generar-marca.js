@@ -61,11 +61,10 @@ const PNGS = {
   'assets/images/icon.png': [lienzo(foto()), LADO],
   // Logo de la app: la foto con las esquinas redondeadas de siempre.
   'assets/images/logo.png': [lienzo(`<defs><clipPath id="esquinas"><rect width="${LADO}" height="${LADO}" rx="230"/></clipPath></defs>${foto(0, 0, LADO, ' clip-path="url(#esquinas)"')}`), 512],
-  // Fondo: la foto en el centro visible y, alrededor, la misma foto ampliada y difuminada.
-  'assets/images/android-icon-background.png': [
-    lienzo(`<defs><filter id="difuso" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="28"/></filter></defs>${foto(-128, -128, LADO + 256, ' filter="url(#difuso)"')}${foto(BORDE, BORDE, VISIBLE)}`),
-    LADO,
-  ],
+  // Fondo: la foto ocupa toda la capa. La plántula está en el centro de la foto, así que entra completa en
+  // lo que muestra cada lanzador (como mínimo, los 72 dp del centro); con un borde difuminado alrededor,
+  // algunos lanzadores mostraban un anillo claro.
+  'assets/images/android-icon-background.png': [lienzo(foto()), LADO],
   // Frente vacío: toda la imagen va en el fondo.
   'assets/images/android-icon-foreground.png': [lienzo(''), LADO],
   'assets/images/android-icon-monochrome.png': [svg(enAdaptable, { mono: true }), LADO],

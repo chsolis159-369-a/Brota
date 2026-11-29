@@ -98,6 +98,9 @@ jobs:
           script: |
             adb install -r android/app/build/outputs/apk/release/app-release.apk
             maestro test .maestro --format junit --output maestro-resultados.xml || touch maestro-fallo
+            # Si la app se cerró sola, el registro de cierres de Android dice por qué (queda en el log y en el artefacto).
+            adb logcat -d -b crash > maestro-cierres.txt 2>/dev/null || true
+            grep -m 3 -A 30 'FATAL EXCEPTION' maestro-cierres.txt || echo 'Sin cierres de la app.'
             maestro test .maestro/capturas/pantallas.yaml -e MODO=claro || echo "::warning::Fallaron las capturas en modo claro"
             adb shell cmd uimode night yes
             maestro test .maestro/capturas/pantallas.yaml -e MODO=oscuro || echo "::warning::Fallaron las capturas en modo oscuro"
@@ -129,5 +132,6 @@ jobs:
           name: maestro
           path: |
             maestro-resultados.xml
+            maestro-cierres.txt
             ~/.maestro/tests/
           if-no-files-found: ignore
