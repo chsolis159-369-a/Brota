@@ -1,0 +1,1468 @@
+{
+ "origen": "content/modulos.json",
+ "modulos": [
+  {
+   "id": "suelo",
+   "cat": "huerta",
+   "t": "Suelo, compost y acolchado",
+   "quiz": [
+    {
+     "d": 1,
+     "p": "¿Qué caracteriza a un suelo franco?",
+     "ok": "Una mezcla equilibrada de arena, limo y arcilla",
+     "no": [
+      "Mucha arena y muy poca arcilla, con drenaje muy rápido",
+      "Arcilla dominante, con muy poco aire entre partículas",
+      "Piedras grandes y casi nada de partículas finas"
+     ],
+     "e": "El equilibrio entre partículas permite retener agua y dejar pasar el aire."
+    },
+    {
+     "d": 2,
+     "p": "Un vendedor dice: \"El compost reemplaza por completo el riego y la fertilización\". ¿Qué es más preciso?",
+     "ok": "Mejora el suelo y aporta nutrientes lentamente, pero no reemplaza el riego",
+     "no": [
+      "Es correcto: con compost ya no hace falta regar ni fertilizar",
+      "Sirve para corregir el pH, pero no aporta nutrientes",
+      "Reemplaza el riego, pero necesita fertilizante adicional cada semana"
+     ],
+     "e": "El compost ayuda mucho, pero no es una solución total ni sustituye al agua."
+    },
+    {
+     "d": 3,
+     "p": "¿Cuál afirmación sobre el acolchado es FALSA?",
+     "ok": "Con acolchado ya no hace falta regar en épocas de calor",
+     "no": [
+      "Reduce la evaporación del agua en la superficie del suelo",
+      "Ayuda a frenar el crecimiento de malezas",
+      "Evita que la tierra salpique las hojas al regar"
+     ],
+     "e": "El acolchado conserva humedad, pero no reemplaza el riego. Esa es la afirmación falsa."
+    }
+   ],
+   "banco": [
+    {
+     "d": 2,
+     "p": "Apretás un puñado de tierra y te gotea agua entre los dedos. ¿Qué indica?",
+     "ok": "Hay exceso de humedad: conviene esperar antes de volver a regar",
+     "no": [
+      "Está en su punto justo y forma un bloque que se desarma",
+      "Está seca y necesita riego inmediato para no endurecerse",
+      "Tiene demasiada arena, por eso el agua pasa tan rápido"
+     ],
+     "e": "Si gotea, hay exceso de agua. En el punto justo forma un bloque que se desarma al tocarlo."
+    },
+    {
+     "d": 2,
+     "p": "La mayoría de las hortalizas rinde mejor en un suelo con pH...",
+     "ok": "Ligeramente ácido a neutro (aprox. 6 a 7)",
+     "no": [
+      "Fuertemente ácido, por debajo de 4,5",
+      "Fuertemente alcalino, por encima de 8,5",
+      "Indiferente: el pH no influye en la absorción de nutrientes"
+     ],
+     "e": "Fuera del rango adecuado, algunos nutrientes quedan poco disponibles aunque estén en el suelo."
+    },
+    {
+     "d": 3,
+     "p": "Tu suelo es muy arcilloso y se encharca. ¿Qué mejora su estructura a lo largo del tiempo?",
+     "ok": "Incorporar compost u otra materia orgánica de forma regular",
+     "no": [
+      "Compactar la tierra con una pala hasta dejarla firme",
+      "Regar con más frecuencia para ablandarla",
+      "Retirar la materia orgánica para que drene más rápido"
+     ],
+     "e": "La materia orgánica mejora la estructura de forma sostenida; compactar o regar más empeora el encharcamiento."
+    },
+    {
+     "d": 3,
+     "p": "Tu suelo es arenoso y el agua se pierde enseguida. ¿Qué conviene hacer?",
+     "ok": "Incorporar compost y cubrir con acolchado para retener humedad",
+     "no": [
+      "Agregar más arena gruesa para que el agua circule mejor",
+      "Regar una sola vez por semana con un volumen muy grande de agua",
+      "Quitar el acolchado para que el sol seque y desinfecte la superficie"
+     ],
+     "e": "La materia orgánica retiene agua y nutrientes en suelos arenosos, y el acolchado reduce la evaporación."
+    }
+   ]
+  },
+  {
+   "id": "germinacion",
+   "cat": "huerta",
+   "t": "Germinación y almácigos",
+   "quiz": [
+    {
+     "d": 1,
+     "p": "¿Qué necesita una semilla para germinar?",
+     "ok": "Humedad, temperatura adecuada y oxígeno",
+     "no": [
+      "Luz solar directa, fertilizante y viento fuerte",
+      "Fertilizante, luz intensa y suelo muy compactado",
+      "Agua en exceso, calor extremo y oscuridad total"
+     ],
+     "e": "La semilla ya trae sus reservas: necesita agua, una temperatura apropiada y aire. El fertilizante recién importa después."
+    },
+    {
+     "d": 2,
+     "p": "Las plántulas del almácigo se caen y el tallo se pudre a la altura del sustrato. ¿Qué es más probable?",
+     "ok": "Mal del semillero, favorecido por exceso de humedad y poco aire",
+     "no": [
+      "Falta de agua: hay que regar más seguido y tapar el almácigo",
+      "Exceso de luz: conviene dejarlas a sombra total hasta que se recuperen",
+      "Falta de nitrógeno: hay que fertilizar enseguida con una dosis fuerte"
+     ],
+     "e": "El tallo podrido en la base es típico del mal del semillero. Más riego o más fertilizante lo empeoran."
+    },
+    {
+     "d": 3,
+     "p": "¿Cuál afirmación sobre la siembra es FALSA?",
+     "ok": "Todas las semillas necesitan luz para germinar, por eso no se tapan",
+     "no": [
+      "Conviene sembrar a unas 2 o 3 veces el diámetro de la semilla",
+      "Algunas especies germinan mejor con luz y otras, tapadas",
+      "Un sustrato liviano y limpio previene hongos en el semillero"
+     ],
+     "e": "Algunas semillas piden luz y otras germinan mejor tapadas. \"Todas\" delata la afirmación falsa."
+    }
+   ],
+   "banco": [
+    {
+     "d": 2,
+     "p": "Vas a pasar a la huerta unos plantines criados adentro de casa. ¿Qué hacés antes?",
+     "ok": "Endurecerlos: sacarlos de a poco al aire libre 1 o 2 semanas",
+     "no": [
+      "Sacarlos de golpe a pleno sol para que se adapten rápido",
+      "Regarlos al máximo y trasplantarlos al mediodía",
+      "Fertilizarlos con una dosis doble para darles fuerza antes"
+     ],
+     "e": "El endurecimiento los acostumbra al sol, al viento y a la temperatura de afuera y reduce el estrés del trasplante."
+    },
+    {
+     "d": 2,
+     "p": "Vas a sembrar semillas muy chicas, como las de lechuga. ¿Qué profundidad conviene?",
+     "ok": "Casi en superficie, apenas cubiertas",
+     "no": [
+      "Entre 5 y 10 cm de profundidad, bien tapadas",
+      "Lo más hondo posible, para que no las coman los pájaros",
+      "En el fondo del recipiente, con tierra compactada encima"
+     ],
+     "e": "Las semillas chicas tienen pocas reservas y no logran emerger si quedan muy profundas."
+    },
+    {
+     "d": 3,
+     "p": "Un almácigo está siempre empapado y casi sin ventilación. ¿Qué cambio es MÁS adecuado?",
+     "ok": "Regar solo al secarse la superficie y ventilar más",
+     "no": [
+      "Regar más seguido para que no se seque el centro del sustrato",
+      "Taparlo con plástico cerrado para conservar calor y humedad",
+      "Agregar fertilizante para que las plántulas resistan el hongo"
+     ],
+     "e": "El exceso de humedad con poco aire favorece el mal del semillero. Hay que bajar la humedad y ventilar."
+    },
+    {
+     "d": 3,
+     "p": "Tenés plantines de tomate listos para trasplantar, pero se anuncia una helada esta semana. ¿Qué es más prudente?",
+     "ok": "Esperar a que pase el riesgo de heladas: el tomate es muy sensible al frío",
+     "no": [
+      "Trasplantar igual: el tomate resiste heladas fuertes sin problema",
+      "Trasplantar y regar mucho antes de la helada, porque el agua los protege del frío",
+      "Trasplantar y fertilizar, así el frío no los afecta tanto"
+     ],
+     "e": "Según las guías de ProHuerta, el tomate es muy sensible a las heladas: se trasplanta cuando pasó ese riesgo."
+    }
+   ]
+  },
+  {
+   "id": "rotacion",
+   "cat": "huerta",
+   "t": "Rotación y asociaciones",
+   "quiz": [
+    {
+     "d": 1,
+     "p": "¿Por qué conviene rotar los cultivos?",
+     "ok": "Corta ciclos de plagas y reparte el uso de nutrientes",
+     "no": [
+      "Hace que el suelo se acidifique de a poco y las plantas rindan más",
+      "Permite reducir los riegos a la mitad durante los meses de verano",
+      "Acelera la germinación de las semillas que se siembran en el ciclo siguiente"
+     ],
+     "e": "Rotar corta el ciclo de muchas plagas y reparte el uso de nutrientes."
+    },
+    {
+     "d": 2,
+     "p": "Tomate y papa son de la misma familia. ¿Qué se deduce?",
+     "ok": "Comparten plagas y enfermedades: conviene no plantar uno donde estuvo el otro",
+     "no": [
+      "Conviene sembrarlos en el mismo cantero para que se protejan entre sí",
+      "No hay relación: cada especie tiene sus propias plagas y enfermedades",
+      "Comparten nutrientes pero no plagas ni enfermedades, da lo mismo"
+     ],
+     "e": "Ambos son solanáceas: comparten plagas y enfermedades."
+    },
+    {
+     "d": 3,
+     "p": "¿Cuál de estos pares es de la MISMA familia botánica?",
+     "ok": "Tomate y berenjena",
+     "no": [
+      "Papa y batata",
+      "Lechuga y zanahoria",
+      "Albahaca y tomate"
+     ],
+     "e": "Tomate y berenjena son solanáceas. La papa es solanácea, pero la batata no; lechuga y zanahoria son familias distintas, igual que albahaca y tomate."
+    }
+   ],
+   "banco": [
+    {
+     "d": 2,
+     "p": "Cultivaste tomates en un cantero durante el verano. ¿Qué conviene plantar ahí en el próximo ciclo?",
+     "ok": "Una leguminosa, como arveja o poroto",
+     "no": [
+      "Papa, que aprovecha los nutrientes que dejó el tomate",
+      "Berenjena, que no comparte nada con el tomate",
+      "Pimiento, que es de otra familia botánica"
+     ],
+     "e": "Papa, berenjena y pimiento son solanáceas, como el tomate. Las leguminosas no comparten esas plagas y pueden aportar nitrógeno."
+    },
+    {
+     "d": 3,
+     "p": "Repollo, brócoli y rabanito...",
+     "ok": "Son crucíferas: no conviene repetirlas en el mismo lugar",
+     "no": [
+      "Son de familias distintas, así que pueden repetirse en el mismo lugar sin riesgo",
+      "Son leguminosas y dejan nitrógeno disponible para el cultivo siguiente",
+      "El repollo y el brócoli comparten plagas, pero el rabanito no"
+     ],
+     "e": "Aunque el rabanito sea una raíz, es crucífera como el repollo y el brócoli."
+    },
+    {
+     "d": 3,
+     "p": "Un blog afirma: \"Está comprobado que toda planta tiene un compañero ideal\". ¿Qué postura es más prudente?",
+     "ok": "Algunas asociaciones tienen respaldo y otras apenas son tradición",
+     "no": [
+      "Es correcto: todas las asociaciones entre plantas están demostradas por experimentos",
+      "Las asociaciones son un mito: ninguna tiene efecto real sobre las plantas",
+      "Valen las asociaciones entre plantas de la misma familia botánica"
+     ],
+     "e": "Hay asociaciones con respaldo y otras con poca evidencia. Las frases absolutas (\"toda\") son una señal de alerta."
+    },
+    {
+     "d": 2,
+     "p": "Las leguminosas (arveja, poroto, haba) se incluyen en las rotaciones porque...",
+     "ok": "Pueden dejar nitrógeno disponible gracias a bacterias de sus raíces",
+     "no": [
+      "Tienen raíces muy profundas que airean y descompactan el suelo del cantero",
+      "Repelen las plagas de las plantas que crecen cerca de ellas en el cantero",
+      "Aportan fósforo y potasio en grandes cantidades al suelo del cantero"
+     ],
+     "e": "Las bacterias de sus raíces fijan nitrógeno del aire, que luego puede quedar disponible para el cultivo siguiente."
+    }
+   ]
+  },
+  {
+   "id": "compost",
+   "cat": "huerta",
+   "t": "Compostaje paso a paso",
+   "quiz": [
+    {
+     "d": 1,
+     "p": "¿Cuál de estos materiales es un \"marrón\" (rico en carbono)?",
+     "ok": "Hojas secas",
+     "no": [
+      "Césped recién cortado",
+      "Restos de verduras de la cocina",
+      "Cáscaras de frutas frescas"
+     ],
+     "e": "Hojas secas, cartón, paja y aserrín aportan carbono; el césped fresco y los restos de cocina aportan nitrógeno."
+    },
+    {
+     "d": 2,
+     "p": "La pila de compost huele mal (a podrido) y está pegajosa. ¿Qué es más probable?",
+     "ok": "Exceso de humedad y de verdes, con poco aire",
+     "no": [
+      "Falta de humedad y exceso de materiales secos",
+      "Ya está maduro y listo para usar en la huerta",
+      "Falta calor ambiental para que arranque"
+     ],
+     "e": "El mal olor y lo pegajoso indican poco aire, mucha agua y mucho nitrógeno. Conviene agregar marrones y voltear."
+    },
+    {
+     "d": 3,
+     "p": "¿Cuál afirmación sobre el compost es FALSA?",
+     "ok": "Se puede agregar cualquier resto de comida, incluso carnes y grasas",
+     "no": [
+      "Una pila más grande y bien armada conserva mejor el calor que una chica",
+      "Voltear la pila periódicamente aporta aire a los microorganismos que trabajan",
+      "Un compost inmaduro puede dañar a las plántulas si se usa directamente"
+     ],
+     "e": "Carnes, lácteos y grasas atraen plagas y dan mal olor; en el compost casero se evitan."
+    }
+   ],
+   "banco": [
+    {
+     "d": 2,
+     "p": "¿Qué indica que el compost está maduro?",
+     "ok": "Color oscuro, olor a tierra y ya no se recalienta al voltearlo",
+     "no": [
+      "Está bien caliente, humea y tiene olor fuerte a amoníaco al voltearlo",
+      "Todavía se reconocen trozos grandes de restos de comida, pero ya no huele",
+      "Es muy húmedo y chorrea agua cuando se lo aprieta"
+     ],
+     "e": "El compost maduro es oscuro, estable y huele a tierra. Si todavía se calienta, sigue en proceso."
+    },
+    {
+     "d": 2,
+     "p": "En tu pila hay mucho césped fresco y restos de cocina, y casi nada seco. ¿Qué agregás?",
+     "ok": "Hojas secas, cartón o paja, ricos en carbono",
+     "no": [
+      "Más césped fresco para que se caliente todavía más",
+      "Más agua, para que la pila no se seque",
+      "Más restos de cocina para equilibrar la humedad"
+     ],
+     "e": "Falta carbono. Una referencia habitual es más material seco que verde (aprox. 2 o 3 partes de marrón por 1 de verde)."
+    },
+    {
+     "d": 3,
+     "p": "¿Por qué se evitan las carnes, los lácteos y las grasas en el compost casero?",
+     "ok": "Atraen plagas, dan mal olor y pueden traer patógenos",
+     "no": [
+      "Aportan demasiado carbono y frenan la descomposición",
+      "No se descomponen en ningún caso, ni siquiera en años",
+      "Bajan el pH de la pila a valores menores que 2"
+     ],
+     "e": "En una pila casera es difícil controlar esos riesgos, así que se evitan."
+    },
+    {
+     "d": 3,
+     "p": "Una pila de compost alcanza unos 70 °C. ¿Qué conviene hacer?",
+     "ok": "Voltearla para airearla y bajar la temperatura",
+     "no": [
+      "Dejarla así: cuanto más caliente, mejor",
+      "Taparla con plástico para que no se enfríe",
+      "Agregar más material fresco rico en nitrógeno"
+     ],
+     "e": "Por encima de unos 60 a 65 °C no es lo ideal: conviene voltear para airear y enfriar. Lo recomendable ronda los 55 a 60 °C."
+    }
+   ]
+  },
+  {
+   "id": "calendario",
+   "cat": "huerta",
+   "t": "Cuándo sembrar en Argentina",
+   "quiz": [
+    {
+     "d": 1,
+     "p": "¿Qué dato es clave para decidir cuándo trasplantar cultivos sensibles al frío?",
+     "ok": "Cuándo pasa el riesgo de heladas en tu zona",
+     "no": [
+      "Las fechas de un calendario del norte",
+      "El día en que compraste las semillas",
+      "La cantidad de plantines que tengas"
+     ],
+     "e": "Lo que manda es el clima de tu zona. Un calendario del norte tiene las estaciones invertidas."
+    },
+    {
+     "d": 2,
+     "p": "¿Cuál de estos cultivos es MUY sensible a las heladas?",
+     "ok": "Albahaca",
+     "no": [
+      "Espinaca",
+      "Cebolla",
+      "Zanahoria"
+     ],
+     "e": "Según ProHuerta, la albahaca, el tomate, el pepino y el zapallo son muy sensibles; las hojas verdes de invierno, la cebolla y la zanahoria resisten mejor."
+    },
+    {
+     "d": 3,
+     "p": "Una guía europea dice \"sembrá tomate en abril\". ¿Qué conviene concluir para Argentina?",
+     "ok": "Las estaciones son opuestas: conviene usar un calendario de tu zona",
+     "no": [
+      "Vale en todo el mundo: abril sirve para sembrar en cualquier lugar",
+      "Hay que sembrar en octubre en todo el país, sin excepción",
+      "El hemisferio no influye: lo que importa es el tipo de suelo"
+     ],
+     "e": "En el hemisferio sur las estaciones son opuestas, y el clima varía mucho entre zonas. Las fechas de otro hemisferio no sirven."
+    }
+   ],
+   "banco": [
+    {
+     "d": 2,
+     "p": "El ajo, la arveja y la haba suelen sembrarse en...",
+     "ok": "Otoño o invierno",
+     "no": [
+      "Pleno verano, con el calor máximo",
+      "La misma época que el tomate y el pepino",
+      "Primavera avanzada, cuando ya no hay heladas"
+     ],
+     "e": "Son cultivos de estación fresca: se siembran en otoño o invierno, según la zona."
+    },
+    {
+     "d": 2,
+     "p": "¿Para qué se hacen almácigos protegidos de tomate antes de que termine el invierno?",
+     "ok": "Para tener plantines listos al pasar el riesgo de heladas",
+     "no": [
+      "Porque el tomate germina mejor con heladas intensas",
+      "Para no tener que regar los plantines durante la primavera",
+      "Porque el tomate necesita pasar frío extremo para crecer"
+     ],
+     "e": "Los almácigos protegidos adelantan el cultivo sin exponer los plantines al frío."
+    },
+    {
+     "d": 3,
+     "p": "Se anuncia una helada y tenés lechugas y tomates plantados. ¿Qué afirmación es más precisa?",
+     "ok": "La lechuga resiste mejor que el tomate, que es muy sensible",
+     "no": [
+      "Ambos resisten igual por ser hortalizas de hoja y de fruto",
+      "El tomate resiste mejor que la lechuga porque tiene más follaje",
+      "Ninguno se daña si se los riega bien antes de que llegue la helada"
+     ],
+     "e": "La lechuga es más resistente; el tomate es muy sensible. Regar no protege de una helada fuerte."
+    },
+    {
+     "d": 3,
+     "p": "¿Cuál afirmación sobre los calendarios de siembra es FALSA?",
+     "ok": "Un calendario de una región sirve igual en todo el país",
+     "no": [
+      "Las fechas cambian según la zona y también según el año",
+      "Conviene consultar el calendario de tu región antes de sembrar cada cultivo",
+      "La fecha de la última helada de tu zona es un dato clave"
+     ],
+     "e": "El clima cambia mucho de una zona a otra: las fechas de una región no se pueden aplicar sin ajustar."
+    }
+   ]
+  },
+  {
+   "id": "nutrientes",
+   "cat": "nutricion",
+   "t": "Nutrientes: qué necesita cada planta",
+   "quiz": [
+    {
+     "d": 1,
+     "p": "¿Qué significan los tres números de un fertilizante 20-10-20?",
+     "ok": "El porcentaje de N, P y K que contiene",
+     "no": [
+      "Los días de aplicación en cada etapa del cultivo",
+      "El pH, la EC y la temperatura recomendados",
+      "Las dosis en gramos para tres plantas distintas"
+     ],
+     "e": "Son los porcentajes de nitrógeno, fósforo (como P₂O₅) y potasio (como K₂O) en peso."
+    },
+    {
+     "d": 2,
+     "p": "Tenés 500 g de un fertilizante 20-10-20. ¿Cuánto nitrógeno (N) contiene?",
+     "ok": "100 g",
+     "no": [
+      "200 g",
+      "50 g",
+      "20 g"
+     ],
+     "e": "El 20 % de 500 g es 100 g. Con 1 kg serían 200 g; con el 10 % serían 50 g."
+    },
+    {
+     "d": 3,
+     "p": "Las hojas de abajo se ponen amarillas de forma pareja y las nuevas están verdes. ¿Qué es más probable?",
+     "ok": "Falta de nitrógeno: es móvil y la planta lo toma de las hojas viejas",
+     "no": [
+      "Falta de hierro, cuya falta se nota primero en las hojas nuevas",
+      "Falta de calcio, cuya falta se ve primero en brotes y hojas jóvenes",
+      "Exceso de luz, que blanquea las hojas cercanas a la lámpara"
+     ],
+     "e": "Un nutriente móvil como el nitrógeno se traslada a lo nuevo, y por eso el amarilleo empieza en las hojas viejas."
+    }
+   ],
+   "banco": [
+    {
+     "d": 2,
+     "p": "En hidroponía, las hojas nuevas se ponen amarillas con las nervaduras verdes y el pH de la solución está en 8. ¿Qué conviene hacer primero?",
+     "ok": "Bajar el pH al rango adecuado: a pH alto el hierro queda poco disponible",
+     "no": [
+      "Subir la dosis de nitrógeno, que es el nutriente que más amarillea las hojas",
+      "Acercar la lámpara para que la planta produzca más clorofila",
+      "Cambiar el sustrato, porque seguramente tiene hierro de más"
+     ],
+     "e": "Con pH alto el hierro se bloquea aunque esté en la solución. Primero se corrige el pH, no se agrega más fertilizante."
+    },
+    {
+     "d": 2,
+     "p": "¿Qué dice la ley del mínimo (Liebig)?",
+     "ok": "El crecimiento lo limita el recurso más escaso, aunque los demás sobren",
+     "no": [
+      "El crecimiento depende del nutriente que se aplica en mayor cantidad",
+      "Un nutriente en exceso compensa la falta de los demás",
+      "Cada nutriente aporta lo mismo, así que importa la suma total"
+     ],
+     "e": "Si falta un nutriente, abonar más con los otros no mejora el crecimiento."
+    },
+    {
+     "d": 3,
+     "p": "Un amigo duplica la dosis del fertilizante \"para que crezca el doble de rápido\". ¿Qué es más probable?",
+     "ok": "Puede acumular sales, quemar puntas y raíces y frenar el crecimiento",
+     "no": [
+      "Crecerá bastante más rápido, porque tendrá más alimento disponible",
+      "No pasará nada: la planta toma de la solución lo que necesita y deja el resto",
+      "Se perderá el exceso, pero la planta no sufrirá daños"
+     ],
+     "e": "El exceso de sales aumenta la EC y puede quemar raíces y puntas de las hojas."
+    },
+    {
+     "d": 3,
+     "p": "Las puntas de las hojas están marrones y crujientes en toda la planta, y la EC es el doble de la recomendada. ¿Qué es más probable?",
+     "ok": "Exceso de sales (quemadura por EC alta): conviene diluir la solución",
+     "no": [
+      "Falta de luz: hay que acercar la lámpara y dejarla más horas encendida",
+      "Falta de fósforo: hay que agregar más fertilizante para compensar",
+      "Aire muy seco: conviene mojar las hojas varias veces por día"
+     ],
+     "e": "Puntas quemadas con EC alta indican exceso de sales. Más fertilizante lo empeora."
+    }
+   ]
+  },
+  {
+   "id": "hidro-intro",
+   "cat": "hidro",
+   "t": "Qué es la hidroponía",
+   "quiz": [
+    {
+     "d": 1,
+     "p": "En hidroponía, los nutrientes llegan a las raíces...",
+     "ok": "Disueltos en el agua de la solución nutritiva",
+     "no": [
+      "A través de la luz de la lámpara, que aporta minerales",
+      "Desde el compost que se agrega al sustrato inerte",
+      "Con el aire húmedo que rodea las hojas del cultivo"
+     ],
+     "e": "La solución nutritiva es la fuente de los nutrientes minerales."
+    },
+    {
+     "d": 2,
+     "p": "En un cultivo en agua a 30 °C y sin aireación, las raíces se ponen marrones y huelen mal. ¿Qué es más probable?",
+     "ok": "Pudrición de raíces (como Pythium) por agua tibia y poco oxígeno",
+     "no": [
+      "Falta de nutrientes: hay que subir la EC cuanto antes para que se recuperen",
+      "Exceso de luz sobre las raíces, que se queman con el calor",
+      "Una etapa normal: las raíces sanas cambian de color al madurar"
+     ],
+     "e": "Raíces marrones con mal olor, agua tibia y poca aireación apuntan a pudrición por Pythium. Más EC lo empeora."
+    },
+    {
+     "d": 3,
+     "p": "¿Cuál afirmación sobre hidroponía es FALSA?",
+     "ok": "Al no haber suelo, no existen enfermedades que afecten las raíces",
+     "no": [
+      "Una falla de bomba o aireación puede dañar las raíces en poco tiempo",
+      "El Pythium puede aparecer cuando el agua está tibia y estancada",
+      "El agua fría contiene más oxígeno disuelto que el agua tibia"
+     ],
+     "e": "Sin suelo también hay riesgos: las raíces pueden enfermar en la solución."
+    }
+   ],
+   "banco": [
+    {
+     "d": 2,
+     "p": "Querés reducir el riesgo de Pythium en un cultivo en agua. ¿Qué medida es más útil?",
+     "ok": "Mantener la solución fresca y aireada, y el reservorio limpio",
+     "no": [
+      "Subir la temperatura del agua a más de 28 °C para acelerar el crecimiento",
+      "Reducir la aireación para que la solución no se mueva",
+      "Dejar entrar luz al reservorio para que las raíces la aprovechen"
+     ],
+     "e": "El agua fresca, oxigenada y limpia dificulta al Pythium. La luz en el reservorio favorece algas."
+    },
+    {
+     "d": 2,
+     "p": "Se derramó agua cerca de la bomba y del transformador conectados. ¿Qué hacés primero?",
+     "ok": "Cortar la corriente desde el tablero, sin tocar el agua ni los cables",
+     "no": [
+      "Desenchufar la bomba enseguida, aunque tengas las manos mojadas, para ahorrar tiempo",
+      "Secar el agua con un trapo mientras todo sigue enchufado",
+      "Esperar a que el agua se evapore para volver a conectar"
+     ],
+     "e": "Lo primero es cortar la corriente sin tocar el agua. Después se seca y se revisa todo antes de reconectar."
+    },
+    {
+     "d": 3,
+     "p": "La EC y el pH están correctos, pero las raíces están marrones y las hojas se marchitan al mediodía. La solución está a 29 °C. ¿Qué es más probable?",
+     "ok": "La temperatura alta reduce el oxígeno disuelto y estresa las raíces",
+     "no": [
+      "Falta de nitrógeno: conviene subir la EC al doble",
+      "Exceso de oxígeno en la solución, que quema las raíces",
+      "Como el pH y la EC están bien, el problema no puede estar en las raíces"
+     ],
+     "e": "Un pH y una EC correctos no garantizan raíces sanas: el agua tibia tiene menos oxígeno y favorece pudriciones."
+    },
+    {
+     "d": 3,
+     "p": "Comparás un cultivo en suelo con uno hidropónico. ¿Cuál afirmación es MÁS precisa?",
+     "ok": "La hidroponía da más control de nutrientes, pero exige más monitoreo",
+     "no": [
+      "La hidroponía rinde más siempre y no requiere ningún control",
+      "En hidroponía no se necesitan nutrientes añadidos porque el agua ya los tiene",
+      "En suelo se controla mejor la solución nutritiva que en hidroponía"
+     ],
+     "e": "Más control significa también más responsabilidad: hay que medir y mantener la solución."
+    }
+   ]
+  },
+  {
+   "id": "hidro-sistemas",
+   "cat": "hidro",
+   "t": "Sistemas hidropónicos",
+   "quiz": [
+    {
+     "d": 1,
+     "p": "¿Qué sistema deja las raíces sumergidas en la solución con aireación constante?",
+     "ok": "DWC",
+     "no": [
+      "NFT, con una película fina de solución",
+      "Goteo, con un sustrato alrededor de la raíz",
+      "Aeroponía, con las raíces en niebla"
+     ],
+     "e": "DWC significa cultivo en agua profunda: las raíces están sumergidas y aireadas."
+    },
+    {
+     "d": 2,
+     "p": "Se corta la luz y la bomba queda detenida varias horas. ¿Qué sistema sufre más rápido?",
+     "ok": "NFT, porque las raíces dependen de una película fina de solución",
+     "no": [
+      "DWC, porque el agua de un tanque grande se agota enseguida",
+      "Kratky, porque necesita electricidad para funcionar",
+      "Ninguno: todos los sistemas aguantan igual un corte de bomba"
+     ],
+     "e": "El NFT casi no tiene reserva de agua: sin bomba, las raíces se secan pronto."
+    },
+    {
+     "d": 3,
+     "p": "¿Cuál afirmación sobre sistemas hidropónicos es FALSA?",
+     "ok": "El método Kratky necesita una bomba para oxigenar las raíces",
+     "no": [
+      "El NFT tiene poco volumen de agua y es sensible a cortes de bomba",
+      "El DWC mantiene más estables el pH y la EC por su gran volumen",
+      "El goteo con sustrato se usa en cultivos grandes como el tomate"
+     ],
+     "e": "El Kratky es pasivo: no usa bomba; el aire llega por la cámara que se forma cuando baja el nivel."
+    }
+   ],
+   "banco": [
+    {
+     "d": 2,
+     "p": "En un cultivo Kratky de lechuga baja el nivel de la solución con el tiempo. ¿Qué pasa con las raíces superiores?",
+     "ok": "Quedan en una cámara de aire húmedo y así reciben oxígeno",
+     "no": [
+      "Se secan y mueren, por eso hay que mantener el recipiente lleno hasta arriba",
+      "Se pudren, por eso hay que cambiar el agua cada dos días",
+      "No cambia nada: las raíces necesitan estar sumergidas para absorber agua"
+     ],
+     "e": "En Kratky la cámara de aire que se forma es justamente la que oxigena las raíces."
+    },
+    {
+     "d": 2,
+     "p": "Querés cultivar tomates grandes en hidroponía. ¿Qué sistema es más habitual?",
+     "ok": "Goteo sobre sustrato inerte, en bolsas o macetas grandes",
+     "no": [
+      "NFT con canales muy finos, que sostienen bien el peso de la planta",
+      "Kratky en un frasco chico, sin bomba",
+      "Aeroponía con raíces colgando en niebla, sin sustrato"
+     ],
+     "e": "Los cultivos de fruto grandes necesitan soporte y volumen de raíz: el goteo con sustrato es lo habitual."
+    },
+    {
+     "d": 2,
+     "p": "¿Para qué sirve la bomba de aire con piedra difusora en un DWC?",
+     "ok": "Para disolver oxígeno en la solución y moverla",
+     "no": [
+      "Para calentar el agua y acelerar el crecimiento",
+      "Para subir el pH de la solución de forma constante",
+      "Para agregar nutrientes a medida que la planta los pide"
+     ],
+     "e": "La aireación mantiene oxígeno disuelto para las raíces sumergidas."
+    },
+    {
+     "d": 3,
+     "p": "Un folleto dice: \"Nuestro kit hidropónico no necesita ningún control, solo agregar agua\". ¿Qué es más prudente pensar?",
+     "ok": "Que es exagerado: igual hay que medir pH y EC y vigilar la solución",
+     "no": [
+      "Que es verdad: los kits automáticos de hidroponía casi no fallan",
+      "Que es verdad si el kit es de una marca reconocida",
+      "Que alcanza con vigilar la bomba, porque lo demás se regula por sí mismo"
+     ],
+     "e": "Las promesas absolutas son una señal de alerta: la solución cambia con el consumo de la planta."
+    }
+   ]
+  },
+  {
+   "id": "solucion",
+   "cat": "hidro",
+   "t": "Solución nutritiva, pH y EC",
+   "quiz": [
+    {
+     "d": 1,
+     "p": "¿Qué mide la EC de una solución nutritiva?",
+     "ok": "La cantidad de sales disueltas",
+     "no": [
+      "La acidez o alcalinidad",
+      "La temperatura del agua",
+      "La cantidad de oxígeno disuelto"
+     ],
+     "e": "El pH mide acidez; la EC mide sales disueltas."
+    },
+    {
+     "d": 2,
+     "p": "Tu medidor usa la escala 0,5 y marca 800 ppm. ¿Cuál es la EC aproximada?",
+     "ok": "1,6 mS/cm",
+     "no": [
+      "0,4 mS/cm",
+      "0,8 mS/cm",
+      "1,1 mS/cm"
+     ],
+     "e": "Con la escala 0,5, la EC es ppm ÷ 500: 800 ÷ 500 = 1,6 mS/cm. Con la escala 0,7 daría 1,1."
+    },
+    {
+     "d": 3,
+     "p": "Mezclaste el fertilizante en un balde de agua y querés ajustar el pH. ¿Cuál es el orden correcto?",
+     "ok": "Medir el pH, corregirlo de a poco y volver a medir",
+     "no": [
+      "Corregir el pH del agua sola y no volver a medir después de agregar los nutrientes",
+      "Agregar mucho ácido de una vez y medir recién al día siguiente",
+      "Medir el pH una sola vez, antes de comprar el fertilizante"
+     ],
+     "e": "Los nutrientes cambian el pH, así que se mide después de mezclarlos y se corrige gradualmente."
+    }
+   ],
+   "banco": [
+    {
+     "d": 2,
+     "p": "Para bajar el pH con ácido concentrado, ¿cómo se procede?",
+     "ok": "Agregar siempre el ácido al agua, de a poco y con protección en ojos y manos",
+     "no": [
+      "Verter el agua sobre el ácido para que se diluya rápido",
+      "Agregar todo el ácido de una vez y revolver bien después",
+      "Mezclarlo sin protección, porque en poca cantidad no es peligroso"
+     ],
+     "e": "Siempre se agrega el ácido al agua, nunca al revés, y con guantes y protección ocular."
+    },
+    {
+     "d": 2,
+     "p": "El agua de tu canilla tiene EC 0,4 mS/cm y querés una solución de 1,2 mS/cm. ¿Cuánta EC debe aportar el fertilizante?",
+     "ok": "0,8 mS/cm",
+     "no": [
+      "1,2 mS/cm",
+      "1,6 mS/cm",
+      "0,4 mS/cm"
+     ],
+     "e": "El agua ya aporta 0,4: 1,2 − 0,4 = 0,8 mS/cm."
+    },
+    {
+     "d": 3,
+     "p": "Un fertilizante viene en dos botellas (A y B). ¿Por qué no conviene mezclar los concentrados entre sí?",
+     "ok": "El calcio puede precipitar con fosfatos y sulfatos y quedar inutilizable",
+     "no": [
+      "Porque los dos concentrados se neutralizan y pierden todo el nitrógeno que tienen",
+      "Porque mezclados cambian de color, aunque funcionan igual",
+      "Porque la mezcla produce un gas que daña las raíces"
+     ],
+     "e": "En concentrado, el calcio puede formar precipitados con fosfatos y sulfatos. Diluidos en el agua, se agregan por separado."
+    },
+    {
+     "d": 3,
+     "p": "Tu medidor de pH da lecturas muy distintas cada vez que lo sumergís en la misma solución. ¿Qué hacés primero?",
+     "ok": "Limpiar el electrodo y recalibrarlo con soluciones patrón",
+     "no": [
+      "Corregir la solución con ácido hasta que la lectura se estabilice",
+      "Cambiar toda la solución por una nueva y volver a medir",
+      "Dejar el electrodo toda la noche en agua destilada"
+     ],
+     "e": "Si el medidor es errático, el problema suele estar en el aparato. Se limpia y se calibra antes de tocar la solución."
+    }
+   ]
+  },
+  {
+   "id": "inertes",
+   "cat": "inerte",
+   "t": "Sustratos inertes",
+   "quiz": [
+    {
+     "d": 1,
+     "p": "Un sustrato inerte...",
+     "ok": "No aporta nutrientes: llegan por el riego",
+     "no": [
+      "Aporta nutrientes de liberación lenta durante todo el ciclo",
+      "Reemplaza el agua de riego mientras retiene humedad",
+      "Es un material orgánico que se puede compostar al terminar el cultivo"
+     ],
+     "e": "Por eso la solución nutritiva es tan importante."
+    },
+    {
+     "d": 2,
+     "p": "¿Qué sustrato retiene mucha agua y nutrientes, aunque puede compactarse con el tiempo?",
+     "ok": "Vermiculita",
+     "no": [
+      "Perlita",
+      "LECA",
+      "Grava lavada"
+     ],
+     "e": "La perlita, la LECA y la grava airean mucho pero retienen poco; la vermiculita retiene más."
+    },
+    {
+     "d": 3,
+     "p": "¿Cuál afirmación sobre sustratos inertes es FALSA?",
+     "ok": "La fibra de coco nunca necesita lavado antes de usarse",
+     "no": [
+      "La perlita es muy aireada y retiene poca agua, por eso drena rápido",
+      "La LECA tiene buen drenaje y puede reutilizarse tras lavarla",
+      "La lana de roca suele necesitar acondicionamiento antes de usarla"
+     ],
+     "e": "El coco suele necesitar lavado y acondicionamiento antes de usarlo. La falsa es \"nunca\"."
+    }
+   ],
+   "banco": [
+    {
+     "d": 2,
+     "p": "Comprás lana de roca y el fabricante aclara que tiene pH alcalino de fábrica. ¿Qué hacés antes de usarla?",
+     "ok": "Remojarla en agua con pH ajustado (ácido) para acondicionarla",
+     "no": [
+      "Usarla tal cual: la planta ajusta sola el pH de la raíz",
+      "Secarla al sol dos días para que pierda la alcalinidad",
+      "Mezclarla con ceniza para estabilizar el pH"
+     ],
+     "e": "La lana de roca nueva suele ser alcalina y se acondiciona antes de plantar."
+    },
+    {
+     "d": 2,
+     "p": "Querés más aire en la zona de raíces de fibra de coco. ¿Qué mezcla es razonable?",
+     "ok": "Sumar perlita a la fibra de coco",
+     "no": [
+      "Sumar vermiculita fina, que es el sustrato que más aire aporta",
+      "Compactar bien la fibra de coco antes de plantar",
+      "Agregar arena fina, que mejora la aireación del coco"
+     ],
+     "e": "La perlita aporta porosidad. La vermiculita retiene agua y la arena fina o la compactación reducen el aire."
+    },
+    {
+     "d": 3,
+     "p": "Vas a reutilizar un sustrato inerte de un cultivo que tuvo raíces enfermas. ¿Qué es más prudente?",
+     "ok": "Desinfectarlo bien, o descartarlo si no se puede limpiar",
+     "no": [
+      "Reutilizarlo igual: los patógenos mueren al secarse unos minutos",
+      "Reutilizarlo mezclado con sustrato nuevo para diluir los problemas",
+      "Reutilizarlo y agregar más fertilizante para compensar"
+     ],
+     "e": "Los patógenos pueden sobrevivir en el sustrato: hay que desinfectar o descartar."
+    },
+    {
+     "d": 3,
+     "p": "Dos macetas del mismo tamaño, una con perlita y otra con fibra de coco, reciben el mismo riego. ¿Qué se espera?",
+     "ok": "La de perlita se seca más rápido y pide riegos más frecuentes",
+     "no": [
+      "La de perlita retiene más agua porque es más liviana",
+      "Las dos se secan igual: el sustrato no cambia el riego",
+      "La de coco se seca antes por ser más fibrosa"
+     ],
+     "e": "La perlita retiene poca agua; el coco retiene bastante más."
+    }
+   ]
+  },
+  {
+   "id": "riego-inerte",
+   "cat": "inerte",
+   "t": "Riego en sustrato inerte",
+   "quiz": [
+    {
+     "d": 1,
+     "p": "¿Cómo suelen ser los riegos en sustrato inerte?",
+     "ok": "Más seguidos y con menos volumen que en tierra",
+     "no": [
+      "Menos seguidos y con mucho volumen cada vez",
+      "Una vez por semana, con agua sin nutrientes",
+      "Iguales a los de tierra, sin diferencias"
+     ],
+     "e": "Se secan rápido: conviene regar seguido con volúmenes moderados."
+    },
+    {
+     "d": 2,
+     "p": "Regás un sustrato inerte y no sale nada de agua por abajo. ¿Qué indica?",
+     "ok": "Puede faltar riego: sin drenaje las sales se acumulan",
+     "no": [
+      "Que el sustrato está perfecto y no necesita más agua",
+      "Que el sustrato retiene todo y no hay riesgo de sales",
+      "Que conviene regar menos la próxima vez"
+     ],
+     "e": "Sin algo de drenaje, las sales se acumulan en el sustrato. Cero drenaje no es buena señal."
+    },
+    {
+     "d": 3,
+     "p": "El agua que drena sale con una EC mucho más alta que la solución que entra. ¿Qué conviene?",
+     "ok": "Regar con más volumen para arrastrar las sales acumuladas",
+     "no": [
+      "Subir todavía más la EC de la solución para que se equilibre con el drenaje",
+      "Regar menos, para que la raíz no pierda nutrientes",
+      "No hacer nada: el sustrato filtra las sales por su cuenta"
+     ],
+     "e": "Una EC alta en el drenaje indica acumulación de sales. Más fertilizante lo empeora."
+    }
+   ],
+   "banco": [
+    {
+     "d": 2,
+     "p": "Hace calor y las macetas de perlita se secan antes del mediodía. ¿Qué cambio es más adecuado?",
+     "ok": "Regar más veces al día, con volúmenes moderados",
+     "no": [
+      "Regar una vez por semana con un volumen enorme",
+      "Dejar de regar unos días para forzar a la raíz a buscar agua",
+      "Quitar la perlita y plantar directamente en agua estancada"
+     ],
+     "e": "El sustrato retiene poco: más riegos, pero cada uno chico."
+    },
+    {
+     "d": 2,
+     "p": "Un sustrato inerte está siempre encharcado. ¿Qué riesgo aumenta?",
+     "ok": "Falta de oxígeno en la raíz y pudriciones como el Pythium",
+     "no": [
+      "Quemadura de las hojas por exceso de luz sobre la copa de la planta",
+      "Aumento de la fotosíntesis, por tener más humedad disponible en la raíz",
+      "Falta de agua en el sustrato por exceso de drenaje"
+     ],
+     "e": "El encharcamiento deja sin oxígeno a las raíces y favorece las pudriciones."
+    },
+    {
+     "d": 3,
+     "p": "Regás 2 litros y recogés 0,3 litros de drenaje. ¿Qué porcentaje es y cómo se interpreta?",
+     "ok": "15 %: está dentro del rango orientativo (10 a 20 %)",
+     "no": [
+      "30 %: es demasiado y hay que reducir mucho el volumen del riego",
+      "6,7 %: es muy poco, así que conviene regar con más volumen",
+      "85 %: casi todo lo que regaste se perdió por el fondo"
+     ],
+     "e": "0,3 ÷ 2 = 0,15, es decir, 15 %. Entra en el rango orientativo."
+    },
+    {
+     "d": 3,
+     "p": "La EC del drenaje es bastante menor que la de la solución que entra. ¿Cómo se interpreta?",
+     "ok": "Las plantas consumen más nutrientes que agua: puede convenir subir la EC",
+     "no": [
+      "Se están acumulando sales: hay que regar con más volumen",
+      "La planta no absorbe nada, así que hay que cortar el fertilizante",
+      "El sustrato se está lavando solo y no hace falta ningún cambio"
+     ],
+     "e": "Cuando el drenaje sale más diluido, la raíz está tomando más nutrientes que agua."
+    }
+   ]
+  },
+  {
+   "id": "luz",
+   "cat": "luz",
+   "t": "Luz LED y PPFD",
+   "quiz": [
+    {
+     "d": 1,
+     "p": "¿Qué mide el PPFD?",
+     "ok": "La luz útil que recibe una superficie cada segundo",
+     "no": [
+      "El calor que produce la lámpara sobre la superficie de la hoja",
+      "Las horas que la lámpara permanece encendida cada día",
+      "El brillo que percibe el ojo humano al mirar la lámpara"
+     ],
+     "e": "Mide los fotones útiles para la fotosíntesis que llegan a la superficie, por metro cuadrado y por segundo."
+    },
+    {
+     "d": 2,
+     "p": "Una lámpara dice \"10.000 lux\" y otra \"600 PPFD\". ¿Qué es correcto?",
+     "ok": "Miden cosas distintas: no se pueden comparar directamente",
+     "no": [
+      "Miden lo mismo con otra escala, así que se pueden convertir sin problemas",
+      "El lux es mejor para plantas, porque mide más cantidad de luz",
+      "Si el lux es alto, el PPFD también será alto"
+     ],
+     "e": "Lux mide lo que ve el ojo humano; PPFD, la luz útil para las plantas. Dos lámparas con los mismos lux pueden dar PPFD muy distintos."
+    },
+    {
+     "d": 3,
+     "p": "Las hojas más cercanas a la lámpara se ven blanqueadas con bordes quemados, y las de abajo están bien. ¿Qué es más probable?",
+     "ok": "Estrés lumínico: intensidad excesiva o lámpara demasiado cerca",
+     "no": [
+      "Falta de luz: hay que acercar la lámpara todavía más a la copa",
+      "Exceso de riego: las hojas de arriba reciben demasiada agua",
+      "Falta de nitrógeno, que blanquea primero las hojas nuevas"
+     ],
+     "e": "Daño localizado en lo más cercano a la lámpara es la firma del estrés por luz excesiva."
+    }
+   ],
+   "banco": [
+    {
+     "d": 2,
+     "p": "Medís 250 µmol/m²/s a la altura de las hojas de unas plántulas. ¿Cómo se interpreta?",
+     "ok": "Está dentro del rango orientativo de plántulas (150 a 300)",
+     "no": [
+      "Es muy poco: las plántulas necesitan más de 600",
+      "Es excesivo: las plántulas no toleran más de 100",
+      "No sirve: el PPFD no se usa con plántulas"
+     ],
+     "e": "El rango orientativo para plántulas va de 150 a 300 µmol/m²/s."
+    },
+    {
+     "d": 2,
+     "p": "Las plantas crecen con tallos largos y finos, estirados hacia la lámpara, y hojas pálidas. ¿Qué indica?",
+     "ok": "Poca luz (estiramiento): conviene acercar la lámpara o subir la intensidad",
+     "no": [
+      "Exceso de luz: conviene alejar la lámpara de la copa de las plantas",
+      "Falta de agua: el estiramiento aparece cuando las plantas tienen sed",
+      "Exceso de nutrientes, que estira los tallos hacia el techo"
+     ],
+     "e": "El estiramiento hacia la fuente de luz es una respuesta a recibir poca luz."
+    },
+    {
+     "d": 3,
+     "p": "Para ahorrar energía, subís la lámpara de 30 a 60 cm sin cambiar nada más. ¿Qué es lo más probable?",
+     "ok": "El PPFD que llega a las hojas baja y la planta puede estirarse",
+     "no": [
+      "El PPFD sube, porque la luz se reparte sobre más superficie",
+      "No cambia nada: la luz llega igual de lejos que antes",
+      "Aumenta la fotosíntesis, porque hay menos calor sobre las hojas"
+     ],
+     "e": "Al alejar la lámpara, la intensidad en las hojas cae, y con poca luz las plantas tienden a estirarse."
+    },
+    {
+     "d": 3,
+     "p": "Una lámpara dice \"alta potencia: 300 W\" en la caja. ¿Qué dato es más útil para saber si sirve para un cultivo?",
+     "ok": "El PPFD que entrega a la distancia de trabajo",
+     "no": [
+      "Los vatios que consume, sin importar nada más",
+      "El tamaño de la caja y del disipador de calor",
+      "Cuánto brilla al mirarla desde lejos"
+     ],
+     "e": "Los vatios miden consumo, no luz útil. Lo que importa es el PPFD a la altura de las hojas."
+    }
+   ]
+  },
+  {
+   "id": "dli",
+   "cat": "luz",
+   "t": "DLI: la luz acumulada del día",
+   "quiz": [
+    {
+     "d": 1,
+     "p": "¿Qué combina el DLI?",
+     "ok": "La intensidad de la luz y las horas de luz del día",
+     "no": [
+      "La temperatura y la humedad del ambiente",
+      "El pH y la EC de la solución nutritiva",
+      "La potencia en vatios y el precio de la lámpara"
+     ],
+     "e": "El DLI es la luz total del día: intensidad (PPFD) por horas."
+    },
+    {
+     "d": 2,
+     "p": "Una lámpara da 400 µmol/m²/s durante 12 horas. ¿Cuál es el DLI aproximado?",
+     "ok": "17,3 mol/m²/día",
+     "no": [
+      "4,8 mol/m²/día",
+      "28,8 mol/m²/día",
+      "48,0 mol/m²/día"
+     ],
+     "e": "400 × 12 × 3600 ÷ 1.000.000 = 17,28 mol/m²/día."
+    },
+    {
+     "d": 3,
+     "p": "Con 12 horas de luz querés un DLI de 15 mol/m²/día. ¿Qué PPFD necesitás aproximadamente?",
+     "ok": "350 µmol/m²/s",
+     "no": [
+      "125 µmol/m²/s",
+      "700 µmol/m²/s",
+      "1.250 µmol/m²/s"
+     ],
+     "e": "PPFD = DLI × 1.000.000 ÷ (3600 × horas) = 15.000.000 ÷ 43.200 ≈ 347 µmol/m²/s."
+    }
+   ],
+   "banco": [
+    {
+     "d": 2,
+     "p": "Una lechuga recibe un DLI de 6 mol/m²/día. ¿Qué es más probable?",
+     "ok": "Está por debajo de lo habitual (12 a 17) y crecerá lento",
+     "no": [
+      "Está por encima del rango habitual y se quemará enseguida",
+      "Está justo en el rango ideal para hojas verdes",
+      "Es ideal para cultivos de fruto, que necesitan muy poca luz"
+     ],
+     "e": "Para hojas verdes se busca aproximadamente 12 a 17 mol/m²/día; con 6 el crecimiento será lento."
+    },
+    {
+     "d": 2,
+     "p": "¿Qué pasa con el DLI si pasás de 16 a 12 horas de luz con la misma lámpara?",
+     "ok": "Baja a las tres cuartas partes",
+     "no": [
+      "No cambia, porque la intensidad es la misma",
+      "Baja a la mitad del valor anterior",
+      "Sube, porque las plantas descansan más tiempo"
+     ],
+     "e": "El DLI es proporcional a las horas: 12 ÷ 16 = 0,75."
+    },
+    {
+     "d": 3,
+     "p": "Un amigo deja la lámpara 24 horas \"para que crezca más\". ¿Qué es más prudente decirle?",
+     "ok": "Que necesitan oscuridad y algunas, como el tomate, se dañan con luz continua",
+     "no": [
+      "Que está bien: a más horas de luz, más rápido crece, sin límite",
+      "Que da igual, porque la planta usa la luz que necesita y descarta el resto sin problemas",
+      "Que conviene si baja la intensidad a la mitad"
+     ],
+     "e": "Más horas no siempre es mejor: hay especies que se dañan con luz continua."
+    },
+    {
+     "d": 3,
+     "p": "Subiste la intensidad para alcanzar un DLI mayor y las hojas se arrugan y los bordes se queman. ¿Qué hacés?",
+     "ok": "Reducir la intensidad y revisar el calor y el riego",
+     "no": [
+      "Seguir subiendo la intensidad hasta que la planta se adapte",
+      "Agregar más fertilizante para que resista la luz",
+      "Regar menos para que las hojas no se mojen"
+     ],
+     "e": "Los bordes quemados indican exceso de luz o calor. Se baja la intensidad y se revisa el ambiente."
+    }
+   ]
+  },
+  {
+   "id": "vpd",
+   "cat": "luz",
+   "t": "VPD y ambiente",
+   "quiz": [
+    {
+     "d": 1,
+     "p": "El VPD se calcula con...",
+     "ok": "La temperatura y la humedad relativa del aire",
+     "no": [
+      "La potencia de la lámpara y las horas de luz",
+      "El pH y la EC de la solución nutritiva",
+      "El PPFD y la altura de la lámpara sobre las plantas"
+     ],
+     "e": "Usa temperatura y humedad relativa."
+    },
+    {
+     "d": 2,
+     "p": "Con 25 °C y 90 % de humedad relativa, ¿qué se espera?",
+     "ok": "VPD bajo: el aire casi no absorbe agua y sube el riesgo de hongos",
+     "no": [
+      "VPD alto: el aire absorbe mucha agua y la planta se estresa",
+      "Un VPD ideal para la etapa de crecimiento",
+      "No se puede saber sin conocer la potencia de la lámpara"
+     ],
+     "e": "Con mucha humedad el VPD es bajo (unos 0,3 kPa), y eso favorece hongos."
+    },
+    {
+     "d": 3,
+     "p": "Con la misma humedad relativa (60 %), ¿qué pasa con el VPD si la temperatura sube de 22 a 30 °C?",
+     "ok": "Aumenta: el aire caliente puede contener más vapor y \"pide\" más agua",
+     "no": [
+      "Baja, porque el aire caliente se satura más rápido",
+      "No cambia: el VPD depende de la humedad relativa",
+      "Se vuelve negativo cuando la temperatura supera los 28 °C"
+     ],
+     "e": "A 22 °C el VPD es de unos 1,06 kPa y a 30 °C, de unos 1,70 kPa."
+    }
+   ],
+   "banco": [
+    {
+     "d": 2,
+     "p": "En tu carpa hay hongos recurrentes, con 22 °C y 85 % de humedad. ¿Qué indica el VPD?",
+     "ok": "Es bajo (unos 0,4 kPa): conviene ventilar y bajar la humedad",
+     "no": [
+      "Es alto (más de 2 kPa): conviene subir todavía más la humedad",
+      "Es ideal (1,2 kPa): el hongo viene de otra causa",
+      "No se puede interpretar sin la potencia de la lámpara"
+     ],
+     "e": "A 22 °C y 85 % el VPD es de unos 0,4 kPa: demasiado bajo, favorece hongos."
+    },
+    {
+     "d": 2,
+     "p": "Una carpa está a 32 °C y 35 % de humedad. ¿Qué es más probable?",
+     "ok": "VPD muy alto: la planta pierde agua muy rápido",
+     "no": [
+      "VPD muy bajo: hay un riesgo alto de hongos por exceso de humedad",
+      "VPD ideal para floración, que pide ambientes cálidos y secos",
+      "El VPD no cambia con la temperatura, sino con la humedad"
+     ],
+     "e": "A 32 °C y 35 % el VPD es de unos 3,1 kPa, muy alto."
+    },
+    {
+     "d": 3,
+     "p": "Tu VPD está alto. ¿Qué cambio lo baja?",
+     "ok": "Subir la humedad o bajar la temperatura",
+     "no": [
+      "Bajar la humedad y subir la temperatura",
+      "Subir la temperatura y la potencia de la lámpara",
+      "Aumentar la ventilación de aire seco y caliente"
+     ],
+     "e": "Más humedad o menos temperatura reducen la demanda de agua del aire."
+    },
+    {
+     "d": 3,
+     "p": "Un higrómetro marca 70 % de humedad. ¿Alcanza ese dato para saber si el ambiente es adecuado?",
+     "ok": "No: hay que leerlo junto con la temperatura",
+     "no": [
+      "Sí: alcanza con la humedad relativa para decidir",
+      "Sí: 70 % es la humedad ideal para la etapa de crecimiento",
+      "No: el VPD depende de la luz, no de la humedad"
+     ],
+     "e": "La misma humedad relativa da VPD distintos según la temperatura."
+    }
+   ]
+  },
+  {
+   "id": "plagas",
+   "cat": "plagas",
+   "t": "Plagas y prevención",
+   "quiz": [
+    {
+     "d": 1,
+     "p": "¿Dónde conviene revisar primero?",
+     "ok": "En el envés de las hojas",
+     "no": [
+      "En la parte de arriba de la maceta",
+      "En el tallo más alto de la planta",
+      "En las flores o frutos, antes de mirar las hojas"
+     ],
+     "e": "Muchas plagas se esconden en el envés."
+    },
+    {
+     "d": 2,
+     "p": "Aparece un polvo blanco que se limpia con el dedo sobre las hojas. ¿Qué es más probable?",
+     "ok": "Oídio, favorecido por humedad alta y poca ventilación",
+     "no": [
+      "Carencia de nitrógeno, que deja las hojas con manchas blancas",
+      "Quemadura por luz, que forma un polvo sobre la hoja",
+      "Telarañas de araña roja, que se ven como polvo blanco"
+     ],
+     "e": "El polvo blanco característico es oídio, un hongo."
+    },
+    {
+     "d": 3,
+     "p": "¿Cuál NO es una medida preventiva?",
+     "ok": "Mojar las hojas y dejar la humedad alta de noche",
+     "no": [
+      "Aislar las plantas nuevas antes de juntarlas con las demás",
+      "Mejorar la ventilación alrededor de las plantas",
+      "Limpiar las herramientas de poda entre una planta y otra"
+     ],
+     "e": "Mojar las hojas y mantener humedad alta favorece los hongos."
+    }
+   ],
+   "banco": [
+    {
+     "d": 2,
+     "p": "Ves telarañas finas y puntitos amarillos en el envés, con ambiente caluroso y seco. ¿Qué es más probable?",
+     "ok": "Araña roja, favorecida por ambientes secos y calurosos",
+     "no": [
+      "Oídio, favorecido por ambientes húmedos y fríos",
+      "Mosca blanca, que forma telarañas al volar",
+      "Pulgones, que dejan puntitos amarillos al picar"
+     ],
+     "e": "Las telarañas finas con puntitos amarillos son típicas de la araña roja."
+    },
+    {
+     "d": 2,
+     "p": "Las hojas y los tallos están pegajosos y hay hormigas subiendo por la planta. ¿Qué es más probable?",
+     "ok": "Pulgones, que dejan melaza azucarada y atraen hormigas",
+     "no": [
+      "Araña roja, que deja telarañas y no melaza",
+      "Exceso de riego, que vuelve pegajosas las hojas",
+      "Falta de calcio, que atrae a las hormigas"
+     ],
+     "e": "La melaza pegajosa y las hormigas son señal de pulgones."
+    },
+    {
+     "d": 3,
+     "p": "Comprás una planta nueva y la vas a poner junto a las demás. ¿Qué es más prudente?",
+     "ok": "Aislarla una o dos semanas y revisarla bien",
+     "no": [
+      "Juntarla ya mismo: una planta de vivero ya viene tratada",
+      "Rociarla con un insecticida fuerte y juntarla enseguida",
+      "Juntarla, porque si tuviera plagas ya se notarían"
+     ],
+     "e": "Una cuarentena corta evita contagiar a las demás."
+    },
+    {
+     "d": 3,
+     "p": "Aparecen mosquitos chicos volando sobre macetas siempre húmedas. ¿Qué acción ataca la causa?",
+     "ok": "Dejar secar la capa superior del sustrato entre riegos",
+     "no": [
+      "Regar más seguido para ahogar a las larvas con exceso de agua",
+      "Aumentar la humedad del ambiente para que no vuelen",
+      "Fumigar las hojas, porque las larvas viven en las hojas"
+     ],
+     "e": "Las larvas viven en sustrato muy húmedo; secarlo entre riegos corta su ciclo."
+    }
+   ]
+  },
+  {
+   "id": "mip",
+   "cat": "plagas",
+   "t": "Manejo integrado de plagas",
+   "quiz": [
+    {
+     "d": 1,
+     "p": "¿Cuál es el primer paso del manejo integrado de plagas?",
+     "ok": "Prevenir y monitorear antes de que aparezca el problema",
+     "no": [
+      "Aplicar un producto fuerte cada semana, aunque no haya plagas",
+      "Esperar a que haya muchas plagas para recién ahí actuar",
+      "Podar la planta hasta dejar el tallo central"
+     ],
+     "e": "El MIP empieza por la prevención y el monitoreo."
+    },
+    {
+     "d": 2,
+     "p": "Encontrás pocos pulgones en dos hojas. ¿Qué es más acorde al MIP?",
+     "ok": "Quitar o lavar las hojas afectadas y seguir monitoreando",
+     "no": [
+      "Fumigar toda la huerta con un producto fuerte de inmediato",
+      "Ignorarlos: los pulgones nunca causan daño a las plantas",
+      "Arrancar la planta entera y tirarla a la basura"
+     ],
+     "e": "Con pocos individuos alcanza una medida mecánica y seguir observando."
+    },
+    {
+     "d": 3,
+     "p": "¿Qué conviene hacer antes de aplicar un producto nuevo?",
+     "ok": "Probarlo en pocas hojas y esperar 24 a 48 horas",
+     "no": [
+      "Aplicarlo en toda la planta al mediodía para que actúe más rápido",
+      "Duplicar la dosis de la etiqueta para asegurar el efecto",
+      "Mezclarlo con otro producto para que sea más potente"
+     ],
+     "e": "La prueba en pocas hojas detecta daños antes de tratar toda la planta."
+    }
+   ],
+   "banco": [
+    {
+     "d": 2,
+     "p": "Un producto indica un plazo de carencia de 7 días y tu cultivo es comestible. ¿Qué significa?",
+     "ok": "Que no podés cosechar para consumir hasta 7 días después de aplicarlo",
+     "no": [
+      "Que tenés que aplicarlo cada 7 días",
+      "Que podés cosechar el mismo día si lavás bien el producto",
+      "Que el producto recién actúa a los 7 días"
+     ],
+     "e": "El plazo de carencia es el tiempo mínimo entre la aplicación y la cosecha."
+    },
+    {
+     "d": 2,
+     "p": "¿Por qué conviene alternar los métodos de control?",
+     "ok": "Repetir siempre lo mismo genera plagas resistentes",
+     "no": [
+      "Porque así se gasta menos producto en cada aplicación",
+      "Porque las plagas cambian de color con la temporada",
+      "Porque los productos se vencen si se usan seguido"
+     ],
+     "e": "Repetir un solo método selecciona individuos resistentes."
+    },
+    {
+     "d": 3,
+     "p": "Tu trampa amarilla captura 2 o 3 insectos por semana desde hace un mes, sin daño visible. ¿Qué es más acorde al MIP?",
+     "ok": "Seguir monitoreando y anotar: es un nivel bajo que no justifica tratar",
+     "no": [
+      "Aplicar un insecticida fuerte cada semana por las dudas, antes de que aumenten",
+      "Sacar la trampa, porque ya cumplió su función y no hace falta seguir contando",
+      "Cortar la planta a la mitad para eliminar a los insectos y a sus huevos"
+     ],
+     "e": "El MIP busca mantener la plaga en un nivel que no cause daño, no eliminarla a cualquier costo."
+    },
+    {
+     "d": 3,
+     "p": "Un vendedor ofrece \"un spray que elimina todas las plagas para siempre y es 100 % seguro\". ¿Qué es más prudente?",
+     "ok": "Desconfiar: ningún producto es 100 % seguro ni definitivo",
+     "no": [
+      "Comprarlo: si es natural, no tiene riesgos para las plantas ni para las personas",
+      "Usarlo a doble dosis para que el efecto dure más",
+      "Comprarlo y dejar de revisar las plantas"
+     ],
+     "e": "Las promesas absolutas son una señal de alerta: todo producto tiene instrucciones y límites."
+    }
+   ]
+  },
+  {
+   "id": "diagnostico",
+   "cat": "plagas",
+   "t": "Diagnóstico avanzado",
+   "pro": true,
+   "quiz": [
+    {
+     "d": 1,
+     "p": "Para diagnosticar un problema, ¿qué conviene cambiar a la vez?",
+     "ok": "Una sola variable por vez, anotando el resultado",
+     "no": [
+      "Todas las variables juntas, para ganar tiempo y ver resultados antes",
+      "Dos o tres a la vez, si parecen relacionadas",
+      "Esperar una semana sin cambiar ni anotar nada"
+     ],
+     "e": "Si cambiás varias cosas juntas, no sabés cuál funcionó."
+    },
+    {
+     "d": 2,
+     "p": "Las hojas nuevas salen amarillas entre las nervaduras y las viejas están verdes. ¿Qué es más probable?",
+     "ok": "Falta de hierro, o un pH alto que lo bloquea",
+     "no": [
+      "Falta de nitrógeno, que amarillea primero las hojas viejas",
+      "Falta de magnesio, que aparece sobre todo en las hojas viejas",
+      "Exceso de luz, que blanquea las hojas de abajo"
+     ],
+     "e": "El hierro casi no se mueve en la planta: su falta aparece en las hojas nuevas."
+    },
+    {
+     "d": 3,
+     "p": "Las hojas están caídas, el sustrato lleva días húmedo y las raíces huelen mal. ¿Qué hacés primero?",
+     "ok": "Dejar de regar y revisar las raíces",
+     "no": [
+      "Regar más: las hojas caídas indican sed",
+      "Agregar fertilizante para reforzar la planta",
+      "Aplicar un insecticida, porque seguro hay plagas"
+     ],
+     "e": "Hojas caídas con sustrato húmedo y mal olor apuntan a exceso de riego o raíces enfermas."
+    }
+   ],
+   "banco": [
+    {
+     "d": 2,
+     "p": "Un tomate muestra una mancha oscura y blanda en la base del fruto. ¿Qué es más probable?",
+     "ok": "Falta de calcio en el fruto, a menudo por riego irregular",
+     "no": [
+      "Exceso de potasio en las hojas, que se acumula en el fruto",
+      "Ataque de oídio sobre el fruto, favorecido por la humedad",
+      "Quemadura por el sol de la tarde sobre la punta del fruto"
+     ],
+     "e": "La podredumbre apical se asocia a falta de calcio en el fruto, a menudo por riego irregular."
+    },
+    {
+     "d": 2,
+     "p": "Las hojas se enrollan hacia arriba como canoas, con 33 °C y poca humedad. ¿Qué es más probable?",
+     "ok": "Estrés por calor y aire seco: conviene bajar la temperatura",
+     "no": [
+      "Falta de nitrógeno: conviene fertilizar enseguida",
+      "Exceso de riego: conviene dejar de regar unos días",
+      "Falta de luz: conviene acercar la lámpara a las hojas"
+     ],
+     "e": "Calor y aire seco (VPD alto) hacen que las hojas se enrollen para perder menos agua."
+    },
+    {
+     "d": 3,
+     "p": "Una planta tiene las puntas quemadas. Un amigo dice: \"agregá más fertilizante, es hambre\". Medís una EC del doble de lo recomendado. ¿Qué hacés?",
+     "ok": "Diluir la solución y volver a medir: es un exceso de sales",
+     "no": [
+      "Agregar fertilizante como dice tu amigo, porque las puntas quemadas son hambre",
+      "Subir el pH para que absorba mejor",
+      "Cambiar la lámpara por una más potente"
+     ],
+     "e": "Con EC alta, las puntas quemadas indican exceso de sales. Más fertilizante lo empeora."
+    },
+    {
+     "d": 3,
+     "p": "Hay manchas amarillas y puntitos, y al revés de las hojas se ven telarañas finas, con 33 °C y aire seco. ¿Cuál es la secuencia más sensata?",
+     "ok": "Confirmar con lupa, aislar la planta y bajar la temperatura",
+     "no": [
+      "Fertilizar fuerte, porque las manchas amarillas indican hambre",
+      "Podar casi toda la planta y esperar que rebrote",
+      "Regar más, porque la araña roja aparece por sed"
+     ],
+     "e": "Primero se confirma el diagnóstico y se corrige el ambiente; después, la medida menos agresiva."
+    }
+   ]
+  }
+ ]
+}
