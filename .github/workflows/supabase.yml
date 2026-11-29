@@ -28,7 +28,9 @@ jobs:
         with:
           deno-version: v2.x
       - name: Tipos de la función agente
-        run: deno check --config supabase/functions/agente/deno.json supabase/functions/agente/index.ts
+        run: |
+          deno check --config supabase/functions/agente/deno.json supabase/functions/agente/index.ts
+          deno check --config supabase/functions/examenes/deno.json supabase/functions/examenes/index.ts
 
   desplegar:
     name: Migraciones, secretos y publicación
@@ -73,5 +75,7 @@ jobs:
           [ -n "$REVENUECAT_SECRET_KEY" ] && printf 'REVENUECAT_SECRET_KEY=%s\n' "$REVENUECAT_SECRET_KEY" >> "$archivo"
           if [ -s "$archivo" ]; then supabase secrets set --env-file "$archivo" --yes; fi
           rm -f "$archivo"
-      - name: Publicar la función agente
-        run: supabase functions deploy agente --use-api --yes
+      - name: Publicar las funciones
+        run: |
+          supabase functions deploy agente --use-api --yes
+          supabase functions deploy examenes --use-api --yes

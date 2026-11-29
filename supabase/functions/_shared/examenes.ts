@@ -159,3 +159,63 @@ export const modulosFlojos = (mods: ResultadoExamen['mods']): string[] =>
 
 /** Minutos del examen: uno por pregunta. */
 export const minutosExamen = (preguntas: number): number => preguntas;
+
+/* ---------- Lo que hace el servidor con un intento (puro, para poder probarlo) ---------- */
+
+/** Pregunta como la ve el teléfono durante el examen: sin la correcta ni la explicación. */
+export type PreguntaPublica = Pick<PreguntaExamen, 'mod' | 'p' | 'o' | 'd'>;
+
+export const preguntasPublicas = (preguntas: readonly PreguntaExamen[]): PreguntaPublica[] =>
+  preguntas.map(({ mod, p, o, d }) => ({ mod, p, o, d }));
+
+/** Respuesta aceptada: el índice de una opción (0 a 3) o −1 ("No lo sé"). */
+export const respuestaValida = (v: unknown): v is number => Number.isInteger(v) && (v as number) >= -1 && (v as number) <= 3;
+
+/** Margen para la demora de la red al responder justo antes del vencimiento. */
+export const GRACIA_MS = 10_000;
+
+export const vencido = (vence: string | Date, ahora: Date = new Date(), gracia = GRACIA_MS): boolean =>
+  ahora.getTime() > new Date(vence).getTime() + gracia;
+
+export type EstadoGuardado = {
+  mejor: number;
+  aprobado: boolean;
+  fecha: string | null;
+  puntos: number;
+  hist: { f: string; pct: number; ok: boolean }[];
+};
+
+export type Cierre = ResultadoExamen & {
+  /** Puntos ganados con este intento (solo la primera aprobación). */
+  pts: number;
+  /** Módulos para repasar. */
+  flojos: string[];
+};
+
+/**
+ * Corrige un intento y calcula el estado nuevo, como terminarExamen del prototipo: historial de los últimos
+ * 10 resultados, mejor marca y, la primera vez que se aprueba, la fecha y los puntos del examen.
+ */
+export function cerrarIntento(
+  ex: Examen,
+  preguntas: readonly PreguntaExamen[],
+  resp: readonly (number | null | undefined)[],
+  previo: EstadoGuardado,
+  ahora: Date,
+  diaHoy: string,
+): { cierre: Cierre; estado: EstadoGuardado } {
+  const r = puntuarExamen(preguntas, resp);
+  const pct = +r.pct.toFixed(3);
+  const primera = r.aprobado && !previo.aprobado;
+  const estado: EstadoGuardado = {
+    mejor: Math.max(previo.mejor, pct),
+    aprobado: previo.aprobado || r.aprobado,
+    fecha: primera ? diaHoy : previo.fecha,
+    puntos: primera ? ex.pts : previo.puntos,
+    hist: [{ f: ahora.toISOString(), pct, ok: r.aprobado }, ...previo.hist].slice(0, 10),
+  };
+  return { cierre: { ...r, pts: primera ? ex.pts : 0, flojos: modulosFlojos(r.mods) }, estado };
+}
+
+/** Día en Argentina (AAAA-MM-DD), el mismo que usan los límites del servidor. */
+export const diaArgentina = (d: Date = new Date()): string => d.toLocaleDateString('en-CA', { timeZone: 'America/Argentina/Buenos_Aires' });

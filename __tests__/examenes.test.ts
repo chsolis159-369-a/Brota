@@ -15,12 +15,17 @@ import {
   EXAMENES,
   INTENTOS_DIA,
   armarPreguntaExamen,
+  cerrarIntento,
+  diaArgentina,
   examenPorId,
   modulosDelExamen,
   modulosFlojos,
   poolDelExamen,
+  preguntasPublicas,
   puntuarExamen,
+  respuestaValida,
   sortearExamen,
+  vencido,
   type ModuloBanco,
   type PreguntaPool,
 } from '../supabase/functions/_shared/examenes';
@@ -140,5 +145,60 @@ describe('Exámenes: puntaje', () => {
     expect(r.mods).toEqual({ suelo: { ac: 1, n: 2 }, luz: { ac: 1, n: 2 } });
     expect(modulosFlojos(r.mods).sort()).toEqual(['luz', 'suelo']);
     expect(modulosFlojos({ suelo: { ac: 3, n: 4 } })).toEqual([]);
+  });
+});
+
+describe('Exámenes: lo que hace el servidor con un intento', () => {
+  const x = ex('suelo');
+  const preguntas = sortearExamen(poolDelExamen(x, BANCO, false), x.n);
+  const todasBien = preguntas.map((q) => q.r);
+  const previo = { mejor: 0, aprobado: false, fecha: null, puntos: 0, hist: [] };
+  const AHORA = new Date('2026-11-29T15:00:00Z');
+
+  it('al teléfono no le llegan ni la correcta ni la explicación', () => {
+    const publicas = preguntasPublicas(preguntas);
+    expect(publicas.every((q) => !('r' in q) && !('e' in q))).toBe(true);
+    expect(publicas[0]).toEqual({ mod: preguntas[0]!.mod, p: preguntas[0]!.p, o: preguntas[0]!.o, d: preguntas[0]!.d });
+  });
+
+  it('solo acepta una opción de 0 a 3 o "No lo sé" (−1)', () => {
+    expect([-1, 0, 3].every(respuestaValida)).toBe(true);
+    expect([4, -2, 1.5, '1', null].some(respuestaValida)).toBe(false);
+  });
+
+  it('vence pasado el tiempo, con un margen para la red', () => {
+    const vence = new Date(AHORA.getTime() - 5_000);
+    expect(vencido(vence, AHORA)).toBe(false);
+    expect(vencido(vence, AHORA, 0)).toBe(true);
+    expect(vencido(new Date(AHORA.getTime() - 11_000), AHORA)).toBe(true);
+  });
+
+  it('la primera aprobación da los puntos y la fecha; las siguientes, no', () => {
+    const uno = cerrarIntento(x, preguntas, todasBien, previo, AHORA, '2026-11-29');
+    expect([uno.cierre.aprobado, uno.cierre.pts, uno.estado.puntos, uno.estado.fecha]).toEqual([true, 40, 40, '2026-11-29']);
+    const dos = cerrarIntento(x, preguntas, todasBien, uno.estado, AHORA, '2026-11-30');
+    expect([dos.cierre.pts, dos.estado.puntos, dos.estado.fecha]).toEqual([0, 40, '2026-11-29']);
+  });
+
+  it('guarda la mejor marca y los últimos 10 resultados', () => {
+    let estado = cerrarIntento(x, preguntas, todasBien, previo, AHORA, '2026-11-29').estado;
+    for (let k = 0; k < 12; k++) estado = cerrarIntento(x, preguntas, [], estado, AHORA, '2026-11-29').estado;
+    expect(estado.mejor).toBe(1);
+    expect(estado.aprobado).toBe(true);
+    expect(estado.hist).toHaveLength(10);
+    expect(estado.hist[0]).toEqual({ f: AHORA.toISOString(), pct: 0, ok: false });
+  });
+
+  it('el final no da puntos y los módulos flojos salen en el cierre', () => {
+    const final = ex('final');
+    const ps = sortearExamen(poolDelExamen(final, BANCO, true), final.n);
+    const { cierre } = cerrarIntento(final, ps, [], previo, AHORA, '2026-11-29');
+    expect(cierre.pts).toBe(0);
+    expect(cierre.flojos.length).toBeGreaterThan(0);
+  });
+
+  it('el día es el de Argentina', () => {
+    expect(diaArgentina(new Date('2026-11-29T02:00:00Z'))).toBe('2026-11-28');
+    expect(diaArgentina(new Date('2026-11-29T04:00:00Z'))).toBe('2026-11-29');
   });
 });

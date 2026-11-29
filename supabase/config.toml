@@ -5,3 +5,7 @@ project_id = "brota"
 [functions.agente]
 # Exige un JWT válido de Supabase (sesión anónima o con cuenta).
 verify_jwt = true
+
+[functions.examenes]
+# Exámenes en el servidor (H4): exige un JWT válido de Supabase.
+verify_jwt = true

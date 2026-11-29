@@ -37,6 +37,7 @@ import {
   type CandidatoServicio,
   type Foto,
 } from '../_shared/agente.ts';
+import { esPro } from '../_shared/revenuecat.ts';
 
 const CORS = {
   'Access-Control-Allow-Origin': '*',
@@ -50,18 +51,6 @@ const json = (cuerpo: unknown, status = 200) =>
 const anthropic = new Anthropic({ apiKey: Deno.env.get('ANTHROPIC_API_KEY'), timeout: 30_000, maxRetries: 2 });
 const MODELO = Deno.env.get('ANTHROPIC_MODEL') || MODELO_POR_DEFECTO;
 
-/** Pro se valida en el servidor con RevenueCat. Sin la clave (antes de H5), nadie es Pro para el agente. */
-async function esPro(usuario: string): Promise<boolean> {
-  const clave = Deno.env.get('REVENUECAT_SECRET_KEY');
-  if (!clave) return false;
-  const res = await fetch(`https://api.revenuecat.com/v1/subscribers/${encodeURIComponent(usuario)}`, {
-    headers: { Authorization: `Bearer ${clave}` },
-  });
-  if (!res.ok) return false;
-  const datos = await res.json();
-  const pro = datos?.subscriber?.entitlements?.pro;
-  return !!pro && (!pro.expires_date || new Date(pro.expires_date).getTime() > Date.now());
-}
 
 /**
  * Servicio especializado de reconocimiento (plant.id de Kindwise), opcional: sin la clave, o si falla o
