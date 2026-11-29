@@ -18,7 +18,7 @@ export const LIMITE_DIARIO = { gratis: 6, pro: 30 } as const;
  * Preguntas extra por ver un anuncio con recompensa, y anuncios como máximo por día (D-38). Una prueba
  * verifica que coincidan con las de la app (src/reglas/dominio.ts).
  */
-export const PREGUNTAS_POR_ANUNCIO = 2;
+export const PREGUNTAS_POR_ANUNCIO = 3;
 export const ANUNCIOS_POR_DIA = 3;
 
 /** ¿El cuerpo pide sumar las preguntas de un anuncio visto en lugar de hacer una pregunta? */

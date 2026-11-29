@@ -95,14 +95,14 @@ describe('Agente con IA', () => {
   it('en Gratis, al llegar al límite ofrece ver un anuncio que suma preguntas (D-38)', async () => {
     mockPreguntar.mockRejectedValue(new ErrorAgente('limite'));
     mockAnuncio.mockResolvedValue('recompensa');
-    mockSumar.mockResolvedValue({ extra: 2, restantes: 2 });
+    mockSumar.mockResolvedValue({ extra: 3, restantes: 2 });
     await render(<Agente />);
     expect(screen.queryByTestId('ver-anuncio')).toBeNull();
     await preguntar('¿Cuándo trasplanto?');
-    await fireEvent.press(screen.getByText('Ver un anuncio y sumar 2 preguntas'));
+    await fireEvent.press(screen.getByText('Ver un anuncio y sumar 3 preguntas'));
     expect(mockAnuncio).toHaveBeenCalled();
     expect(mockSumar).toHaveBeenCalled();
-    expect(screen.getByText('Listo: sumaste 2 preguntas más para hoy. Ya podés seguir preguntando.')).toBeTruthy();
+    expect(screen.getByText('Listo: sumaste 3 preguntas más para hoy. Ya podés seguir preguntando.')).toBeTruthy();
     expect(screen.queryByTestId('ver-anuncio')).toBeNull();
   });
 

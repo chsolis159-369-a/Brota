@@ -483,7 +483,7 @@ describe('servicio plant.id (D-31, opcional)', () => {
 
 describe('anuncios con recompensa (D-38)', () => {
   it('el servidor y la app usan las mismas preguntas por anuncio y el mismo tope diario', () => {
-    expect([PREGUNTAS_POR_ANUNCIO, ANUNCIOS_POR_DIA]).toEqual([2, 3]);
+    expect([PREGUNTAS_POR_ANUNCIO, ANUNCIOS_POR_DIA]).toEqual([3, 3]);
     expect([Dominio.PREGUNTAS_POR_ANUNCIO, Dominio.ANUNCIOS_POR_DIA]).toEqual([PREGUNTAS_POR_ANUNCIO, ANUNCIOS_POR_DIA]);
   });
 
@@ -502,8 +502,8 @@ describe('anuncios con recompensa (D-38)', () => {
   };
 
   it('la app pide sumar las preguntas al servidor', async () => {
-    const { c, invoke } = cliente({ data: { extra: 2, restantes: 1 }, error: null });
-    expect(await sumarPreguntasPorAnuncio(c)).toEqual({ extra: 2, restantes: 1 });
+    const { c, invoke } = cliente({ data: { extra: 3, restantes: 1 }, error: null });
+    expect(await sumarPreguntasPorAnuncio(c)).toEqual({ extra: 3, restantes: 1 });
     expect(invoke).toHaveBeenCalledWith('agente', { body: { accion: 'anuncio' } });
   });
 
