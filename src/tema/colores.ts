@@ -62,7 +62,7 @@ export type Colores = {
   botonHero: string;
   /** Gráficos sobre el bloque destacado (no texto). */
   lima: string;
-  /** Cabecera y barra inferior fijas, al 95 %. */
+  /** Cabecera y barra inferior fijas (opacas: no queda contenido debajo). */
   cabecera: string;
   /** Tarjeta del certificado: degradé oscuro (texto `sobreHero`). */
   certificadoDesde: string;
@@ -106,7 +106,7 @@ export const claro: Colores = {
   heroRiel: '#10201A66',
   botonHero: '#FFFFFF',
   lima: '#C7E6A3',
-  cabecera: '#F7F5EFF2',
+  cabecera: '#FFFFFF',
   certificadoDesde: '#1C3227',
   certificadoHasta: '#122019',
   sombra: '0 1px 2px rgba(28, 38, 32, 0.06), 0 4px 12px rgba(28, 38, 32, 0.06)',
@@ -145,7 +145,7 @@ export const oscuro: Colores = {
   heroRiel: '#10201A66',
   botonHero: '#E7EDE9',
   lima: '#C7E6A3',
-  cabecera: '#10201AF2',
+  cabecera: '#10201A',
   certificadoDesde: '#1C3227',
   certificadoHasta: '#122019',
   sombra: '0 2px 8px rgba(0, 0, 0, 0.28)',

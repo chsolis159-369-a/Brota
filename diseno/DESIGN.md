@@ -57,7 +57,7 @@ Los tokens son los de `src/tema/colores.ts`. Los de 8 dígitos llevan transparen
 | `heroRiel` | #10201A66 | #10201A66 | Riel translúcido de anillos y barras dentro del bloque destacado |
 | `botonHero` | #FFFFFF | #E7EDE9 | Botón lleno dentro del bloque destacado (texto `heroHasta`) |
 | `lima` | #C7E6A3 | #C7E6A3 | Solo gráficos sobre el bloque destacado (anillo y barras), nunca texto |
-| `cabecera` | #F7F5EFF2 | #10201AF2 | Cabecera y barra inferior fijas, al 95 % |
+| `cabecera` | #FFFFFF | #10201A | Cabecera y barra inferior fijas (opacas: no queda contenido debajo) |
 | `certificadoDesde` | #1C3227 | #1C3227 | Tarjeta del certificado: inicio del degradé |
 | `certificadoHasta` | #122019 | #122019 | Tarjeta del certificado: fin del degradé |
 
@@ -104,7 +104,7 @@ De `src/tema/medidas.ts` (D-41):
 
 De `src/componentes`:
 
-- **Pantalla**: fondo liso `bg`, encabezado de BROTA (logo, "BROTA" y la píldora del plan con la etiqueta "Prueba"), título grande y, a su derecha, el botón redondo de Configuración (48 px, ícono de engranaje).
+- **Pantalla**: cabecera fija de 64 px arriba (`cabecera`, con un borde sutil abajo) con el logo, "BROTA" y la píldora del plan sobre `accentSoft` con la etiqueta "Prueba"; debajo, la columna de hasta 640 px que se desplaza, con el título grande y, a su derecha, el botón redondo de Configuración (48 px, sobre `accentSoft`, ícono de engranaje). En las pantallas internas, la cabecera lleva la píldora para volver.
 - **Presionable**: base de todo lo que se toca. Al presionar se achica (0,97 los botones y chips, 0,99 las tarjetas) en 150 ms, sin rebote; con "reducir movimiento" no se mueve y se aclara (opacidad 0,82). Deshabilitado, a media opacidad.
 - **Tarjeta**: `surface` (elevada), radio 12, relleno 16, `sombra` suave en los dos modos y sin borde (D-41). Tonos: `base` (`surfaceAlt`) y `alta` (`accentSoft`); la grande lleva radio 16. **TarjetaToque**: la misma tarjeta, presionable (módulos, exámenes, cultivos).
 - **Hero (bloque destacado)**: uno por pantalla como máximo; degradé diagonal (135°) de `heroDesde` a `heroMedio` y `heroHasta`, radio 16, `sombraHero`; texto `sobreHero`, píldoras y avisos sobre `heroVelo`. Hoy (tareas del día), Aprender (nivel).
@@ -139,7 +139,7 @@ De `src/tema/iconos.ts` (D-33):
 - Un solo estilo: de línea, con el mismo grosor en toda la app. Material Symbols (grosor normal) en Android y SF Symbols (solo hasta la versión 4.2, iOS 16.4) en iOS, con la misma idea en las dos plataformas.
 - Versión rellena (D-41) solo para estados activos y logros: en Android, la fuente Material Symbols rellena; en iOS, el símbolo `.fill` cuando existe en SF Symbols 4.2 (si no, queda de línea).
 - Dos tamaños fijos: 18 px (chico) y 22 px (normal), más uno de 36 px solo para el emblema de un resultado (D-40). Son decorativos: los lectores de pantalla los saltean.
-- Pestañas: Hoy (calendario), Cultivos (plántula), Agente (globo de conversación), Aprender (birrete), Plan (insignia de Pro).
+- Pestañas: Hoy (calendario), Cultivos (plántula), Agente (globo de conversación), Aprender (birrete), Plan (insignia de Pro). Barra inferior en `cabecera`; la activa va en `accent`, con la etiqueta en negrita y, en iOS, el ícono relleno cuando existe. En Android la barra nativa dibuja los íconos de línea y marca la activa con su píldora (`accentSoft`).
 
 ## Movimiento
 

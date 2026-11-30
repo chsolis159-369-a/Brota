@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
 
-import { Boton, Chip, Fila, Subtitulo } from '@/componentes/controles';
+import { Boton, Chip, Fila, PildoraVolver, Subtitulo } from '@/componentes/controles';
 import { Icono } from '@/componentes/Icono';
 import { Pantalla } from '@/componentes/Pantalla';
 import { Tarjeta } from '@/componentes/Tarjeta';
@@ -31,7 +31,7 @@ export default function PantallaConfiguracion() {
   const [verPrivacidad, setVerPrivacidad] = useState(false);
   const [verTerminos, setVerTerminos] = useState(false);
 
-  const volver = <Boton texto={t('configuracion.volver')} variante="secundario" onPress={() => router.back()} style={estilos.volver} testID="volver-configuracion" />;
+  const volver = <PildoraVolver texto={t('configuracion.volver')} onPress={() => router.back()} testID="volver-configuracion" />;
 
   return (
     <Pantalla titulo={t('configuracion.titulo')} cabecera={volver}>
@@ -162,7 +162,6 @@ function Item({ texto, icono }: { texto: string; icono: NombreIcono }) {
 }
 
 const estilos = StyleSheet.create({
-  volver: { alignSelf: 'flex-start', marginTop: 16 },
   arriba: { marginTop: 8 },
   parrafo: { marginVertical: 6 },
   separador: { height: 1, marginVertical: 12 },

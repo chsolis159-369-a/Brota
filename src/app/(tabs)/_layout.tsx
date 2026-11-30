@@ -6,6 +6,7 @@ import { Platform, useWindowDimensions } from 'react-native';
 
 import { PESTANAS, pestanaDeshabilitada } from '@/config/pestanas';
 import { PantallaCargando } from '@/componentes/estados';
+import { FUENTES } from '@/tema/tipografia';
 import { useApp } from '@/store/app';
 import { useDatos } from '@/store/datos';
 import { sincronizarExamenes } from '@/store/examen';
@@ -37,15 +38,19 @@ export default function PestanasLayout() {
 
   return (
     <NativeTabs
-      backgroundColor={c.surface}
+      backgroundColor={c.cabecera}
       indicatorColor={c.accentSoft}
       labelVisibilityMode="labeled"
       iconColor={{ default: c.muted, selected: c.accent }}
-      labelStyle={{ default: { color: c.muted, fontSize: tamEtiqueta }, selected: { color: c.accent, fontSize: tamEtiqueta } }}>
+      labelStyle={{
+        default: { color: c.muted, fontSize: tamEtiqueta, fontFamily: FUENTES.texto },
+        // La activa va en el primario y en negrita (D-41): no depende solo del color.
+        selected: { color: c.accent, fontSize: tamEtiqueta, fontFamily: FUENTES.textoBold },
+      }}>
       {PESTANAS.map((p) => (
         <NativeTabs.Trigger key={p.ruta} name={p.ruta} disabled={pestanaDeshabilitada(p.ruta, examenEnCurso)}>
           <NativeTabs.Trigger.Label>{t(`pestanas.${p.clave}`)}</NativeTabs.Trigger.Label>
-          <NativeTabs.Trigger.Icon sf={p.sf} md={p.md} />
+          <NativeTabs.Trigger.Icon sf={{ default: p.sf, selected: p.sfActivo }} md={p.md} />
         </NativeTabs.Trigger>
       ))}
     </NativeTabs>

@@ -17,7 +17,7 @@ const contraste = (a: string, b: string) => {
 
 const SOMBRAS: (keyof Colores)[] = ['sombra', 'sombraBoton', 'sombraHero'];
 /** Tokens con transparencia (#RRGGBBAA): solo se usan como fondo, sobre la superficie que se indica. */
-const TRANSLUCIDOS: (keyof Colores)[] = ['accentVelo', 'heroVelo', 'heroRiel', 'cabecera'];
+const TRANSLUCIDOS: (keyof Colores)[] = ['accentVelo', 'heroVelo', 'heroRiel'];
 const HEX = /^#[0-9A-F]{6}$/;
 const HEX_ALFA = /^#[0-9A-F]{8}$/;
 
@@ -66,7 +66,7 @@ describe('paleta de seguridad y confort (D-41, sobre D-32 y D-29)', () => {
       sobreAlertSoft: '#A8452C',
       certificadoDesde: '#1C3227',
       certificadoHasta: '#122019',
-      cabecera: '#10201AF2',
+      cabecera: '#10201A',
     });
   });
 
@@ -130,8 +130,7 @@ describe('paleta de seguridad y confort (D-41, sobre D-32 y D-29)', () => {
     });
 
     it('la cabecera y la barra inferior se leen ≥ 4,5', () => {
-      const fondo = sobre(c.cabecera, c.bg);
-      for (const t of [c.fg, c.muted, c.accent]) expect(contraste(t, fondo)).toBeGreaterThanOrEqual(4.5);
+      for (const t of [c.fg, c.muted, c.accent]) expect(contraste(t, c.cabecera)).toBeGreaterThanOrEqual(4.5);
     });
 
     it.each(['surface', 'surfaceAlt', 'bg'] as const)('el borde de campos sobre %s ≥ 3 (WCAG 1.4.11)', (fondo) => {

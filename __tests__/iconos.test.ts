@@ -24,12 +24,13 @@ const MATERIAL = JSON.parse(readFileSync(join(MODULOS, 'expo-symbols', 'build', 
 const SF_MAXIMA = 4.2;
 
 const ios = [...Object.values(ICONOS).map((d) => d.ios), ...PESTANAS.map((p) => p.sf)];
+const iosActivos = PESTANAS.map((p) => p.sfActivo);
 const android = [...Object.values(ICONOS).map((d) => d.android), ...PESTANAS.map((p) => p.md)];
 
 describe('Íconos (D-33)', () => {
   test('en iOS, todos existen en SF Symbols 4.2 o anterior', () => {
     const versiones = versionesSF();
-    const fuera = ios.filter((n) => !((versiones.get(n) ?? Infinity) <= SF_MAXIMA));
+    const fuera = [...ios, ...iosActivos].filter((n) => !((versiones.get(n) ?? Infinity) <= SF_MAXIMA));
     expect(fuera).toEqual([]);
   });
 
