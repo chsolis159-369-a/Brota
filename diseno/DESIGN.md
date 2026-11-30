@@ -1,6 +1,6 @@
 # BROTA · Sistema de diseño
 
-Fuente de verdad: el código de `src/tema` y `src/componentes`. Este documento los describe y se actualiza junto con ellos; `__tests__/disenoDoc.test.ts` falla si los colores y las sombras de acá no coinciden con `src/tema/colores.ts`. Decisiones de origen: D-28 (logo), D-29 (rediseño), D-32 (confianza y confort), D-33 (íconos) y D-41 (rediseño a partir de la referencia gráfica), en `DECISIONS.md`.
+Fuente de verdad: el código de `src/tema` y `src/componentes`. Este documento los describe y se actualiza junto con ellos; `__tests__/disenoDoc.test.ts` falla si los colores y las sombras de acá no coinciden con `src/tema/colores.ts`. Decisiones de origen: D-28 (logo), D-29 (rediseño), D-32 (confianza y confort), D-33 (íconos), D-41 (rediseño a partir de la referencia gráfica) y D-42 (Stitch como referencia), en `DECISIONS.md`.
 
 ## Concepto: "huerta serena"
 
@@ -73,6 +73,7 @@ Literata (títulos y números destacados) y Nunito Sans (todo lo demás). Mayús
 | Variante | Fuente | Tamaño / alto de línea | Uso |
 |---|---|---|---|
 | `marca` | Literata SemiBold | 21/28, espaciado 1,2 | "BROTA" en la cabecera |
+| `marcaGrande` | Literata SemiBold | 26/32, espaciado 3 | "BROTA" debajo del logo del onboarding |
 | `tituloGrande` | Literata SemiBold | 30/38 | Título de cada pantalla |
 | `titulo` | Literata SemiBold | 24/31 | Títulos de bloques y tarjetas grandes |
 | `seccion` | Literata SemiBold | 21/28 | Títulos de sección |
@@ -87,6 +88,7 @@ Literata (títulos y números destacados) y Nunito Sans (todo lo demás). Mayús
 | `etiqueta` | Nunito Sans Bold | 13/18 | Etiquetas en píldora |
 | `antetitulo` | Nunito Sans Bold | 11/16, mayúsculas, espaciado 0,08 em | Antetítulos (color `accent`; sobre el bloque destacado, `sobreHero`) |
 | `pestana` | Nunito Sans Regular | 13/18 | Pestañas |
+| `codigo` | Monoespaciada del sistema (Menlo en iOS) | 13/18 | Textos para copiar (opinión de la prueba) |
 
 El texto crece con la letra del sistema y con el tamaño elegido en Configuración: Normal ×1, Grande ×1,15, Muy grande ×1,3 (D-35).
 
@@ -97,7 +99,7 @@ De `src/tema/medidas.ts` (D-41):
 - **Espaciado** (`ESPACIO`): 2, 4, 8, 14, 16, 20 y 32 px. Margen de pantalla 20; separación entre columnas y tarjetas 16.
 - **Radios** (`RADIO`): píldora (999) para chips y etiquetas; 12 para botones, campos y tarjetas; 16 para el bloque destacado, las tarjetas grandes y las burbujas del chat; 8 para lo interno; 4 para la punta de una burbuja.
 - **Trazos** (`TRAZO`): 1 (separadores), 1,5 (campos) y 2 (anillo de la opción elegida y foco).
-- **Alturas** (`MEDIDAS`): objetivo táctil 48; botón principal 52; cabecera fija 64; cuadro de ícono 40; barras de progreso 8; emblema del resultado 128 (112 en el test de módulo); sello de la constancia 56; anillo de tareas 84.
+- **Alturas** (`MEDIDAS`): objetivo táctil 48; botón principal 52; cabecera fija 64; cuadro de ícono 40; barras de progreso 8; emblema del resultado 128 (112 en el test de módulo); sello de la constancia 56; anillo de tareas 84; casilla de una tarea 28; logo 36 en la cabecera, 28 en el chat y 104 en el onboarding.
 - Columna centrada de hasta 640 px de ancho. Relleno de tarjeta 16. Aire al final de cada pantalla: 40.
 
 ## Referencia de Stitch
@@ -141,6 +143,10 @@ De `src/componentes`:
 - **Certificado** (constancia): tarjeta de radio 16 con degradé de `certificadoDesde` a `certificadoHasta`, `sombraHero`, sello redondo de 56 px (borde 2 en `gold`, fondo `goldSoft`, ícono relleno) y el texto en `sobreHero`.
 - **Píldora de salud** (cultivos): chip suave del tono de la salud (`accentSoft` con `ok`, `goldSoft` con `gold`, `alertSoft` con `sobreAlertSoft`), ícono relleno y el texto del estado.
 - **Burbujas del chat**: radio 16 con la punta en 4; las tuyas en `accent` con `sobreAccent`, las del guía en tarjeta con el logo de 28 px al lado.
+- **Tarea del día**: tarjeta de 52 px con una casilla redonda de 28 (borde 2 en `accent`; hecha, llena con tilde), el texto (tachado y en `muted` si está hecha, sobre `accentSoft`) y una píldora con los puntos y la dificultad en `etiqueta` `accent`.
+- **Logros**: dos por fila; los obtenidos sobre `goldSoft` con el trofeo relleno en `gold`, los que faltan en el tono base con candado.
+- **Recomendación** (Hoy): tarjeta con la etiqueta en `accent`, el módulo en `subtitulo`, su descripción y el botón con flecha; si está bloqueado, un panel interno `surfaceAlt` con candado y el motivo.
+- **Plan**: tarjeta de radio 16 por plan; Pro con su cuadro de ícono y "Recomendado" a la derecha; precio en `titulo`; beneficios con tilde de círculo; el plan actual con el anillo de 2 px en `accent`. La opinión de la prueba va en un panel interno `surfaceAlt` con letra `codigo`.
 - **Niveles**: píldoras con texto `etiqueta`; los alcanzados sobre `accentSoft` con tilde, los que faltan sobre `surfaceAlt` en `muted`.
 
 ## Íconos

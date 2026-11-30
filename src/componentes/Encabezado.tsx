@@ -22,7 +22,7 @@ export function Encabezado() {
   return (
     <View style={estilos.fila}>
       <View style={estilos.marca}>
-        <Logo tamano={36} />
+        <Logo tamano={MEDIDAS.logo} />
         <Texto variante="marca" color="accent" accessibilityRole="header">
           {t('marca')}
         </Texto>

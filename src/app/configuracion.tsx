@@ -1,11 +1,12 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { Boton, Chip, Fila, PildoraVolver, Subtitulo } from '@/componentes/controles';
 import { Icono } from '@/componentes/Icono';
 import { Pantalla } from '@/componentes/Pantalla';
+import { Presionable } from '@/componentes/Presionable';
 import { Tarjeta } from '@/componentes/Tarjeta';
 import { Texto } from '@/componentes/Texto';
 import { VERSION_APP } from '@/config/flags';
@@ -15,7 +16,7 @@ import { useApp } from '@/store/app';
 import { useDatos } from '@/store/datos';
 import { MODOS_TEMA, TAMANOS_LETRA, usePreferencias } from '@/store/preferencias';
 import { TAMANO_ICONO, type NombreIcono } from '@/tema/iconos';
-import { MEDIDAS, useTema } from '@/tema/useTema';
+import { ESPACIO, MEDIDAS, RADIO, TRAZO, useTema } from '@/tema/useTema';
 
 /**
  * Configuración (D-35, pedido del usuario): idioma, tamaño de letra, modo de pantalla, perfil (con el
@@ -23,6 +24,7 @@ import { MEDIDAS, useTema } from '@/tema/useTema';
  */
 export default function PantallaConfiguracion() {
   const { t } = useTranslation();
+  const { c } = useTema();
   const router = useRouter();
   const { idioma, tamanoLetra, tema, setIdioma, setTamanoLetra, setTema } = usePreferencias();
   const perfil = useDatos((s) => s.perfil.perfil);
@@ -74,7 +76,7 @@ export default function PantallaConfiguracion() {
           ))}
         </Fila>
         <Texto variante="secundario">{t('configuracion.formaAyuda')}</Texto>
-        <View style={estilos.separador} />
+        <View style={[estilos.separador, { backgroundColor: c.border }]} />
         <Texto variante="cuerpo">{t('configuracion.planActual', { plan: plan === 'gratis' ? t('planes.gratis') : t('planes.pro') })}</Texto>
         <Boton texto={t('planes.verPlanes')} variante="secundario" onPress={() => router.navigate('/plan')} style={estilos.arriba} />
         {confirmar ? (
@@ -141,11 +143,11 @@ export default function PantallaConfiguracion() {
  */
 function EnlaceBorrar({ texto, onPress }: { texto: string; onPress: () => void }) {
   return (
-    <Pressable onPress={onPress} accessibilityRole="button" testID="borrar-cuenta" style={estilos.enlace}>
+    <Presionable onPress={onPress} accessibilityRole="button" testID="borrar-cuenta" style={estilos.enlace}>
       <Texto variante="secundario" color="alert" style={estilos.subrayado}>
         {texto}
       </Texto>
-    </Pressable>
+    </Presionable>
   );
 }
 
@@ -162,12 +164,12 @@ function Item({ texto, icono }: { texto: string; icono: NombreIcono }) {
 }
 
 const estilos = StyleSheet.create({
-  arriba: { marginTop: 8 },
-  parrafo: { marginVertical: 6 },
-  separador: { height: 1, marginVertical: 12 },
-  item: { flexDirection: 'row', alignItems: 'flex-start', gap: 12, marginBottom: 8 },
+  arriba: { marginTop: ESPACIO.sm },
+  parrafo: { marginVertical: ESPACIO.xs },
+  separador: { height: TRAZO.fino, marginVertical: ESPACIO.md },
+  item: { flexDirection: 'row', alignItems: 'flex-start', gap: ESPACIO.md, marginBottom: ESPACIO.sm },
   flex: { flex: 1 },
-  enlace: { alignSelf: 'flex-start', minHeight: MEDIDAS.toque, justifyContent: 'center', marginTop: 12, paddingVertical: 4 },
+  enlace: { alignSelf: 'flex-start', minHeight: MEDIDAS.toque, justifyContent: 'center', marginTop: ESPACIO.md, paddingVertical: ESPACIO.xs, borderRadius: RADIO.interno },
   subrayado: { textDecorationLine: 'underline' },
-  version: { marginTop: 24, textAlign: 'center' },
+  version: { marginTop: ESPACIO.xl, textAlign: 'center' },
 });

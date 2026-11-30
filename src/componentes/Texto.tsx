@@ -13,7 +13,7 @@ type Props = TextProps & {
   color?: keyof Colores;
 };
 
-const TITULOS: VarianteTexto[] = ['marca', 'titulo', 'tituloGrande', 'seccion', 'subtitulo'];
+const TITULOS: VarianteTexto[] = ['marca', 'marcaGrande', 'titulo', 'tituloGrande', 'seccion', 'subtitulo'];
 
 /**
  * Texto con la escala del rediseño. Respeta el tamaño de letra del sistema (allowFontScaling) y suma el

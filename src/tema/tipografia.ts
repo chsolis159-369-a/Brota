@@ -1,4 +1,4 @@
-import type { TextStyle } from 'react-native';
+import { Platform, type TextStyle } from 'react-native';
 
 /** Familias cargadas con useFonts en el layout raíz (Literata para títulos, Nunito Sans para texto). */
 export const FUENTES = {
@@ -6,6 +6,8 @@ export const FUENTES = {
   texto: 'NunitoSans_400Regular',
   textoSemi: 'NunitoSans_600SemiBold',
   textoBold: 'NunitoSans_700Bold',
+  /** Monoespaciada del sistema: textos para copiar (opinión de la prueba). */
+  mono: Platform.select({ ios: 'Menlo', default: 'monospace' }),
 } as const;
 
 /**
@@ -15,6 +17,8 @@ export const FUENTES = {
  */
 export const TEXTO = {
   marca: { fontFamily: FUENTES.titulo, fontSize: 21, lineHeight: 28, letterSpacing: 1.2 },
+  /** "BROTA" grande, debajo del logo del onboarding. */
+  marcaGrande: { fontFamily: FUENTES.titulo, fontSize: 26, lineHeight: 32, letterSpacing: 3 },
   tituloGrande: { fontFamily: FUENTES.titulo, fontSize: 30, lineHeight: 38 },
   titulo: { fontFamily: FUENTES.titulo, fontSize: 24, lineHeight: 31 },
   /** Títulos de sección (h3). */
@@ -34,6 +38,8 @@ export const TEXTO = {
   /** Antetítulo: chico, en mayúsculas, con aire entre letras (en color primario). */
   antetitulo: { fontFamily: FUENTES.textoBold, fontSize: 11, lineHeight: 16, letterSpacing: 0.88, textTransform: 'uppercase' },
   pestana: { fontFamily: FUENTES.texto, fontSize: 13, lineHeight: 18 },
+  /** Texto para copiar, en letra monoespaciada. */
+  codigo: { fontFamily: FUENTES.mono, fontSize: 13, lineHeight: 18 },
 } satisfies Record<string, TextStyle>;
 
 export type VarianteTexto = keyof typeof TEXTO;

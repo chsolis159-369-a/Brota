@@ -49,6 +49,11 @@ export const MEDIDAS = {
   /** Logo del guía junto a sus mensajes y foto dentro de un mensaje del chat. */
   avatar: 28,
   fotoChat: 220,
+  /** Logo de la cabecera y el grande del onboarding (el logo no cambia, D-37). */
+  logo: 36,
+  logoGrande: 104,
+  /** Casilla de una tarea del día. */
+  casilla: 28,
   /** Sello de la constancia. */
   sello: 56,
   /** Anillo de tareas del día. */

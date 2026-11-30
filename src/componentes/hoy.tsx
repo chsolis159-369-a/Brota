@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { moduloPorId } from '@/contenido';
 import type { Tarea } from '@/reglas/actividad';
@@ -8,11 +8,14 @@ import { LOGROS, type IdLogro, type MotivoModulo, type Recomendacion } from '@/r
 import { nivelPorPuntos } from '@/reglas/niveles';
 import { descripcionClima } from '@/servicios/clima';
 import { useClima } from '@/store/clima';
-import { MEDIDAS, superficie, useTema } from '@/tema/useTema';
+import { TAMANO_ICONO } from '@/tema/iconos';
+import { FUENTES } from '@/tema/tipografia';
+import { ESPACIO, MEDIDAS, RADIO, superficie, TRAZO, useTema } from '@/tema/useTema';
 
 import { Boton, Explicacion, Medalla } from './controles';
 import { LineasCargando, Vacio } from './estados';
 import { Icono } from './Icono';
+import { Presionable } from './Presionable';
 import { Tarjeta } from './Tarjeta';
 import { Texto } from './Texto';
 
@@ -31,21 +34,22 @@ export function useTextoMotivoModulo() {
   };
 }
 
-/** Fila de tarea del día (.task). Se marca y desmarca. */
+/** Fila de tarea del día (.task). Se marca y desmarca; hecha, pasa al chip suave y se tacha. */
 export function FilaTarea({ tarea, onPress }: { tarea: Tarea; onPress: () => void }) {
   const { t } = useTranslation();
   const { c } = useTema();
   const texto = t(`tareas.${tarea.tipo}`, { nombre: tarea.cultivoNombre });
   return (
-    <Pressable
+    <Presionable
       onPress={onPress}
       testID={`tarea-${tarea.id}`}
+      escala="tarjeta"
       accessibilityRole="checkbox"
       accessibilityState={{ checked: tarea.hecha }}
       accessibilityLabel={`${texto}. ${t('tareas.puntos', { pts: tarea.puntos, dificultad: t(`tareas.dificultad.${tarea.dificultad}`) })}`}
-      style={({ pressed }) => [estilos.tarea, superficie(c), tarea.hecha ? { backgroundColor: c.accentSoft } : null, { transform: [{ scale: pressed ? 0.985 : 1 }] }]}>
+      style={[estilos.tarea, superficie(c), tarea.hecha ? { backgroundColor: c.accentSoft, borderColor: c.accentSoft } : null]}>
       <View style={[estilos.check, { borderColor: c.accent, backgroundColor: tarea.hecha ? c.accent : 'transparent' }]}>
-        {tarea.hecha ? <Icono nombre="check" color={c.sobreAccent} tamano={16} /> : null}
+        {tarea.hecha ? <Icono nombre="check" color={c.sobreAccent} tamano={TAMANO_ICONO.chico} /> : null}
       </View>
       <Texto
         variante="cuerpo"
@@ -53,16 +57,16 @@ export function FilaTarea({ tarea, onPress }: { tarea: Tarea; onPress: () => voi
         style={[estilos.flex, tarea.hecha ? estilos.tachado : null]}>
         {texto}
       </Texto>
-      <View style={[estilos.pts, { backgroundColor: c.accentSoft }]}>
-        <Texto variante="secundario" color="accent" style={estilos.ptsTexto}>
+      <View style={[estilos.pts, { backgroundColor: tarea.hecha ? c.surface : c.accentSoft }]}>
+        <Texto variante="etiqueta" color="accent">
           {t('tareas.puntos', { pts: tarea.puntos, dificultad: t(`tareas.dificultad.${tarea.dificultad}`) })}
         </Texto>
       </View>
-    </Pressable>
+    </Presionable>
   );
 }
 
-/** Grilla de logros (.badges). */
+/** Grilla de logros (.badges): los obtenidos en dorado con el trofeo relleno; los que faltan, en el tono base con candado. */
 export function Logros({ obtenidos }: { obtenidos: Record<IdLogro, boolean> }) {
   const { t } = useTranslation();
   const { c } = useTema();
@@ -75,8 +79,8 @@ export function Logros({ obtenidos }: { obtenidos: Record<IdLogro, boolean> }) {
             key={id}
             accessible
             accessibilityState={{ checked: ok }}
-            style={[estilos.badge, ok ? { borderColor: c.accentSoft, borderStyle: 'solid', backgroundColor: c.accentSoft } : { borderColor: c.bordeCampo, backgroundColor: c.surfaceAlt }]}>
-            <Icono nombre={ok ? 'logro' : 'bloqueado'} color={ok ? c.accent : c.muted} />
+            style={[estilos.badge, ok ? { backgroundColor: c.goldSoft, borderColor: c.goldSoft } : superficie(c, 'base')]}>
+            <Icono nombre={ok ? 'logro' : 'bloqueado'} color={ok ? c.gold : c.muted} relleno={ok} />
             <Texto variante={ok ? 'cuerpoFuerte' : 'secundario'} color={ok ? 'fg' : 'muted'} style={estilos.flex}>
               {t(`logros.${id}`)}
             </Texto>
@@ -101,7 +105,7 @@ export function ClimaConsejo({ ahora }: { ahora: Date }) {
       {clima ? (
         <>
           <View style={estilos.climaFila}>
-            <Medalla icono={descripcionClima(clima.hoy.codigo)} tono="info" tamano={48} />
+            <Medalla icono={descripcionClima(clima.hoy.codigo)} tono="info" />
             <View style={estilos.flex}>
               <Texto variante="secundario">{t('clima.hoyEn', { ciudad })}</Texto>
               <View style={estilos.climaGrados}>
@@ -140,12 +144,14 @@ export function ClimaConsejo({ ahora }: { ahora: Date }) {
 /** Tarjetas de recomendación de Hoy (recomendacionHTML del prototipo). */
 export function TarjetasRecomendacion({ r, intentado }: { r: Recomendacion; intentado: (id: string) => boolean }) {
   const { t } = useTranslation();
+  const { c } = useTema();
   const router = useRouter();
   const motivo = useTextoMotivoModulo();
   const empezar = (id: string) => (
     <Boton
       texto={intentado(id) ? t('recomendacion.retomar') : t('recomendacion.empezar')}
       onPress={() => router.navigate({ pathname: '/aprender/modulo/[id]', params: { id } })}
+      flecha
       style={estilos.botonTarjeta}
       testID={`empezar-${id}`}
     />
@@ -153,35 +159,45 @@ export function TarjetasRecomendacion({ r, intentado }: { r: Recomendacion; inte
   return (
     <>
       {r.propio ? (
-        <Tarjeta>
-          <Texto variante="secundario">{t('recomendacion.propio')}</Texto>
-          <Texto variante="cuerpoFuerte">{r.propio.modulo.t}</Texto>
+        <Tarjeta style={estilos.recomendacion}>
+          <Texto variante="etiqueta" color="accent">
+            {t('recomendacion.propio')}
+          </Texto>
+          <Texto variante="subtitulo">{r.propio.modulo.t}</Texto>
           <Texto variante="secundario">{r.propio.modulo.d}</Texto>
           {r.propio.disponible.ok ? (
             empezar(r.propio.modulo.id)
           ) : (
-            <Texto variante="secundario" style={estilos.motivo}>
-              {t('recomendacion.bloqueado', { motivo: motivo(r.propio.disponible.motivo) })}
-            </Texto>
+            <View style={[estilos.bloqueo, { backgroundColor: c.surfaceAlt }]}>
+              <Icono nombre="bloqueado" color={c.muted} tamano={TAMANO_ICONO.chico} />
+              <Texto variante="secundario" style={estilos.flex}>
+                {t('recomendacion.bloqueado', { motivo: motivo(r.propio.disponible.motivo) })}
+              </Texto>
+            </View>
           )}
         </Tarjeta>
       ) : null}
       {r.otro ? (
-        <Tarjeta>
-          <Texto variante="secundario">{t(`recomendacion.${r.otro.titulo}`)}</Texto>
-          <Texto variante="cuerpoFuerte">{r.otro.modulo.t}</Texto>
+        <Tarjeta style={estilos.recomendacion}>
+          <Texto variante="etiqueta" color="accent">
+            {t(`recomendacion.${r.otro.titulo}`)}
+          </Texto>
+          <Texto variante="subtitulo">{r.otro.modulo.t}</Texto>
           <Texto variante="secundario">{r.otro.modulo.d}</Texto>
           {empezar(r.otro.modulo.id)}
         </Tarjeta>
       ) : null}
       {r.examen ? (
-        <Tarjeta>
-          <Texto variante="secundario">{t('recomendacion.yaPodesRendir')}</Texto>
-          <Texto variante="cuerpoFuerte">{t(`examenes.${r.examen.id}.t`)}</Texto>
+        <Tarjeta style={estilos.recomendacion}>
+          <Texto variante="etiqueta" color="accent">
+            {t('recomendacion.yaPodesRendir')}
+          </Texto>
+          <Texto variante="subtitulo">{t(`examenes.${r.examen.id}.t`)}</Texto>
           <Texto variante="secundario">{t(`examenes.${r.examen.id}.d`)}</Texto>
           <Boton
             texto={t('recomendacion.verExamen')}
             variante="secundario"
+            flecha
             onPress={() => router.navigate({ pathname: '/aprender/examen/[id]', params: { id: r.examen!.id } })}
             style={estilos.botonTarjeta}
           />
@@ -193,38 +209,44 @@ export function TarjetasRecomendacion({ r, intentado }: { r: Recomendacion; inte
 
 const estilos = StyleSheet.create({
   flex: { flex: 1 },
-  centro: { textAlign: 'center' },
   tarea: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 12,
-    borderRadius: MEDIDAS.radioTarjeta,
-    paddingVertical: 12,
-    paddingHorizontal: 14,
-    marginBottom: 10,
-    minHeight: 56,
+    gap: ESPACIO.md,
+    borderRadius: RADIO.tarjeta,
+    paddingVertical: ESPACIO.md,
+    paddingHorizontal: ESPACIO.md,
+    marginBottom: ESPACIO.sm,
+    minHeight: MEDIDAS.botonPrincipal,
   },
-  check: { width: 28, height: 28, borderRadius: 14, borderWidth: 2, alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
+  check: {
+    width: MEDIDAS.casilla,
+    height: MEDIDAS.casilla,
+    borderRadius: RADIO.pildora,
+    borderWidth: TRAZO.anillo,
+    alignItems: 'center',
+    justifyContent: 'center',
+    flexShrink: 0,
+  },
   tachado: { textDecorationLine: 'line-through' },
-  pts: { flexShrink: 0, borderRadius: 999, paddingHorizontal: 10, paddingVertical: 4 },
-  ptsTexto: { fontFamily: 'NunitoSans_700Bold' },
-  badges: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  pts: { flexShrink: 0, borderRadius: RADIO.pildora, paddingHorizontal: ESPACIO.sm, paddingVertical: ESPACIO.xs },
+  badges: { flexDirection: 'row', flexWrap: 'wrap', gap: ESPACIO.sm },
   badge: {
     width: '48.5%',
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
-    borderWidth: 1.5,
-    borderStyle: 'dashed',
-    borderRadius: 16,
-    padding: 12,
-    minHeight: 56,
+    gap: ESPACIO.sm,
+    borderWidth: TRAZO.fino,
+    borderRadius: RADIO.tarjeta,
+    padding: ESPACIO.md,
+    minHeight: MEDIDAS.botonPrincipal,
   },
-  climaFila: { flexDirection: 'row', alignItems: 'center', gap: 14 },
-  climaGrados: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', gap: 12 },
-  dias: { marginTop: 10 },
-  motivo: { marginTop: 6 },
-  porque: { marginTop: 8 },
-  negrita: { fontFamily: 'NunitoSans_700Bold' },
-  botonTarjeta: { marginTop: 8, marginBottom: 0 },
+  climaFila: { flexDirection: 'row', alignItems: 'center', gap: ESPACIO.md },
+  climaGrados: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', gap: ESPACIO.md },
+  dias: { marginTop: ESPACIO.sm },
+  porque: { marginTop: ESPACIO.sm },
+  negrita: { fontFamily: FUENTES.textoBold },
+  recomendacion: { gap: ESPACIO.xs },
+  bloqueo: { flexDirection: 'row', alignItems: 'flex-start', gap: ESPACIO.sm, borderRadius: RADIO.interno, padding: ESPACIO.md, marginTop: ESPACIO.sm },
+  botonTarjeta: { marginTop: ESPACIO.sm, marginBottom: 0 },
 });

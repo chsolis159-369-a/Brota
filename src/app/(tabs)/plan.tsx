@@ -3,7 +3,7 @@ import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
-import { Boton, Campo, Chip, Fila, Mensaje, Subtitulo } from '@/componentes/controles';
+import { Boton, Campo, Chip, Fila, Medalla, Mensaje, Subtitulo } from '@/componentes/controles';
 import { Etiqueta } from '@/componentes/Etiqueta';
 import { Icono } from '@/componentes/Icono';
 import { Pantalla } from '@/componentes/Pantalla';
@@ -18,7 +18,8 @@ import { erroresRecientes } from '@/servicios/errores';
 import { useApp } from '@/store/app';
 import { useDatos } from '@/store/datos';
 import { TAMANO_ICONO } from '@/tema/iconos';
-import { MEDIDAS, superficie, useTema } from '@/tema/useTema';
+import { OPACIDAD } from '@/tema/movimiento';
+import { ESPACIO, MEDIDAS, RADIO, superficie, TRAZO, useTema } from '@/tema/useTema';
 
 /**
  * Plan (planHTML del prototipo): planes y opinión de la prueba. La privacidad y el borrado de la cuenta
@@ -67,8 +68,10 @@ export default function PantallaPlan() {
         )}
       </CajaPlan>
 
+      <Texto variante="secundario" style={estilos.nota}>
+        {t('planes.cobroLocal')}
+      </Texto>
       <Opinion />
-      <Texto variante="secundario">{t('planes.cobroLocal')}</Texto>
 
     </Pantalla>
   );
@@ -76,15 +79,18 @@ export default function PantallaPlan() {
 
 /**
  * Caja de un plan. Gratis y Pro con la misma tarjeta (D-32): precios claros, sin bloque destacado ni
- * colores de urgencia. El plan actual se marca con un borde verde.
+ * colores de urgencia. D-42, como "Planes" de Stitch: Pro con su cuadro de ícono y la etiqueta a la derecha,
+ * el precio en letra de título y el plan actual con el anillo primario de 2 px.
  */
 function CajaPlan(p: { nombre: string; etiqueta?: string; precio: string; items: string[]; activo: boolean; destacada?: boolean; children: ReactNode }) {
   const { c } = useTema();
   const contenido = (
     <>
       <View style={estilos.cabecera}>
-        {p.destacada ? <Icono nombre="pro" color={c.accent} /> : null}
-        <Texto variante="subtitulo">{p.nombre}</Texto>
+        {p.destacada ? <Medalla icono="pro" /> : null}
+        <Texto variante="subtitulo" style={estilos.nombre}>
+          {p.nombre}
+        </Texto>
         {p.etiqueta ? <Etiqueta tono="ok">{p.etiqueta}</Etiqueta> : null}
       </View>
       <Texto variante="titulo" style={estilos.precio}>
@@ -96,7 +102,7 @@ function CajaPlan(p: { nombre: string; etiqueta?: string; precio: string; items:
       <View style={estilos.arriba}>{p.children}</View>
     </>
   );
-  return <View style={[estilos.caja, superficie(c), p.activo ? { borderWidth: 2, borderColor: c.accent } : null]}>{contenido}</View>;
+  return <View style={[estilos.caja, superficie(c), p.activo ? { borderWidth: TRAZO.anillo, borderColor: c.accent } : null]}>{contenido}</View>;
 }
 
 function ItemPlan({ texto }: { texto: string }) {
@@ -114,6 +120,7 @@ function ItemPlan({ texto }: { texto: string }) {
 /** Opinión de la prueba (opinionHTML del prototipo): se copia y se pega donde se indique. */
 function Opinion() {
   const { t } = useTranslation();
+  const { c } = useTema();
   const plan = useApp((s) => s.plan);
   const ciclo = useApp((s) => s.ciclo);
   const { cultivos, progreso, examenes } = useDatos();
@@ -140,7 +147,9 @@ function Opinion() {
     <>
       <Subtitulo>{t('opinion.titulo')}</Subtitulo>
       <Tarjeta>
-        <Texto variante="secundario">{t('opinion.pregunta')}</Texto>
+        <Texto variante="secundario" color="fg">
+          {t('opinion.pregunta')}
+        </Texto>
         <Fila>
           {[1, 2, 3, 4, 5].map((n) => (
             <Chip key={n} texto={String(n)} activo={estrellas === n} onPress={() => setEstrellas(n)} />
@@ -152,24 +161,29 @@ function Opinion() {
           onPress={() => {
             void Clipboard.setStringAsync(texto).then(() => setCopiada(true));
           }}
+          icono="registros"
           testID="copiar-opinion"
         />
         <Texto variante="secundario">{t('opinion.aviso')}</Texto>
-        <Texto variante="secundario" selectable style={[estilos.opinion, copiada ? estilos.copiada : null]}>
-          {texto}
-        </Texto>
+        <View style={[estilos.opinion, { backgroundColor: c.surfaceAlt }]}>
+          <Texto variante="codigo" color="muted" selectable style={copiada ? estilos.copiada : null}>
+            {texto}
+          </Texto>
+        </View>
       </Tarjeta>
     </>
   );
 }
 
 const estilos = StyleSheet.create({
-  caja: { borderRadius: MEDIDAS.radioTarjeta, padding: MEDIDAS.rellenoTarjeta, marginBottom: MEDIDAS.separacion },
-  cabecera: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  precio: { marginTop: 6, marginBottom: 10 },
-  item: { flexDirection: 'row', alignItems: 'flex-start', gap: 12, marginBottom: 8 },
+  caja: { borderRadius: RADIO.grande, padding: MEDIDAS.rellenoTarjeta, marginBottom: MEDIDAS.separacion },
+  cabecera: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: ESPACIO.md },
+  nombre: { flexGrow: 1 },
+  precio: { marginTop: ESPACIO.md, marginBottom: ESPACIO.md },
+  item: { flexDirection: 'row', alignItems: 'flex-start', gap: ESPACIO.md, marginBottom: ESPACIO.md },
   flex: { flex: 1 },
-  arriba: { marginTop: 8 },
-  opinion: { marginTop: 10, fontFamily: 'monospace', fontSize: 12, lineHeight: 18 },
-  copiada: { opacity: 0.85 },
+  arriba: { marginTop: ESPACIO.sm },
+  nota: { textAlign: 'center', marginBottom: ESPACIO.sm },
+  opinion: { marginTop: ESPACIO.md, padding: ESPACIO.md, borderRadius: RADIO.interno },
+  copiada: { opacity: OPACIDAD.tocado },
 });

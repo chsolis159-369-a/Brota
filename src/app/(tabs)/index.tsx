@@ -20,6 +20,7 @@ import { useApp } from '@/store/app';
 import { useClima } from '@/store/clima';
 import { useDatos } from '@/store/datos';
 import { resumenHoy } from '@/store/derivados';
+import { ESPACIO } from '@/tema/useTema';
 
 export default function Hoy() {
   const { t } = useTranslation();
@@ -92,7 +93,7 @@ export default function Hoy() {
 }
 
 const estilos = StyleSheet.create({
-  hero: { flexDirection: 'row', alignItems: 'center', gap: 16 },
+  hero: { flexDirection: 'row', alignItems: 'center', gap: ESPACIO.lg },
   flex: { flex: 1 },
-  boton: { marginTop: 8, marginBottom: 0 },
+  boton: { marginTop: ESPACIO.sm, marginBottom: 0 },
 });
