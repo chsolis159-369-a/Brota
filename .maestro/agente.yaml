@@ -31,18 +31,10 @@ appId: com.brota.app
       # Se manda con la tecla Enter del teclado (envía, como el botón). "hideKeyboard" en Android aprieta
       # "atrás" y, si el teclado ya estaba cerrado, cambia de pestaña.
       - pressKey: Enter
-      # La respuesta aparece arriba del campo, pero si el teclado quedó abierto puede quedar tapada abajo:
-      # se busca primero bajando y después subiendo (en la corrida de d12429c subir la alejaba).
+      # La respuesta aparece arriba del campo: se busca subiendo. Como en el prototipo, si mañana llueve y
+      # hay un cultivo de exterior se le suma " Hay lluvia prevista para mañana…": se acepta lo que siga.
       - scrollUntilVisible:
           element:
-            text: "Solo puedo orientarte sobre cultivo. No doy información sobre dosis, consumo ni venta."
-          direction: DOWN
-          visibilityPercentage: 50
-          timeout: 6000
-          optional: true
-      - scrollUntilVisible:
-          element:
-            text: "Solo puedo orientarte sobre cultivo. No doy información sobre dosis, consumo ni venta."
+            text: "Solo puedo orientarte sobre cultivo\\. No doy información sobre dosis, consumo ni venta\\..*"
           direction: UP
-          visibilityPercentage: 50
           timeout: 10000
