@@ -8,7 +8,7 @@ Cerrado el 2026-11-23 sobre el prototipo v9 (`prueba 0.9`). Reglas en `CLAUDE.md
 | H1 · Base Expo, tema, navegación y datos locales | hecho |
 | H2 · Hoy y Cultivos | hecho (Jest 440, Maestro 4/4 en GitHub Actions) |
 | H3 · Reglas y Aprender | hecho (más Agente por reglas y Plan sin servidor, D-25) |
-| H4 · Exámenes en el servidor y constancia | pendiente |
+| H4 · Exámenes en el servidor y constancia | hecho: Edge Function `examenes` y pantallas de examen, resultado y constancia (D-39, D-40); falta el flujo de Maestro del examen (necesita H6) |
 | H5 · Plan y Agente | Agente con IA activo en Supabase (D-27), con análisis de fotos (D-30) y reconocimiento con fotos y preguntas (D-31); RevenueCat pendiente |
 | Marca y diseño | logo de plántula de cannabis (D-28) y rediseño visual (D-29) |
 | H6 · Sincronización, cuenta, observabilidad y builds | pendiente |
@@ -134,6 +134,7 @@ Scripts: `npm test`, `npm run lint:contenido`, `npm run contenido:check` (modulo
   - `examen-finalizar`: corrige, actualiza mejor marca, historial (10) y puntos (+40 la primera aprobación), y devuelve la corrección con explicaciones. Los vencidos se cierran solos con lo respondido.
 - App: pantallas de exámenes, temporizador accesible, bloqueo de pestañas, retomar, resultado, constancia. Eventos `examen_inicio` y `examen_fin`.
 - **Pruebas**: Jest de sorteo y puntaje; pruebas de las funciones contra Supabase local; Maestro: examen completo, cierre y retoma.
+- **Estado**: hecho en una sola Edge Function `examenes` con acciones (estado, iniciar, responder, finalizar, abandonar, borrar) en vez de cinco. Jest cubre sorteo, puntaje, cierre del intento, servicio, sesión y pantallas; las funciones se probaron contra el proyecto de Supabase. El flujo de Maestro queda pendiente (D-39).
 
 ### H5 — Plan y Agente
 - RevenueCat: paywall con los textos del prototipo y precios de la tienda, oferta introductoria de 14 días, "Restaurar compras", términos, privacidad y renovación automática. Puntos de paywall: límite de cultivos, diagnóstico, final, Maestro pendiente, exportar, historial del agente. Exportar bitácora (Pro).

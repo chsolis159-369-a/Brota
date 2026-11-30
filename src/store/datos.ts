@@ -37,7 +37,9 @@ import type { ResultadoTest } from '@/reglas/test';
 import { fechaHora, hoyStr } from '@/reglas/fechas';
 import { numero } from '@/reglas/mediciones';
 import type { EstadoExamen, Ledger, ProgresoModulo } from '@/reglas/puntos';
+import { almacen } from '@/servicios/almacen';
 import { registrarEvento } from '@/servicios/analytics';
+import { borrarExamenes } from '@/servicios/examenes';
 
 import { useApp } from './app';
 
@@ -66,8 +68,12 @@ type EstadoDatos = {
   ledger: Ledger;
   estudio: string[];
   progreso: Record<string, ProgresoModulo>;
-  /** Copia local del estado de exámenes (la fuente de verdad será el servidor, H4). */
+  /** Copia local del estado de exámenes (la fuente de verdad es el servidor, H4): puntos, nivel y logros sin conexión. */
   examenes: Record<string, EstadoExamen>;
+  /** Guarda el estado de exámenes que mandó el servidor (todos o uno). */
+  guardarExamenes: (cambios: Record<string, EstadoExamen>, reemplazar?: boolean) => void;
+  /** Marca hoy como día de estudio (racha): empezar o terminar un examen. */
+  estudiar: () => Promise<void>;
 
   cargar: (db: BaseDatos, deps?: Dependencias) => Promise<void>;
   recargar: () => Promise<void>;
@@ -121,6 +127,19 @@ async function leerTodo(bd: BaseDatos) {
   };
 }
 
+/** Copia local del estado de exámenes (almacén clave-valor). */
+const CLAVE_EXAMENES = 'brota.examenes';
+
+function leerExamenesGuardados(): Record<string, EstadoExamen> {
+  try {
+    const crudo = almacen.leer(CLAVE_EXAMENES);
+    const datos = crudo ? (JSON.parse(crudo) as unknown) : null;
+    return datos && typeof datos === 'object' ? (datos as Record<string, EstadoExamen>) : {};
+  } catch {
+    return {};
+  }
+}
+
 export const useDatos = create<EstadoDatos>()((set, get) => ({
   listo: false,
   perfil: PERFIL_INICIAL,
@@ -129,7 +148,18 @@ export const useDatos = create<EstadoDatos>()((set, get) => ({
   ledger: { dias: {}, creados: 0 },
   estudio: [],
   progreso: {},
-  examenes: {},
+  examenes: leerExamenesGuardados(),
+
+  guardarExamenes(cambios, reemplazar = false) {
+    const examenes = reemplazar ? { ...cambios } : { ...get().examenes, ...cambios };
+    almacen.guardar(CLAVE_EXAMENES, JSON.stringify(examenes));
+    set({ examenes });
+  },
+
+  async estudiar() {
+    await marcarEstudio(base(), hoyStr(deps.ahora()));
+    await get().recargar();
+  },
 
   async cargar(bd, d = {}) {
     db = bd;
@@ -243,7 +273,10 @@ export const useDatos = create<EstadoDatos>()((set, get) => ({
     const fotos = get().cultivos.flatMap((c) => c.fotos.map((f) => f.uri));
     await borrarTodosLosDatos(base(), deps.ahora());
     fotos.forEach((u) => deps.borrarArchivo(u));
-    set({ vistasTest: {} });
+    almacen.borrar(CLAVE_EXAMENES);
+    // Los exámenes viven en el servidor: se borran allá también (si no hay conexión, quedan hasta H6).
+    void borrarExamenes().catch(() => {});
+    set({ vistasTest: {}, examenes: {} });
     await get().recargar();
   },
 }));

@@ -1,4 +1,5 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
@@ -10,10 +11,12 @@ import { Texto } from '@/componentes/Texto';
 import { MODULOS, preguntasDe } from '@/contenido';
 import { EXAMENES, intentosHoy, modulosExamen } from '@/reglas/aprendizaje';
 import { APROBAR_EXAMEN, INTENTOS_DIA } from '@/reglas/dominio';
+import type { MotivoErrorExamen } from '@/servicios/examenes';
+import { empezarExamen } from '@/store/examen';
 
 /**
- * Ficha de un examen (exInfoHTML del prototipo). Los exámenes se rinden en el servidor (H4):
- * hasta entonces el botón queda deshabilitado con un aviso (D-25).
+ * Ficha de un examen (exInfoHTML del prototipo). El examen se rinde en el servidor (H4, D-39): si no hay
+ * conexión, o el servidor no lo deja empezar, se explica por qué.
  */
 export default function FichaExamen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -21,6 +24,8 @@ export default function FichaExamen() {
   const router = useRouter();
   const a = useAprendizaje();
   const motivo = useTextoMotivoExamen();
+  const [empezando, setEmpezando] = useState(false);
+  const [error, setError] = useState<MotivoErrorExamen | null>(null);
   const ex = EXAMENES.find((x) => x.id === id);
   if (!ex) return <Pantalla />;
 
@@ -29,6 +34,29 @@ export default function FichaExamen() {
   const total = modulosExamen(ex, MODULOS, a.plan).reduce((s, m) => s + preguntasDe(m).length, 0);
   const n = Math.min(ex.n, total);
   const pct = Math.round(APROBAR_EXAMEN * 100);
+
+  const empezar = async () => {
+    if (empezando) return;
+    setEmpezando(true);
+    setError(null);
+    const r = await empezarExamen(ex.id);
+    setEmpezando(false);
+    if (r.ok) router.push('/aprender/examen/curso');
+    else setError(r.motivo);
+  };
+
+  const textoError = (m: MotivoErrorExamen): string => {
+    switch (m) {
+      case 'agotado':
+        return motivo({ tipo: 'agotado' });
+      case 'pro':
+        return motivo({ tipo: 'pro' });
+      case 'requisitos':
+        return t('examenes.errores.requisitos');
+      default:
+        return t('examenes.errores.sinConexion');
+    }
+  };
 
   return (
     <Pantalla>
@@ -55,10 +83,25 @@ export default function FichaExamen() {
           </View>
         ))}
       </Tarjeta>
+      {reg && reg.mejor ? (
+        <Texto variante="secundario" style={estilos.mejor}>
+          {t('examenes.tuMejor', { pct: Math.round(reg.mejor * 100) }) + (reg.aprobado ? t('examenes.aprobadoSufijo') : '')}
+        </Texto>
+      ) : null}
+      {ex.id === 'final' && reg?.aprobado ? (
+        <Boton texto={t('examenes.resultado.verConstancia')} variante="fantasma" onPress={() => router.push('/aprender/examen/constancia')} />
+      ) : null}
       {d.ok ? (
         <>
-          <Boton texto={t('examenes.empezar')} onPress={() => {}} disabled testID="empezar-examen" />
-          <Texto variante="secundario">{t('examenes.proximamente')}</Texto>
+          <Boton texto={t('examenes.empezar')} onPress={() => void empezar()} disabled={empezando} testID="empezar-examen" />
+          {error ? (
+            <View accessibilityLiveRegion="polite">
+              <Tarjeta>
+                <Texto variante="secundario">{textoError(error)}</Texto>
+              </Tarjeta>
+            </View>
+          ) : null}
+          {error === 'pro' ? <Boton texto={t('planes.verPlanes')} onPress={() => router.navigate('/plan')} /> : null}
         </>
       ) : (
         <>
@@ -77,4 +120,5 @@ const estilos = StyleSheet.create({
   titulo: { marginTop: 8, marginBottom: 12 },
   item: { flexDirection: 'row', gap: 8, marginTop: 8 },
   flex: { flex: 1 },
+  mejor: { marginBottom: 10 },
 });

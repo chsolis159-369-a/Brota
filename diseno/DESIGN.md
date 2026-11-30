@@ -102,20 +102,23 @@ De `src/componentes`:
 - **Campo**: etiqueta siempre visible arriba (`secundario` en `fg`), borde 1,5 en `bordeCampo`; con foco, borde 2 en `accent`; sin placeholder.
 - **Medalla (cuadro de ícono)**: cuadrado de esquinas redondeadas (28 % del lado) con el fondo suave de su tono y el ícono de 22 px en el color fuerte. Lados de 36, 40, 44 y 48 px. Por defecto en `accent`; con color propio solo el clima (`info`) y la salud del cultivo (bien, atención o problema).
 - **Estadísticas**: recuadros en fila (radio 18, relleno 14) con medalla de 36, número y etiqueta; con letra grande bajan de línea.
-- **Etiqueta**: píldora chica (relleno 3 × 10, texto `etiqueta`), en tono `muted`, `gold` u `ok`, con ícono opcional.
+- **Etiqueta**: píldora chica (relleno 3 × 10, texto `etiqueta`), en tono `muted`, `gold` u `ok`, con ícono opcional. En los resultados, como pastillas centradas con el conteo y los puntos (D-40).
 - **Mensaje**: recuadro suave (`accentSoft` u `alertSoft`, radio 12) con ícono.
 - **Explicación / consejo**: fondo `accentSoft`, radio 14, ícono de lamparita.
 - **Estados**: cargando = bloques grises suaves en `border`; vacío = medalla neutra y el texto existente; error = recuadro suave con ícono.
 - **Gráficos**: anillo de progreso y barras con `lima` sobre el bloque destacado; barras de progreso planas de 8 px en píldora.
+- **Emblema (resultado)**: círculo de 128 px (112 en el test de módulo) con anillo punteado de 2,5 en `gold` y destellos `gold` y `accent` si se aprobó, interior `goldSoft` y centro `heroDesde` con el ícono de logro de 36 px en `sobreHero`; sin aprobar, anillo `bordeCampo`, interior `surfaceAlt` y el ícono de examen en `muted`. Entra con una escala de 0,85 a 1 en 400 ms (D-40).
+- **Resumen de nivel**: nivel en Fraunces, puntos, barra y lo que falta; en el bloque destacado de Aprender y en una tarjeta debajo del resultado de un examen.
+- **Repaso de preguntas**: tarjeta con una marca redonda de 28 px a la izquierda: `accentSoft` con tilde `ok` si estuvo bien, `alertSoft` con alerta `alert` si no.
 
 ## Íconos
 
 De `src/tema/iconos.ts` (D-33):
 
 - Un solo estilo: de línea, sin rellenos, con el mismo grosor en toda la app. Material Symbols (grosor normal) en Android y SF Symbols (solo hasta la versión 4.2, iOS 16.4) en iOS, con la misma idea en las dos plataformas.
-- Dos tamaños fijos: 18 px (chico) y 22 px (normal). Son decorativos: los lectores de pantalla los saltean.
+- Dos tamaños fijos: 18 px (chico) y 22 px (normal), más uno de 36 px solo para el emblema de un resultado (D-40). Son decorativos: los lectores de pantalla los saltean.
 - Pestañas: Hoy (calendario), Cultivos (plántula), Agente (globo de conversación), Aprender (birrete), Plan (insignia de Pro).
 
 ## Movimiento
 
-Transiciones de pantalla en fundido de 200 ms, sin rebotes. Con "reducir movimiento" activado en el sistema, sin animaciones (`src/tema/movimiento.ts`).
+Transiciones de pantalla en fundido de 200 ms, sin rebotes; el emblema de un resultado entra con una escala suave de 400 ms. Con "reducir movimiento" activado en el sistema, sin animaciones (`src/tema/movimiento.ts`).

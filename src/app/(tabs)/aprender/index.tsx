@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
 
-import { useAprendizaje, useTextoMotivoExamen } from '@/componentes/aprender';
+import { ResumenNivel, useAprendizaje, useTextoMotivoExamen } from '@/componentes/aprender';
 import { Boton, Chip, Fila, Medalla } from '@/componentes/controles';
 import { Etiqueta } from '@/componentes/Etiqueta';
 import { Barra } from '@/componentes/graficos';
@@ -14,7 +14,7 @@ import { Tarjeta } from '@/componentes/Tarjeta';
 import { Texto } from '@/componentes/Texto';
 import { MODULOS } from '@/contenido';
 import type { Categoria } from '@/contenido/tipos';
-import { EXAMENES, moduloAprobado, modulosDelPlan } from '@/reglas/aprendizaje';
+import { EXAMENES, moduloAprobado } from '@/reglas/aprendizaje';
 import { APROBAR_EXAMEN, MAX_PTS_MODULO } from '@/reglas/dominio';
 import { NIVELES } from '@/reglas/niveles';
 import { estrellas } from '@/reglas/test';
@@ -33,37 +33,13 @@ export default function Aprender() {
   const [sec, setSec] = useState<'modulos' | 'examenes'>('modulos');
   const [cat, setCat] = useState<(typeof CATEGORIAS)[number]>('todas');
 
-  const { nivel, puntos } = a;
-  const m = nivel.mensaje;
-  const textoNivel =
-    m.tipo === 'pendiente'
-      ? t('aprender.pendiente')
-      : m.tipo === 'faltan'
-        ? t('aprender.faltan', { n: m.puntos, nivel: t(`niveles.${m.nivel}`) }) + (m.hastaMaestro ? t('aprender.hastaMaestro') : '') + '.'
-        : t('aprender.maximo');
-  const delPlan = modulosDelPlan(MODULOS, a.plan);
-  const aprobados = delPlan.filter((x) => moduloAprobado(a.datos.progreso, x.id)).length;
+  const { nivel } = a;
   const lista = MODULOS.filter((x) => cat === 'todas' || x.cat === cat);
 
   return (
     <Pantalla titulo={t('titulos.aprender')}>
       <Hero>
-        <View style={estilos.nivel}>
-          <View style={estilos.encoger}>
-            <Texto variante="secundario">{t('aprender.tuNivel')}</Texto>
-            <Texto variante="titulo" style={estilos.nivelNombre}>
-              {t(`niveles.${nivel.nivel.t}`)}
-            </Texto>
-          </View>
-          <Texto variante="cuerpo">
-            <Texto variante="numero">{String(puntos)}</Texto> {t('aprender.pts')}
-          </Texto>
-        </View>
-        <Barra valor={nivel.pct / 100} />
-        <Texto variante="secundario">{textoNivel}</Texto>
-        <Texto variante="secundario" style={estilos.resumen}>
-          {t('aprender.resumen', { a: aprobados, n: delPlan.length, e: a.examenesAprobados, t: EXAMENES.length })}
-        </Texto>
+        <ResumenNivel />
       </Hero>
 
       <View style={estilos.niveles}>
@@ -193,10 +169,9 @@ function ListaExamenes() {
 
 const estilos = StyleSheet.create({
   nivel: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
-  nivelNombre: { fontSize: 24, lineHeight: 30 },
-  resumen: { marginTop: 6 },
   niveles: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginBottom: 12 },
   nv: { borderWidth: 1, borderRadius: 999, paddingHorizontal: 12, paddingVertical: 5 },
+  resumen: { marginTop: 6 },
   negrita: { fontFamily: 'NunitoSans_700Bold' },
   flex: { flex: 1 },
   tarjeta: { borderRadius: MEDIDAS.radioTarjeta, padding: MEDIDAS.rellenoTarjeta, marginBottom: MEDIDAS.separacion, minHeight: MEDIDAS.toque, gap: 6 },

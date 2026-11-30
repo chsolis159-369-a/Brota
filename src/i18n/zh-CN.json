@@ -335,7 +335,58 @@
       "maestro": "通过后解锁“种植大师”等级和证书。"
     },
     "empezar": "开始考试",
-    "proximamente": "考试将在下一个测试版中开放：需要连接服务器。"
+    "tuMejor": "你的最好成绩：{{pct}} %",
+    "aprobadoSufijo": " · 已通过",
+    "curso": {
+      "salir": "退出",
+      "tiempo": "剩余时间：{{t}}",
+      "noSe": "我不知道（不加分也不扣分）",
+      "seguir": "确认并继续",
+      "terminar": "确认并结束",
+      "salirTitulo": "要退出考试吗？",
+      "salirTexto": "这次尝试已计入你今天的 {{n}} 次之中，且不会保存结果。",
+      "salirOk": "是，退出并放弃这次尝试",
+      "salirNo": "继续考试"
+    },
+    "resultado": {
+      "pct": "{{pct}} %",
+      "aprobado": "已通过",
+      "noAprobado": "未通过",
+      "minimo": "及格线：{{pct}} %",
+      "conteo": "答对 {{ac}} · 答错 {{er}} · 未作答 {{nc}}（共 {{n}} 题）",
+      "porTiempo": "时间到了：已批改你来得及作答的部分。",
+      "puntos": "首次通过 +{{pts}} 分",
+      "final": "你已解锁\"种植大师\"等级（如果积分已够）和你的证书。",
+      "verConstancia": "查看我的证书",
+      "repasar": "需要复习",
+      "falladas": "需要复习的题目",
+      "todas": "全部题目",
+      "tuRespuesta": "你的答案：{{r}}",
+      "sinResponder": "未作答",
+      "correcta": "正确答案：{{r}}",
+      "sinErrores": "你没有答错。",
+      "verTodas": "查看全部题目",
+      "verFalladas": "只看答错的题目",
+      "volver": "返回考试"
+    },
+    "errores": {
+      "sinConexion": "考试需要联网。有网络时再试一次。",
+      "requisitos": "请先通过这场考试所含模块的测验。"
+    },
+    "constancia": {
+      "titulo": "你的证书",
+      "ayuda": "如果想显示名字，请填写你的名字。",
+      "nombre": "你的名字（可选）",
+      "copiar": "复制证书",
+      "aviso": "这是 BROTA 的内部认可，不具官方效力。",
+      "encabezado": "BROTA · 期末考试证书",
+      "lineaNombre": "姓名：{{n}}",
+      "sinNombre": "（未填写）",
+      "lineaResultado": "成绩：{{pct}} %（及格线 {{min}} %）",
+      "lineaFecha": "通过日期：{{f}}",
+      "lineaNivel": "当前等级：{{nivel}}",
+      "lineaAviso": "说明：这是 BROTA 应用的内部认可，不是正式学历，也不具任何学术或法律效力。"
+    }
   },
   "logros": {
     "primero": "第一条记录",

@@ -1,11 +1,15 @@
-import { StyleSheet, View } from 'react-native';
+import { useEffect, useState } from 'react';
+import { Animated, Easing, StyleSheet, View } from 'react-native';
 import Svg, { Circle, Polyline } from 'react-native-svg';
 
 import { ETAPAS, type Etapa } from '@/reglas/dominio';
 import { ZONA_VPD } from '@/reglas/mediciones';
+import { TAMANO_ICONO, type NombreIcono } from '@/tema/iconos';
+import { DURACION_TRANSICION, useMovimientoReducido } from '@/tema/movimiento';
 import { useTema } from '@/tema/useTema';
 
 import { useEnHero } from './Hero';
+import { Icono } from './Icono';
 
 /**
  * Anillo de progreso de tareas del día. Decorativo: el texto "X de N" lo acompaña. Sobre el degradé de
@@ -110,6 +114,8 @@ export function SparkPPFD({ valores, etiqueta }: { valores: number[]; etiqueta: 
 }
 
 const estilos = StyleSheet.create({
+  emblema: { alignSelf: 'center', alignItems: 'center', justifyContent: 'center', marginBottom: 8 },
+  centroEmblema: { alignItems: 'center', justifyContent: 'center' },
   seg: { flexDirection: 'row', gap: 4, marginVertical: 8 },
   segItem: { flex: 1, height: 7, borderRadius: 999 },
   punto: { width: 8, height: 8, borderRadius: 4, marginRight: 6 },
@@ -120,3 +126,49 @@ const estilos = StyleSheet.create({
   marca: { position: 'absolute', top: -4, width: 4, height: 18, borderRadius: 2, marginLeft: -2 },
   spark: { marginTop: 8 },
 });
+
+/**
+ * Emblema de un resultado (D-40): anillo punteado y destellos dorados si se aprobó, con el ícono sobre el
+ * verde del bloque destacado; gris y sin destellos si no. Aparece con una escala suave, salvo con
+ * "reducir movimiento". Decorativo: el resultado lo dice el texto que lo acompaña.
+ */
+export function Emblema({ aprobado, icono, tamano = 128 }: { aprobado: boolean; icono: NombreIcono; tamano?: number }) {
+  const { c } = useTema();
+  const reducido = useMovimientoReducido();
+  const [aparicion] = useState(() => new Animated.Value(0));
+  useEffect(() => {
+    if (reducido) {
+      aparicion.setValue(1);
+      return;
+    }
+    Animated.timing(aparicion, { toValue: 1, duration: DURACION_TRANSICION * 2, easing: Easing.out(Easing.cubic), useNativeDriver: true }).start();
+  }, [aparicion, reducido]);
+  const centro = Math.round(tamano * 0.56);
+  const escala = aparicion.interpolate({ inputRange: [0, 1], outputRange: [0.85, 1] });
+  return (
+    <Animated.View
+      style={[estilos.emblema, { width: tamano, height: tamano, opacity: aparicion, transform: [{ scale: escala }] }]}
+      accessibilityElementsHidden
+      importantForAccessibility="no-hide-descendants">
+      <Svg width={tamano} height={tamano} viewBox="0 0 144 144" style={StyleSheet.absoluteFill}>
+        <Circle cx={72} cy={72} r={64} stroke={aprobado ? c.gold : c.bordeCampo} strokeWidth={2.5} strokeDasharray="4 6" fill="none" />
+        <Circle cx={72} cy={72} r={55} fill={aprobado ? c.goldSoft : c.surfaceAlt} />
+        {aprobado ? (
+          <>
+            <Circle cx={72} cy={6} r={3.5} fill={c.gold} />
+            <Circle cx={138} cy={72} r={3} fill={c.accent} />
+            <Circle cx={6} cy={72} r={3} fill={c.accent} />
+          </>
+        ) : null}
+      </Svg>
+      <View
+        style={[
+          estilos.centroEmblema,
+          { width: centro, height: centro, borderRadius: centro / 2 },
+          aprobado ? { backgroundColor: c.heroDesde } : { backgroundColor: c.surface, borderWidth: 1.5, borderColor: c.bordeCampo },
+        ]}>
+        <Icono nombre={icono} color={aprobado ? c.sobreHero : c.muted} tamano={TAMANO_ICONO.emblema} />
+      </View>
+    </Animated.View>
+  );
+}

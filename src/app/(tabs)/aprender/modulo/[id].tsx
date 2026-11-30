@@ -5,7 +5,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 
 import { useAprendizaje } from '@/componentes/aprender';
 import { Boton, Chip, Explicacion, Mensaje } from '@/componentes/controles';
-import { Barra } from '@/componentes/graficos';
+import { Barra, Emblema } from '@/componentes/graficos';
 import { Icono } from '@/componentes/Icono';
 import { Pantalla } from '@/componentes/Pantalla';
 import { Tarjeta } from '@/componentes/Tarjeta';
@@ -182,6 +182,7 @@ function Resultado({ m, fase, repetir }: { m: Modulo; fase: Extract<Fase, { tipo
   return (
     <Pantalla>
       <Tarjeta style={estilos.resultado}>
+        <Emblema aprobado={r.aprobado} icono={r.aprobado ? 'logro' : 'examen'} tamano={112} />
         <Texto variante="secundario" style={estilos.centro}>
           {t('test.resultado', { modulo: m.t })}
         </Texto>

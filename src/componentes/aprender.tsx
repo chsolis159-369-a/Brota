@@ -1,11 +1,14 @@
 import { useTranslation } from 'react-i18next';
+import { StyleSheet, View } from 'react-native';
 
 import { CANNABIS_HABILITADO } from '@/config/flags';
 import { MODULOS, moduloPorId } from '@/contenido';
 import {
   EXAMENES,
   examenDisponible,
+  moduloAprobado,
   moduloDisponible,
+  modulosDelPlan,
   type Examen,
   type MotivoExamen,
 } from '@/reglas/aprendizaje';
@@ -14,6 +17,9 @@ import { progresoNivel } from '@/reglas/niveles';
 import { examenFinalAprobado, puntosTotales } from '@/reglas/puntos';
 import { useApp } from '@/store/app';
 import { useDatos } from '@/store/datos';
+
+import { Barra } from './graficos';
+import { Texto } from './Texto';
 
 /** Estado de aprendizaje calculado: puntos, nivel y funciones de disponibilidad. */
 export function useAprendizaje() {
@@ -52,3 +58,49 @@ export function useTextoMotivoExamen() {
     }
   };
 }
+
+/**
+ * Nivel, puntos, barra hasta el siguiente nivel y módulos y exámenes aprobados. Va en el bloque destacado
+ * de Aprender y, desde D-40, también en el resultado de un examen.
+ */
+export function ResumenNivel() {
+  const { t } = useTranslation();
+  const a = useAprendizaje();
+  const { nivel, puntos } = a;
+  const m = nivel.mensaje;
+  const textoNivel =
+    m.tipo === 'pendiente'
+      ? t('aprender.pendiente')
+      : m.tipo === 'faltan'
+        ? t('aprender.faltan', { n: m.puntos, nivel: t(`niveles.${m.nivel}`) }) + (m.hastaMaestro ? t('aprender.hastaMaestro') : '') + '.'
+        : t('aprender.maximo');
+  const delPlan = modulosDelPlan(MODULOS, a.plan);
+  const aprobados = delPlan.filter((x) => moduloAprobado(a.datos.progreso, x.id)).length;
+  return (
+    <>
+      <View style={estilos.nivel}>
+        <View style={estilos.encoger}>
+          <Texto variante="secundario">{t('aprender.tuNivel')}</Texto>
+          <Texto variante="titulo" style={estilos.nivelNombre}>
+            {t(`niveles.${nivel.nivel.t}`)}
+          </Texto>
+        </View>
+        <Texto variante="cuerpo">
+          <Texto variante="numero">{String(puntos)}</Texto> {t('aprender.pts')}
+        </Texto>
+      </View>
+      <Barra valor={nivel.pct / 100} />
+      <Texto variante="secundario">{textoNivel}</Texto>
+      <Texto variante="secundario" style={estilos.resumen}>
+        {t('aprender.resumen', { a: aprobados, n: delPlan.length, e: a.examenesAprobados, t: EXAMENES.length })}
+      </Texto>
+    </>
+  );
+}
+
+const estilos = StyleSheet.create({
+  nivel: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
+  nivelNombre: { fontSize: 24, lineHeight: 30 },
+  encoger: { flexShrink: 1 },
+  resumen: { marginTop: 6 },
+});

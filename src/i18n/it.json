@@ -335,7 +335,58 @@
       "maestro": "Superandolo si sblocca il livello Maestro coltivatore e l'attestato."
     },
     "empezar": "Inizia l'esame",
-    "proximamente": "Gli esami saranno attivati nella prossima versione di prova: hanno bisogno della connessione al server."
+    "tuMejor": "Il tuo miglior risultato: {{pct}} %",
+    "aprobadoSufijo": " · superato",
+    "curso": {
+      "salir": "Esci",
+      "tiempo": "Tempo rimasto: {{t}}",
+      "noSe": "Non lo so (non aggiunge né toglie)",
+      "seguir": "Conferma e continua",
+      "terminar": "Conferma e termina",
+      "salirTitulo": "Uscire dall'esame?",
+      "salirTexto": "Questo tentativo conta già tra i tuoi {{n}} di oggi e il risultato non viene salvato.",
+      "salirOk": "Sì, esci e perdi il tentativo",
+      "salirNo": "Continua l'esame"
+    },
+    "resultado": {
+      "pct": "{{pct}} %",
+      "aprobado": "Superato",
+      "noAprobado": "Non superato",
+      "minimo": "Minimo per superarlo: {{pct}} %",
+      "conteo": "{{ac}} corrette · {{er}} errori · {{nc}} senza risposta (su {{n}})",
+      "porTiempo": "Il tempo è scaduto: è stato corretto quello che sei riuscito a rispondere.",
+      "puntos": "+{{pts}} punti per averlo superato la prima volta",
+      "final": "Hai sbloccato il livello Maestro coltivatore (se hai già i punti) e il tuo attestato.",
+      "verConstancia": "Vedi il mio attestato",
+      "repasar": "Da ripassare",
+      "falladas": "Domande da ripassare",
+      "todas": "Tutte le domande",
+      "tuRespuesta": "La tua risposta: {{r}}",
+      "sinResponder": "Senza risposta",
+      "correcta": "Corretta: {{r}}",
+      "sinErrores": "Non hai fatto errori.",
+      "verTodas": "Vedi tutte le domande",
+      "verFalladas": "Vedi solo quelle sbagliate",
+      "volver": "Torna agli esami"
+    },
+    "errores": {
+      "sinConexion": "Gli esami richiedono una connessione. Riprova quando sei online.",
+      "requisitos": "Prima supera i test dei moduli di questo esame."
+    },
+    "constancia": {
+      "titulo": "Il tuo attestato",
+      "ayuda": "Scrivi il tuo nome se vuoi che compaia.",
+      "nombre": "Il tuo nome (facoltativo)",
+      "copiar": "Copia attestato",
+      "aviso": "È un riconoscimento interno di BROTA: non ha valore ufficiale.",
+      "encabezado": "BROTA · Attestato dell'Esame finale",
+      "lineaNombre": "Nome: {{n}}",
+      "sinNombre": "(senza nome)",
+      "lineaResultado": "Risultato: {{pct}} % (minimo {{min}} %)",
+      "lineaFecha": "Data di superamento: {{f}}",
+      "lineaNivel": "Livello attuale: {{nivel}}",
+      "lineaAviso": "Avviso: è un riconoscimento interno dell'app BROTA. Non è un titolo ufficiale e non ha valore accademico o legale."
+    }
   },
   "logros": {
     "primero": "Prima registrazione",

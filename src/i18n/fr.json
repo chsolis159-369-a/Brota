@@ -335,7 +335,58 @@
       "maestro": "La réussite débloque le niveau Maître cultivateur et l'attestation."
     },
     "empezar": "Commencer l'examen",
-    "proximamente": "Les examens seront activés dans la prochaine version bêta : ils ont besoin d'une connexion au serveur."
+    "tuMejor": "Ton meilleur résultat : {{pct}} %",
+    "aprobadoSufijo": " · réussi",
+    "curso": {
+      "salir": "Quitter",
+      "tiempo": "Temps restant : {{t}}",
+      "noSe": "Je ne sais pas (n'ajoute ni n'enlève rien)",
+      "seguir": "Confirmer et continuer",
+      "terminar": "Confirmer et terminer",
+      "salirTitulo": "Quitter l'examen ?",
+      "salirTexto": "Cet essai compte déjà parmi tes {{n}} d'aujourd'hui et le résultat n'est pas enregistré.",
+      "salirOk": "Oui, quitter et perdre l'essai",
+      "salirNo": "Continuer l'examen"
+    },
+    "resultado": {
+      "pct": "{{pct}} %",
+      "aprobado": "Réussi",
+      "noAprobado": "Non réussi",
+      "minimo": "Minimum pour réussir : {{pct}} %",
+      "conteo": "{{ac}} bonnes réponses · {{er}} erreurs · {{nc}} sans réponse (sur {{n}})",
+      "porTiempo": "Le temps est écoulé : ce que tu as eu le temps de répondre a été corrigé.",
+      "puntos": "+{{pts}} pts pour avoir réussi la première fois",
+      "final": "Tu as débloqué le niveau Maître cultivateur (si tu as déjà les points) et ton attestation.",
+      "verConstancia": "Voir mon attestation",
+      "repasar": "À revoir",
+      "falladas": "Questions à revoir",
+      "todas": "Toutes les questions",
+      "tuRespuesta": "Ta réponse : {{r}}",
+      "sinResponder": "Sans réponse",
+      "correcta": "Bonne réponse : {{r}}",
+      "sinErrores": "Tu n'as fait aucune erreur.",
+      "verTodas": "Voir toutes les questions",
+      "verFalladas": "Voir seulement celles que j’ai ratées",
+      "volver": "Retour aux examens"
+    },
+    "errores": {
+      "sinConexion": "Les examens ont besoin d’une connexion. Réessaie quand tu auras internet.",
+      "requisitos": "Réussis d'abord les tests des modules de cet examen."
+    },
+    "constancia": {
+      "titulo": "Ton attestation",
+      "ayuda": "Écris ton nom si tu veux qu’il apparaisse.",
+      "nombre": "Ton nom (facultatif)",
+      "copiar": "Copier l'attestation",
+      "aviso": "C'est une reconnaissance interne de BROTA : elle n'a pas de valeur officielle.",
+      "encabezado": "BROTA · Attestation de l'Examen final",
+      "lineaNombre": "Nom : {{n}}",
+      "sinNombre": "(sans nom)",
+      "lineaResultado": "Résultat : {{pct}} % (minimum {{min}} %)",
+      "lineaFecha": "Date de réussite : {{f}}",
+      "lineaNivel": "Niveau actuel : {{nivel}}",
+      "lineaAviso": "Avis : c'est une reconnaissance interne de l'app BROTA. Ce n'est pas un diplôme officiel et elle n'a aucune valeur académique ou légale."
+    }
   },
   "logros": {
     "primero": "Première entrée",

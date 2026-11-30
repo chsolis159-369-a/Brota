@@ -70,4 +70,5 @@ export const ICONOS = {
 export type NombreIcono = keyof typeof ICONOS;
 
 /** Dos tamaños fijos para que los íconos se vean iguales en toda la app (D-32). */
-export const TAMANO_ICONO = { chico: 18, normal: 22 } as const;
+/** Chico y normal en toda la app; `emblema` solo en el emblema de un resultado (D-40). */
+export const TAMANO_ICONO = { chico: 18, normal: 22, emblema: 36 } as const;

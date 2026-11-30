@@ -335,7 +335,58 @@
       "maestro": "Passing unlocks the Master Grower level and the certificate."
     },
     "empezar": "Start the exam",
-    "proximamente": "Exams will be enabled in the next beta version: they need a connection to the server."
+    "tuMejor": "Your best result: {{pct}} %",
+    "aprobadoSufijo": " · passed",
+    "curso": {
+      "salir": "Leave",
+      "tiempo": "Time left: {{t}}",
+      "noSe": "I don't know (no points added or taken)",
+      "seguir": "Confirm and continue",
+      "terminar": "Confirm and finish",
+      "salirTitulo": "Leave the exam?",
+      "salirTexto": "This attempt already counts toward your {{n}} for today and the result is not saved.",
+      "salirOk": "Yes, leave and lose the attempt",
+      "salirNo": "Continue the exam"
+    },
+    "resultado": {
+      "pct": "{{pct}} %",
+      "aprobado": "Passed",
+      "noAprobado": "Not passed",
+      "minimo": "Minimum to pass: {{pct}} %",
+      "conteo": "{{ac}} correct · {{er}} wrong · {{nc}} unanswered (of {{n}})",
+      "porTiempo": "Time ran out: what you managed to answer was graded.",
+      "puntos": "+{{pts}} pts for passing for the first time",
+      "final": "You unlocked the Master grower level (if you already have the points) and your certificate.",
+      "verConstancia": "See my certificate",
+      "repasar": "To review",
+      "falladas": "Questions to review",
+      "todas": "All questions",
+      "tuRespuesta": "Your answer: {{r}}",
+      "sinResponder": "Unanswered",
+      "correcta": "Correct: {{r}}",
+      "sinErrores": "You made no mistakes.",
+      "verTodas": "See all questions",
+      "verFalladas": "See only the ones I missed",
+      "volver": "Back to exams"
+    },
+    "errores": {
+      "sinConexion": "Exams need a connection. Try again when you are online.",
+      "requisitos": "First pass the tests of this exam's modules."
+    },
+    "constancia": {
+      "titulo": "Your certificate",
+      "ayuda": "Write your name if you want it to appear.",
+      "nombre": "Your name (optional)",
+      "copiar": "Copy certificate",
+      "aviso": "It is an internal BROTA recognition: it has no official validity.",
+      "encabezado": "BROTA · Final exam certificate",
+      "lineaNombre": "Name: {{n}}",
+      "sinNombre": "(no name)",
+      "lineaResultado": "Result: {{pct}} % (minimum {{min}} %)",
+      "lineaFecha": "Date passed: {{f}}",
+      "lineaNivel": "Current level: {{nivel}}",
+      "lineaAviso": "Notice: this is an internal recognition of the BROTA app. It is not an official degree and has no academic or legal validity."
+    }
   },
   "logros": {
     "primero": "First entry",

@@ -1,5 +1,6 @@
-import { Redirect } from 'expo-router';
+import { Redirect, router } from 'expo-router';
 import { NativeTabs } from 'expo-router/native-tabs';
+import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Platform, useWindowDimensions } from 'react-native';
 
@@ -7,6 +8,7 @@ import { PESTANAS, pestanaDeshabilitada } from '@/config/pestanas';
 import { PantallaCargando } from '@/componentes/estados';
 import { useApp } from '@/store/app';
 import { useDatos } from '@/store/datos';
+import { sincronizarExamenes } from '@/store/examen';
 import { useTema } from '@/tema/useTema';
 
 export default function PestanasLayout() {
@@ -19,6 +21,16 @@ export default function PestanasLayout() {
   const examenEnCurso = useApp((s) => s.examenEnCurso);
   const listo = useDatos((s) => s.listo);
   const onboarded = useDatos((s) => s.perfil.onboarded);
+
+  // Al abrir, trae el estado de los exámenes del servidor y, si quedó uno abierto, lo retoma (H4).
+  useEffect(() => {
+    if (!listo || !onboarded) return;
+    void sincronizarExamenes()
+      .then((retomado) => {
+        if (retomado) router.navigate('/aprender/examen/curso');
+      })
+      .catch(() => {});
+  }, [listo, onboarded]);
 
   if (!listo) return <PantallaCargando />;
   if (!onboarded) return <Redirect href="/onboarding" />;

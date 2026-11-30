@@ -143,7 +143,7 @@ describe('Glosario y ficha de examen', () => {
     expect(screen.getByText('Plazo de carencia')).toBeTruthy();
   });
 
-  it('ficha del examen de Suelo habilitado: reglas y aviso de próxima versión', async () => {
+  it('ficha del examen de Suelo habilitado: reglas y botón para empezar', async () => {
     for (const id of ['suelo', 'rotacion', 'compost']) await aprobar(id);
     mockParams = { id: 'suelo' };
     await render(<FichaExamen />);
@@ -151,7 +151,7 @@ describe('Glosario y ficha de examen', () => {
     expect(screen.getByText('Tiempo: 12 minutos. Si se acaba, se corrige lo que respondiste.')).toBeTruthy();
     expect(screen.getByText('No se puede volver atrás. Tenés 3 intentos por día (hoy llevás 0).')).toBeTruthy();
     expect(screen.getByText('La primera vez que aprobás ganás +40 puntos.')).toBeTruthy();
-    expect(screen.getByText(/^Los exámenes se habilitan en la próxima versión de prueba/)).toBeTruthy();
+    expect(screen.getByTestId('empezar-examen').props.accessibilityState).toMatchObject({ disabled: false });
   });
 
   it('ficha del final en Gratis ofrece ver planes', async () => {

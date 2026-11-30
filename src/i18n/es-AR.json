@@ -335,7 +335,58 @@
       "maestro": "Al aprobar se habilita el nivel Maestro de cultivo y la constancia."
     },
     "empezar": "Empezar el examen",
-    "proximamente": "Los exámenes se habilitan en la próxima versión de prueba: necesitan conexión con el servidor."
+    "tuMejor": "Tu mejor resultado: {{pct}} %",
+    "aprobadoSufijo": " · aprobado",
+    "curso": {
+      "salir": "Salir",
+      "tiempo": "Tiempo restante: {{t}}",
+      "noSe": "No lo sé (no suma ni resta)",
+      "seguir": "Confirmar y seguir",
+      "terminar": "Confirmar y terminar",
+      "salirTitulo": "¿Salir del examen?",
+      "salirTexto": "Este intento ya cuenta entre tus {{n}} de hoy y no se guarda el resultado.",
+      "salirOk": "Sí, salir y perder el intento",
+      "salirNo": "Seguir con el examen"
+    },
+    "resultado": {
+      "pct": "{{pct}} %",
+      "aprobado": "Aprobado",
+      "noAprobado": "No aprobado",
+      "minimo": "Mínimo para aprobar: {{pct}} %",
+      "conteo": "{{ac}} aciertos · {{er}} errores · {{nc}} sin responder (de {{n}})",
+      "porTiempo": "Se acabó el tiempo: se corrigió lo que alcanzaste a responder.",
+      "puntos": "+{{pts}} pts por aprobar por primera vez",
+      "final": "Habilitaste el nivel Maestro de cultivo (si ya tenés los puntos) y tu constancia.",
+      "verConstancia": "Ver mi constancia",
+      "repasar": "Para repasar",
+      "falladas": "Preguntas para repasar",
+      "todas": "Todas las preguntas",
+      "tuRespuesta": "Tu respuesta: {{r}}",
+      "sinResponder": "Sin responder",
+      "correcta": "Correcta: {{r}}",
+      "sinErrores": "No tuviste errores.",
+      "verTodas": "Ver todas las preguntas",
+      "verFalladas": "Ver solo las que fallé",
+      "volver": "Volver a exámenes"
+    },
+    "errores": {
+      "sinConexion": "Los exámenes necesitan conexión. Probá de nuevo cuando tengas internet.",
+      "requisitos": "Primero aprobá los tests de los módulos de este examen."
+    },
+    "constancia": {
+      "titulo": "Tu constancia",
+      "ayuda": "Escribí tu nombre si querés que figure.",
+      "nombre": "Tu nombre (opcional)",
+      "copiar": "Copiar constancia",
+      "aviso": "Es un reconocimiento interno de BROTA: no tiene validez oficial.",
+      "encabezado": "BROTA · Constancia del Examen final",
+      "lineaNombre": "Nombre: {{n}}",
+      "sinNombre": "(sin nombre)",
+      "lineaResultado": "Resultado: {{pct}} % (mínimo {{min}} %)",
+      "lineaFecha": "Fecha de aprobación: {{f}}",
+      "lineaNivel": "Nivel actual: {{nivel}}",
+      "lineaAviso": "Aviso: es un reconocimiento interno de la app BROTA. No es un título oficial ni tiene validez académica o legal."
+    }
   },
   "logros": {
     "primero": "Primer registro",

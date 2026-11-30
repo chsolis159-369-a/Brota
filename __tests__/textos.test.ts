@@ -30,7 +30,6 @@ const NUEVOS = new Set([
   'clima.porQue',
   ...[0, 1, 2, 3, 4, 5, 6].map((i) => `tipsPorque.${i}`),
   // Versión interina de Aprender, Agente y Plan sin servidor (D-25).
-  'examenes.proximamente',
   'privacidad.items.1',
   // Agente con IA (D-27).
   'agente.modoIA',
@@ -53,6 +52,10 @@ const NUEVOS = new Set([
   // Anuncios con recompensa en el Agente, pedido del usuario (D-38).
   ...['boton', 'cargando', 'listo', 'tope', 'error'].map((k) => `agente.anuncio.${k}`),
   'privacidad.items.3',
+  // Exámenes en el servidor (D-39): reloj para lectores de pantalla y avisos sin conexión o sin requisitos.
+  'examenes.curso.tiempo',
+  'examenes.errores.sinConexion',
+  'examenes.errores.requisitos',
 ]);
 
 /** Hojas de un objeto de textos, con su clave completa. */
