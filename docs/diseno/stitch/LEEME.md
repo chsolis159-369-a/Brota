@@ -34,16 +34,26 @@ Pedido del usuario del 2026-11-30: todas las pantallas de la app, en el sistema 
 
 | N.º | Pantalla | Id en Stitch |
 |---|---|---|
-| 01–04 | Onboarding 1 a 4 | `836629a3…`, `109511dd…`, `846cf89f…`, `85612893…` |
-| 05–06 | Hoy (1 y 2 de 2) | `40a5742e…`, `2aba96f4…` |
-| 07–08 | Mis cultivos y Nuevo cultivo | `44f7ebfc…`, `ca5c0cb9…` |
-| 09–10 | Detalle del cultivo (1 y 2 de 2) | `77417fd5…`, `b22955f7…` |
-| 11–12 | Agente y Agente (chat) | `00a9fdfd…`, `7177a130…` |
-| 13–14 | Aprender (módulos y exámenes) | `7b563b24…`, `fb874fdb…` |
-| 15–17 | Lección, Test de módulo y Resultado del test | `2f3bc251…`, `3a9953f4…`, `40a92035…` |
-| 18–22 | Ficha del examen, Examen en curso, Salir del examen, Resultado del examen y Constancia | `0eef3df7…`, `6635db73…`, `31ad8e8f…`, `d989d527…`, `b819feef…` |
-| 23 | Glosario | `48b01b74…` |
-| 24 | Planes | `082e93a2…` |
-| 25–26 | Configuración (1 y 2 de 2) | `203ee394…`, `87b21c38…` |
+| 01–04 | Onboarding 1 a 4 | `ef3808b2…`, `665061c7…`, `ddb9b235…`, `c502ece9…` |
+| 05–06 | Hoy (1 y 2 de 2) | `596f21db…`, `fe6a6636…` |
+| 07–08 | Mis cultivos y Nuevo cultivo | `b4b9415f…`, `7d41fdaf…` |
+| 09–10 | Detalle del cultivo (1 y 2 de 2) | `2c7ae375…`, `03944dc6…` |
+| 11–12 | Agente y Agente (chat) | `315e04e4…`, `05c0a534…` |
+| 13–14 | Aprender (módulos y exámenes) | `15d57b57…`, `2f99c960…` |
+| 15–17 | Lección, Test de módulo y Resultado del test | `05c0481d…`, `c3b6ea98…`, `74327a6d…` |
+| 18–22 | Ficha del examen, Examen en curso, Salir del examen, Resultado del examen y Constancia | `edc60746…`, `c03acc17…`, `fee1aa49…`, `311cd6d3…`, `7da33622…` |
+| 23 | Glosario | `28704b28…` |
+| 24 | Planes | `f93a8293…` |
+| 25–26 | Configuración (1 y 2 de 2) | `203ee394…`, `bdf9445d…` |
 
-Diferencias conocidas con la app: el logo de las cabeceras es una de las variantes de la plántula guardadas en el proyecto (no siempre la definitiva de `assets/marca/brota-foto.jpg`) y en el Test de módulo es una foto de stock; en el Test la opción errada sale en terracota oscuro (la app usa el rosa claro `alertSoft`); algunos íconos de pestañas varían entre pantallas.
+Ajustes del 2026-11-30 (segunda parte), para que coincidan con la app:
+
+- Todas las cabeceras y los cuatro pasos del onboarding usan el logo definitivo, el mismo de `assets/marca/brota-foto.jpg` (verificado comparando las imágenes).
+- La cabecera es la de la app: logo, «BROTA» y la píldora «Plan gratis · Prueba», sin engranaje ni avatar.
+- La barra de pestañas es la misma en todas las pantallas: íconos `today`, `psychiatry`, `sms`, `school` y `workspace_premium` (los de la app en Android), con la activa en píldora.
+- En el Test de módulo, la opción errada sale en rosa claro (`alertSoft`) y ya no hay foto de stock.
+- En Hoy ya no aparecen el «Hoy» chico ni el avatar, y las tareas tienen casillero vacío.
+- En la Lección ya no aparecen «3 MIN» ni la caja «Tip Pro de Brota».
+- Configuración 2 usa la píldora «← Volver», igual que la 1.
+
+Las versiones anteriores siguen en el proyecto, pero fuera del lienzo. Queda un detalle menor: en la captura de la Ficha del examen hay un espacio vacío debajo de la barra de pestañas.
