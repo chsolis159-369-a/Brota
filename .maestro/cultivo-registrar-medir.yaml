@@ -27,9 +27,17 @@ appId: com.brota.app
     id: "medicion-ppfd"
 - inputText: "400"
 - hideKeyboard
-- scrollUntilVisible:
-    element:
-      id: "guardar-medicion"
+# scrollUntilVisible desliza desde el centro, y ahí suele quedar un campo del formulario: en Android el campo
+# se queda con el gesto y la pantalla no baja. Se desliza por el margen izquierdo, fuera de los campos.
+- repeat:
+    times: 8
+    while:
+      notVisible:
+        id: "guardar-medicion"
+    commands:
+      - swipe:
+          start: "3%, 75%"
+          end: "3%, 35%"
 - tapOn:
     id: "guardar-medicion"
 - scrollUntilVisible:
