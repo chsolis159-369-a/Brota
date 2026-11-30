@@ -341,6 +341,7 @@
       "salir": "Leave",
       "tiempo": "Time left: {{t}}",
       "noSe": "I don't know (no points added or taken)",
+      "seleccionada": "Selected",
       "seguir": "Confirm and continue",
       "terminar": "Confirm and finish",
       "salirTitulo": "Leave the exam?",

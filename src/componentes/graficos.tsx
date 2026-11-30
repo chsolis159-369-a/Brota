@@ -15,7 +15,7 @@ import { Icono } from './Icono';
  * Anillo de progreso de tareas del día. Decorativo: el texto "X de N" lo acompaña. Sobre el degradé de
  * una tarjeta destacada usa un riel translúcido y el progreso en lima.
  */
-export function Anillo({ progreso, tamano = 72 }: { progreso: number; tamano?: number }) {
+export function Anillo({ progreso, tamano = MEDIDAS.anillo }: { progreso: number; tamano?: number }) {
   const { c } = useTema();
   const enHero = useEnHero();
   const r = 26;
@@ -78,18 +78,22 @@ export function Barra({ valor }: { valor: number }) {
 const MAX_TILDES = 12;
 
 /**
- * Progreso de un test o un examen en segmentos de 8 px (D-41): los resueltos en el primario, con un tilde
- * debajo si entran. Para los lectores de pantalla es una barra de progreso con su valor.
+ * Progreso de un test, un examen o las lecciones de un módulo en segmentos de 8 px (D-41): los resueltos en el
+ * primario (lima sobre el bloque destacado), con un tilde debajo si entran. Para los lectores de pantalla es
+ * una barra de progreso con su valor.
  */
 export function BarraSegmentada({ total, hechos }: { total: number; hechos: number }) {
   const { c } = useTema();
+  const enHero = useEnHero();
+  const lleno = enHero ? c.lima : c.accent;
+  const riel = enHero ? c.heroRiel : c.border;
   const conTilde = total <= MAX_TILDES;
   return (
     <View style={estilos.segmentada} accessible accessibilityRole="progressbar" accessibilityValue={{ min: 0, max: total, now: hechos }}>
       {Array.from({ length: total }, (_, i) => (
         <View key={i} style={estilos.segmento}>
-          <View style={[estilos.segmentoBarra, { backgroundColor: i < hechos ? c.accent : c.border }]} />
-          {conTilde ? i < hechos ? <Icono nombre="check" color={c.accent} tamano={TAMANO_ICONO.chico} /> : <View style={estilos.tildeVacio} /> : null}
+          <View style={[estilos.segmentoBarra, { backgroundColor: i < hechos ? lleno : riel }]} />
+          {conTilde ? i < hechos ? <Icono nombre="check" color={lleno} tamano={TAMANO_ICONO.chico} /> : <View style={estilos.tildeVacio} /> : null}
         </View>
       ))}
     </View>
@@ -158,7 +162,7 @@ const estilos = StyleSheet.create({
  * verde del bloque destacado; gris y sin destellos si no. Aparece con una escala suave, salvo con
  * "reducir movimiento". Decorativo: el resultado lo dice el texto que lo acompaña.
  */
-export function Emblema({ aprobado, icono, tamano = 128 }: { aprobado: boolean; icono: NombreIcono; tamano?: number }) {
+export function Emblema({ aprobado, icono, tamano = MEDIDAS.emblema }: { aprobado: boolean; icono: NombreIcono; tamano?: number }) {
   const { c } = useTema();
   const reducido = useMovimientoReducido();
   const [aparicion] = useState(() => new Animated.Value(0));

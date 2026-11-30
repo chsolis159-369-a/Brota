@@ -46,7 +46,7 @@ export default function Hoy() {
   return (
     <Pantalla titulo={t('titulos.hoy')}>
       <Hero style={estilos.hero} testID="resumen-hoy">
-        <Anillo progreso={total ? r.hechas / total : 0} tamano={84} />
+        <Anillo progreso={total ? r.hechas / total : 0} />
         <View accessible style={estilos.flex}>
           <Texto variante="numeroGrande">{t('hoy.hechasDe', { hechas: r.hechas, total })}</Texto>
           <Texto variante="cuerpo" color="muted">

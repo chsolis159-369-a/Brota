@@ -341,6 +341,7 @@
       "salir": "Quitter",
       "tiempo": "Temps restant : {{t}}",
       "noSe": "Je ne sais pas (n'ajoute ni n'enlève rien)",
+      "seleccionada": "Sélectionnée",
       "seguir": "Confirmer et continuer",
       "terminar": "Confirmer et terminer",
       "salirTitulo": "Quitter l'examen ?",

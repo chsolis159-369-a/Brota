@@ -97,7 +97,7 @@ De `src/tema/medidas.ts` (D-41):
 - **Espaciado** (`ESPACIO`): 2, 4, 8, 14, 16, 20 y 32 px. Margen de pantalla 20; separación entre columnas y tarjetas 16.
 - **Radios** (`RADIO`): píldora (999) para chips y etiquetas; 12 para botones, campos y tarjetas; 16 para el bloque destacado y las tarjetas grandes; 8 para lo interno.
 - **Trazos** (`TRAZO`): 1 (separadores), 1,5 (campos) y 2 (anillo de la opción elegida y foco).
-- **Alturas** (`MEDIDAS`): objetivo táctil 48; botón principal 52; cabecera fija 64; cuadro de ícono 40; barras de progreso 8.
+- **Alturas** (`MEDIDAS`): objetivo táctil 48; botón principal 52; cabecera fija 64; cuadro de ícono 40; barras de progreso 8; emblema del resultado 128 (112 en el test de módulo); sello de la constancia 56; anillo de tareas 84.
 - Columna centrada de hasta 640 px de ancho. Relleno de tarjeta 16. Aire al final de cada pantalla: 40.
 
 ## Componentes
@@ -107,7 +107,7 @@ De `src/componentes`:
 - **Pantalla**: cabecera fija de 64 px arriba (`cabecera`, con un borde sutil abajo) con el logo, "BROTA" y la píldora del plan sobre `accentSoft` con la etiqueta "Prueba"; debajo, la columna de hasta 640 px que se desplaza, con el título grande y, a su derecha, el botón redondo de Configuración (48 px, sobre `accentSoft`, ícono de engranaje). En las pantallas internas, la cabecera lleva la píldora para volver.
 - **Presionable**: base de todo lo que se toca. Al presionar se achica (0,97 los botones y chips, 0,99 las tarjetas) en 150 ms, sin rebote; con "reducir movimiento" no se mueve y se aclara (opacidad 0,82). Deshabilitado, a media opacidad.
 - **Tarjeta**: `surface` (elevada), radio 12, relleno 16, `sombra` suave en los dos modos y sin borde (D-41). Tonos: `base` (`surfaceAlt`) y `alta` (`accentSoft`); la grande lleva radio 16. **TarjetaToque**: la misma tarjeta, presionable (módulos, exámenes, cultivos).
-- **Hero (bloque destacado)**: uno por pantalla como máximo; degradé diagonal (135°) de `heroDesde` a `heroMedio` y `heroHasta`, radio 16, `sombraHero`; texto `sobreHero`, píldoras y avisos sobre `heroVelo`. Hoy (tareas del día), Aprender (nivel).
+- **Hero (bloque destacado)**: uno por pantalla como máximo; degradé diagonal (135°) de `heroDesde` a `heroMedio` y `heroHasta`, radio 16, `sombraHero`; texto `sobreHero`, píldoras y avisos sobre `heroVelo`. Hoy (tareas del día), Aprender (nivel), la lección (módulo y avance) y la ficha de un examen.
   - **Píldora de estado**: píldora sobre `heroVelo` (o `accentSoft` fuera del bloque) con ícono relleno en `heroAcento` y texto `etiqueta`.
   - **Métricas**: fila de ícono + texto (`secundario`) separados por puntitos; con letra grande se parten en líneas.
 - **Botón**: radio 12, relleno 14 × 20, texto `boton`, ícono opcional a la izquierda y flecha opcional a la derecha (el que lleva al paso siguiente).
@@ -120,6 +120,7 @@ De `src/componentes`:
 - **Botón rápido**: dos por fila, tarjeta `accentSoft` de radio 12 con ícono y texto en `accent`.
 - **Campo**: etiqueta siempre visible arriba (`secundario` en `fg`), radio 12, borde 1,5 en `bordeCampo`, texto de 17; con foco, borde 2 en `accent`; sin placeholder.
 - **Medalla (cuadro de ícono)**: cuadrado de 40 px (36 en las estadísticas) con esquinas de 8, sobre el fondo suave de su tono, con el ícono de 22 px en el color fuerte (relleno en los logros). Por defecto en `accent` sobre `accentSoft`; con color propio solo el clima (`infoSoft` con `sobreInfoSoft`) y la salud del cultivo (bien, atención o problema).
+- **Ítem con ícono**: fila con el cuadro de ícono de 40 px, un título opcional (`cuerpoFuerte`) y su texto; para listas de reglas, beneficios u opciones.
 - **Estadísticas**: recuadros en fila (tarjeta de radio 12, relleno 14) con cuadro de ícono de 36, número y etiqueta; con letra grande bajan de línea.
 - **Etiqueta**: píldora chica sin borde (relleno 2 × 8, texto `etiqueta`) sobre `accentSoft` (tonos `muted` y `ok`) o `goldSoft` (tono `gold`, con ícono relleno), con ícono opcional. En los resultados, como pastillas centradas con el conteo y los puntos (D-40).
 - **Mensaje**: chip suave (`accentSoft` con texto `ok`, o `alertSoft` con texto `sobreAlertSoft`), radio 12, con ícono relleno.
@@ -127,10 +128,14 @@ De `src/componentes`:
 - **Subtítulo de sección**: `seccion` en Literata, con un antetítulo opcional arriba.
 - **Estados**: cargando = bloques grises suaves en `border`; vacío = medalla neutra y el texto existente; error = recuadro suave con ícono.
 - **Gráficos**: anillo de progreso y barras con `lima` sobre `heroRiel` en el bloque destacado; barras de progreso de 8 px en píldora.
-- **Barra segmentada** (tests y exámenes): un segmento de 8 px por pregunta, los resueltos en `accent` con un tilde debajo (hasta 12 segmentos). Para los lectores de pantalla es una barra de progreso con su valor.
+- **Barra segmentada** (tests, exámenes y lecciones): un segmento de 8 px por pregunta o lección, los resueltos en `accent` (`lima` sobre `heroRiel` en el bloque destacado) con un tilde debajo (hasta 12 segmentos). Para los lectores de pantalla es una barra de progreso con su valor.
 - **Emblema (resultado)**: círculo de 128 px (112 en el test de módulo) con anillo punteado de 2,5 en `gold` y destellos `gold` y `accent` si se aprobó, interior `goldSoft` y centro `heroDesde` con el ícono de logro relleno de 36 px en `sobreHero`; sin aprobar, anillo `bordeCampo`, interior `surfaceAlt` y el ícono de examen en `muted`. Entra con una escala de 0,85 a 1 en 400 ms (D-40).
 - **Resumen de nivel**: nivel en Literata, puntos, barra y lo que falta; en el bloque destacado de Aprender y en una tarjeta debajo del resultado de un examen.
-- **Repaso de preguntas**: tarjeta con una marca redonda de 28 px a la izquierda: `accentSoft` con tilde `ok` si estuvo bien, `alertSoft` con alerta `sobreAlertSoft` si no.
+- **Repaso de preguntas**: tarjeta con un cuadro de ícono de 36 px a la izquierda: `accentSoft` con tilde `accent` si estuvo bien, `alertSoft` con alerta `sobreAlertSoft` si no.
+- **Recompensa**: tarjeta `goldSoft` de radio 12 con el cuadro de ícono dorado (estrella rellena) y los puntos en `gold` negrita (resultado del test).
+- **Reloj del examen**: píldora de 48 px sobre `accentSoft` con el ícono de reloj; en el último minuto pasa a `alertSoft` con texto `sobreAlertSoft` y el ícono relleno.
+- **Certificado** (constancia): tarjeta de radio 16 con degradé de `certificadoDesde` a `certificadoHasta`, `sombraHero`, sello redondo de 56 px (borde 2 en `gold`, fondo `goldSoft`, ícono relleno) y el texto en `sobreHero`.
+- **Niveles**: píldoras con texto `etiqueta`; los alcanzados sobre `accentSoft` con tilde, los que faltan sobre `surfaceAlt` en `muted`.
 
 ## Íconos
 

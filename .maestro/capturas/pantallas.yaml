@@ -31,3 +31,63 @@ appId: com.brota.app
 - takeScreenshot: capturas/${MODO}-10-configuracion
 - scroll
 - takeScreenshot: capturas/${MODO}-11-configuracion-perfil
+# Aprender por dentro (D-41): una lección, una pregunta respondida, el resultado del test y la ficha de un examen.
+- back
+- tapOn: "Aprender"
+- scrollUntilVisible:
+    element:
+      id: "modulo-suelo"
+- tapOn:
+    id: "modulo-suelo"
+- takeScreenshot: capturas/${MODO}-12-leccion
+- repeat:
+    times: 3
+    commands:
+      - scrollUntilVisible:
+          element:
+            id: "leccion-siguiente"
+      - tapOn:
+          id: "leccion-siguiente"
+- scrollUntilVisible:
+    element:
+      id: "opcion-0"
+- tapOn:
+    id: "opcion-0"
+- takeScreenshot: capturas/${MODO}-13-test
+- repeat:
+    times: 2
+    commands:
+      - scrollUntilVisible:
+          element:
+            id: "test-siguiente"
+      - tapOn:
+          id: "test-siguiente"
+      - scrollUntilVisible:
+          element:
+            id: "opcion-0"
+      - tapOn:
+          id: "opcion-0"
+- scrollUntilVisible:
+    element:
+      id: "test-siguiente"
+- tapOn:
+    id: "test-siguiente"
+- takeScreenshot: capturas/${MODO}-14-resultado
+- scrollUntilVisible:
+    element:
+      id: "volver-modulos"
+- tapOn:
+    id: "volver-modulos"
+- scrollUntilVisible:
+    element:
+      id: "sec-examenes"
+    direction: UP
+- tapOn:
+    id: "sec-examenes"
+- takeScreenshot: capturas/${MODO}-15-examenes
+- scrollUntilVisible:
+    element:
+      id: "examen-suelo"
+- tapOn:
+    id: "examen-suelo"
+- takeScreenshot: capturas/${MODO}-16-examen-ficha

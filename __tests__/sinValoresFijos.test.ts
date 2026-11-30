@@ -20,12 +20,6 @@ const TODOS = [...archivos(join(RAIZ, 'src', 'app')), ...archivos(join(RAIZ, 'sr
 /** Pantallas y componentes que todavía tienen medidas escritas a mano (etapa 4 de D-41). */
 const PENDIENTES = new Set([
   'src/app/(tabs)/agente.tsx',
-  'src/app/(tabs)/aprender/examen/[id].tsx',
-  'src/app/(tabs)/aprender/examen/constancia.tsx',
-  'src/app/(tabs)/aprender/examen/curso.tsx',
-  'src/app/(tabs)/aprender/glosario.tsx',
-  'src/app/(tabs)/aprender/index.tsx',
-  'src/app/(tabs)/aprender/modulo/[id].tsx',
   'src/app/(tabs)/cultivos/[id].tsx',
   'src/app/(tabs)/cultivos/index.tsx',
   'src/app/(tabs)/index.tsx',

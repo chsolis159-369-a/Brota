@@ -260,6 +260,33 @@ export function Medalla({ icono, tono = 'accent', tamano = MEDIDAS.cuadroIcono, 
   );
 }
 
+type ItemIconoProps = {
+  icono: NombreIcono;
+  titulo?: string;
+  texto?: string;
+  tono?: Tono;
+  relleno?: boolean;
+  children?: ReactNode;
+  style?: ViewStyle;
+};
+
+/**
+ * Fila con un cuadro de ícono de 40 px a la izquierda, un título opcional y su descripción (D-41): reglas de un
+ * examen, beneficios de un plan, opciones de Configuración.
+ */
+export function ItemIcono({ icono, titulo, texto, tono, relleno, children, style }: ItemIconoProps) {
+  return (
+    <View style={[estilos.itemIcono, style]}>
+      <Medalla icono={icono} tono={tono} relleno={relleno} />
+      <View style={[estilos.flex, estilos.itemTextos]}>
+        {titulo ? <Texto variante="cuerpoFuerte">{titulo}</Texto> : null}
+        {texto ? <Texto variante={titulo ? 'secundario' : 'cuerpo'}>{texto}</Texto> : null}
+        {children}
+      </View>
+    </View>
+  );
+}
+
 type ItemEstadistica = { valor: string | number; etiqueta: string; texto?: boolean; icono?: NombreIcono; tono?: Tono };
 
 /** Ancho mínimo de un recuadro de la grilla de datos con la letra del sistema normal. */
@@ -385,6 +412,8 @@ const estilos = StyleSheet.create({
     fontFamily: FUENTES.texto,
   },
   medalla: { alignItems: 'center', justifyContent: 'center', borderRadius: RADIO.interno },
+  itemIcono: { flexDirection: 'row', alignItems: 'center', gap: ESPACIO.md, paddingVertical: ESPACIO.sm },
+  itemTextos: { gap: ESPACIO.xxs },
   stats: { flexDirection: 'row', flexWrap: 'wrap', gap: ESPACIO.md, marginVertical: MEDIDAS.separacion },
   stat: { flexGrow: 1, flexBasis: '28%', borderRadius: RADIO.tarjeta, padding: ESPACIO.md, gap: ESPACIO.xs },
   valor: { marginTop: ESPACIO.xs },

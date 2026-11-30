@@ -1,29 +1,30 @@
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet } from 'react-native';
 
-import { Chip } from '@/componentes/controles';
+import { BarraVolver } from '@/componentes/aprender';
 import { Pantalla } from '@/componentes/Pantalla';
 import { Tarjeta } from '@/componentes/Tarjeta';
 import { Texto } from '@/componentes/Texto';
 import { GLOSARIO } from '@/contenido';
+import { ESPACIO } from '@/tema/useTema';
 
-/** Glosario (glosarioHTML del prototipo). */
+/** Glosario (glosarioHTML del prototipo): cada término en una tarjeta, con su definición debajo. */
 export default function Glosario() {
   const { t } = useTranslation();
   const router = useRouter();
   return (
     <Pantalla>
-      <View style={estilos.subnav}>
-        <Chip texto={t('aprender.volverAprender')} onPress={() => router.back()} />
-      </View>
+      <BarraVolver texto={t('aprender.volverAprender')} onPress={() => router.back()} />
       <Texto variante="titulo" style={estilos.titulo}>
         {t('aprender.glosario')}
       </Texto>
       {GLOSARIO.map(([termino, definicion]) => (
-        <Tarjeta key={termino}>
-          <Texto variante="cuerpoFuerte">{termino}</Texto>
-          <Texto variante="secundario">{definicion}</Texto>
+        <Tarjeta key={termino} style={estilos.termino}>
+          <Texto variante="subtitulo" color="accent">
+            {termino}
+          </Texto>
+          <Texto variante="cuerpo">{definicion}</Texto>
         </Tarjeta>
       ))}
     </Pantalla>
@@ -31,6 +32,6 @@ export default function Glosario() {
 }
 
 const estilos = StyleSheet.create({
-  subnav: { flexDirection: 'row', marginBottom: 4 },
-  titulo: { marginTop: 8, marginBottom: 12 },
+  titulo: { marginTop: ESPACIO.sm, marginBottom: ESPACIO.md },
+  termino: { gap: ESPACIO.xs },
 });

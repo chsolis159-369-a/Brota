@@ -1,16 +1,17 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { ResumenNivel, useAprendizaje, useTextoMotivoExamen } from '@/componentes/aprender';
-import { Boton, Chip, Fila, Medalla } from '@/componentes/controles';
+import { Boton, Chip, Fila, ItemIcono, Medalla } from '@/componentes/controles';
 import { Etiqueta } from '@/componentes/Etiqueta';
 import { Barra } from '@/componentes/graficos';
 import { Hero } from '@/componentes/Hero';
 import { useTextoMotivoModulo } from '@/componentes/hoy';
+import { Icono } from '@/componentes/Icono';
 import { Pantalla } from '@/componentes/Pantalla';
-import { Tarjeta } from '@/componentes/Tarjeta';
+import { Tarjeta, TarjetaToque } from '@/componentes/Tarjeta';
 import { Texto } from '@/componentes/Texto';
 import { MODULOS } from '@/contenido';
 import type { Categoria } from '@/contenido/tipos';
@@ -18,12 +19,16 @@ import { EXAMENES, moduloAprobado } from '@/reglas/aprendizaje';
 import { APROBAR_EXAMEN, MAX_PTS_MODULO } from '@/reglas/dominio';
 import { NIVELES } from '@/reglas/niveles';
 import { estrellas } from '@/reglas/test';
-import { MEDIDAS, superficie, useTema } from '@/tema/useTema';
+import { TAMANO_ICONO } from '@/tema/iconos';
+import { ESPACIO, RADIO, useTema } from '@/tema/useTema';
 
 const CATEGORIAS: ('todas' | Exclude<Categoria, 'cannabis'>)[] = ['todas', 'huerta', 'nutricion', 'hidro', 'inerte', 'luz', 'plagas'];
 
-
-/** Aprender (aprenderHTML del prototipo): nivel, módulos por categoría y exámenes. */
+/**
+ * Aprender (aprenderHTML del prototipo), D-41: el nivel en el bloque destacado, los niveles en píldoras (los
+ * alcanzados con tilde), y los módulos y exámenes como tarjetas con su cuadro de ícono. Lo bloqueado va en el
+ * tono más bajo, con candado y la palabra "Bloqueado": el estado no depende solo del color.
+ */
 export default function Aprender() {
   const { t } = useTranslation();
   const { c } = useTema();
@@ -43,13 +48,17 @@ export default function Aprender() {
       </Hero>
 
       <View style={estilos.niveles}>
-        {NIVELES.map((n, k) => (
-          <View key={n.t} style={[estilos.nv, nivel.idx >= k ? { borderColor: c.accentSoft, backgroundColor: c.accentSoft } : { borderColor: c.border, backgroundColor: c.surface }]}>
-            <Texto variante="secundario" color={nivel.idx >= k ? 'fg' : 'muted'} style={nivel.idx >= k ? estilos.negrita : null}>
-              {t('aprender.nivelChip', { t: t(`niveles.${n.t}`), min: n.min })}
-            </Texto>
-          </View>
-        ))}
+        {NIVELES.map((n, k) => {
+          const alcanzado = nivel.idx >= k;
+          return (
+            <View key={n.t} style={[estilos.nv, { backgroundColor: alcanzado ? c.accentSoft : c.surfaceAlt }]}>
+              {alcanzado ? <Icono nombre="check" color={c.accent} tamano={TAMANO_ICONO.chico} /> : null}
+              <Texto variante="etiqueta" color={alcanzado ? 'fg' : 'muted'}>
+                {t('aprender.nivelChip', { t: t(`niveles.${n.t}`), min: n.min })}
+              </Texto>
+            </View>
+          );
+        })}
       </View>
 
       <Fila>
@@ -78,32 +87,40 @@ export default function Aprender() {
                 : t('aprender.sinIntentar', { max: MAX_PTS_MODULO })
               : motivoModulo(dis.motivo);
             return (
-              <Pressable
+              <TarjetaToque
                 key={mod.id}
-                accessibilityRole="button"
+                tono={dis.ok ? 'elevada' : 'base'}
                 accessibilityState={{ disabled: !dis.ok }}
                 testID={`modulo-${mod.id}`}
                 onPress={() => {
                   if (dis.ok) router.push({ pathname: '/aprender/modulo/[id]', params: { id: mod.id } });
                   else if (dis.motivo.tipo === 'pro') router.navigate('/plan');
                 }}
-                style={({ pressed }) => [estilos.tarjeta, superficie(c), { opacity: dis.ok ? 1 : 0.6, transform: [{ scale: pressed ? 0.99 : 1 }] }]}>
-                <View style={estilos.nivel}>
-                  <Medalla icono={dis.ok ? mod.cat : 'bloqueado'} tono={dis.ok ? 'accent' : 'neutro'} />
+                style={estilos.tarjeta}>
+                <View style={estilos.cabeza}>
+                  <Medalla icono={dis.ok ? mod.cat : 'bloqueado'} tono={dis.ok ? 'accent' : 'neutro'} relleno={apr} />
                   <View style={[estilos.titulo, estilos.flex]}>
-                    <Texto variante="subtitulo" style={estilos.encoger}>
+                    <Texto variante="subtitulo" color={dis.ok ? 'fg' : 'muted'} style={estilos.encoger}>
                       {mod.t}
                     </Texto>
                     {mod.pro ? <Etiqueta tono="gold">{t('comun.pro')}</Etiqueta> : null}
                   </View>
-                  <Texto variante={dis.ok ? 'cuerpo' : 'secundario'} color={dis.ok ? 'gold' : 'muted'} style={dis.ok ? estilos.estrellas : null}>
-                    {dis.ok ? estrellas(hecho ? prog.mejorAciertos : 0) : t('aprender.bloqueado')}
-                  </Texto>
+                  {dis.ok ? (
+                    <Texto variante="cuerpo" color="gold" style={estilos.estrellas}>
+                      {estrellas(hecho ? prog.mejorAciertos : 0)}
+                    </Texto>
+                  ) : (
+                    <Etiqueta icono="bloqueado" style={estilos.sinMargen}>
+                      {t('aprender.bloqueado')}
+                    </Etiqueta>
+                  )}
                 </View>
                 <Texto variante="secundario">{mod.d}</Texto>
-                <Texto variante="secundario">{estado}</Texto>
+                <Texto variante="etiqueta" color={apr ? 'ok' : 'muted'}>
+                  {estado}
+                </Texto>
                 {dis.ok ? <Barra valor={hecho ? pts / MAX_PTS_MODULO : 0} /> : null}
-              </Pressable>
+              </TarjetaToque>
             );
           })}
           <Boton texto={t('aprender.glosario')} variante="secundario" icono="glosario" onPress={() => router.push('/aprender/glosario')} testID="glosario" />
@@ -122,16 +139,14 @@ function ListaExamenes() {
   const motivo = useTextoMotivoExamen();
   return (
     <>
-      <Tarjeta>
-        <Texto variante="cuerpoFuerte">{t('examenes.titulo')}</Texto>
-        <Texto variante="secundario" style={estilos.resumen}>
-          {t('examenes.intro', { pct: Math.round(APROBAR_EXAMEN * 100) })}
-        </Texto>
+      <Tarjeta tono="alta">
+        <ItemIcono icono="examen" titulo={t('examenes.titulo')} texto={t('examenes.intro', { pct: Math.round(APROBAR_EXAMEN * 100) })} />
       </Tarjeta>
       {EXAMENES.map((ex) => {
         const d = a.disponibleExamen(ex);
         const reg = a.datos.examenes[ex.id];
         const apr = !!reg?.aprobado;
+        const abierto = d.ok || apr;
         const estado = apr
           ? t('examenes.estadoAprobado', { pct: Math.round(reg.mejor * 100) })
           : reg?.mejor
@@ -140,27 +155,27 @@ function ListaExamenes() {
               ? t('examenes.estadoDisponible')
               : motivo(d.motivo);
         return (
-          <Pressable
+          <TarjetaToque
             key={ex.id}
-            accessibilityRole="button"
+            tono={abierto ? 'elevada' : 'base'}
             testID={`examen-${ex.id}`}
             onPress={() => router.push({ pathname: '/aprender/examen/[id]', params: { id: ex.id } })}
-            style={({ pressed }) => [estilos.tarjeta, superficie(c), { opacity: d.ok || apr ? 1 : 0.6, transform: [{ scale: pressed ? 0.99 : 1 }] }]}>
-            <View style={estilos.nivel}>
-              <Medalla icono={apr ? 'logro' : ex.pro ? 'pro' : 'examen'} tono={d.ok || apr ? 'accent' : 'neutro'} />
+            style={estilos.tarjeta}>
+            <View style={estilos.cabeza}>
+              <Medalla icono={apr ? 'logro' : ex.pro ? 'pro' : abierto ? 'examen' : 'bloqueado'} tono={abierto ? (apr ? 'gold' : 'accent') : 'neutro'} relleno={apr} />
               <View style={[estilos.titulo, estilos.flex]}>
-                <Texto variante="subtitulo" style={estilos.encoger}>
+                <Texto variante="subtitulo" color={abierto ? 'fg' : 'muted'} style={estilos.encoger}>
                   {t(`examenes.${ex.id}.t`)}
                 </Texto>
                 {ex.pro ? <Etiqueta tono="gold">{t('comun.pro')}</Etiqueta> : null}
               </View>
-              <Texto variante="cuerpo" color="gold">
-                {apr ? '★' : ''}
-              </Texto>
+              {apr ? <Icono nombre="puntos" color={c.gold} relleno /> : <Icono nombre="ir" color={c.muted} />}
             </View>
             <Texto variante="secundario">{t(`examenes.${ex.id}.d`)}</Texto>
-            <Texto variante="secundario">{estado}</Texto>
-          </Pressable>
+            <Texto variante="etiqueta" color={apr ? 'ok' : 'muted'}>
+              {estado}
+            </Texto>
+          </TarjetaToque>
         );
       })}
     </>
@@ -168,14 +183,20 @@ function ListaExamenes() {
 }
 
 const estilos = StyleSheet.create({
-  nivel: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
-  niveles: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginBottom: 12 },
-  nv: { borderWidth: 1, borderRadius: 999, paddingHorizontal: 12, paddingVertical: 5 },
-  resumen: { marginTop: 6 },
-  negrita: { fontFamily: 'NunitoSans_700Bold' },
+  cabeza: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: ESPACIO.md },
+  niveles: { flexDirection: 'row', flexWrap: 'wrap', gap: ESPACIO.sm, marginBottom: ESPACIO.md },
+  nv: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: ESPACIO.xs,
+    borderRadius: RADIO.pildora,
+    paddingHorizontal: ESPACIO.md,
+    paddingVertical: ESPACIO.xs,
+  },
   flex: { flex: 1 },
-  tarjeta: { borderRadius: MEDIDAS.radioTarjeta, padding: MEDIDAS.rellenoTarjeta, marginBottom: MEDIDAS.separacion, minHeight: MEDIDAS.toque, gap: 6 },
+  sinMargen: { marginLeft: 0 },
+  tarjeta: { gap: ESPACIO.xs },
   titulo: { flexDirection: 'row', alignItems: 'center', flexShrink: 1, flexWrap: 'wrap' },
   encoger: { flexShrink: 1 },
-  estrellas: { letterSpacing: 2 },
+  estrellas: { letterSpacing: ESPACIO.xxs },
 });

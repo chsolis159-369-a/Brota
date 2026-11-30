@@ -341,6 +341,7 @@
       "salir": "Salir",
       "tiempo": "Tiempo restante: {{t}}",
       "noSe": "No lo sé (no suma ni resta)",
+      "seleccionada": "Seleccionada",
       "seguir": "Confirmar y seguir",
       "terminar": "Confirmar y terminar",
       "salirTitulo": "¿Salir del examen?",

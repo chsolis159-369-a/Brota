@@ -40,4 +40,11 @@ export const MEDIDAS = {
   barra: 8,
   /** Aire al final de una pantalla con scroll. */
   finDeScroll: 40,
+  /** Emblema del resultado de un examen y, más chico, del de un test de módulo. */
+  emblema: 128,
+  emblemaChico: 112,
+  /** Sello de la constancia. */
+  sello: 56,
+  /** Anillo de tareas del día. */
+  anillo: 84,
 } as const;

@@ -3,8 +3,9 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
-import { useAprendizaje, useTextoMotivoExamen } from '@/componentes/aprender';
-import { Boton, Chip } from '@/componentes/controles';
+import { BarraVolver, useAprendizaje, useTextoMotivoExamen } from '@/componentes/aprender';
+import { Boton, ItemIcono, Mensaje } from '@/componentes/controles';
+import { Hero, PildoraEstado } from '@/componentes/Hero';
 import { Pantalla } from '@/componentes/Pantalla';
 import { Tarjeta } from '@/componentes/Tarjeta';
 import { Texto } from '@/componentes/Texto';
@@ -13,10 +14,13 @@ import { EXAMENES, intentosHoy, modulosExamen } from '@/reglas/aprendizaje';
 import { APROBAR_EXAMEN, INTENTOS_DIA } from '@/reglas/dominio';
 import type { MotivoErrorExamen } from '@/servicios/examenes';
 import { empezarExamen } from '@/store/examen';
+import type { NombreIcono } from '@/tema/iconos';
+import { ESPACIO } from '@/tema/useTema';
 
 /**
  * Ficha de un examen (exInfoHTML del prototipo). El examen se rinde en el servidor (H4, D-39): si no hay
- * conexión, o el servidor no lo deja empezar, se explica por qué.
+ * conexión, o el servidor no lo deja empezar, se explica por qué. D-41: el examen en el bloque destacado y
+ * sus reglas como filas con cuadro de ícono.
  */
 export default function FichaExamen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -58,57 +62,58 @@ export default function FichaExamen() {
     }
   };
 
+  const reglas: [NombreIcono, string][] = [
+    ['examen', t('examenes.reglas.preguntas', { n, total })],
+    ['tiempo', t('examenes.reglas.tiempo', { min: n })],
+    ['tarea', t('examenes.reglas.nota', { pct })],
+    ['info', t('examenes.reglas.intentos', { n: INTENTOS_DIA, hoy: intentosHoy(reg) })],
+    ex.pts ? ['puntos', t('examenes.reglas.puntos', { pts: ex.pts })] : ['nivel', t('examenes.reglas.maestro')],
+  ];
+
   return (
     <Pantalla>
-      <View style={estilos.subnav}>
-        <Chip texto={t('examenes.volver')} onPress={() => router.back()} />
-      </View>
-      <Texto variante="titulo" style={estilos.titulo}>
-        {t(`examenes.${ex.id}.t`)}
-      </Texto>
+      <BarraVolver texto={t('examenes.volver')} onPress={() => router.back()} />
+      <Hero>
+        {reg?.aprobado ? (
+          <PildoraEstado texto={t('examenes.resultado.aprobado')} icono="logro" />
+        ) : !d.ok ? (
+          <PildoraEstado texto={t('aprender.bloqueado')} icono="bloqueado" />
+        ) : null}
+        <Texto variante="antetitulo">{t('examenes.titulo')}</Texto>
+        <Texto variante="titulo">{t(`examenes.${ex.id}.t`)}</Texto>
+        <Texto variante="secundario" style={estilos.descripcion}>
+          {t(`examenes.${ex.id}.d`)}
+        </Texto>
+      </Hero>
       <Tarjeta>
-        <Texto variante="secundario">{t(`examenes.${ex.id}.d`)}</Texto>
-        {[
-          t('examenes.reglas.preguntas', { n, total }),
-          t('examenes.reglas.tiempo', { min: n }),
-          t('examenes.reglas.nota', { pct }),
-          t('examenes.reglas.intentos', { n: INTENTOS_DIA, hoy: intentosHoy(reg) }),
-          ex.pts ? t('examenes.reglas.puntos', { pts: ex.pts }) : t('examenes.reglas.maestro'),
-        ].map((linea) => (
-          <View key={linea} style={estilos.item}>
-            <Texto variante="cuerpo">•</Texto>
-            <Texto variante="cuerpo" style={estilos.flex}>
-              {linea}
-            </Texto>
-          </View>
+        {reglas.map(([icono, linea]) => (
+          <ItemIcono key={linea} icono={icono} texto={linea} />
         ))}
       </Tarjeta>
       {reg && reg.mejor ? (
-        <Texto variante="secundario" style={estilos.mejor}>
+        <Texto variante="cuerpoFuerte" color={reg.aprobado ? 'ok' : 'fg'} style={estilos.mejor}>
           {t('examenes.tuMejor', { pct: Math.round(reg.mejor * 100) }) + (reg.aprobado ? t('examenes.aprobadoSufijo') : '')}
         </Texto>
       ) : null}
       {ex.id === 'final' && reg?.aprobado ? (
-        <Boton texto={t('examenes.resultado.verConstancia')} variante="secundario" onPress={() => router.push('/aprender/examen/constancia')} />
+        <Boton texto={t('examenes.resultado.verConstancia')} variante="secundario" icono="pro" onPress={() => router.push('/aprender/examen/constancia')} />
       ) : null}
       {d.ok ? (
         <>
-          <Boton texto={t('examenes.empezar')} onPress={() => void empezar()} disabled={empezando} testID="empezar-examen" />
+          <Boton texto={t('examenes.empezar')} onPress={() => void empezar()} disabled={empezando} flecha testID="empezar-examen" />
           {error ? (
             <View accessibilityLiveRegion="polite">
-              <Tarjeta>
-                <Texto variante="secundario">{textoError(error)}</Texto>
-              </Tarjeta>
+              <Mensaje tipo="alerta">{textoError(error)}</Mensaje>
             </View>
           ) : null}
-          {error === 'pro' ? <Boton texto={t('planes.verPlanes')} onPress={() => router.navigate('/plan')} /> : null}
+          {error === 'pro' ? <Boton texto={t('planes.verPlanes')} variante="secundario" icono="pro" onPress={() => router.navigate('/plan')} /> : null}
         </>
       ) : (
         <>
-          <Tarjeta>
-            <Texto variante="secundario">{motivo(d.motivo)}</Texto>
+          <Tarjeta tono="alta">
+            <ItemIcono icono={d.motivo.tipo === 'pro' ? 'pro' : 'bloqueado'} tono="neutro" texto={motivo(d.motivo)} />
           </Tarjeta>
-          {d.motivo.tipo === 'pro' ? <Boton texto={t('planes.verPlanes')} onPress={() => router.navigate('/plan')} /> : null}
+          {d.motivo.tipo === 'pro' ? <Boton texto={t('planes.verPlanes')} icono="pro" onPress={() => router.navigate('/plan')} /> : null}
         </>
       )}
     </Pantalla>
@@ -116,9 +121,6 @@ export default function FichaExamen() {
 }
 
 const estilos = StyleSheet.create({
-  subnav: { flexDirection: 'row', marginBottom: 4 },
-  titulo: { marginTop: 8, marginBottom: 12 },
-  item: { flexDirection: 'row', gap: 8, marginTop: 8 },
-  flex: { flex: 1 },
-  mejor: { marginBottom: 10 },
+  descripcion: { marginTop: ESPACIO.xs },
+  mejor: { marginBottom: ESPACIO.md },
 });

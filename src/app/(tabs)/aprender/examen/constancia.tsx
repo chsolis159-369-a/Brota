@@ -4,17 +4,20 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
-import { useAprendizaje } from '@/componentes/aprender';
-import { Boton, Campo, Chip } from '@/componentes/controles';
+import { BarraVolver, useAprendizaje } from '@/componentes/aprender';
+import { Boton, Campo } from '@/componentes/controles';
+import { Icono } from '@/componentes/Icono';
 import { Pantalla } from '@/componentes/Pantalla';
 import { Tarjeta } from '@/componentes/Tarjeta';
 import { Texto } from '@/componentes/Texto';
 import { APROBAR_EXAMEN } from '@/reglas/dominio';
-import { MEDIDAS, useTema } from '@/tema/useTema';
+import { degrade, ESPACIO, MEDIDAS, RADIO, TRAZO, useTema } from '@/tema/useTema';
 
 /**
  * Constancia del Examen final (constanciaHTML del prototipo): solo con el final aprobado. El nombre es
- * opcional y no se guarda; es un reconocimiento interno, sin validez académica ni legal.
+ * opcional y no se guarda; es un reconocimiento interno, sin validez académica ni legal. D-41: el texto va en
+ * una tarjeta de certificado (degradé oscuro con un sello dorado), sin códigos ni firmas que la hagan pasar
+ * por oficial.
  */
 export default function PantallaConstancia() {
   const { t } = useTranslation();
@@ -37,29 +40,45 @@ export default function PantallaConstancia() {
 
   return (
     <Pantalla>
-      <View style={estilos.subnav}>
-        <Chip texto={t('examenes.volver')} onPress={() => router.back()} />
-      </View>
+      <BarraVolver texto={t('examenes.volver')} onPress={() => router.back()} />
       <Texto variante="titulo" style={estilos.titulo}>
         {t('examenes.constancia.titulo')}
       </Texto>
       <Tarjeta>
-        <Texto variante="secundario">{t('examenes.constancia.ayuda')}</Texto>
+        <Texto variante="secundario" style={estilos.ayuda}>
+          {t('examenes.constancia.ayuda')}
+        </Texto>
         <Campo etiqueta={t('examenes.constancia.nombre')} value={nombre} onChangeText={setNombre} testID="constancia-nombre" />
-        <View style={[estilos.texto, { borderColor: c.bordeCampo, backgroundColor: c.bg }]}>
-          <Texto variante="cuerpo" selectable testID="constancia-texto">
-            {texto}
-          </Texto>
-        </View>
-        <Boton texto={t('examenes.constancia.copiar')} onPress={() => void Clipboard.setStringAsync(texto)} testID="copiar-constancia" />
-        <Texto variante="secundario">{t('examenes.constancia.aviso')}</Texto>
       </Tarjeta>
+      <View
+        style={[
+          estilos.certificado,
+          { backgroundColor: c.certificadoHasta, backgroundImage: degrade(c.certificadoDesde, c.certificadoHasta), boxShadow: c.sombraHero },
+        ]}>
+        <View style={[estilos.sello, { borderColor: c.gold, backgroundColor: c.goldSoft }]} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+          <Icono nombre="pro" color={c.gold} relleno />
+        </View>
+        <Texto variante="cuerpo" color="sobreHero" selectable testID="constancia-texto">
+          {texto}
+        </Texto>
+      </View>
+      <Boton texto={t('examenes.constancia.copiar')} icono="registros" onPress={() => void Clipboard.setStringAsync(texto)} testID="copiar-constancia" />
+      <Texto variante="secundario">{t('examenes.constancia.aviso')}</Texto>
     </Pantalla>
   );
 }
 
 const estilos = StyleSheet.create({
-  subnav: { flexDirection: 'row', marginBottom: 4 },
-  titulo: { marginTop: 8, marginBottom: 12 },
-  texto: { borderWidth: 1, borderRadius: MEDIDAS.radioControl, padding: 12, marginVertical: 12 },
+  titulo: { marginTop: ESPACIO.sm, marginBottom: ESPACIO.md },
+  ayuda: { marginBottom: ESPACIO.md },
+  certificado: { borderRadius: RADIO.grande, padding: ESPACIO.xl, marginBottom: MEDIDAS.separacion, gap: ESPACIO.md },
+  sello: {
+    alignSelf: 'flex-start',
+    alignItems: 'center',
+    justifyContent: 'center',
+    width: MEDIDAS.sello,
+    height: MEDIDAS.sello,
+    borderWidth: TRAZO.anillo,
+    borderRadius: RADIO.pildora,
+  },
 });

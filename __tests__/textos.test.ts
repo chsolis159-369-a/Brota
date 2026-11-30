@@ -56,6 +56,8 @@ const NUEVOS = new Set([
   'examenes.curso.tiempo',
   'examenes.errores.sinConexion',
   'examenes.errores.requisitos',
+  // Rediseño D-41: etiqueta de la opción elegida en un examen (el estado no depende solo del color).
+  'examenes.curso.seleccionada',
 ]);
 
 /** Hojas de un objeto de textos, con su clave completa. */

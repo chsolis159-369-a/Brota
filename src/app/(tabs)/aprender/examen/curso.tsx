@@ -1,12 +1,12 @@
 import { Stack, usePreventRemove, useRouter } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { AccessibilityInfo, Pressable, StyleSheet, View } from 'react-native';
+import { AccessibilityInfo, StyleSheet, View } from 'react-native';
 
 import { ResumenNivel, useAprendizaje } from '@/componentes/aprender';
-import { Boton, Chip, Explicacion, Mensaje, Subtitulo } from '@/componentes/controles';
+import { Boton, Chip, Explicacion, Medalla, Mensaje, Opcion, PildoraVolver, Subtitulo } from '@/componentes/controles';
 import { Etiqueta } from '@/componentes/Etiqueta';
-import { Barra, Emblema } from '@/componentes/graficos';
+import { BarraSegmentada, Emblema } from '@/componentes/graficos';
 import { Icono } from '@/componentes/Icono';
 import { Pantalla } from '@/componentes/Pantalla';
 import { Tarjeta } from '@/componentes/Tarjeta';
@@ -16,7 +16,7 @@ import { APROBAR_EXAMEN, INTENTOS_DIA } from '@/reglas/dominio';
 import type { IntentoExamen, MotivoErrorExamen, ResultadoServidor } from '@/servicios/examenes';
 import { formatoTiempo, segundosRestantes, useExamen } from '@/store/examen';
 import { TAMANO_ICONO } from '@/tema/iconos';
-import { MEDIDAS, useTema } from '@/tema/useTema';
+import { ESPACIO, MEDIDAS, RADIO, useTema } from '@/tema/useTema';
 
 /**
  * Examen en curso y su resultado (examenHTML y exResultadoHTML del prototipo). No se vuelve atrás: el
@@ -75,9 +75,13 @@ function useTextoError() {
   return (m: MotivoErrorExamen): string => (m === 'agotado' ? t('examenes.motivos.agotado', { n: INTENTOS_DIA }) : t('examenes.errores.sinConexion'));
 }
 
-/** Reloj del examen: cuenta con la hora del servidor y, al llegar a 0, pide la corrección. */
+/**
+ * Reloj del examen: cuenta con la hora del servidor y, al llegar a 0, pide la corrección. Va en una píldora
+ * con ícono; en el último minuto pasa al chip de alerta (y lo anuncia a los lectores de pantalla).
+ */
 function Reloj({ intento }: { intento: IntentoExamen }) {
   const { t } = useTranslation();
+  const { c } = useTema();
   const desfase = useExamen((s) => s.desfase);
   const [, setTic] = useState(0);
   const avisado = useRef(false);
@@ -96,53 +100,57 @@ function Reloj({ intento }: { intento: IntentoExamen }) {
     }
   }, [r, t]);
 
+  const urgente = r <= 60;
   return (
-    <Texto
-      variante="cuerpoFuerte"
-      color={r <= 60 ? 'alert' : 'fg'}
-      accessibilityRole="timer"
-      accessibilityLabel={t('examenes.curso.tiempo', { t: formatoTiempo(r) })}
-      testID="reloj-examen">
-      {formatoTiempo(r)}
-    </Texto>
+    <View style={[estilos.reloj, { backgroundColor: urgente ? c.alertSoft : c.accentSoft }]}>
+      <Icono nombre="tiempo" color={urgente ? c.sobreAlertSoft : c.accent} tamano={TAMANO_ICONO.chico} relleno={urgente} />
+      <Texto
+        variante="cuerpoFuerte"
+        color={urgente ? 'sobreAlertSoft' : 'fg'}
+        accessibilityRole="timer"
+        accessibilityLabel={t('examenes.curso.tiempo', { t: formatoTiempo(r) })}
+        testID="reloj-examen">
+        {formatoTiempo(r)}
+      </Texto>
+    </View>
   );
 }
 
+/**
+ * Pregunta del examen (D-41): salida, reloj y avance arriba; las opciones como tarjetas seleccionables (la
+ * elegida con anillo, fondo primario suave y la etiqueta "Seleccionada") y "No lo sé" apagada.
+ */
 function Pregunta({ intento }: { intento: IntentoExamen }) {
   const { t } = useTranslation();
-  const { c } = useTema();
   const textoError = useTextoError();
   const { i, sel, enviando, error, elegir, confirmar, pedirSalir } = useExamen();
   const n = intento.preguntas.length;
   const q = intento.preguntas[Math.min(i, n - 1)]!;
 
-  const opcion = (idx: number, texto: string, apagado = false) => (
-    <Pressable
+  const opcion = (idx: number, texto: string, apagada = false) => (
+    <Opcion
       key={idx}
+      texto={texto}
       onPress={() => elegir(idx)}
-      accessibilityRole="button"
-      accessibilityState={{ selected: sel === idx, disabled: enviando }}
+      seleccionada={sel === idx}
+      etiquetaSeleccionada={t('examenes.curso.seleccionada')}
+      apagada={apagada}
       disabled={enviando}
       testID={`examen-opcion-${idx}`}
-      style={[
-        estilos.opcion,
-        { backgroundColor: sel === idx ? c.accentSoft : c.surface, borderColor: sel === idx ? c.accent : c.bordeCampo },
-      ]}>
-      <Texto variante={sel === idx ? 'cuerpoFuerte' : 'cuerpo'} color={apagado ? 'muted' : 'fg'} style={estilos.flex}>
-        {texto}
-      </Texto>
-    </Pressable>
+    />
   );
 
   return (
     <Pantalla>
       <View style={estilos.subnav}>
-        <Chip texto={t('examenes.curso.salir')} onPress={pedirSalir} testID="examen-salir" />
+        <PildoraVolver texto={t('examenes.curso.salir')} onPress={pedirSalir} testID="examen-salir" />
         <Reloj intento={intento} />
-        <Texto variante="secundario">{t('test.pregunta', { i: i + 1, n })}</Texto>
+        <Texto variante="etiqueta" color="muted">
+          {t('test.pregunta', { i: i + 1, n })}
+        </Texto>
       </View>
-      <Barra valor={i / n} />
-      <Texto variante="subtitulo" style={estilos.pregunta} accessibilityRole="header">
+      <BarraSegmentada total={n} hechos={i} />
+      <Texto variante="seccion" style={estilos.pregunta}>
         {q.p}
       </Texto>
       {q.o.map((op, idx) => opcion(idx, op))}
@@ -156,6 +164,7 @@ function Pregunta({ intento }: { intento: IntentoExamen }) {
         texto={i < n - 1 ? t('examenes.curso.seguir') : t('examenes.curso.terminar')}
         onPress={() => void confirmar()}
         disabled={sel === null || enviando}
+        flecha
         testID="examen-confirmar"
         style={estilos.confirmar}
       />
@@ -169,9 +178,12 @@ function ConfirmarSalida() {
   const { enviando, error, abandonar, seguir } = useExamen();
   return (
     <Pantalla>
-      <Texto variante="titulo" style={estilos.titulo}>
-        {t('examenes.curso.salirTitulo')}
-      </Texto>
+      <View style={estilos.salida}>
+        <Medalla icono="alerta" tono="alert" relleno />
+        <Texto variante="titulo" style={estilos.flex}>
+          {t('examenes.curso.salirTitulo')}
+        </Texto>
+      </View>
       <Tarjeta>
         <Texto variante="cuerpo">{t('examenes.curso.salirTexto', { n: INTENTOS_DIA })}</Texto>
       </Tarjeta>
@@ -184,7 +196,6 @@ function ConfirmarSalida() {
 
 function Resultado({ r, n }: { r: ResultadoServidor; n: number }) {
   const { t } = useTranslation();
-  const { c } = useTema();
   const router = useRouter();
   const a = useAprendizaje();
   const [todas, setTodas] = useState(false);
@@ -262,9 +273,7 @@ function Resultado({ r, n }: { r: ResultadoServidor; n: number }) {
             return (
               <Tarjeta key={x.p}>
                 <View style={estilos.repaso}>
-                  <View style={[estilos.marca, { backgroundColor: bien ? c.accentSoft : c.alertSoft }]}>
-                    <Icono nombre={bien ? 'tarea' : 'alerta'} color={bien ? c.ok : c.sobreAlertSoft} tamano={TAMANO_ICONO.chico} relleno />
-                  </View>
+                  <Medalla icono={bien ? 'tarea' : 'alerta'} tono={bien ? 'accent' : 'alert'} tamano={MEDIDAS.cuadroIconoChico} relleno />
                   <View style={[estilos.flex, estilos.repasoTexto]}>
                     <Texto variante="secundario">{moduloPorId(x.mod)?.t ?? x.mod}</Texto>
                     <Texto variante="cuerpoFuerte">{x.p}</Texto>
@@ -294,30 +303,26 @@ function Resultado({ r, n }: { r: ResultadoServidor; n: number }) {
 }
 
 const estilos = StyleSheet.create({
-  subnav: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8, marginBottom: 4, flexWrap: 'wrap' },
-  titulo: { marginTop: 8, marginBottom: 12 },
-  pregunta: { fontSize: 19, lineHeight: 27, marginTop: 12, marginBottom: 16 },
-  opcion: {
+  subnav: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: ESPACIO.sm, marginBottom: ESPACIO.xs, flexWrap: 'wrap' },
+  reloj: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 12,
-    borderWidth: 1.5,
-    borderRadius: MEDIDAS.radioControl,
-    paddingVertical: 14,
-    paddingHorizontal: 16,
-    marginBottom: 12,
-    minHeight: MEDIDAS.toque + 8,
+    gap: ESPACIO.xs,
+    borderRadius: RADIO.pildora,
+    paddingHorizontal: ESPACIO.md,
+    minHeight: MEDIDAS.toque,
   },
+  salida: { flexDirection: 'row', alignItems: 'center', gap: ESPACIO.md, marginTop: ESPACIO.sm, marginBottom: ESPACIO.md },
+  pregunta: { marginTop: ESPACIO.md, marginBottom: ESPACIO.lg },
   flex: { flex: 1 },
-  confirmar: { marginTop: 6 },
-  celebracion: { alignItems: 'stretch', paddingTop: 8, paddingBottom: 16 },
-  pastillas: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 6, marginTop: 12 },
+  confirmar: { marginTop: ESPACIO.xs },
+  celebracion: { alignItems: 'stretch', paddingTop: ESPACIO.sm, paddingBottom: ESPACIO.lg },
+  pastillas: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: ESPACIO.sm, marginTop: ESPACIO.md },
   pastilla: { marginLeft: 0 },
-  repaso: { flexDirection: 'row', alignItems: 'flex-start', gap: 12 },
-  repasoTexto: { gap: 4 },
-  marca: { width: 28, height: 28, borderRadius: 14, alignItems: 'center', justifyContent: 'center', marginTop: 2 },
+  repaso: { flexDirection: 'row', alignItems: 'flex-start', gap: ESPACIO.md },
+  repasoTexto: { gap: ESPACIO.xs },
   centro: { textAlign: 'center' },
-  pct: { marginVertical: 10 },
-  conteo: { marginTop: 8 },
-  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 8 },
+  pct: { marginVertical: ESPACIO.sm },
+  conteo: { marginTop: ESPACIO.sm },
+  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: ESPACIO.sm, marginBottom: ESPACIO.sm },
 });

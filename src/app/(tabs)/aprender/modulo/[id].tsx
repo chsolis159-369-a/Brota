@@ -1,12 +1,13 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
-import { useAprendizaje } from '@/componentes/aprender';
-import { Boton, Chip, Explicacion, Mensaje } from '@/componentes/controles';
-import { Barra, Emblema } from '@/componentes/graficos';
-import { Icono } from '@/componentes/Icono';
+import { BarraVolver, useAprendizaje } from '@/componentes/aprender';
+import { Boton, Explicacion, Medalla, Mensaje, Opcion } from '@/componentes/controles';
+import { Etiqueta } from '@/componentes/Etiqueta';
+import { BarraSegmentada, Emblema } from '@/componentes/graficos';
+import { Hero, PildoraEstado } from '@/componentes/Hero';
 import { Pantalla } from '@/componentes/Pantalla';
 import { Tarjeta } from '@/componentes/Tarjeta';
 import { Texto } from '@/componentes/Texto';
@@ -24,7 +25,7 @@ import {
   type ResultadoTest,
 } from '@/reglas/test';
 import { useDatos } from '@/store/datos';
-import { MEDIDAS, useTema } from '@/tema/useTema';
+import { ESPACIO, MEDIDAS, RADIO, useTema } from '@/tema/useTema';
 
 type Fase =
   | { tipo: 'leccion'; i: number }
@@ -52,49 +53,58 @@ function Contenido({ m }: { m: Modulo }) {
   return <Resultado m={m} fase={fase} repetir={empezarTest} />;
 }
 
+/**
+ * Lección (D-41): bloque destacado del módulo con la lección en curso, la categoría, el título y el avance en
+ * segmentos; debajo, el título de la lección y su texto en la letra de lectura (17/26).
+ */
 function Lecciones({ m, i, setI, empezarTest }: { m: Modulo; i: number; setI: (i: number) => void; empezarTest: () => void }) {
   const { t } = useTranslation();
   const router = useRouter();
   const l = m.lec[i]!;
-  const ultima = i === m.lec.length - 1;
+  const n = m.lec.length;
+  const ultima = i === n - 1;
   return (
     <Pantalla>
-      <View style={estilos.subnav}>
-        <Chip texto={t('aprender.volverModulos')} onPress={() => router.back()} />
-        <Texto variante="secundario">{t('aprender.leccion', { i: i + 1, n: m.lec.length })}</Texto>
-      </View>
-      <Texto variante="secundario">{m.t}</Texto>
+      <BarraVolver texto={t('aprender.volverModulos')} onPress={() => router.back()} />
+      <Hero>
+        <PildoraEstado texto={t('aprender.leccion', { i: i + 1, n })} icono="glosario" />
+        <Texto variante="antetitulo">{t(`categorias.${m.cat}`)}</Texto>
+        <Texto variante="titulo">{m.t}</Texto>
+        <BarraSegmentada total={n} hechos={i + 1} />
+      </Hero>
       {m.aviso ? (
-        <Explicacion>
+        <Explicacion icono="info">
           <Texto variante="cuerpo">{m.aviso}</Texto>
         </Explicacion>
       ) : null}
-      <Texto variante="titulo" style={estilos.titulo}>
+      <Texto variante="seccion" style={estilos.tituloLeccion}>
         {l.t}
       </Texto>
       <Tarjeta>
-        <Texto variante="cuerpo" style={estilos.leccion}>
-          {l.x}
-        </Texto>
+        <Texto variante="lectura">{l.x}</Texto>
       </Tarjeta>
-      <Barra valor={(i + 1) / m.lec.length} />
       {ultima ? (
-        <Texto variante="secundario" style={estilos.nota}>
-          {t('aprender.comoAprobar', { a: APROBAR_MODULO, n: PREGS_TEST })}
-        </Texto>
+        <Explicacion icono="tarea">
+          <Texto variante="cuerpo">{t('aprender.comoAprobar', { a: APROBAR_MODULO, n: PREGS_TEST })}</Texto>
+        </Explicacion>
       ) : null}
       <Boton
         texto={ultima ? t('aprender.hacerTest', { n: PREGS_TEST }) : t('aprender.siguienteLeccion')}
         onPress={() => (ultima ? empezarTest() : setI(i + 1))}
+        flecha
         testID="leccion-siguiente"
       />
     </Pantalla>
   );
 }
 
+/**
+ * Test del módulo (D-41): avance en segmentos, la dificultad y sus puntos en una etiqueta dorada, la pregunta
+ * en letra de título y las opciones como tarjetas. Al responder se marcan la correcta y la elegida (con
+ * ícono, no solo color), las demás se apagan y aparece la explicación.
+ */
 function Test({ m, fase, setFase }: { m: Modulo; fase: Extract<Fase, { tipo: 'test' }>; setFase: (f: Fase) => void }) {
   const { t } = useTranslation();
-  const { c } = useTema();
   const router = useRouter();
   const { pregs, q, resp } = fase;
   const preg = pregs[q]!;
@@ -114,57 +124,57 @@ function Test({ m, fase, setFase }: { m: Modulo; fase: Extract<Fase, { tipo: 'te
 
   return (
     <Pantalla>
-      <View style={estilos.subnav}>
-        <Chip texto={t('test.salir')} onPress={() => router.back()} />
-        <Texto variante="secundario">{t('test.pregunta', { i: q + 1, n })}</Texto>
-      </View>
-      <Barra valor={q / n} />
-      <Texto variante="secundario">{t('test.etiqueta', { dificultad: t(`test.dificultad.${preg.d}`), pts: puntosPregunta(preg.d) })}</Texto>
-      <Texto variante="subtitulo" style={estilos.pregunta} accessibilityRole="header">
+      <BarraVolver texto={t('test.salir')} onPress={() => router.back()}>
+        <Texto variante="etiqueta" color="muted">
+          {t('test.pregunta', { i: q + 1, n })}
+        </Texto>
+      </BarraVolver>
+      <BarraSegmentada total={n} hechos={q + (respondida ? 1 : 0)} />
+      <Etiqueta tono="gold" icono="puntos" style={estilos.etiquetaPregunta}>
+        {t('test.etiqueta', { dificultad: t(`test.dificultad.${preg.d}`), pts: puntosPregunta(preg.d) })}
+      </Etiqueta>
+      <Texto variante="seccion" style={estilos.pregunta}>
         {preg.p}
       </Texto>
       {preg.o.map((op, idx) => {
         const esCorrecta = respondida && idx === preg.r;
         const esMal = respondida && idx === resp && idx !== preg.r;
         return (
-          <Pressable
+          <Opcion
             key={op}
+            texto={op}
             onPress={() => responder(idx)}
-            accessibilityRole="button"
-            accessibilityState={{ selected: resp === idx, disabled: respondida }}
+            seleccionada={resp === idx}
+            resultado={esCorrecta ? 'correcta' : esMal ? 'incorrecta' : undefined}
+            apagada={respondida && !esCorrecta && !esMal}
+            disabled={respondida}
             testID={`opcion-${idx}`}
-            style={[
-              estilos.opcion,
-              {
-                backgroundColor: esCorrecta ? c.accentSoft : esMal ? c.alertSoft : c.surface,
-                borderColor: esCorrecta ? c.ok : esMal ? c.alert : resp === idx ? c.accent : c.bordeCampo,
-              },
-            ]}>
-            <Texto variante="cuerpo" color={esMal ? 'sobreAlertSoft' : 'fg'} style={estilos.flex}>
-              {op}
-            </Texto>
-            {esCorrecta ? <Icono nombre="tarea" color={c.ok} relleno /> : esMal ? <Icono nombre="alerta" color={c.sobreAlertSoft} relleno /> : null}
-          </Pressable>
+          />
         );
       })}
       {respondida ? (
         <>
           <View accessibilityLiveRegion="polite">
-            <Explicacion>
+            <Explicacion icono={resp === preg.r ? 'tarea' : 'consejo'}>
               <Texto variante="cuerpo">
                 <Texto variante="cuerpoFuerte">{resp === preg.r ? t('test.correcto') : t('test.casi')}</Texto> {preg.e}
               </Texto>
             </Explicacion>
           </View>
-          <Boton texto={q < n - 1 ? t('test.siguiente') : t('test.verPuntaje')} onPress={() => void siguiente()} testID="test-siguiente" />
+          <Boton texto={q < n - 1 ? t('test.siguiente') : t('test.verPuntaje')} onPress={() => void siguiente()} flecha testID="test-siguiente" />
         </>
       ) : null}
     </Pantalla>
   );
 }
 
+/**
+ * Resultado del test (D-41): emblema, estrellas y aciertos; los puntos en una tarjeta dorada de recompensa y,
+ * debajo, el mensaje del prototipo y los caminos para seguir.
+ */
 function Resultado({ m, fase, repetir }: { m: Modulo; fase: Extract<Fase, { tipo: 'resultado' }>; repetir: () => void }) {
   const { t } = useTranslation();
+  const { c } = useTema();
   const router = useRouter();
   const a = useAprendizaje();
   const { r, pregs } = fase;
@@ -181,12 +191,12 @@ function Resultado({ m, fase, repetir }: { m: Modulo; fase: Extract<Fase, { tipo
 
   return (
     <Pantalla>
-      <Tarjeta style={estilos.resultado}>
-        <Emblema aprobado={r.aprobado} icono={r.aprobado ? 'logro' : 'examen'} tamano={112} />
+      <View style={estilos.celebracion}>
+        <Emblema aprobado={r.aprobado} icono={r.aprobado ? 'logro' : 'examen'} tamano={MEDIDAS.emblemaChico} />
         <Texto variante="secundario" style={estilos.centro}>
           {t('test.resultado', { modulo: m.t })}
         </Texto>
-        <Texto variante="titulo" color="gold" style={[estilos.centro, estilos.estrellas]} accessibilityLabel={`${r.aciertos} / ${n}`}>
+        <Texto variante="tituloGrande" color="gold" style={[estilos.centro, estilos.estrellas]} accessibilityLabel={`${r.aciertos} / ${n}`}>
           {estrellas(r.aciertos, n)}
         </Texto>
         <Texto variante="titulo" style={estilos.centro}>
@@ -194,20 +204,26 @@ function Resultado({ m, fase, repetir }: { m: Modulo; fase: Extract<Fase, { tipo
         </Texto>
         <View style={estilos.centrado}>
           <Mensaje tipo={r.aprobado ? 'ok' : 'alerta'}>{r.aprobado ? t('test.aprobado') : t('test.sinAprobar')}</Mensaje>
-          <Mensaje tipo="ok">{t('test.puntosNuevos', { gan: fase.gan, mejor: fase.mejor, max: MAX_PTS_MODULO })}</Mensaje>
         </View>
-        <Texto variante="secundario" style={estilos.centro}>
+      </View>
+      <View style={[estilos.recompensa, { backgroundColor: c.goldSoft }]}>
+        <Medalla icono="puntos" tono="gold" relleno />
+        <Texto variante="cuerpoFuerte" color="gold" style={estilos.flex}>
+          {t('test.puntosNuevos', { gan: fase.gan, mejor: fase.mejor, max: MAX_PTS_MODULO })}
+        </Texto>
+      </View>
+      <Tarjeta>
+        <Texto variante="cuerpo">{mensaje}</Texto>
+        <Texto variante="secundario" style={estilos.nota}>
           {t('test.mejorMarca')}
         </Texto>
-        <Texto variante="cuerpo" style={[estilos.centro, estilos.mensaje]}>
-          {mensaje}
-        </Texto>
       </Tarjeta>
-      <Boton texto={t('test.repetir')} onPress={repetir} testID="repetir-test" />
+      <Boton texto={t('test.repetir')} onPress={repetir} icono="examen" testID="repetir-test" />
       {examen ? (
         <Boton
           texto={t('test.yaPodesRendir', { examen: t(`examenes.${examen.id}.t`) })}
           onPress={() => router.replace({ pathname: '/aprender/examen/[id]', params: { id: examen.id } })}
+          flecha
         />
       ) : null}
       {siguiente ? (
@@ -215,6 +231,7 @@ function Resultado({ m, fase, repetir }: { m: Modulo; fase: Extract<Fase, { tipo
           texto={t('test.seguirCon', { modulo: siguiente.t })}
           variante="secundario"
           onPress={() => router.replace({ pathname: '/aprender/modulo/[id]', params: { id: siguiente.id } })}
+          flecha
         />
       ) : null}
       <Boton texto={t('test.volver')} variante="secundario" onPress={() => router.back()} testID="volver-modulos" />
@@ -223,26 +240,21 @@ function Resultado({ m, fase, repetir }: { m: Modulo; fase: Extract<Fase, { tipo
 }
 
 const estilos = StyleSheet.create({
-  subnav: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8, marginBottom: 4, flexWrap: 'wrap' },
-  titulo: { marginTop: 8, marginBottom: 12 },
-  leccion: { fontSize: 18, lineHeight: 29 },
-  nota: { marginBottom: 8 },
-  pregunta: { fontSize: 19, lineHeight: 27, marginTop: 6, marginBottom: 16 },
-  opcion: {
+  tituloLeccion: { marginTop: ESPACIO.sm, marginBottom: ESPACIO.md },
+  etiquetaPregunta: { alignSelf: 'flex-start', marginLeft: 0, marginTop: ESPACIO.sm },
+  pregunta: { marginTop: ESPACIO.md, marginBottom: ESPACIO.lg },
+  flex: { flex: 1 },
+  celebracion: { alignItems: 'stretch', paddingTop: ESPACIO.sm, paddingBottom: ESPACIO.lg },
+  centro: { textAlign: 'center' },
+  centrado: { alignItems: 'center', marginTop: ESPACIO.sm },
+  estrellas: { marginVertical: ESPACIO.sm, letterSpacing: ESPACIO.xxs },
+  recompensa: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 12,
-    borderWidth: 1.5,
-    borderRadius: MEDIDAS.radioControl,
-    paddingVertical: 14,
-    paddingHorizontal: 16,
-    marginBottom: 12,
-    minHeight: MEDIDAS.toque + 8,
+    gap: ESPACIO.md,
+    borderRadius: RADIO.tarjeta,
+    padding: ESPACIO.lg,
+    marginBottom: ESPACIO.lg,
   },
-  flex: { flex: 1 },
-  resultado: { paddingVertical: 24, alignItems: 'stretch' },
-  centro: { textAlign: 'center' },
-  centrado: { alignItems: 'center' },
-  estrellas: { fontSize: 28, lineHeight: 36, marginVertical: 10, letterSpacing: 2 },
-  mensaje: { marginTop: 8 },
+  nota: { marginTop: ESPACIO.sm },
 });
