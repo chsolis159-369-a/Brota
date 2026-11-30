@@ -95,7 +95,7 @@ El texto crece con la letra del sistema y con el tamaño elegido en Configuraci�
 De `src/tema/medidas.ts` (D-41):
 
 - **Espaciado** (`ESPACIO`): 2, 4, 8, 14, 16, 20 y 32 px. Margen de pantalla 20; separación entre columnas y tarjetas 16.
-- **Radios** (`RADIO`): píldora (999) para chips y etiquetas; 12 para botones, campos y tarjetas; 16 para el bloque destacado y las tarjetas grandes; 8 para lo interno.
+- **Radios** (`RADIO`): píldora (999) para chips y etiquetas; 12 para botones, campos y tarjetas; 16 para el bloque destacado, las tarjetas grandes y las burbujas del chat; 8 para lo interno; 4 para la punta de una burbuja.
 - **Trazos** (`TRAZO`): 1 (separadores), 1,5 (campos) y 2 (anillo de la opción elegida y foco).
 - **Alturas** (`MEDIDAS`): objetivo táctil 48; botón principal 52; cabecera fija 64; cuadro de ícono 40; barras de progreso 8; emblema del resultado 128 (112 en el test de módulo); sello de la constancia 56; anillo de tareas 84.
 - Columna centrada de hasta 640 px de ancho. Relleno de tarjeta 16. Aire al final de cada pantalla: 40.
@@ -135,6 +135,8 @@ De `src/componentes`:
 - **Recompensa**: tarjeta `goldSoft` de radio 12 con el cuadro de ícono dorado (estrella rellena) y los puntos en `gold` negrita (resultado del test).
 - **Reloj del examen**: píldora de 48 px sobre `accentSoft` con el ícono de reloj; en el último minuto pasa a `alertSoft` con texto `sobreAlertSoft` y el ícono relleno.
 - **Certificado** (constancia): tarjeta de radio 16 con degradé de `certificadoDesde` a `certificadoHasta`, `sombraHero`, sello redondo de 56 px (borde 2 en `gold`, fondo `goldSoft`, ícono relleno) y el texto en `sobreHero`.
+- **Píldora de salud** (cultivos): chip suave del tono de la salud (`accentSoft` con `ok`, `goldSoft` con `gold`, `alertSoft` con `sobreAlertSoft`), ícono relleno y el texto del estado.
+- **Burbujas del chat**: radio 16 con la punta en 4; las tuyas en `accent` con `sobreAccent`, las del guía en tarjeta con el logo de 28 px al lado.
 - **Niveles**: píldoras con texto `etiqueta`; los alcanzados sobre `accentSoft` con tilde, los que faltan sobre `surfaceAlt` en `muted`.
 
 ## Íconos

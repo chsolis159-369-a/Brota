@@ -1,13 +1,17 @@
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { diasDeCultivo, proximoPaso, saludCultivo, type ProximoPaso, type Salud } from '@/reglas/cultivos';
 import type { CultivoCompleto } from '@/store/datos';
-import { MEDIDAS, superficie, useTema } from '@/tema/useTema';
+import type { Colores } from '@/tema/colores';
+import { TAMANO_ICONO, type NombreIcono } from '@/tema/iconos';
+import { ESPACIO, RADIO, useTema } from '@/tema/useTema';
 
 import { Medalla } from './controles';
 import { Etiqueta } from './Etiqueta';
+import { Icono } from './Icono';
 import { Punto, SegmentosEtapa } from './graficos';
+import { TarjetaToque } from './Tarjeta';
 import { Texto } from './Texto';
 
 /** Texto del estado de un cultivo. */
@@ -23,6 +27,28 @@ export function useTextoProximo() {
   return (p: ProximoPaso) => (p.tipo === 'alerta' ? salud(p.salud) : t(`cultivos.proximo.${p.tipo}`));
 }
 
+/** Tono de cada nivel de salud: fondo suave, color del texto e ícono (el estado no depende solo del color). */
+const TONO_SALUD: Record<Salud['nivel'], { fondo: keyof Colores; color: keyof Colores; icono: NombreIcono }> = {
+  ok: { fondo: 'accentSoft', color: 'ok', icono: 'tarea' },
+  aviso: { fondo: 'goldSoft', color: 'gold', icono: 'duda' },
+  alerta: { fondo: 'alertSoft', color: 'sobreAlertSoft', icono: 'alerta' },
+};
+
+/** Píldora con la salud de un cultivo (D-41): chip suave de su tono, ícono relleno y el texto del estado. */
+export function PildoraSalud({ salud }: { salud: Salud }) {
+  const { c } = useTema();
+  const textoSalud = useTextoSalud();
+  const tono = TONO_SALUD[salud.nivel];
+  return (
+    <View style={[estilos.pildora, { backgroundColor: c[tono.fondo] }]}>
+      <Icono nombre={tono.icono} color={c[tono.color]} tamano={TAMANO_ICONO.chico} relleno />
+      <Texto variante="etiqueta" color={tono.color} style={estilos.encoger}>
+        {textoSalud(salud)}
+      </Texto>
+    </View>
+  );
+}
+
 export const datosSalud = (c: CultivoCompleto) => ({
   ubicacion: c.ubicacion,
   etapa: c.etapa,
@@ -30,22 +56,21 @@ export const datosSalud = (c: CultivoCompleto) => ({
   bitacora: c.bitacora,
 });
 
-/** Tarjeta de un cultivo (tarjetaCultivo del prototipo). */
+/**
+ * Tarjeta de un cultivo (tarjetaCultivo del prototipo), D-41: tarjeta que se toca, con el cuadro de ícono en el
+ * tono de su salud (y el ícono de alerta si hay un problema), días y etapa en etiquetas, el avance por etapas y
+ * el próximo paso.
+ */
 export function TarjetaCultivo({ c, onPress, ahora }: { c: CultivoCompleto; onPress: () => void; ahora: Date }) {
   const { t } = useTranslation();
-  const tema = useTema();
   const textoProximo = useTextoProximo();
   const paso = proximoPaso(datosSalud(c), ahora);
   const nivel = saludCultivo(datosSalud(c), ahora).nivel;
   const ultimo = c.bitacora[0];
   return (
-    <Pressable
-      onPress={onPress}
-      accessibilityRole="button"
-      testID={`cultivo-${c.nombre}`}
-      style={({ pressed }) => [estilos.tarjeta, superficie(tema.c), { opacity: pressed ? 0.9 : 1, transform: [{ scale: pressed ? 0.99 : 1 }] }]}>
+    <TarjetaToque onPress={onPress} testID={`cultivo-${c.nombre}`}>
       <View style={estilos.cabecera}>
-        <Medalla icono={nivel === 'alerta' ? 'alerta' : 'cultivo'} tono={nivel === 'ok' ? 'accent' : nivel === 'alerta' ? 'alert' : 'gold'} tamano={44} />
+        <Medalla icono={nivel === 'alerta' ? 'alerta' : 'cultivo'} tono={nivel === 'ok' ? 'accent' : nivel === 'alerta' ? 'alert' : 'gold'} relleno={nivel === 'alerta'} />
         <View style={estilos.flex}>
           <View style={estilos.nombreFila}>
             <Texto variante="subtitulo" style={estilos.nombre}>
@@ -67,16 +92,25 @@ export function TarjetaCultivo({ c, onPress, ahora }: { c: CultivoCompleto; onPr
       <Texto variante="secundario" style={estilos.ultimo}>
         {ultimo ? t('cultivos.ultimo', { nota: ultimo.nota }) : t('cultivos.sinRegistros')}
       </Texto>
-    </Pressable>
+    </TarjetaToque>
   );
 }
 
 const estilos = StyleSheet.create({
-  tarjeta: { borderRadius: MEDIDAS.radioTarjeta, padding: MEDIDAS.rellenoTarjeta, marginBottom: MEDIDAS.separacion },
-  cabecera: { flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 4 },
-  nombreFila: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap' },
+  pildora: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: ESPACIO.xs,
+    borderRadius: RADIO.pildora,
+    paddingVertical: ESPACIO.xs,
+    paddingHorizontal: ESPACIO.md,
+    flexShrink: 1,
+  },
+  encoger: { flexShrink: 1 },
+  cabecera: { flexDirection: 'row', alignItems: 'center', gap: ESPACIO.md, marginBottom: ESPACIO.xs },
+  nombreFila: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', rowGap: ESPACIO.xs },
   nombre: { flexShrink: 1, marginRight: 'auto' },
-  prox: { flexDirection: 'row', alignItems: 'center', marginTop: 4 },
+  prox: { flexDirection: 'row', alignItems: 'center', marginTop: ESPACIO.xs },
   flex: { flex: 1 },
-  ultimo: { marginTop: 4 },
+  ultimo: { marginTop: ESPACIO.xs },
 });

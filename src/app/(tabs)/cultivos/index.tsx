@@ -1,20 +1,21 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
-import { Boton, Campo, Chip, Estadisticas, Fila, Medalla, Subtitulo } from '@/componentes/controles';
+import { Boton, Campo, Chip, Estadisticas, Fila, ItemIcono, Medalla, Subtitulo } from '@/componentes/controles';
 import { TarjetaCultivo, datosSalud } from '@/componentes/cultivo';
 import { Vacio } from '@/componentes/estados';
 import { Pantalla } from '@/componentes/Pantalla';
-import { Tarjeta } from '@/componentes/Tarjeta';
+import { Tarjeta, TarjetaToque } from '@/componentes/Tarjeta';
 import { Texto } from '@/componentes/Texto';
 import { limiteAlcanzado, PLANTILLAS, saludCultivo } from '@/reglas/cultivos';
 import { ETAPAS, LIMITE_GRATIS, UBICACIONES, type Etapa, type Ubicacion } from '@/reglas/dominio';
 import { hoyStr } from '@/reglas/fechas';
 import { useApp } from '@/store/app';
 import { useDatos } from '@/store/datos';
-import { MEDIDAS, superficie, useTema } from '@/tema/useTema';
+import { FUENTES } from '@/tema/tipografia';
+import { ESPACIO, MEDIDAS } from '@/tema/useTema';
 
 const FILTROS = ['todos', 'interior', 'exterior', 'alertas'] as const;
 type Filtro = (typeof FILTROS)[number];
@@ -25,7 +26,6 @@ const formVacio = (): Form => ({ nombre: '', tipo: '', ubicacion: 'interior', et
 /** Lista de cultivos (cultivosHTML del prototipo). */
 export default function Cultivos() {
   const { t } = useTranslation();
-  const { c: colores } = useTema();
   const router = useRouter();
   const { crear } = useLocalSearchParams<{ crear?: string }>();
   const cultivos = useDatos((s) => s.cultivos);
@@ -69,12 +69,9 @@ export default function Cultivos() {
       ) : null}
 
       {lleno ? (
-        <Tarjeta>
-          <Texto variante="cuerpoFuerte">{t('cultivos.limiteTitulo')}</Texto>
-          <Texto variante="secundario" style={estilos.parrafo}>
-            {t('cultivos.limiteTexto', { n: LIMITE_GRATIS })}
-          </Texto>
-          <Boton texto={t('planes.verPlanes')} onPress={() => router.navigate('/plan')} testID="ver-planes-limite" />
+        <Tarjeta tono="alta">
+          <ItemIcono icono="pro" tono="gold" titulo={t('cultivos.limiteTitulo')} texto={t('cultivos.limiteTexto', { n: LIMITE_GRATIS })} style={estilos.limite} />
+          <Boton texto={t('planes.verPlanes')} onPress={() => router.navigate('/plan')} flecha testID="ver-planes-limite" />
         </Tarjeta>
       ) : (
         <Boton
@@ -86,16 +83,20 @@ export default function Cultivos() {
       )}
 
       {creando && !lleno ? (
-        <Tarjeta>
+        <Tarjeta grande>
           <Campo etiqueta={t('cultivos.form.nombre')} value={form.nombre} onChangeText={(nombre) => setForm({ ...form, nombre })} testID="campo-nombre" />
           <Campo etiqueta={t('cultivos.form.tipo')} value={form.tipo} onChangeText={(tipo) => setForm({ ...form, tipo })} testID="campo-tipo" />
-          <Texto variante="secundario">{t('cultivos.form.ubicacion')}</Texto>
+          <Texto variante="secundario" color="fg" style={estilos.etiquetaGrupo}>
+            {t('cultivos.form.ubicacion')}
+          </Texto>
           <Fila>
             {UBICACIONES.map((u) => (
               <Chip key={u} texto={t(`cultivos.ubicaciones.${u}`)} activo={form.ubicacion === u} onPress={() => setForm({ ...form, ubicacion: u })} testID={`ubicacion-${u}`} />
             ))}
           </Fila>
-          <Texto variante="secundario">{t('cultivos.form.etapa')}</Texto>
+          <Texto variante="secundario" color="fg" style={estilos.etiquetaGrupo}>
+            {t('cultivos.form.etapa')}
+          </Texto>
           <Fila>
             {ETAPAS.map((e) => (
               <Chip key={e} texto={t(`etapas.${e}`)} activo={form.etapa === e} onPress={() => setForm({ ...form, etapa: e })} />
@@ -127,18 +128,17 @@ export default function Cultivos() {
               <Subtitulo>{t('cultivos.empezarRapido')}</Subtitulo>
               <View style={estilos.plantillas}>
                 {PLANTILLAS.map((p) => (
-                  <Pressable
+                  <TarjetaToque
                     key={p.nombre}
-                    accessibilityRole="button"
                     onPress={() => {
                       setForm({ nombre: p.nombre, tipo: p.tipo, ubicacion: p.ubicacion, etapa: 'Siembra', fecha: hoyStr(), plantilla: p.nombre });
                       setCreando(true);
                     }}
-                    style={({ pressed }) => [estilos.plantilla, superficie(colores), { transform: [{ scale: pressed ? 0.98 : 1 }] }]}>
-                    <Medalla icono={p.ubicacion === 'interior' ? 'interior' : 'exterior'} tamano={36} />
+                    style={estilos.plantilla}>
+                    <Medalla icono={p.ubicacion === 'interior' ? 'interior' : 'exterior'} />
                     <Texto variante="cuerpoFuerte">{p.nombre}</Texto>
                     <Texto variante="secundario">{t('cultivos.plantilla', { tipo: p.tipo, ubicacion: p.ubicacion })}</Texto>
-                  </Pressable>
+                  </TarjetaToque>
                 ))}
               </View>
               <Texto variante="secundario">{t('cultivos.oCrea')}</Texto>
@@ -151,8 +151,9 @@ export default function Cultivos() {
 }
 
 const estilos = StyleSheet.create({
-  parrafo: { marginVertical: 6 },
-  filtros: { marginTop: 10 },
-  plantillas: { flexDirection: 'row', flexWrap: 'wrap', gap: 12, marginVertical: 10 },
-  plantilla: { flexGrow: 1, flexBasis: '45%', borderRadius: MEDIDAS.radioTarjeta, padding: 16, gap: 6, minHeight: MEDIDAS.toque },
+  limite: { paddingTop: 0, marginBottom: ESPACIO.md },
+  etiquetaGrupo: { fontFamily: FUENTES.textoSemi },
+  filtros: { marginTop: ESPACIO.sm },
+  plantillas: { flexDirection: 'row', flexWrap: 'wrap', gap: ESPACIO.md, marginVertical: ESPACIO.sm },
+  plantilla: { flexGrow: 1, flexBasis: '45%', gap: ESPACIO.xs, marginBottom: 0, minHeight: MEDIDAS.toque },
 });

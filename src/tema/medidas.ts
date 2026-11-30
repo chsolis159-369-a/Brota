@@ -6,8 +6,11 @@
 /** Pasos de espaciado: 4, 8, 14, 16 y 20, con dos extremos para separaciones mínimas y grandes. */
 export const ESPACIO = { xxs: 2, xs: 4, sm: 8, md: 14, lg: 16, xl: 20, xxl: 32 } as const;
 
-/** Radios: píldora para chips; 12 para botones y tarjetas; 16 para el bloque destacado; 8 para lo interno. */
-export const RADIO = { interno: 8, control: 12, tarjeta: 12, grande: 16, pildora: 999 } as const;
+/**
+ * Radios: píldora para chips; 12 para botones y tarjetas; 16 para el bloque destacado y las burbujas del chat;
+ * 8 para lo interno; 4 para la punta de una burbuja.
+ */
+export const RADIO = { punta: 4, interno: 8, control: 12, tarjeta: 12, grande: 16, pildora: 999 } as const;
 
 /** Grosor de los trazos: separadores, bordes de campos y el anillo de la opción elegida. */
 export const TRAZO = { fino: 1, control: 1.5, anillo: 2 } as const;
@@ -43,6 +46,9 @@ export const MEDIDAS = {
   /** Emblema del resultado de un examen y, más chico, del de un test de módulo. */
   emblema: 128,
   emblemaChico: 112,
+  /** Logo del guía junto a sus mensajes y foto dentro de un mensaje del chat. */
+  avatar: 28,
+  fotoChat: 220,
   /** Sello de la constancia. */
   sello: 56,
   /** Anillo de tareas del día. */

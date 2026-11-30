@@ -3,8 +3,9 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
-import { Boton, BotonRapido, Campo, Fila, Medalla, Subtitulo } from '@/componentes/controles';
+import { Boton, BotonRapido, Campo, Fila, ItemIcono, Subtitulo } from '@/componentes/controles';
 import { Etiqueta } from '@/componentes/Etiqueta';
+import { Barra } from '@/componentes/graficos';
 import { ClimaConsejo } from '@/componentes/hoy';
 import { Icono } from '@/componentes/Icono';
 import { Logo } from '@/componentes/Logo';
@@ -33,7 +34,7 @@ import { useApp, type MensajeChat } from '@/store/app';
 import { useClima } from '@/store/clima';
 import { useDatos, type CultivoCompleto } from '@/store/datos';
 import { TAMANO_ICONO } from '@/tema/iconos';
-import { MEDIDAS, superficie, useTema } from '@/tema/useTema';
+import { ESPACIO, MEDIDAS, RADIO, superficie, TRAZO, useTema } from '@/tema/useTema';
 
 /** Contexto de los cultivos para el Agente con IA (solo se manda en Pro; el servidor lo vuelve a verificar). */
 function contextoCultivos(cultivos: readonly CultivoCompleto[]): CultivoContexto[] {
@@ -207,21 +208,14 @@ export default function Agente() {
       <ClimaConsejo ahora={new Date()} />
 
       {conFotos ? (
-        <Tarjeta>
-          <View style={estilos.cabeceraFoto}>
-            <Medalla icono="camara" tamano={44} />
-            <View style={estilos.flex}>
-              <Texto variante="subtitulo">{t('agente.foto.titulo')}</Texto>
-              <Texto variante="secundario">{t('agente.foto.ayuda')}</Texto>
-            </View>
-          </View>
-          <View style={estilos.botonesFoto}>
+        <Tarjeta grande>
+          <ItemIcono icono="camara" titulo={t('agente.foto.titulo')} texto={t('agente.foto.ayuda')} style={estilos.cabeceraFoto} />
+          <View>
             <Boton
               texto={t('agente.foto.sacar')}
               icono="camara"
               onPress={() => void analizarFoto('camara')}
               disabled={!!pensando}
-              style={estilos.botonFoto}
               testID="foto-camara"
             />
             <Boton
@@ -230,11 +224,15 @@ export default function Agente() {
               variante="secundario"
               onPress={() => void analizarFoto('galeria')}
               disabled={!!pensando}
-              style={estilos.botonFoto}
               testID="foto-galeria"
             />
           </View>
-          <Texto variante="secundario">{t('agente.foto.pista')}</Texto>
+          <View style={estilos.pista}>
+            <Icono nombre="consejo" color={c.accent} tamano={TAMANO_ICONO.chico} />
+            <Texto variante="secundario" style={estilos.flex}>
+              {t('agente.foto.pista')}
+            </Texto>
+          </View>
         </Tarjeta>
       ) : null}
 
@@ -280,7 +278,7 @@ export default function Agente() {
       ) : null}
       {pensando ? (
         <View style={estilos.filaAgente} accessibilityLiveRegion="polite">
-          <Logo tamano={28} />
+          <Logo tamano={MEDIDAS.avatar} />
           <View style={[estilos.burbuja, estilos.burbujaAgente, superficie(c)]}>
             <Texto variante="secundario">{pensando === 'foto' ? t('agente.foto.analizando') : t('agente.pensando')}</Texto>
           </View>
@@ -297,7 +295,7 @@ export default function Agente() {
         testID="campo-pregunta"
       />
       <Boton texto={t('agente.enviar')} icono="enviar" onPress={() => void enviar(pregunta)} disabled={!!pensando} testID="enviar-pregunta" />
-      <View style={[estilos.pie, { backgroundColor: c.surfaceAlt, borderColor: c.border }]}>
+      <View style={[estilos.pie, { backgroundColor: c.surfaceAlt }]}>
         <Icono nombre={conIA ? 'ia' : 'info'} color={c.muted} tamano={TAMANO_ICONO.chico} />
         <Texto variante="secundario" style={estilos.flex}>
           {conIA ? t('agente.modoIA') : t('agente.modoReglas')}
@@ -331,14 +329,17 @@ function TarjetaReconocimiento({ r }: { r: Reconocimiento }) {
       {r.candidatos.map((x) => {
         const n = Math.round(x.confianza * 100);
         return (
-          <View key={x.nombre} style={estilos.candidato} accessible accessibilityLabel={t('agente.reco.a11y', { nombre: x.nombre, n })}>
-            <View style={estilos.flex}>
-              <Texto variante="cuerpo">{x.nombre}</Texto>
-              {x.cientifico ? <Texto variante="secundario">{x.cientifico}</Texto> : null}
+          <View key={x.nombre} accessible accessibilityLabel={t('agente.reco.a11y', { nombre: x.nombre, n })}>
+            <View style={estilos.candidato}>
+              <View style={estilos.flex}>
+                <Texto variante="cuerpo">{x.nombre}</Texto>
+                {x.cientifico ? <Texto variante="secundario">{x.cientifico}</Texto> : null}
+              </View>
+              <Texto variante="cuerpoFuerte" color="accent">
+                {t('agente.reco.confianza', { n })}
+              </Texto>
             </View>
-            <Texto variante="cuerpoFuerte" color="accent">
-              {t('agente.reco.confianza', { n })}
-            </Texto>
+            <Barra valor={x.confianza} />
           </View>
         );
       })}
@@ -368,7 +369,7 @@ function Burbuja({ m, ultima, alt }: { m: MensajeChat; ultima: boolean; alt: str
   if (vos) return <View style={estilos.filaVos}>{contenido}</View>;
   return (
     <View style={estilos.filaAgente}>
-      <Logo tamano={28} />
+      <Logo tamano={MEDIDAS.avatar} />
       {contenido}
     </View>
   );
@@ -376,19 +377,18 @@ function Burbuja({ m, ultima, alt }: { m: MensajeChat; ultima: boolean; alt: str
 
 const estilos = StyleSheet.create({
   flex: { flex: 1 },
-  cabeceraFoto: { flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 12 },
-  botonesFoto: { gap: 0 },
-  botonFoto: { paddingHorizontal: 10 },
-  filaVos: { alignItems: 'flex-end', marginBottom: 14 },
-  filaAgente: { flexDirection: 'row', alignItems: 'flex-end', gap: 10, marginBottom: 14 },
-  burbuja: { maxWidth: '86%', paddingVertical: 12, paddingHorizontal: 16, borderRadius: MEDIDAS.radioTarjeta, gap: 10 },
-  burbujaVos: { borderBottomRightRadius: 6 },
-  burbujaAgente: { borderBottomLeftRadius: 6, flexShrink: 1 },
-  foto: { width: 220, maxWidth: '100%', aspectRatio: 4 / 3, borderRadius: 14 },
-  campo: { marginTop: 8 },
-  pie: { flexDirection: 'row', alignItems: 'flex-start', gap: 10, marginTop: 4, padding: 14, borderRadius: MEDIDAS.radioControl, borderWidth: 1 },
-  opciones: { marginLeft: 38, marginBottom: 12 },
-  reco: { borderTopWidth: 1, paddingTop: 10, gap: 8 },
-  recoCabecera: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 4 },
-  candidato: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  cabeceraFoto: { paddingTop: 0, marginBottom: ESPACIO.md },
+  pista: { flexDirection: 'row', alignItems: 'flex-start', gap: ESPACIO.sm },
+  filaVos: { alignItems: 'flex-end', marginBottom: ESPACIO.md },
+  filaAgente: { flexDirection: 'row', alignItems: 'flex-end', gap: ESPACIO.sm, marginBottom: ESPACIO.md },
+  burbuja: { maxWidth: '86%', paddingVertical: ESPACIO.md, paddingHorizontal: ESPACIO.lg, borderRadius: RADIO.grande, gap: ESPACIO.sm },
+  burbujaVos: { borderBottomRightRadius: RADIO.punta },
+  burbujaAgente: { borderBottomLeftRadius: RADIO.punta, flexShrink: 1 },
+  foto: { width: MEDIDAS.fotoChat, maxWidth: '100%', aspectRatio: 4 / 3, borderRadius: RADIO.control },
+  campo: { marginTop: ESPACIO.sm },
+  pie: { flexDirection: 'row', alignItems: 'flex-start', gap: ESPACIO.sm, marginTop: ESPACIO.xs, padding: ESPACIO.md, borderRadius: RADIO.control },
+  opciones: { marginLeft: MEDIDAS.avatar + ESPACIO.sm, marginBottom: ESPACIO.md },
+  reco: { borderTopWidth: TRAZO.fino, paddingTop: ESPACIO.sm, gap: ESPACIO.sm },
+  recoCabecera: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: ESPACIO.xs },
+  candidato: { flexDirection: 'row', alignItems: 'center', gap: ESPACIO.sm },
 });

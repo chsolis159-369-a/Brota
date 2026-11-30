@@ -2,14 +2,16 @@ import { Image } from 'expo-image';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
-import { Boton, BotonRapido, Campo, Chip, Estadisticas, Fila, Medalla, Mensaje, Subtitulo } from '@/componentes/controles';
-import { datosSalud, useTextoProximo, useTextoSalud } from '@/componentes/cultivo';
+import { Boton, BotonRapido, Campo, Chip, Estadisticas, Fila, ItemIcono, Medalla, Mensaje, PildoraVolver, Subtitulo } from '@/componentes/controles';
+import { datosSalud, PildoraSalud, useTextoProximo } from '@/componentes/cultivo';
 import { Etiqueta } from '@/componentes/Etiqueta';
 import { Vacio } from '@/componentes/estados';
-import { MedidorVPD, Punto, SparkPPFD } from '@/componentes/graficos';
+import { MedidorVPD, SparkPPFD } from '@/componentes/graficos';
+import { Hero } from '@/componentes/Hero';
 import { Pantalla } from '@/componentes/Pantalla';
+import { Presionable } from '@/componentes/Presionable';
 import { Tarjeta } from '@/componentes/Tarjeta';
 import { Texto } from '@/componentes/Texto';
 import { diasDeCultivo, proximoPaso, saludCultivo } from '@/reglas/cultivos';
@@ -18,12 +20,15 @@ import { diasDesde, hoyStr } from '@/reglas/fechas';
 import { evaluarAltura, evaluarPPFD, vpd } from '@/reglas/mediciones';
 import { elegirFoto } from '@/servicios/fotos';
 import { useDatos, type CultivoCompleto, type FormMedicion } from '@/store/datos';
-import { MEDIDAS, superficie, useTema } from '@/tema/useTema';
+import { ESPACIO, MEDIDAS, RADIO, superficie, useTema } from '@/tema/useTema';
 
 const CAMPOS: (keyof FormMedicion)[] = ['watts', 'altura', 'horas', 'ppfd', 'temp', 'humedad'];
 const medicionVacia = (): FormMedicion => ({ watts: '', altura: '', horas: '', ppfd: '', temp: '', humedad: '' });
 
-/** Detalle de un cultivo (detalleHTML del prototipo). */
+/**
+ * Detalle de un cultivo (detalleHTML del prototipo). D-41: píldora para volver y salud arriba; el cultivo y su
+ * próximo paso en el bloque destacado; las etapas como tarjetas de tono (la actual en el primario).
+ */
 export default function DetalleCultivo() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const cultivo = useDatos((s) => s.cultivos.find((c) => c.id === id));
@@ -36,7 +41,6 @@ function Detalle({ c }: { c: CultivoCompleto }) {
   const tema = useTema();
   const router = useRouter();
   const datos = useDatos();
-  const textoSalud = useTextoSalud();
   const textoProximo = useTextoProximo();
   const [nota, setNota] = useState('');
   const [med, setMed] = useState<FormMedicion>(medicionVacia);
@@ -72,27 +76,25 @@ function Detalle({ c }: { c: CultivoCompleto }) {
   return (
     <Pantalla>
       <View style={estilos.subnav}>
-        <Chip texto={t('cultivo.volver')} onPress={() => router.back()} testID="volver-cultivos" />
-        <View style={estilos.estado}>
-          <Punto nivel={salud.nivel} />
-          <Texto variante="secundario">{textoSalud(salud)}</Texto>
+        <PildoraVolver texto={t('cultivo.volver')} onPress={() => router.back()} testID="volver-cultivos" />
+        <PildoraSalud salud={salud} />
+      </View>
+      <Hero>
+        <View style={estilos.titulo}>
+          <Texto variante="titulo" style={estilos.encoger}>
+            {c.nombre}
+          </Texto>
+          {c.ejemplo ? <Etiqueta>{t('comun.ejemplo')}</Etiqueta> : null}
         </View>
-      </View>
-      <View style={estilos.titulo}>
-        <Texto variante="titulo">{c.nombre}</Texto>
-        {c.ejemplo ? <Etiqueta>{t('comun.ejemplo')}</Etiqueta> : null}
-      </View>
-      <Texto variante="secundario">
-        {t('cultivo.info', { tipo: c.tipo, ubicacion: t(`cultivos.ubicaciones.${c.ubicacion}`), dia: diasDeCultivo(c.fecha, ahora), fecha: c.fecha.slice(0, 10) })}
-      </Texto>
-
-      <Tarjeta style={{ ...estilos.proximo, borderLeftColor: tema.c.accent }}>
-        <Texto variante="secundario">{t('cultivo.proximoPaso')}</Texto>
-        <Texto variante="cuerpoFuerte">{textoProximo(paso)}</Texto>
-        <Texto variante="secundario" style={estilos.guia}>
-          {t(`cultivo.guia.${c.etapa}`)}
+        <Texto variante="secundario">
+          {t('cultivo.info', { tipo: c.tipo, ubicacion: t(`cultivos.ubicaciones.${c.ubicacion}`), dia: diasDeCultivo(c.fecha, ahora), fecha: c.fecha.slice(0, 10) })}
         </Texto>
-      </Tarjeta>
+        <View style={[estilos.proximo, { backgroundColor: tema.c.heroVelo }]}>
+          <Texto variante="antetitulo">{t('cultivo.proximoPaso')}</Texto>
+          <Texto variante="cuerpoFuerte">{textoProximo(paso)}</Texto>
+          <Texto variante="secundario">{t(`cultivo.guia.${c.etapa}`)}</Texto>
+        </View>
+      </Hero>
 
       <Estadisticas
         items={[
@@ -112,19 +114,20 @@ function Detalle({ c }: { c: CultivoCompleto }) {
           const actual = i === idxEtapa;
           const pasada = i < idxEtapa;
           return (
-            <Pressable
+            <Presionable
               key={e}
               accessibilityRole="button"
               accessibilityState={{ selected: actual }}
               onPress={() => void datos.cambiarEtapa(c.id, e)}
+              escala="tarjeta"
               style={[
                 estilos.etapa,
-                { borderColor: actual || pasada ? tema.c.accent : tema.c.bordeCampo, backgroundColor: actual ? tema.c.accent : tema.c.surface },
+                actual ? { backgroundColor: tema.c.accent, boxShadow: tema.c.sombraBoton } : pasada ? { backgroundColor: tema.c.accentSoft } : superficie(tema.c),
               ]}>
               <Texto variante={actual ? 'cuerpoFuerte' : 'cuerpo'} color={actual ? 'sobreAccent' : pasada ? 'accent' : 'fg'} style={estilos.centro}>
                 {(pasada ? '✓ ' : '') + t(`etapas.${e}`)}
               </Texto>
-            </Pressable>
+            </Presionable>
           );
         })}
       </View>
@@ -143,15 +146,15 @@ function Detalle({ c }: { c: CultivoCompleto }) {
       {interior ? (
         <LuzYAmbiente c={c} med={med} setMed={setMed} guardar={() => void guardarMedicion()} />
       ) : (
-        <Tarjeta style={estilos.separado}>
-          <Texto variante="secundario">{t('cultivo.exterior')}</Texto>
+        <Tarjeta tono="alta" style={estilos.separado}>
+          <ItemIcono icono="exterior" texto={t('cultivo.exterior')} />
         </Tarjeta>
       )}
 
       <Subtitulo>{t('cultivo.fotos.titulo')}</Subtitulo>
       <Tarjeta>
-        <Texto variante="secundario">{t('cultivo.fotos.ayuda')}</Texto>
-        <Boton texto={t('cultivo.fotos.agregar')} variante="secundario" onPress={() => void agregarFoto()} style={estilos.botonFoto} />
+        <ItemIcono icono="camara" texto={t('cultivo.fotos.ayuda')} style={estilos.ayudaFotos} />
+        <Boton texto={t('cultivo.fotos.agregar')} variante="secundario" icono="galeria" onPress={() => void agregarFoto()} style={estilos.botonFoto} />
         {c.fotos.length >= 2 ? (
           <View style={estilos.fotos}>
             <Figura uri={c.fotos[c.fotos.length - 1]!.uri} alt={t('cultivo.fotos.altPrimera')} pie={t('cultivo.fotos.primera', { fecha: c.fotos[c.fotos.length - 1]!.fecha })} />
@@ -176,7 +179,7 @@ function Detalle({ c }: { c: CultivoCompleto }) {
       ) : (
         bitacora.map((r) => (
           <View key={r.id} style={[estilos.entrada, superficie(tema.c)]} accessible>
-            <Medalla icono={r.tipo} tamano={36} />
+            <Medalla icono={r.tipo} tamano={MEDIDAS.cuadroIconoChico} />
             <View style={estilos.flex}>
               <Texto variante="secundario">{t('cultivo.entrada', { fecha: r.fecha, tipo: t(`tiposRegistro.${r.tipo}`) })}</Texto>
               <Texto variante="cuerpo">{r.nota}</Texto>
@@ -202,7 +205,7 @@ function LuzYAmbiente({ c, med, setMed, guardar }: { c: CultivoCompleto; med: Fo
   return (
     <>
       <Subtitulo>{t('cultivo.luzYAmbiente')}</Subtitulo>
-      <Tarjeta>
+      <Tarjeta grande>
         <Texto variante="secundario" style={estilos.ayudaMedicion}>
           {t('cultivo.medicionAyuda')}
         </Texto>
@@ -212,8 +215,8 @@ function LuzYAmbiente({ c, med, setMed, guardar }: { c: CultivoCompleto; med: Fo
         <Boton texto={t('cultivo.guardarMedicion')} onPress={guardar} testID="guardar-medicion" />
       </Tarjeta>
       {u ? (
-        <Tarjeta>
-          <Texto variante="cuerpoFuerte">{t('cultivo.ultimaMedicion')}</Texto>
+        <Tarjeta style={estilos.medicion}>
+          <Texto variante="subtitulo">{t('cultivo.ultimaMedicion')}</Texto>
           {pp ? <Mensaje tipo={pp.estado === 'ok' ? 'ok' : 'alerta'}>{t(`cultivo.ppfd.${pp.estado}`, { etapa: c.etapa.toLowerCase(), min: pp.min, max: pp.max })}</Mensaje> : null}
           {al ? <Mensaje tipo={al.ok ? 'ok' : 'alerta'}>{t(al.ok ? 'cultivo.altura.ok' : 'cultivo.altura.cerca')}</Mensaje> : null}
           {v !== null ? (
@@ -246,18 +249,19 @@ function Figura({ uri, alt, pie }: { uri: string; alt: string; pie: string }) {
 const estilos = StyleSheet.create({
   flex: { flex: 1 },
   centro: { textAlign: 'center' },
-  subnav: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap', marginBottom: 4 },
-  estado: { flexDirection: 'row', alignItems: 'center', flexShrink: 1 },
-  titulo: { flexDirection: 'row', alignItems: 'center', marginTop: 8, flexWrap: 'wrap' },
-  proximo: { borderLeftWidth: 5, marginTop: 12 },
-  guia: { marginTop: 6 },
-  etapas: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 6, marginBottom: 12 },
-  etapa: { flexGrow: 1, flexBasis: '45%', borderWidth: 1.5, borderRadius: MEDIDAS.radioControl, padding: 12, minHeight: MEDIDAS.toque + 4, justifyContent: 'center' },
-  separado: { marginTop: 12 },
-  ayudaMedicion: { marginBottom: 8 },
-  botonFoto: { marginTop: 8 },
-  fotos: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 8 },
-  figura: { width: '48.5%', gap: 4 },
-  imagen: { width: '100%', aspectRatio: 1, borderRadius: 14 },
-  entrada: { flexDirection: 'row', alignItems: 'center', gap: 14, borderRadius: MEDIDAS.radioTarjeta, padding: 16, marginBottom: 12 },
+  encoger: { flexShrink: 1 },
+  subnav: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: ESPACIO.sm, flexWrap: 'wrap', marginBottom: ESPACIO.sm },
+  titulo: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', rowGap: ESPACIO.xs },
+  proximo: { borderRadius: RADIO.control, padding: ESPACIO.md, marginTop: ESPACIO.md, gap: ESPACIO.xxs },
+  etapas: { flexDirection: 'row', flexWrap: 'wrap', gap: ESPACIO.sm, marginTop: ESPACIO.xs, marginBottom: ESPACIO.md },
+  etapa: { flexGrow: 1, flexBasis: '45%', borderRadius: RADIO.control, padding: ESPACIO.md, minHeight: MEDIDAS.botonPrincipal, justifyContent: 'center' },
+  separado: { marginTop: ESPACIO.md },
+  ayudaMedicion: { marginBottom: ESPACIO.sm },
+  medicion: { gap: ESPACIO.xs },
+  ayudaFotos: { paddingTop: 0 },
+  botonFoto: { marginTop: ESPACIO.sm },
+  fotos: { flexDirection: 'row', flexWrap: 'wrap', gap: ESPACIO.sm, marginTop: ESPACIO.sm },
+  figura: { width: '48.5%', gap: ESPACIO.xs },
+  imagen: { width: '100%', aspectRatio: 1, borderRadius: RADIO.control },
+  entrada: { flexDirection: 'row', alignItems: 'center', gap: ESPACIO.md, borderRadius: RADIO.tarjeta, padding: MEDIDAS.rellenoTarjeta, marginBottom: ESPACIO.md },
 });
