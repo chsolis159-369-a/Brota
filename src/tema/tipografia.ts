@@ -11,7 +11,7 @@ export const FUENTES = {
 /**
  * Escala tipográfica (D-41): títulos en Literata 600 (grande 30/38, medio 24/31, chico 21/28) y todo lo demás
  * en Nunito Sans: cuerpo 15/22, lectura 17/26 (lecciones), subtítulo 18/25, botón 17/24, etiqueta 13/18 y
- * antetítulo 12/16 en mayúsculas. El tamaño de letra del sistema y el de Configuración (D-35) los agrandan.
+ * antetítulo 11/16 en mayúsculas (D-42). El tamaño de letra del sistema y el de Configuración (D-35) los agrandan.
  */
 export const TEXTO = {
   marca: { fontFamily: FUENTES.titulo, fontSize: 21, lineHeight: 28, letterSpacing: 1.2 },
@@ -32,7 +32,7 @@ export const TEXTO = {
   secundario: { fontFamily: FUENTES.texto, fontSize: 15, lineHeight: 22 },
   etiqueta: { fontFamily: FUENTES.textoBold, fontSize: 13, lineHeight: 18 },
   /** Antetítulo: chico, en mayúsculas, con aire entre letras (en color primario). */
-  antetitulo: { fontFamily: FUENTES.textoBold, fontSize: 12, lineHeight: 16, letterSpacing: 1.2, textTransform: 'uppercase' },
+  antetitulo: { fontFamily: FUENTES.textoBold, fontSize: 11, lineHeight: 16, letterSpacing: 0.88, textTransform: 'uppercase' },
   pestana: { fontFamily: FUENTES.texto, fontSize: 13, lineHeight: 18 },
 } satisfies Record<string, TextStyle>;
 

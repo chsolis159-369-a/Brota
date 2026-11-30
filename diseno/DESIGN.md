@@ -85,7 +85,7 @@ Literata (títulos y números destacados) y Nunito Sans (todo lo demás). Mayús
 | `boton` | Nunito Sans Bold | 17/24 | Botones |
 | `secundario` | Nunito Sans Regular | 15/22 | Texto secundario (color `muted`) |
 | `etiqueta` | Nunito Sans Bold | 13/18 | Etiquetas en píldora |
-| `antetitulo` | Nunito Sans Bold | 12/16, mayúsculas, espaciado 1,2 | Antetítulos (color `accent`; sobre el bloque destacado, `sobreHero`) |
+| `antetitulo` | Nunito Sans Bold | 11/16, mayúsculas, espaciado 0,08 em | Antetítulos (color `accent`; sobre el bloque destacado, `sobreHero`) |
 | `pestana` | Nunito Sans Regular | 13/18 | Pestañas |
 
 El texto crece con la letra del sistema y con el tamaño elegido en Configuración: Normal ×1, Grande ×1,15, Muy grande ×1,3 (D-35).
@@ -100,13 +100,17 @@ De `src/tema/medidas.ts` (D-41):
 - **Alturas** (`MEDIDAS`): objetivo táctil 48; botón principal 52; cabecera fija 64; cuadro de ícono 40; barras de progreso 8; emblema del resultado 128 (112 en el test de módulo); sello de la constancia 56; anillo de tareas 84.
 - Columna centrada de hasta 640 px de ancho. Relleno de tarjeta 16. Aire al final de cada pantalla: 40.
 
+## Referencia de Stitch
+
+El canon visual es el sistema "Verde Noche" del proyecto "BROTA" de Stitch y su pantalla de resultado de examen (D-42). Las demás pantallas de Stitch están en el estilo claro anterior y sirven solo como guía de estructura. Copias e índice en [`docs/diseno/stitch/`](../docs/diseno/stitch/LEEME.md). De "Verde Noche" se toman los colores, la tipografía, los radios y el borde sutil de las superficies; no se toman el borde de los campos (no llega a 3:1), el espaciado de 24, el desenfoque ni el hover.
+
 ## Componentes
 
 De `src/componentes`:
 
 - **Pantalla**: cabecera fija de 64 px arriba (`cabecera`, con un borde sutil abajo) con el logo, "BROTA" y la píldora del plan sobre `accentSoft` con la etiqueta "Prueba"; debajo, la columna de hasta 640 px que se desplaza, con el título grande y, a su derecha, el botón redondo de Configuración (48 px, sobre `accentSoft`, ícono de engranaje). En las pantallas internas, la cabecera lleva la píldora para volver.
 - **Presionable**: base de todo lo que se toca. Al presionar se achica (0,97 los botones y chips, 0,99 las tarjetas) en 150 ms, sin rebote; con "reducir movimiento" no se mueve y se aclara (opacidad 0,82). Deshabilitado, a media opacidad (salvo las opciones de una pregunta, que tienen sus propios estados).
-- **Tarjeta**: `surface` (elevada), radio 12, relleno 16, `sombra` suave en los dos modos y sin borde (D-41). Tonos: `base` (`surfaceAlt`) y `alta` (`accentSoft`); la grande lleva radio 16. **TarjetaToque**: la misma tarjeta, presionable (módulos, exámenes, cultivos).
+- **Tarjeta**: `surface` (elevada), radio 12, relleno 16, `sombra` suave en los dos modos y borde sutil de 1 px en `border` (D-42, sistema "Verde Noche" de Stitch). Toda superficie (`superficie()`) lleva ese borde. Tonos: `base` (`surfaceAlt`) y `alta` (`accentSoft`); la grande lleva radio 16. **TarjetaToque**: la misma tarjeta, presionable (módulos, exámenes, cultivos).
 - **Hero (bloque destacado)**: uno por pantalla como máximo; degradé diagonal (135°) de `heroDesde` a `heroMedio` y `heroHasta`, radio 16, `sombraHero`; texto `sobreHero`, píldoras y avisos sobre `heroVelo`. Hoy (tareas del día), Aprender (nivel), la lección (módulo y avance) y la ficha de un examen.
   - **Píldora de estado**: píldora sobre `heroVelo` (o `accentSoft` fuera del bloque) con ícono relleno en `heroAcento` y texto `etiqueta`.
   - **Métricas**: fila de ícono + texto (`secundario`) separados por puntitos; con letra grande se parten en líneas.
@@ -116,7 +120,7 @@ De `src/componentes`:
   - Peligro: tarjeta con texto `alert`. Peligro lleno: chip `alertSoft` con texto `sobreAlertSoft`. Nunca rojo lleno.
 - **Chip**: píldora de 48 px, relleno 8 × 16; inactivo sobre `accentSoft` con texto `fg`; activo en `accent` con texto `sobreAccent` en negrita y un tilde.
 - **Píldora para volver**: arriba de cada pantalla interna, píldora de 48 px sobre `accentSoft` con el texto del prototipo ("← Exámenes") en `accent`. Junto a ella, el **chip de nivel**: etiqueta dorada con el ícono de medalla relleno y el nombre del nivel.
-- **Opción** (preguntas): tarjeta seleccionable de 52 px, radio 12, con anillo de 2 px. Elegida: anillo `accent`, fondo `accentVelo`, texto en negrita y la etiqueta "Seleccionada" con tilde. Después de responder un test: la correcta con anillo `ok`, fondo `accentSoft` y tilde relleno; la incorrecta con anillo `alert`, fondo `alertSoft`, texto `sobreAlertSoft` y alerta rellena.
+- **Opción** (preguntas): tarjeta seleccionable de 52 px, radio 12, con anillo de 2 px (sin elegir, en `border`). Elegida: anillo `accent`, fondo `accentVelo`, texto en negrita y la etiqueta "Seleccionada" con tilde. Después de responder un test: la correcta con anillo `ok`, fondo `accentSoft` y tilde relleno; la incorrecta con anillo `alert`, fondo `alertSoft`, texto `sobreAlertSoft` y alerta rellena.
 - **Botón rápido**: dos por fila, tarjeta `accentSoft` de radio 12 con ícono y texto en `accent`.
 - **Campo**: etiqueta siempre visible arriba (`secundario` en `fg`), radio 12, borde 1,5 en `bordeCampo`, texto de 17; con foco, borde 2 en `accent`; sin placeholder.
 - **Medalla (cuadro de ícono)**: cuadrado de 40 px (36 en las estadísticas) con esquinas de 8, sobre el fondo suave de su tono, con el ícono de 22 px en el color fuerte (relleno en los logros). Por defecto en `accent` sobre `accentSoft`; el neutro (bloqueado, vacío) en `muted` sobre `border`, para que se vea también sobre la tarjeta base; con color propio solo el clima (`infoSoft` con `sobreInfoSoft`) y la salud del cultivo (bien, atención o problema).

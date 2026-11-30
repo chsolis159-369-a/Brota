@@ -20,7 +20,7 @@ import { diasDesde, hoyStr } from '@/reglas/fechas';
 import { evaluarAltura, evaluarPPFD, vpd } from '@/reglas/mediciones';
 import { elegirFoto } from '@/servicios/fotos';
 import { useDatos, type CultivoCompleto, type FormMedicion } from '@/store/datos';
-import { ESPACIO, MEDIDAS, RADIO, superficie, useTema } from '@/tema/useTema';
+import { ESPACIO, MEDIDAS, RADIO, superficie, TRAZO, useTema } from '@/tema/useTema';
 
 const CAMPOS: (keyof FormMedicion)[] = ['watts', 'altura', 'horas', 'ppfd', 'temp', 'humedad'];
 const medicionVacia = (): FormMedicion => ({ watts: '', altura: '', horas: '', ppfd: '', temp: '', humedad: '' });
@@ -122,7 +122,11 @@ function Detalle({ c }: { c: CultivoCompleto }) {
               escala="tarjeta"
               style={[
                 estilos.etapa,
-                actual ? { backgroundColor: tema.c.accent, boxShadow: tema.c.sombraBoton } : pasada ? { backgroundColor: tema.c.accentSoft } : superficie(tema.c),
+                actual
+                  ? { backgroundColor: tema.c.accent, borderColor: tema.c.accent, boxShadow: tema.c.sombraBoton }
+                  : pasada
+                    ? { backgroundColor: tema.c.accentSoft, borderColor: tema.c.accentSoft }
+                    : superficie(tema.c),
               ]}>
               <Texto variante={actual ? 'cuerpoFuerte' : 'cuerpo'} color={actual ? 'sobreAccent' : pasada ? 'accent' : 'fg'} style={estilos.centro}>
                 {(pasada ? '✓ ' : '') + t(`etapas.${e}`)}
@@ -254,7 +258,7 @@ const estilos = StyleSheet.create({
   titulo: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', rowGap: ESPACIO.xs },
   proximo: { borderRadius: RADIO.control, padding: ESPACIO.md, marginTop: ESPACIO.md, gap: ESPACIO.xxs },
   etapas: { flexDirection: 'row', flexWrap: 'wrap', gap: ESPACIO.sm, marginTop: ESPACIO.xs, marginBottom: ESPACIO.md },
-  etapa: { flexGrow: 1, flexBasis: '45%', borderRadius: RADIO.control, padding: ESPACIO.md, minHeight: MEDIDAS.botonPrincipal, justifyContent: 'center' },
+  etapa: { flexGrow: 1, flexBasis: '45%', borderWidth: TRAZO.fino, borderRadius: RADIO.control, padding: ESPACIO.md, minHeight: MEDIDAS.botonPrincipal, justifyContent: 'center' },
   separado: { marginTop: ESPACIO.md },
   ayudaMedicion: { marginBottom: ESPACIO.sm },
   medicion: { gap: ESPACIO.xs },

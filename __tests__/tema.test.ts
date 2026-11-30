@@ -3,6 +3,7 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { claro, oscuro, type Colores } from '@/tema/colores';
+import { superficie } from '@/tema/useTema';
 
 const L = (h: string) => {
   const c = [1, 3, 5]
@@ -42,6 +43,11 @@ describe('paleta de seguridad y confort (D-41, sobre D-32 y D-29)', () => {
 
   it('la profundidad sale de sombras suaves en los dos modos (sin bordes duros)', () => {
     for (const tema of [claro, oscuro]) for (const k of SOMBRAS) expect(tema[k]).not.toBe('');
+  });
+
+  it('toda superficie lleva el borde sutil de 1 px del sistema Verde Noche (D-42)', () => {
+    for (const tema of [claro, oscuro])
+      for (const tono of ['elevada', 'base', 'alta'] as const) expect(superficie(tema, tono)).toMatchObject({ borderWidth: 1, borderColor: tema.border });
   });
 
   it('oscuro usa los valores de la referencia de diseño', () => {

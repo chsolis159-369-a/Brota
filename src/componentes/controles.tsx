@@ -149,7 +149,8 @@ type OpcionProps = {
 export function Opcion({ texto, onPress, seleccionada = false, etiquetaSeleccionada, resultado, apagada = false, disabled, testID }: OpcionProps) {
   const { c } = useTema();
   const fondo = resultado === 'correcta' ? c.accentSoft : resultado === 'incorrecta' ? c.alertSoft : seleccionada ? c.accentVelo : c.surface;
-  const anillo = resultado === 'correcta' ? c.ok : resultado === 'incorrecta' ? c.alert : seleccionada ? c.accent : 'transparent';
+  // Sin elegir, el borde sutil de toda tarjeta (D-42); el anillo mide siempre 2 px para que nada se mueva.
+  const anillo = resultado === 'correcta' ? c.ok : resultado === 'incorrecta' ? c.alert : seleccionada ? c.accent : c.border;
   const colorTexto: keyof Colores = resultado === 'incorrecta' ? 'sobreAlertSoft' : apagada ? 'muted' : 'fg';
   return (
     <Presionable
