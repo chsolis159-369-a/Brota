@@ -31,7 +31,7 @@ export default function PantallaConfiguracion() {
   const [verPrivacidad, setVerPrivacidad] = useState(false);
   const [verTerminos, setVerTerminos] = useState(false);
 
-  const volver = <Boton texto={t('configuracion.volver')} variante="fantasma" onPress={() => router.back()} style={estilos.volver} testID="volver-configuracion" />;
+  const volver = <Boton texto={t('configuracion.volver')} variante="secundario" onPress={() => router.back()} style={estilos.volver} testID="volver-configuracion" />;
 
   return (
     <Pantalla titulo={t('configuracion.titulo')} cabecera={volver}>
@@ -76,7 +76,7 @@ export default function PantallaConfiguracion() {
         <Texto variante="secundario">{t('configuracion.formaAyuda')}</Texto>
         <View style={estilos.separador} />
         <Texto variante="cuerpo">{t('configuracion.planActual', { plan: plan === 'gratis' ? t('planes.gratis') : t('planes.pro') })}</Texto>
-        <Boton texto={t('planes.verPlanes')} variante="fantasma" onPress={() => router.navigate('/plan')} style={estilos.arriba} />
+        <Boton texto={t('planes.verPlanes')} variante="secundario" onPress={() => router.navigate('/plan')} style={estilos.arriba} />
         {confirmar ? (
           <View style={estilos.arriba}>
             <Texto variante="cuerpo">{t('privacidad.confirmarTexto')}</Texto>
@@ -91,7 +91,7 @@ export default function PantallaConfiguracion() {
               style={estilos.arriba}
               testID="confirmar-borrado"
             />
-            <Boton texto={t('comun.cancelar')} variante="fantasma" onPress={() => setConfirmar(false)} />
+            <Boton texto={t('comun.cancelar')} variante="secundario" onPress={() => setConfirmar(false)} />
           </View>
         ) : (
           <EnlaceBorrar texto={t('privacidad.borrar')} onPress={() => setConfirmar(true)} />
@@ -108,10 +108,10 @@ export default function PantallaConfiguracion() {
           {(t('privacidad.items', { returnObjects: true }) as string[]).map((item) => (
             <Item key={item} texto={item} icono="privacidad" />
           ))}
-          <Boton texto={t('privacidad.ocultar')} variante="fantasma" onPress={() => setVerPrivacidad(false)} style={estilos.arriba} />
+          <Boton texto={t('privacidad.ocultar')} variante="secundario" onPress={() => setVerPrivacidad(false)} style={estilos.arriba} />
         </Tarjeta>
       ) : (
-        <Boton texto={t('privacidad.ver')} variante="fantasma" onPress={() => setVerPrivacidad(true)} />
+        <Boton texto={t('privacidad.ver')} variante="secundario" onPress={() => setVerPrivacidad(true)} />
       )}
       {verTerminos ? (
         <Tarjeta style={estilos.arriba}>
@@ -122,10 +122,10 @@ export default function PantallaConfiguracion() {
           {(t('terminos.items', { returnObjects: true }) as string[]).map((item) => (
             <Item key={item} texto={item} icono="terminos" />
           ))}
-          <Boton texto={t('privacidad.ocultar')} variante="fantasma" onPress={() => setVerTerminos(false)} style={estilos.arriba} />
+          <Boton texto={t('privacidad.ocultar')} variante="secundario" onPress={() => setVerTerminos(false)} style={estilos.arriba} />
         </Tarjeta>
       ) : (
-        <Boton texto={t('terminos.ver')} variante="fantasma" onPress={() => setVerTerminos(true)} style={estilos.arriba} testID="ver-terminos" />
+        <Boton texto={t('terminos.ver')} variante="secundario" onPress={() => setVerTerminos(true)} style={estilos.arriba} testID="ver-terminos" />
       )}
 
       <Texto variante="secundario" style={estilos.version}>

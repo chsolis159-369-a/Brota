@@ -181,7 +181,7 @@ export function TarjetasRecomendacion({ r, intentado }: { r: Recomendacion; inte
           <Texto variante="secundario">{t(`examenes.${r.examen.id}.d`)}</Texto>
           <Boton
             texto={t('recomendacion.verExamen')}
-            variante="fantasma"
+            variante="secundario"
             onPress={() => router.navigate({ pathname: '/aprender/examen/[id]', params: { id: r.examen!.id } })}
             style={estilos.botonTarjeta}
           />

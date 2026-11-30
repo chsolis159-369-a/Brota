@@ -104,26 +104,33 @@ De `src/tema/medidas.ts` (D-41):
 
 De `src/componentes`:
 
-- **Pantalla**: fondo liso `bg`, encabezado de BROTA (logo, "BROTA" y la píldora del plan con la etiqueta "Prueba"), título grande y, a su derecha, el botón redondo de Configuración (48 px, borde `border`, ícono de engranaje).
-- **Tarjeta**: `surface` (elevada), radio 12, relleno 16, `sombra` suave en los dos modos y sin borde (D-41).
+- **Pantalla**: fondo liso `bg`, encabezado de BROTA (logo, "BROTA" y la píldora del plan con la etiqueta "Prueba"), título grande y, a su derecha, el botón redondo de Configuración (48 px, ícono de engranaje).
+- **Presionable**: base de todo lo que se toca. Al presionar se achica (0,97 los botones y chips, 0,99 las tarjetas) en 150 ms, sin rebote; con "reducir movimiento" no se mueve y se aclara (opacidad 0,82). Deshabilitado, a media opacidad.
+- **Tarjeta**: `surface` (elevada), radio 12, relleno 16, `sombra` suave en los dos modos y sin borde (D-41). Tonos: `base` (`surfaceAlt`) y `alta` (`accentSoft`); la grande lleva radio 16. **TarjetaToque**: la misma tarjeta, presionable (módulos, exámenes, cultivos).
 - **Hero (bloque destacado)**: uno por pantalla como máximo; degradé diagonal (135°) de `heroDesde` a `heroMedio` y `heroHasta`, radio 16, `sombraHero`; texto `sobreHero`, píldoras y avisos sobre `heroVelo`. Hoy (tareas del día), Aprender (nivel).
-- **Botón**: alto mínimo 52, radio 14, borde 1,5, relleno 12 × 18, texto `boton`, ícono opcional a la izquierda; se oscurece un poco al tocarlo (opacidad 0,82).
-  - Primario: fondo `accent`, texto `sobreAccent`, sin sombra.
-  - Fantasma (secundario): fondo `surface`, borde y texto `accent`.
-  - Peligro: fondo `surface`, borde y texto `alert`. Peligro lleno: fondo `alertSoft`. Nunca rojo lleno.
-- **Chip**: píldora, borde 1,5 en `bordeCampo`, relleno 10 × 16, alto 48; activo con fondo `accent` y texto `sobreAccent`.
-- **Botón rápido**: dos por fila, fondo `accentSoft`, borde 1 en `accent`, radio 14, ícono + texto.
-- **Campo**: etiqueta siempre visible arriba (`secundario` en `fg`), borde 1,5 en `bordeCampo`; con foco, borde 2 en `accent`; sin placeholder.
-- **Medalla (cuadro de ícono)**: cuadrado de esquinas redondeadas (28 % del lado) con el fondo suave de su tono y el ícono de 22 px en el color fuerte. Lados de 36, 40, 44 y 48 px. Por defecto en `accent`; con color propio solo el clima (`info`) y la salud del cultivo (bien, atención o problema).
-- **Estadísticas**: recuadros en fila (radio 18, relleno 14) con medalla de 36, número y etiqueta; con letra grande bajan de línea.
-- **Etiqueta**: píldora chica (relleno 3 × 10, texto `etiqueta`), en tono `muted`, `gold` u `ok`, con ícono opcional. En los resultados, como pastillas centradas con el conteo y los puntos (D-40).
-- **Mensaje**: recuadro suave (`accentSoft` u `alertSoft`, radio 12) con ícono.
-- **Explicación / consejo**: fondo `accentSoft`, radio 14, ícono de lamparita.
+  - **Píldora de estado**: píldora sobre `heroVelo` (o `accentSoft` fuera del bloque) con ícono relleno en `heroAcento` y texto `etiqueta`.
+  - **Métricas**: fila de ícono + texto (`secundario`) separados por puntitos; con letra grande se parten en líneas.
+- **Botón**: radio 12, relleno 14 × 20, texto `boton`, ícono opcional a la izquierda y flecha opcional a la derecha (el que lleva al paso siguiente).
+  - Principal: fondo `accent`, texto `sobreAccent`, 52 px de alto y `sombraBoton`. Dentro del bloque destacado, fondo `botonHero` con texto `heroHasta`.
+  - Secundario: fondo `accentSoft`, texto `fg`, 48 px, sin borde. Dentro del bloque destacado, sobre `heroVelo`.
+  - Peligro: tarjeta con texto `alert`. Peligro lleno: chip `alertSoft` con texto `sobreAlertSoft`. Nunca rojo lleno.
+- **Chip**: píldora de 48 px, relleno 8 × 16; inactivo sobre `accentSoft` con texto `fg`; activo en `accent` con texto `sobreAccent` en negrita y un tilde.
+- **Píldora para volver**: arriba de cada pantalla interna, píldora de 48 px sobre `accentSoft` con el texto del prototipo ("← Exámenes") en `accent`. Junto a ella, el **chip de nivel**: etiqueta dorada con el ícono de medalla relleno y el nombre del nivel.
+- **Opción** (preguntas): tarjeta seleccionable de 52 px, radio 12, con anillo de 2 px. Elegida: anillo `accent`, fondo `accentVelo`, texto en negrita y la etiqueta "Seleccionada" con tilde. Después de responder un test: la correcta con anillo `ok`, fondo `accentSoft` y tilde relleno; la incorrecta con anillo `alert`, fondo `alertSoft`, texto `sobreAlertSoft` y alerta rellena.
+- **Botón rápido**: dos por fila, tarjeta `accentSoft` de radio 12 con ícono y texto en `accent`.
+- **Campo**: etiqueta siempre visible arriba (`secundario` en `fg`), radio 12, borde 1,5 en `bordeCampo`, texto de 17; con foco, borde 2 en `accent`; sin placeholder.
+- **Medalla (cuadro de ícono)**: cuadrado de 40 px (36 en las estadísticas) con esquinas de 8, sobre el fondo suave de su tono, con el ícono de 22 px en el color fuerte (relleno en los logros). Por defecto en `accent` sobre `accentSoft`; con color propio solo el clima (`infoSoft` con `sobreInfoSoft`) y la salud del cultivo (bien, atención o problema).
+- **Estadísticas**: recuadros en fila (tarjeta de radio 12, relleno 14) con cuadro de ícono de 36, número y etiqueta; con letra grande bajan de línea.
+- **Etiqueta**: píldora chica sin borde (relleno 2 × 8, texto `etiqueta`) sobre `accentSoft` (tonos `muted` y `ok`) o `goldSoft` (tono `gold`, con ícono relleno), con ícono opcional. En los resultados, como pastillas centradas con el conteo y los puntos (D-40).
+- **Mensaje**: chip suave (`accentSoft` con texto `ok`, o `alertSoft` con texto `sobreAlertSoft`), radio 12, con ícono relleno.
+- **Explicación / consejo**: fondo `accentSoft`, radio 12, ícono de lamparita.
+- **Subtítulo de sección**: `seccion` en Literata, con un antetítulo opcional arriba.
 - **Estados**: cargando = bloques grises suaves en `border`; vacío = medalla neutra y el texto existente; error = recuadro suave con ícono.
-- **Gráficos**: anillo de progreso y barras con `lima` sobre el bloque destacado; barras de progreso planas de 8 px en píldora.
-- **Emblema (resultado)**: círculo de 128 px (112 en el test de módulo) con anillo punteado de 2,5 en `gold` y destellos `gold` y `accent` si se aprobó, interior `goldSoft` y centro `heroDesde` con el ícono de logro de 36 px en `sobreHero`; sin aprobar, anillo `bordeCampo`, interior `surfaceAlt` y el ícono de examen en `muted`. Entra con una escala de 0,85 a 1 en 400 ms (D-40).
-- **Resumen de nivel**: nivel en Fraunces, puntos, barra y lo que falta; en el bloque destacado de Aprender y en una tarjeta debajo del resultado de un examen.
-- **Repaso de preguntas**: tarjeta con una marca redonda de 28 px a la izquierda: `accentSoft` con tilde `ok` si estuvo bien, `alertSoft` con alerta `alert` si no.
+- **Gráficos**: anillo de progreso y barras con `lima` sobre `heroRiel` en el bloque destacado; barras de progreso de 8 px en píldora.
+- **Barra segmentada** (tests y exámenes): un segmento de 8 px por pregunta, los resueltos en `accent` con un tilde debajo (hasta 12 segmentos). Para los lectores de pantalla es una barra de progreso con su valor.
+- **Emblema (resultado)**: círculo de 128 px (112 en el test de módulo) con anillo punteado de 2,5 en `gold` y destellos `gold` y `accent` si se aprobó, interior `goldSoft` y centro `heroDesde` con el ícono de logro relleno de 36 px en `sobreHero`; sin aprobar, anillo `bordeCampo`, interior `surfaceAlt` y el ícono de examen en `muted`. Entra con una escala de 0,85 a 1 en 400 ms (D-40).
+- **Resumen de nivel**: nivel en Literata, puntos, barra y lo que falta; en el bloque destacado de Aprender y en una tarjeta debajo del resultado de un examen.
+- **Repaso de preguntas**: tarjeta con una marca redonda de 28 px a la izquierda: `accentSoft` con tilde `ok` si estuvo bien, `alertSoft` con alerta `sobreAlertSoft` si no.
 
 ## Íconos
 
@@ -136,4 +143,4 @@ De `src/tema/iconos.ts` (D-33):
 
 ## Movimiento
 
-Transiciones de pantalla en fundido de 200 ms, sin rebotes; el emblema de un resultado entra con una escala suave de 400 ms. Con "reducir movimiento" activado en el sistema, sin animaciones (`src/tema/movimiento.ts`).
+Transiciones de pantalla en fundido de 200 ms, sin rebotes. Al tocar, botones, chips y tarjetas se achican apenas (150 ms). El emblema de un resultado entra con una escala suave de 400 ms. Con "reducir movimiento" activado en el sistema, sin animaciones: lo que se toca se aclara en lugar de achicarse (`src/tema/movimiento.ts`).

@@ -213,11 +213,11 @@ function Resultado({ m, fase, repetir }: { m: Modulo; fase: Extract<Fase, { tipo
       {siguiente ? (
         <Boton
           texto={t('test.seguirCon', { modulo: siguiente.t })}
-          variante="fantasma"
+          variante="secundario"
           onPress={() => router.replace({ pathname: '/aprender/modulo/[id]', params: { id: siguiente.id } })}
         />
       ) : null}
-      <Boton texto={t('test.volver')} variante="fantasma" onPress={() => router.back()} testID="volver-modulos" />
+      <Boton texto={t('test.volver')} variante="secundario" onPress={() => router.back()} testID="volver-modulos" />
     </Pantalla>
   );
 }

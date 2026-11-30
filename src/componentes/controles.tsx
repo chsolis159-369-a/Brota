@@ -1,24 +1,28 @@
 import { useState, type ReactNode } from 'react';
-import { Pressable, StyleSheet, TextInput, useWindowDimensions, View, type TextInputProps, type ViewStyle } from 'react-native';
+import { StyleSheet, TextInput, useWindowDimensions, View, type TextInputProps, type ViewStyle } from 'react-native';
 
 import type { Colores } from '@/tema/colores';
 import { TAMANO_ICONO, type NombreIcono } from '@/tema/iconos';
-import { FUENTES } from '@/tema/tipografia';
+import { FUENTES, TEXTO } from '@/tema/tipografia';
 import { useEscalaLetra } from '@/store/preferencias';
-import { MEDIDAS, superficie, useTema } from '@/tema/useTema';
+import { ESPACIO, MEDIDAS, RADIO, superficie, TRAZO, useTema } from '@/tema/useTema';
 
+import { Etiqueta } from './Etiqueta';
 import { useEnHero } from './Hero';
 import { Icono } from './Icono';
+import { Presionable } from './Presionable';
 import { Texto } from './Texto';
 
-/** Opacidad al tocar: la única respuesta visual, sin movimiento (D-32). */
-const TOCADO = 0.82;
+export type VarianteBoton = 'primario' | 'secundario' | 'peligro' | 'peligroLleno';
 
 type BotonProps = {
   texto: string;
   onPress: () => void;
-  variante?: 'primario' | 'fantasma' | 'peligro' | 'peligroLleno';
+  variante?: VarianteBoton;
+  /** Ícono a la izquierda del texto. */
   icono?: NombreIcono;
+  /** Flecha a la derecha: el botón principal que lleva al paso siguiente (D-41). */
+  flecha?: boolean;
   disabled?: boolean;
   testID?: string;
   style?: ViewStyle;
@@ -26,93 +30,147 @@ type BotonProps = {
 };
 
 /**
- * Botón de ancho completo (.btn, .btn.ghost, .btn.danger del prototipo), D-32:
- * - primario: plano en accent, sin degradé ni sombra de color; dentro de un bloque destacado, blanco;
- * - fantasma (secundario): fondo neutro con borde;
- * - peligro y peligroLleno (borrar): texto terracota sobre fondo neutro o suave, nunca rojo lleno.
- * El texto puede pasar a dos líneas con letra grande: nunca se corta.
+ * Botón de ancho completo (.btn, .btn.ghost, .btn.danger del prototipo), D-41:
+ * - primario: fondo primario, texto oscuro, 52 px de alto y sombra media; dentro de un bloque destacado, claro;
+ * - secundario: fondo de chip suave y texto principal, sin borde (la profundidad sale del tono);
+ * - peligro y peligroLleno (borrar): texto terracota sobre la tarjeta, o chip de alerta; nunca rojo lleno.
+ * Al tocarlo se achica un poco. El texto puede pasar a dos líneas con letra grande: nunca se corta.
  */
-export function Boton({ texto, onPress, variante = 'primario', icono, disabled, testID, style, accessibilityLabel }: BotonProps) {
+export function Boton({ texto, onPress, variante = 'primario', icono, flecha = false, disabled, testID, style, accessibilityLabel }: BotonProps) {
   const { c } = useTema();
   const enHero = useEnHero();
   let caja: ViewStyle;
   let color: keyof Colores;
-  let colorIcono: string;
-  if (enHero && (variante === 'primario' || variante === 'fantasma')) {
+  if (enHero && (variante === 'primario' || variante === 'secundario')) {
     const lleno = variante === 'primario';
-    caja = { backgroundColor: lleno ? c.botonHero : 'transparent', borderColor: lleno ? c.botonHero : c.sobreHeroSuave };
+    caja = lleno ? { backgroundColor: c.botonHero, minHeight: MEDIDAS.botonPrincipal } : { backgroundColor: c.heroVelo };
     color = lleno ? 'heroHasta' : 'sobreHero';
-    colorIcono = lleno ? c.heroHasta : c.sobreHero;
   } else if (variante === 'primario') {
-    caja = { backgroundColor: c.accent, borderColor: c.accent };
+    caja = { backgroundColor: c.accent, minHeight: MEDIDAS.botonPrincipal, boxShadow: c.sombraBoton };
     color = 'sobreAccent';
-    colorIcono = c.sobreAccent;
   } else if (variante === 'peligroLleno') {
-    caja = { backgroundColor: c.alertSoft, borderColor: c.alertSoft };
+    caja = { backgroundColor: c.alertSoft };
     color = 'sobreAlertSoft';
-    colorIcono = c.sobreAlertSoft;
+  } else if (variante === 'peligro') {
+    caja = superficie(c);
+    color = 'alert';
   } else {
-    const peligro = variante === 'peligro';
-    caja = { backgroundColor: c.surface, borderColor: peligro ? c.alert : c.accent };
-    color = peligro ? 'alert' : 'accent';
-    colorIcono = peligro ? c.alert : c.accent;
+    caja = { backgroundColor: c.accentSoft };
+    color = 'fg';
   }
+  // Sobre el bloque destacado Texto ya usa sobreHero: el ícono acompaña al texto.
+  const colorIcono = enHero ? (variante === 'primario' ? c.heroHasta : c.sobreHero) : c[color];
   return (
-    <Pressable
+    <Presionable
       onPress={onPress}
       disabled={disabled}
       testID={testID}
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel}
       accessibilityState={{ disabled: !!disabled }}
-      style={({ pressed }) => [estilos.boton, caja, { opacity: disabled ? 0.5 : pressed ? TOCADO : 1 }, style]}>
+      style={[estilos.boton, caja, style]}>
       <View style={estilos.contenidoBoton}>
         {icono ? <Icono nombre={icono} color={colorIcono} /> : null}
         <Texto variante="boton" color={color} style={estilos.textoBoton}>
           {texto}
         </Texto>
+        {flecha ? <Icono nombre="flecha" color={colorIcono} /> : null}
       </View>
-    </Pressable>
+    </Presionable>
   );
 }
 
 type ChipProps = { texto: string; activo?: boolean; onPress: () => void; testID?: string };
 
-/** Chip seleccionable (.chip con aria-pressed): borde visible y 48 px de alto. */
+/**
+ * Chip seleccionable (.chip con aria-pressed), en píldora de 48 px de alto: inactivo sobre el tono del chip
+ * suave; activo en el primario, en negrita y con un tilde (el estado no depende solo del color).
+ */
 export function Chip({ texto, activo = false, onPress, testID }: ChipProps) {
   const { c } = useTema();
   return (
-    <Pressable
+    <Presionable
       onPress={onPress}
       testID={testID}
       accessibilityRole="button"
       accessibilityState={{ selected: activo }}
-      style={({ pressed }) => [
-        estilos.chip,
-        activo ? { backgroundColor: c.accent, borderColor: c.accent } : { backgroundColor: c.surface, borderColor: c.bordeCampo },
-        { opacity: pressed ? TOCADO : 1 },
-      ]}>
-      <Texto variante={activo ? 'cuerpoFuerte' : 'cuerpo'} color={activo ? 'sobreAccent' : 'fg'} style={estilos.centro}>
+      style={[estilos.chip, { backgroundColor: activo ? c.accent : c.accentSoft }]}>
+      {activo ? <Icono nombre="check" color={c.sobreAccent} tamano={TAMANO_ICONO.chico} /> : null}
+      <Texto variante={activo ? 'cuerpoFuerte' : 'cuerpo'} color={activo ? 'sobreAccent' : 'fg'} style={estilos.textoChip}>
         {texto}
       </Texto>
-    </Pressable>
+    </Presionable>
   );
 }
 
-/** Botón de acción rápida (.quick del prototipo): fondo verde suave con borde verde. */
+/**
+ * Píldora para volver, arriba de cada pantalla interna (D-41): fondo de chip suave y texto primario. El
+ * texto es el del prototipo ("← Exámenes", "← Módulos").
+ */
+export function PildoraVolver({ texto, onPress, testID }: { texto: string; onPress: () => void; testID?: string }) {
+  const { c } = useTema();
+  return (
+    <Presionable onPress={onPress} testID={testID} accessibilityRole="button" style={[estilos.volver, { backgroundColor: c.accentSoft }]}>
+      <Texto variante="cuerpoFuerte" color="accent">
+        {texto}
+      </Texto>
+    </Presionable>
+  );
+}
+
+/** Botón de acción rápida (.quick del prototipo): tarjeta de chip suave con ícono y texto en el primario. */
 export function BotonRapido({ texto, onPress, testID, icono }: { texto: string; onPress: () => void; testID?: string; icono?: NombreIcono }) {
   const { c } = useTema();
   return (
-    <Pressable
-      onPress={onPress}
-      testID={testID}
-      accessibilityRole="button"
-      style={({ pressed }) => [estilos.rapido, { backgroundColor: c.accentSoft, borderColor: c.accent, opacity: pressed ? TOCADO : 1 }]}>
+    <Presionable onPress={onPress} testID={testID} accessibilityRole="button" escala="tarjeta" style={[estilos.rapido, { backgroundColor: c.accentSoft }]}>
       {icono ? <Icono nombre={icono} color={c.accent} tamano={TAMANO_ICONO.chico} /> : null}
       <Texto variante="cuerpoFuerte" color="accent" style={estilos.centro}>
         {texto}
       </Texto>
-    </Pressable>
+    </Presionable>
+  );
+}
+
+type OpcionProps = {
+  texto: string;
+  onPress: () => void;
+  /** Elegida: anillo primario de 2 px, fondo primario al 10 % y la etiqueta (por ejemplo "Seleccionada"). */
+  seleccionada?: boolean;
+  etiquetaSeleccionada?: string;
+  /** Después de responder un test: la correcta y la elegida si estuvo mal, con ícono (no solo color). */
+  resultado?: 'correcta' | 'incorrecta';
+  /** Texto apagado ("No lo sé"). */
+  apagada?: boolean;
+  disabled?: boolean;
+  testID?: string;
+};
+
+/** Opción de una pregunta como tarjeta seleccionable (D-41). */
+export function Opcion({ texto, onPress, seleccionada = false, etiquetaSeleccionada, resultado, apagada = false, disabled, testID }: OpcionProps) {
+  const { c } = useTema();
+  const fondo = resultado === 'correcta' ? c.accentSoft : resultado === 'incorrecta' ? c.alertSoft : seleccionada ? c.accentVelo : c.surface;
+  const anillo = resultado === 'correcta' ? c.ok : resultado === 'incorrecta' ? c.alert : seleccionada ? c.accent : 'transparent';
+  const colorTexto: keyof Colores = resultado === 'incorrecta' ? 'sobreAlertSoft' : apagada ? 'muted' : 'fg';
+  return (
+    <Presionable
+      onPress={onPress}
+      disabled={disabled}
+      testID={testID}
+      escala="tarjeta"
+      accessibilityRole="button"
+      accessibilityState={{ selected: seleccionada, disabled: !!disabled }}
+      style={[estilos.opcion, { backgroundColor: fondo, borderColor: anillo, boxShadow: c.sombra }]}>
+      <Texto variante={seleccionada ? 'cuerpoFuerte' : 'cuerpo'} color={colorTexto} style={estilos.flex}>
+        {texto}
+      </Texto>
+      {resultado === 'correcta' ? <Icono nombre="tarea" color={c.ok} relleno /> : null}
+      {resultado === 'incorrecta' ? <Icono nombre="alerta" color={c.sobreAlertSoft} relleno /> : null}
+      {seleccionada && !resultado && etiquetaSeleccionada ? (
+        <Etiqueta tono="ok" icono="check" style={estilos.sinMargen}>
+          {etiquetaSeleccionada}
+        </Etiqueta>
+      ) : null}
+    </Presionable>
   );
 }
 
@@ -125,7 +183,7 @@ type CampoProps = TextInputProps & { etiqueta: string };
 
 /**
  * Campo de texto (.input), D-32: la etiqueta queda siempre a la vista arriba del campo (antes era el
- * texto de ayuda, que desaparecía al escribir), borde bordeCampo (3:1) y foco visible (verde, 2 px).
+ * texto de ayuda, que desaparecía al escribir), borde bordeCampo (3:1) y foco visible (primario, 2 px).
  * La etiqueta es también el nombre accesible del campo, así que el lector de pantalla no la repite.
  */
 export function Campo({ etiqueta, style, multiline, onFocus, onBlur, ...resto }: CampoProps) {
@@ -153,13 +211,13 @@ export function Campo({ etiqueta, style, multiline, onFocus, onBlur, ...resto }:
           estilos.campo,
           {
             borderColor: foco ? c.accent : c.bordeCampo,
-            borderWidth: foco ? 2 : 1.5,
+            borderWidth: foco ? TRAZO.anillo : TRAZO.control,
             backgroundColor: c.surface,
             color: c.fg,
-            fontSize: 17 * escala,
-            minHeight: multiline ? 88 : MEDIDAS.toque + 4,
+            fontSize: TEXTO.lectura.fontSize * escala,
+            minHeight: multiline ? MEDIDAS.campoMultilinea : MEDIDAS.botonPrincipal,
             // Con el borde más grueso, el texto no se mueve.
-            paddingHorizontal: foco ? 13.5 : 14,
+            paddingHorizontal: ESPACIO.md - (foco ? TRAZO.anillo - TRAZO.control : 0),
           },
           style,
         ]}
@@ -188,16 +246,16 @@ export function colorTono(c: Colores, tono: Tono): { fuerte: string; suave: stri
 }
 
 /**
- * Ícono dentro de un cuadrado de esquinas redondeadas, sobre el fondo suave de su tono (D-33). Por defecto,
- * en el tono de la marca: el color propio queda para lo que significa algo (clima = información; salud del
- * cultivo = bien, atención o problema). El ícono mide siempre lo mismo, sea cual sea el cuadrado.
+ * Cuadro de ícono (D-33, D-41): cuadrado de 40 px con esquinas de 8, sobre el fondo suave de su tono, con el
+ * ícono en el color fuerte. Por defecto en el primario sobre el chip suave; con color propio solo el clima
+ * (información) y la salud del cultivo (bien, atención o problema). `relleno` para logros.
  */
-export function Medalla({ icono, tono = 'accent', tamano = 40 }: { icono: NombreIcono; tono?: Tono; tamano?: number }) {
+export function Medalla({ icono, tono = 'accent', tamano = MEDIDAS.cuadroIcono, relleno = false }: { icono: NombreIcono; tono?: Tono; tamano?: number; relleno?: boolean }) {
   const { c } = useTema();
   const { fuerte, suave } = colorTono(c, tono);
   return (
-    <View style={[estilos.medalla, { width: tamano, height: tamano, borderRadius: Math.round(tamano * 0.28), backgroundColor: suave }]}>
-      <Icono nombre={icono} color={fuerte} tamano={TAMANO_ICONO.normal} />
+    <View style={[estilos.medalla, { width: tamano, height: tamano, backgroundColor: suave }]}>
+      <Icono nombre={icono} color={fuerte} tamano={TAMANO_ICONO.normal} relleno={relleno} />
     </View>
   );
 }
@@ -219,7 +277,7 @@ export function Estadisticas({ items }: { items: ItemEstadistica[] }) {
     <View style={estilos.stats}>
       {items.map((it) => (
         <View key={it.etiqueta} style={[estilos.stat, { minWidth }, superficie(c)]} accessible>
-          {it.icono ? <Medalla icono={it.icono} tono={it.tono} tamano={36} /> : null}
+          {it.icono ? <Medalla icono={it.icono} tono={it.tono} tamano={MEDIDAS.cuadroIconoChico} /> : null}
           <Texto variante={it.texto ? 'cuerpoFuerte' : 'numero'} color="fg" style={estilos.valor}>
             {String(it.valor)}
           </Texto>
@@ -230,16 +288,17 @@ export function Estadisticas({ items }: { items: ItemEstadistica[] }) {
   );
 }
 
-/** Subtítulo de sección (h3). */
-export function Subtitulo({ children }: { children: string }) {
+/** Subtítulo de sección (h3), con un antetítulo opcional arriba. */
+export function Subtitulo({ children, antetitulo }: { children: string; antetitulo?: string }) {
   return (
-    <Texto variante="seccion" style={estilos.h3}>
-      {children}
-    </Texto>
+    <View style={estilos.h3}>
+      {antetitulo ? <Texto variante="antetitulo">{antetitulo}</Texto> : null}
+      <Texto variante="seccion">{children}</Texto>
+    </View>
   );
 }
 
-/** Mensaje en verde (.okmsg) o de alerta (.alert): recuadro suave con ícono, nunca rojo lleno. */
+/** Mensaje en verde (.okmsg) o de alerta (.alert): chip suave con ícono, nunca rojo lleno. */
 export function Mensaje({ children, tipo }: { children: string; tipo: 'ok' | 'alerta' }) {
   const { c } = useTema();
   const enHero = useEnHero();
@@ -248,7 +307,7 @@ export function Mensaje({ children, tipo }: { children: string; tipo: 'ok' | 'al
   const colorIcono = enHero ? c.lima : ok ? c.ok : c.sobreAlertSoft;
   return (
     <View style={[estilos.mensaje, { backgroundColor: fondo }]}>
-      <Icono nombre={ok ? 'tarea' : 'alerta'} color={colorIcono} tamano={TAMANO_ICONO.chico} />
+      <Icono nombre={ok ? 'tarea' : 'alerta'} color={colorIcono} tamano={TAMANO_ICONO.chico} relleno />
       <Texto variante="cuerpoFuerte" color={ok ? 'ok' : 'sobreAlertSoft'} style={estilos.flex}>
         {children}
       </Texto>
@@ -256,7 +315,7 @@ export function Mensaje({ children, tipo }: { children: string; tipo: 'ok' | 'al
   );
 }
 
-/** Recuadro de explicación (.expl), con un ícono opcional a la izquierda. */
+/** Recuadro de explicación (.expl) sobre el chip suave, con un ícono opcional a la izquierda. */
 export function Explicacion({ children, icono }: { children: ReactNode; icono?: NombreIcono }) {
   const { c } = useTema();
   return (
@@ -270,45 +329,82 @@ export function Explicacion({ children, icono }: { children: ReactNode; icono?: 
 const estilos = StyleSheet.create({
   centro: { textAlign: 'center' },
   flex: { flex: 1 },
+  sinMargen: { marginLeft: 0 },
   boton: {
-    minHeight: MEDIDAS.toque + 4,
-    borderRadius: MEDIDAS.radioControl,
-    borderWidth: 1.5,
-    paddingVertical: 12,
-    paddingHorizontal: 18,
+    minHeight: MEDIDAS.toque,
+    borderRadius: RADIO.control,
+    paddingVertical: ESPACIO.md,
+    paddingHorizontal: ESPACIO.xl,
     justifyContent: 'center',
-    marginBottom: 12,
+    marginBottom: ESPACIO.md,
   },
-  contenidoBoton: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10 },
+  contenidoBoton: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: ESPACIO.sm },
   textoBoton: { textAlign: 'center', flexShrink: 1 },
-  chip: { borderWidth: 1.5, borderRadius: 999, paddingVertical: 10, paddingHorizontal: 16, minHeight: MEDIDAS.toque, justifyContent: 'center', maxWidth: '100%' },
+  chip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: ESPACIO.xs,
+    borderRadius: RADIO.pildora,
+    paddingVertical: ESPACIO.sm,
+    paddingHorizontal: ESPACIO.lg,
+    minHeight: MEDIDAS.toque,
+    maxWidth: '100%',
+  },
+  textoChip: { textAlign: 'center', flexShrink: 1 },
+  volver: { alignSelf: 'flex-start', justifyContent: 'center', borderRadius: RADIO.pildora, paddingHorizontal: ESPACIO.lg, minHeight: MEDIDAS.toque },
   rapido: {
     flexGrow: 1,
     flexBasis: '45%',
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 8,
-    borderWidth: 1,
-    borderRadius: MEDIDAS.radioControl,
-    paddingVertical: 12,
-    paddingHorizontal: 14,
+    gap: ESPACIO.sm,
+    borderRadius: RADIO.control,
+    paddingVertical: ESPACIO.md,
+    paddingHorizontal: ESPACIO.md,
     minHeight: MEDIDAS.toque,
   },
-  fila: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, marginTop: 6, marginBottom: MEDIDAS.separacion },
-  campoCaja: { marginBottom: MEDIDAS.separacion, gap: 6 },
+  opcion: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: ESPACIO.md,
+    borderWidth: TRAZO.anillo,
+    borderRadius: RADIO.control,
+    paddingVertical: ESPACIO.md,
+    paddingHorizontal: ESPACIO.lg,
+    marginBottom: ESPACIO.md,
+    minHeight: MEDIDAS.botonPrincipal,
+  },
+  fila: { flexDirection: 'row', flexWrap: 'wrap', gap: ESPACIO.sm, marginTop: ESPACIO.xs, marginBottom: MEDIDAS.separacion },
+  campoCaja: { marginBottom: MEDIDAS.separacion, gap: ESPACIO.xs },
   etiquetaCampo: { fontFamily: FUENTES.textoSemi },
   campo: {
-    borderRadius: MEDIDAS.radioControl,
-    paddingVertical: 12,
+    borderRadius: RADIO.control,
+    paddingVertical: ESPACIO.md,
     fontFamily: FUENTES.texto,
-    fontSize: 17,
   },
-  medalla: { alignItems: 'center', justifyContent: 'center' },
-  stats: { flexDirection: 'row', flexWrap: 'wrap', gap: 12, marginVertical: MEDIDAS.separacion },
-  stat: { flexGrow: 1, flexBasis: '28%', borderRadius: 18, paddingVertical: 14, paddingHorizontal: 14, gap: 4 },
-  valor: { marginTop: 4 },
-  h3: { marginTop: 28, marginBottom: 12 },
-  mensaje: { flexDirection: 'row', alignItems: 'center', gap: 10, borderRadius: 12, paddingVertical: 10, paddingHorizontal: 14, marginVertical: 6 },
-  expl: { flexDirection: 'row', gap: 12, borderRadius: MEDIDAS.radioControl, paddingVertical: 14, paddingHorizontal: 16, marginTop: 10, marginBottom: MEDIDAS.separacion },
+  medalla: { alignItems: 'center', justifyContent: 'center', borderRadius: RADIO.interno },
+  stats: { flexDirection: 'row', flexWrap: 'wrap', gap: ESPACIO.md, marginVertical: MEDIDAS.separacion },
+  stat: { flexGrow: 1, flexBasis: '28%', borderRadius: RADIO.tarjeta, padding: ESPACIO.md, gap: ESPACIO.xs },
+  valor: { marginTop: ESPACIO.xs },
+  h3: { marginTop: ESPACIO.xxl, marginBottom: ESPACIO.md, gap: ESPACIO.xxs },
+  mensaje: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: ESPACIO.sm,
+    borderRadius: RADIO.control,
+    paddingVertical: ESPACIO.sm,
+    paddingHorizontal: ESPACIO.md,
+    marginVertical: ESPACIO.xs,
+  },
+  expl: {
+    flexDirection: 'row',
+    gap: ESPACIO.md,
+    borderRadius: RADIO.control,
+    paddingVertical: ESPACIO.md,
+    paddingHorizontal: ESPACIO.lg,
+    marginTop: ESPACIO.sm,
+    marginBottom: MEDIDAS.separacion,
+  },
 });

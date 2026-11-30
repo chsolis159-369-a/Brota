@@ -227,7 +227,7 @@ export default function Agente() {
             <Boton
               texto={t('agente.foto.elegir')}
               icono="galeria"
-              variante="fantasma"
+              variante="secundario"
               onPress={() => void analizarFoto('galeria')}
               disabled={!!pensando}
               style={estilos.botonFoto}
@@ -271,7 +271,7 @@ export default function Agente() {
       {ofrecerAnuncio && !pensando ? (
         <Boton
           texto={viendoAnuncio ? t('agente.anuncio.cargando') : t('agente.anuncio.boton', { n: PREGUNTAS_POR_ANUNCIO })}
-          variante="fantasma"
+          variante="secundario"
           icono="anuncio"
           onPress={() => void verAnuncio()}
           disabled={viendoAnuncio}

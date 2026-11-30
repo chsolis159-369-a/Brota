@@ -6,7 +6,7 @@ import { ETAPAS, type Etapa } from '@/reglas/dominio';
 import { ZONA_VPD } from '@/reglas/mediciones';
 import { TAMANO_ICONO, type NombreIcono } from '@/tema/iconos';
 import { DURACION_TRANSICION, useMovimientoReducido } from '@/tema/movimiento';
-import { useTema } from '@/tema/useTema';
+import { ESPACIO, MEDIDAS, RADIO, TRAZO, useTema } from '@/tema/useTema';
 
 import { useEnHero } from './Hero';
 import { Icono } from './Icono';
@@ -74,6 +74,28 @@ export function Barra({ valor }: { valor: number }) {
   );
 }
 
+/** Hasta cuántos segmentos entra un tilde debajo de cada uno. */
+const MAX_TILDES = 12;
+
+/**
+ * Progreso de un test o un examen en segmentos de 8 px (D-41): los resueltos en el primario, con un tilde
+ * debajo si entran. Para los lectores de pantalla es una barra de progreso con su valor.
+ */
+export function BarraSegmentada({ total, hechos }: { total: number; hechos: number }) {
+  const { c } = useTema();
+  const conTilde = total <= MAX_TILDES;
+  return (
+    <View style={estilos.segmentada} accessible accessibilityRole="progressbar" accessibilityValue={{ min: 0, max: total, now: hechos }}>
+      {Array.from({ length: total }, (_, i) => (
+        <View key={i} style={estilos.segmento}>
+          <View style={[estilos.segmentoBarra, { backgroundColor: i < hechos ? c.accent : c.border }]} />
+          {conTilde ? i < hechos ? <Icono nombre="check" color={c.accent} tamano={TAMANO_ICONO.chico} /> : <View style={estilos.tildeVacio} /> : null}
+        </View>
+      ))}
+    </View>
+  );
+}
+
 /** Medidor de VPD (.gauge) con la zona orientativa marcada. Escala de 0 a 2 kPa. */
 export function MedidorVPD({ valor }: { valor: number }) {
   const { c } = useTema();
@@ -114,17 +136,21 @@ export function SparkPPFD({ valores, etiqueta }: { valores: number[]; etiqueta: 
 }
 
 const estilos = StyleSheet.create({
-  emblema: { alignSelf: 'center', alignItems: 'center', justifyContent: 'center', marginBottom: 8 },
+  emblema: { alignSelf: 'center', alignItems: 'center', justifyContent: 'center', marginBottom: ESPACIO.sm },
   centroEmblema: { alignItems: 'center', justifyContent: 'center' },
-  seg: { flexDirection: 'row', gap: 4, marginVertical: 8 },
-  segItem: { flex: 1, height: 7, borderRadius: 999 },
-  punto: { width: 8, height: 8, borderRadius: 4, marginRight: 6 },
-  barra: { height: 8, borderRadius: 999, overflow: 'hidden', marginVertical: 10 },
-  barraLlena: { height: '100%', borderRadius: 999 },
-  gauge: { height: 10, borderRadius: 999, marginTop: 12, marginBottom: 6 },
-  banda: { position: 'absolute', top: 0, bottom: 0, borderRadius: 999 },
-  marca: { position: 'absolute', top: -4, width: 4, height: 18, borderRadius: 2, marginLeft: -2 },
-  spark: { marginTop: 8 },
+  seg: { flexDirection: 'row', gap: ESPACIO.xs, marginVertical: ESPACIO.sm },
+  segItem: { flex: 1, height: MEDIDAS.barra, borderRadius: RADIO.pildora },
+  punto: { width: MEDIDAS.barra, height: MEDIDAS.barra, borderRadius: RADIO.pildora, marginRight: ESPACIO.xs },
+  barra: { height: MEDIDAS.barra, borderRadius: RADIO.pildora, overflow: 'hidden', marginVertical: ESPACIO.sm },
+  barraLlena: { height: '100%', borderRadius: RADIO.pildora },
+  segmentada: { flexDirection: 'row', gap: ESPACIO.xs, marginVertical: ESPACIO.sm },
+  segmento: { flex: 1, alignItems: 'center', gap: ESPACIO.xxs },
+  segmentoBarra: { alignSelf: 'stretch', height: MEDIDAS.barra, borderRadius: RADIO.pildora },
+  tildeVacio: { height: TAMANO_ICONO.chico },
+  gauge: { height: MEDIDAS.barra, borderRadius: RADIO.pildora, marginTop: ESPACIO.md, marginBottom: ESPACIO.xs },
+  banda: { position: 'absolute', top: 0, bottom: 0, borderRadius: RADIO.pildora },
+  marca: { position: 'absolute', top: -ESPACIO.xs, width: ESPACIO.xs, height: MEDIDAS.barra + ESPACIO.sm, borderRadius: ESPACIO.xxs, marginLeft: -ESPACIO.xxs },
+  spark: { marginTop: ESPACIO.sm },
 });
 
 /**
@@ -165,9 +191,9 @@ export function Emblema({ aprobado, icono, tamano = 128 }: { aprobado: boolean; 
         style={[
           estilos.centroEmblema,
           { width: centro, height: centro, borderRadius: centro / 2 },
-          aprobado ? { backgroundColor: c.heroDesde } : { backgroundColor: c.surface, borderWidth: 1.5, borderColor: c.bordeCampo },
+          aprobado ? { backgroundColor: c.heroDesde } : { backgroundColor: c.surface, borderWidth: TRAZO.control, borderColor: c.bordeCampo },
         ]}>
-        <Icono nombre={icono} color={aprobado ? c.sobreHero : c.muted} tamano={TAMANO_ICONO.emblema} />
+        <Icono nombre={icono} color={aprobado ? c.sobreHero : c.muted} tamano={TAMANO_ICONO.emblema} relleno={aprobado} />
       </View>
     </Animated.View>
   );

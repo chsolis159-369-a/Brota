@@ -41,6 +41,8 @@ export const ICONOS = {
   glosario: r('character.book.closed', 'dictionary'),
   volver: i('chevron.left', 'chevron_left'),
   ir: i('chevron.right', 'chevron_right'),
+  /** Flecha del botón principal (D-41). */
+  flecha: i('arrow.right', 'arrow_forward'),
   ubicacion: i('mappin.and.ellipse', 'location_on'),
   duda: r('questionmark.circle', 'help'),
   info: r('info.circle', 'info'),

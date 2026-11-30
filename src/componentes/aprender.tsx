@@ -17,7 +17,10 @@ import { progresoNivel } from '@/reglas/niveles';
 import { examenFinalAprobado, puntosTotales } from '@/reglas/puntos';
 import { useApp } from '@/store/app';
 import { useDatos } from '@/store/datos';
+import { ESPACIO } from '@/tema/useTema';
 
+import { PildoraVolver } from './controles';
+import { Etiqueta } from './Etiqueta';
 import { Barra } from './graficos';
 import { Texto } from './Texto';
 
@@ -81,7 +84,7 @@ export function ResumenNivel() {
       <View style={estilos.nivel}>
         <View style={estilos.encoger}>
           <Texto variante="secundario">{t('aprender.tuNivel')}</Texto>
-          <Texto variante="titulo" style={estilos.nivelNombre}>
+          <Texto variante="titulo">
             {t(`niveles.${nivel.nivel.t}`)}
           </Texto>
         </View>
@@ -98,9 +101,35 @@ export function ResumenNivel() {
   );
 }
 
+/** Chip dorado con el nivel actual (D-41), arriba de las pantallas internas de Aprender. */
+export function ChipNivel() {
+  const { t } = useTranslation();
+  const { nivel } = useAprendizaje();
+  const nombre = t(`niveles.${nivel.nivel.t}`);
+  return (
+    <View accessible accessibilityLabel={`${t('aprender.tuNivel')}: ${nombre}`}>
+      <Etiqueta tono="gold" icono="nivel" style={estilos.sinMargen}>
+        {nombre}
+      </Etiqueta>
+    </View>
+  );
+}
+
+/** Fila de arriba de una pantalla interna: píldora para volver (texto del prototipo) y chip de nivel. */
+export function BarraVolver({ texto, onPress, testID, children }: { texto: string; onPress: () => void; testID?: string; children?: React.ReactNode }) {
+  return (
+    <View style={estilos.barraVolver}>
+      <PildoraVolver texto={texto} onPress={onPress} testID={testID} />
+      {children}
+      <ChipNivel />
+    </View>
+  );
+}
+
 const estilos = StyleSheet.create({
-  nivel: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
-  nivelNombre: { fontSize: 24, lineHeight: 30 },
+  sinMargen: { marginLeft: 0 },
+  barraVolver: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: ESPACIO.sm, marginBottom: ESPACIO.sm },
+  nivel: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: ESPACIO.md },
   encoger: { flexShrink: 1 },
-  resumen: { marginTop: 6 },
+  resumen: { marginTop: ESPACIO.xs },
 });

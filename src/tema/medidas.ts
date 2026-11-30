@@ -31,8 +31,11 @@ export const MEDIDAS = {
   botonPrincipal: 52,
   /** Alto de la cabecera fija. */
   cabecera: 64,
-  /** Cuadro de ícono de las tarjetas. */
+  /** Cuadro de ícono de las tarjetas (y el chico de las estadísticas). */
   cuadroIcono: 40,
+  cuadroIconoChico: 36,
+  /** Alto mínimo de un campo de varias líneas. */
+  campoMultilinea: 88,
   /** Alto de las barras de progreso (y de cada segmento). */
   barra: 8,
   /** Aire al final de una pantalla con scroll. */

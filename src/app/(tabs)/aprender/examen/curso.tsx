@@ -284,7 +284,7 @@ function Resultado({ r, n }: { r: ResultadoServidor; n: number }) {
       )}
       <Boton
         texto={todas ? t('examenes.resultado.verFalladas') : t('examenes.resultado.verTodas')}
-        variante="fantasma"
+        variante="secundario"
         onPress={() => setTodas(!todas)}
         testID="examen-ver-todas"
       />

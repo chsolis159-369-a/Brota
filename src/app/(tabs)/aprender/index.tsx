@@ -106,7 +106,7 @@ export default function Aprender() {
               </Pressable>
             );
           })}
-          <Boton texto={t('aprender.glosario')} variante="fantasma" icono="glosario" onPress={() => router.push('/aprender/glosario')} testID="glosario" />
+          <Boton texto={t('aprender.glosario')} variante="secundario" icono="glosario" onPress={() => router.push('/aprender/glosario')} testID="glosario" />
         </>
       )}
     </Pantalla>

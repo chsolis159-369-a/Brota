@@ -89,7 +89,7 @@ export default function FichaExamen() {
         </Texto>
       ) : null}
       {ex.id === 'final' && reg?.aprobado ? (
-        <Boton texto={t('examenes.resultado.verConstancia')} variante="fantasma" onPress={() => router.push('/aprender/examen/constancia')} />
+        <Boton texto={t('examenes.resultado.verConstancia')} variante="secundario" onPress={() => router.push('/aprender/examen/constancia')} />
       ) : null}
       {d.ok ? (
         <>

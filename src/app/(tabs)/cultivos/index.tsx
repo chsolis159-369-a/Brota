@@ -79,7 +79,7 @@ export default function Cultivos() {
       ) : (
         <Boton
           texto={creando ? t('comun.cancelar') : t('cultivos.nuevo')}
-          variante={creando ? 'fantasma' : 'primario'}
+          variante={creando ? 'secundario' : 'primario'}
           onPress={() => setCreando(!creando)}
           testID="nuevo-cultivo"
         />

@@ -62,7 +62,7 @@ export default function PantallaPlan() {
         ) : (
           <>
             <Boton texto={t('planes.elegirMensual')} onPress={() => void elegir('pro', 'mensual')} testID="elegir-pro-mensual" />
-            <Boton texto={t('planes.elegirAnual')} variante="fantasma" onPress={() => void elegir('pro', 'anual')} />
+            <Boton texto={t('planes.elegirAnual')} variante="secundario" onPress={() => void elegir('pro', 'anual')} />
           </>
         )}
       </CajaPlan>

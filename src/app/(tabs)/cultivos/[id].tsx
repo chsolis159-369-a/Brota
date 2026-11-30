@@ -151,7 +151,7 @@ function Detalle({ c }: { c: CultivoCompleto }) {
       <Subtitulo>{t('cultivo.fotos.titulo')}</Subtitulo>
       <Tarjeta>
         <Texto variante="secundario">{t('cultivo.fotos.ayuda')}</Texto>
-        <Boton texto={t('cultivo.fotos.agregar')} variante="fantasma" onPress={() => void agregarFoto()} style={estilos.botonFoto} />
+        <Boton texto={t('cultivo.fotos.agregar')} variante="secundario" onPress={() => void agregarFoto()} style={estilos.botonFoto} />
         {c.fotos.length >= 2 ? (
           <View style={estilos.fotos}>
             <Figura uri={c.fotos[c.fotos.length - 1]!.uri} alt={t('cultivo.fotos.altPrimera')} pie={t('cultivo.fotos.primera', { fecha: c.fotos[c.fotos.length - 1]!.fecha })} />
@@ -186,7 +186,7 @@ function Detalle({ c }: { c: CultivoCompleto }) {
       )}
 
       <Subtitulo>{t('cultivo.zonaPeligro')}</Subtitulo>
-      <Boton texto={confirmar ? t('comun.cancelar') : t('cultivo.eliminar')} variante={confirmar ? 'fantasma' : 'peligro'} onPress={() => setConfirmar(!confirmar)} testID="eliminar-cultivo" />
+      <Boton texto={confirmar ? t('comun.cancelar') : t('cultivo.eliminar')} variante={confirmar ? 'secundario' : 'peligro'} onPress={() => setConfirmar(!confirmar)} testID="eliminar-cultivo" />
       {confirmar ? <Boton texto={t('cultivo.confirmarEliminar')} variante="peligroLleno" onPress={() => void eliminar()} testID="confirmar-eliminar" /> : null}
     </Pantalla>
   );
