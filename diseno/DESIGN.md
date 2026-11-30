@@ -29,13 +29,13 @@ Los tokens son los de `src/tema/colores.ts`. Los de 8 dígitos llevan transparen
 |---|---|---|---|
 | `bg` | #F7F5EF | #121A16 | Fondo de pantalla (papel cálido / verde noche) |
 | `surface` | #FFFFFF | #1A2420 | Tarjeta elevada: la superficie por defecto |
-| `surfaceAlt` | #F2EFE7 | #16201B | Tarjeta base y zonas internas de una tarjeta; ícono neutro |
+| `surfaceAlt` | #F2EFE7 | #16201B | Tarjeta base (también la de lo bloqueado) y zonas internas de una tarjeta |
 | `fg` | #1C2620 | #E7EDE9 | Texto principal |
 | `muted` | #56615A | #A6B2AA | Texto secundario |
 | `accent` | #2D6A4C | #8CCBA6 | Primario: botón principal, estado activo, antetítulos, íconos de marca |
 | `accentSoft` | #E5EFE8 | #1F3329 | Chip suave y tarjeta alta: píldora para volver, cuadros de ícono, botón secundario, consejos, mensajes "ok" |
 | `accentVelo` | #2D6A4C1A | #8CCBA61A | Primario al 10 %: fondo de la opción elegida |
-| `border` | #E3DED3 | #2C3B33 | Borde sutil: separadores y borde de la cabecera y la barra inferior |
+| `border` | #E3DED3 | #2C3B33 | Borde sutil: separadores y borde de la cabecera y la barra inferior; fondo del cuadro de ícono neutro |
 | `bordeCampo` | #7F8781 | #6C7B72 | Borde de campos de texto (3:1) |
 | `alert` | #A8452C | #F0957D | Alerta como texto, ícono o anillo sobre las superficies (terracota) |
 | `alertSoft` | #FAE9E3 | #FAE9E3 | Fondo de chips y avisos de alerta (claro también en oscuro) |
@@ -105,7 +105,7 @@ De `src/tema/medidas.ts` (D-41):
 De `src/componentes`:
 
 - **Pantalla**: cabecera fija de 64 px arriba (`cabecera`, con un borde sutil abajo) con el logo, "BROTA" y la píldora del plan sobre `accentSoft` con la etiqueta "Prueba"; debajo, la columna de hasta 640 px que se desplaza, con el título grande y, a su derecha, el botón redondo de Configuración (48 px, sobre `accentSoft`, ícono de engranaje). En las pantallas internas, la cabecera lleva la píldora para volver.
-- **Presionable**: base de todo lo que se toca. Al presionar se achica (0,97 los botones y chips, 0,99 las tarjetas) en 150 ms, sin rebote; con "reducir movimiento" no se mueve y se aclara (opacidad 0,82). Deshabilitado, a media opacidad.
+- **Presionable**: base de todo lo que se toca. Al presionar se achica (0,97 los botones y chips, 0,99 las tarjetas) en 150 ms, sin rebote; con "reducir movimiento" no se mueve y se aclara (opacidad 0,82). Deshabilitado, a media opacidad (salvo las opciones de una pregunta, que tienen sus propios estados).
 - **Tarjeta**: `surface` (elevada), radio 12, relleno 16, `sombra` suave en los dos modos y sin borde (D-41). Tonos: `base` (`surfaceAlt`) y `alta` (`accentSoft`); la grande lleva radio 16. **TarjetaToque**: la misma tarjeta, presionable (módulos, exámenes, cultivos).
 - **Hero (bloque destacado)**: uno por pantalla como máximo; degradé diagonal (135°) de `heroDesde` a `heroMedio` y `heroHasta`, radio 16, `sombraHero`; texto `sobreHero`, píldoras y avisos sobre `heroVelo`. Hoy (tareas del día), Aprender (nivel), la lección (módulo y avance) y la ficha de un examen.
   - **Píldora de estado**: píldora sobre `heroVelo` (o `accentSoft` fuera del bloque) con ícono relleno en `heroAcento` y texto `etiqueta`.
@@ -119,7 +119,7 @@ De `src/componentes`:
 - **Opción** (preguntas): tarjeta seleccionable de 52 px, radio 12, con anillo de 2 px. Elegida: anillo `accent`, fondo `accentVelo`, texto en negrita y la etiqueta "Seleccionada" con tilde. Después de responder un test: la correcta con anillo `ok`, fondo `accentSoft` y tilde relleno; la incorrecta con anillo `alert`, fondo `alertSoft`, texto `sobreAlertSoft` y alerta rellena.
 - **Botón rápido**: dos por fila, tarjeta `accentSoft` de radio 12 con ícono y texto en `accent`.
 - **Campo**: etiqueta siempre visible arriba (`secundario` en `fg`), radio 12, borde 1,5 en `bordeCampo`, texto de 17; con foco, borde 2 en `accent`; sin placeholder.
-- **Medalla (cuadro de ícono)**: cuadrado de 40 px (36 en las estadísticas) con esquinas de 8, sobre el fondo suave de su tono, con el ícono de 22 px en el color fuerte (relleno en los logros). Por defecto en `accent` sobre `accentSoft`; con color propio solo el clima (`infoSoft` con `sobreInfoSoft`) y la salud del cultivo (bien, atención o problema).
+- **Medalla (cuadro de ícono)**: cuadrado de 40 px (36 en las estadísticas) con esquinas de 8, sobre el fondo suave de su tono, con el ícono de 22 px en el color fuerte (relleno en los logros). Por defecto en `accent` sobre `accentSoft`; el neutro (bloqueado, vacío) en `muted` sobre `border`, para que se vea también sobre la tarjeta base; con color propio solo el clima (`infoSoft` con `sobreInfoSoft`) y la salud del cultivo (bien, atención o problema).
 - **Ítem con ícono**: fila con el cuadro de ícono de 40 px, un título opcional (`cuerpoFuerte`) y su texto; para listas de reglas, beneficios u opciones.
 - **Estadísticas**: recuadros en fila (tarjeta de radio 12, relleno 14) con cuadro de ícono de 36, número y etiqueta; con letra grande bajan de línea.
 - **Etiqueta**: píldora chica sin borde (relleno 2 × 8, texto `etiqueta`) sobre `accentSoft` (tonos `muted` y `ok`) o `goldSoft` (tono `gold`, con ícono relleno), con ícono opcional. En los resultados, como pastillas centradas con el conteo y los puntos (D-40).

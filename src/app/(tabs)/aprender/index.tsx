@@ -139,7 +139,7 @@ function ListaExamenes() {
   const motivo = useTextoMotivoExamen();
   return (
     <>
-      <Tarjeta tono="alta">
+      <Tarjeta>
         <ItemIcono icono="examen" titulo={t('examenes.titulo')} texto={t('examenes.intro', { pct: Math.round(APROBAR_EXAMEN * 100) })} />
       </Tarjeta>
       {EXAMENES.map((ex) => {

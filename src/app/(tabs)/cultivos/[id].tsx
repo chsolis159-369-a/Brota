@@ -146,7 +146,7 @@ function Detalle({ c }: { c: CultivoCompleto }) {
       {interior ? (
         <LuzYAmbiente c={c} med={med} setMed={setMed} guardar={() => void guardarMedicion()} />
       ) : (
-        <Tarjeta tono="alta" style={estilos.separado}>
+        <Tarjeta style={estilos.separado}>
           <ItemIcono icono="exterior" texto={t('cultivo.exterior')} />
         </Tarjeta>
       )}

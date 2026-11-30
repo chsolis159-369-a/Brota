@@ -157,6 +157,7 @@ export function Opcion({ texto, onPress, seleccionada = false, etiquetaSeleccion
       disabled={disabled}
       testID={testID}
       escala="tarjeta"
+      atenuar={false}
       accessibilityRole="button"
       accessibilityState={{ selected: seleccionada, disabled: !!disabled }}
       style={[estilos.opcion, { backgroundColor: fondo, borderColor: anillo, boxShadow: c.sombra }]}>
@@ -239,7 +240,7 @@ export function colorTono(c: Colores, tono: Tono): { fuerte: string; suave: stri
     case 'info':
       return { fuerte: c.sobreInfoSoft, suave: c.infoSoft };
     case 'neutro':
-      return { fuerte: c.muted, suave: c.surfaceAlt };
+      return { fuerte: c.muted, suave: c.border };
     default:
       return { fuerte: c.accent, suave: c.accentSoft };
   }
