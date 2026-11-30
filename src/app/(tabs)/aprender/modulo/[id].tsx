@@ -140,10 +140,10 @@ function Test({ m, fase, setFase }: { m: Modulo; fase: Extract<Fase, { tipo: 'te
                 borderColor: esCorrecta ? c.ok : esMal ? c.alert : resp === idx ? c.accent : c.bordeCampo,
               },
             ]}>
-            <Texto variante="cuerpo" style={estilos.flex}>
+            <Texto variante="cuerpo" color={esMal ? 'sobreAlertSoft' : 'fg'} style={estilos.flex}>
               {op}
             </Texto>
-            {esCorrecta ? <Icono nombre="tarea" color={c.ok} /> : esMal ? <Icono nombre="alerta" color={c.alert} /> : null}
+            {esCorrecta ? <Icono nombre="tarea" color={c.ok} relleno /> : esMal ? <Icono nombre="alerta" color={c.sobreAlertSoft} relleno /> : null}
           </Pressable>
         );
       })}

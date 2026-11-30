@@ -263,7 +263,7 @@ function Resultado({ r, n }: { r: ResultadoServidor; n: number }) {
               <Tarjeta key={x.p}>
                 <View style={estilos.repaso}>
                   <View style={[estilos.marca, { backgroundColor: bien ? c.accentSoft : c.alertSoft }]}>
-                    <Icono nombre={bien ? 'tarea' : 'alerta'} color={bien ? c.ok : c.alert} tamano={TAMANO_ICONO.chico} />
+                    <Icono nombre={bien ? 'tarea' : 'alerta'} color={bien ? c.ok : c.sobreAlertSoft} tamano={TAMANO_ICONO.chico} relleno />
                   </View>
                   <View style={[estilos.flex, estilos.repasoTexto]}>
                     <Texto variante="secundario">{moduloPorId(x.mod)?.t ?? x.mod}</Texto>

@@ -1,7 +1,7 @@
 import '@/i18n';
 
 // Solo los pesos que se usan (importar el índice del paquete suma todas las variantes al bundle).
-import { Fraunces_600SemiBold } from '@expo-google-fonts/fraunces/600SemiBold';
+import { Literata_600SemiBold } from '@expo-google-fonts/literata/600SemiBold';
 import { NunitoSans_400Regular } from '@expo-google-fonts/nunito-sans/400Regular';
 import { NunitoSans_600SemiBold } from '@expo-google-fonts/nunito-sans/600SemiBold';
 import { NunitoSans_700Bold } from '@expo-google-fonts/nunito-sans/700Bold';
@@ -38,7 +38,7 @@ export default function RaizLayout() {
   const { modo, c } = useTema();
   const reducido = useMovimientoReducido();
   const [cargadas, error] = useFonts({
-    Fraunces_600SemiBold,
+    Literata_600SemiBold,
     NunitoSans_400Regular,
     NunitoSans_600SemiBold,
     NunitoSans_700Bold,

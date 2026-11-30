@@ -15,20 +15,59 @@ const contraste = (a: string, b: string) => {
   return (x! + 0.05) / (y! + 0.05);
 };
 
-const SOMBRAS: (keyof Colores)[] = ['sombra', 'sombraBoton'];
+const SOMBRAS: (keyof Colores)[] = ['sombra', 'sombraBoton', 'sombraHero'];
+/** Tokens con transparencia (#RRGGBBAA): solo se usan como fondo, sobre la superficie que se indica. */
+const TRANSLUCIDOS: (keyof Colores)[] = ['accentVelo', 'heroVelo', 'heroRiel', 'cabecera'];
 const HEX = /^#[0-9A-F]{6}$/;
+const HEX_ALFA = /^#[0-9A-F]{8}$/;
 
-describe('paleta de confianza y confort (D-32, sobre D-29)', () => {
+/** Color opaco que resulta de un token translúcido sobre un fondo. */
+const sobre = (velo: string, fondo: string) => {
+  const a = parseInt(velo.slice(7, 9), 16) / 255;
+  const canal = (h: string, i: number) => parseInt(h.slice(i, i + 2), 16);
+  return '#' + [1, 3, 5].map((i) => Math.round(canal(velo, i) * a + canal(fondo, i) * (1 - a)).toString(16).padStart(2, '0')).join('').toUpperCase();
+};
+
+describe('paleta de seguridad y confort (D-41, sobre D-32 y D-29)', () => {
   it('claro y oscuro tienen los mismos tokens, en hexadecimal', () => {
     expect(Object.keys(oscuro).sort()).toEqual(Object.keys(claro).sort());
     for (const tema of [claro, oscuro]) {
-      for (const [k, v] of Object.entries(tema)) if (!SOMBRAS.includes(k as keyof Colores)) expect(v).toMatch(HEX);
+      for (const [k, v] of Object.entries(tema)) {
+        const token = k as keyof Colores;
+        if (SOMBRAS.includes(token)) continue;
+        expect([k, v]).toEqual([k, expect.stringMatching(TRANSLUCIDOS.includes(token) ? HEX_ALFA : HEX)]);
+      }
     }
   });
 
-  it('en oscuro no hay sombras (se usa el borde)', () => {
-    expect(oscuro.sombra).toBe('');
-    expect(claro.sombra).not.toBe('');
+  it('la profundidad sale de sombras suaves en los dos modos (sin bordes duros)', () => {
+    for (const tema of [claro, oscuro]) for (const k of SOMBRAS) expect(tema[k]).not.toBe('');
+  });
+
+  it('oscuro usa los valores de la referencia de diseño', () => {
+    expect(oscuro).toMatchObject({
+      bg: '#121A16',
+      surfaceAlt: '#16201B',
+      surface: '#1A2420',
+      accentSoft: '#1F3329',
+      border: '#2C3B33',
+      fg: '#E7EDE9',
+      muted: '#A6B2AA',
+      accent: '#8CCBA6',
+      sobreAccent: '#10201A',
+      heroDesde: '#2D6A4C',
+      heroMedio: '#1B4332',
+      heroHasta: '#25573F',
+      gold: '#E3BA68',
+      goldSoft: '#352B18',
+      infoSoft: '#E4EDF5',
+      sobreInfoSoft: '#2E5E83',
+      alertSoft: '#FAE9E3',
+      sobreAlertSoft: '#A8452C',
+      certificadoDesde: '#1C3227',
+      certificadoHasta: '#122019',
+      cabecera: '#10201AF2',
+    });
   });
 
   describe.each([
@@ -41,8 +80,6 @@ describe('paleta de confianza y confort (D-32, sobre D-29)', () => {
       ['fg', 'surfaceAlt'],
       ['fg', 'accentSoft'],
       ['fg', 'goldSoft'],
-      ['fg', 'alertSoft'],
-      ['fg', 'infoSoft'],
       ['muted', 'bg'],
       ['muted', 'surface'],
       ['muted', 'surfaceAlt'],
@@ -53,38 +90,58 @@ describe('paleta de confianza y confort (D-32, sobre D-29)', () => {
       ['accent', 'accentSoft'],
       ['alert', 'bg'],
       ['alert', 'surface'],
-      ['alert', 'alertSoft'],
+      ['alert', 'surfaceAlt'],
+      ['sobreAlertSoft', 'alertSoft'],
       ['ok', 'surface'],
       ['ok', 'accentSoft'],
       ['gold', 'bg'],
       ['gold', 'surface'],
       ['gold', 'goldSoft'],
+      ['gold', 'accentSoft'],
       ['info', 'surface'],
-      ['info', 'infoSoft'],
+      ['info', 'bg'],
+      ['sobreInfoSoft', 'infoSoft'],
       ['sobreAccent', 'accent'],
-      ['sobreAccent', 'botonDesde'],
-      ['sobreAccent', 'botonHasta'],
       ['sobreHero', 'heroDesde'],
+      ['sobreHero', 'heroMedio'],
       ['sobreHero', 'heroHasta'],
       ['sobreHeroSuave', 'heroDesde'],
+      ['sobreHeroSuave', 'heroMedio'],
       ['sobreHeroSuave', 'heroHasta'],
+      ['heroHasta', 'botonHero'],
+      ['sobreHero', 'certificadoDesde'],
+      ['sobreHero', 'certificadoHasta'],
       ['surface', 'alert'],
     ];
     it.each(pares)('%s sobre %s ≥ 4,5', (texto, fondo) => {
       expect(contraste(c[texto], c[fondo])).toBeGreaterThanOrEqual(4.5);
     });
 
-    it('el botón blanco de las tarjetas destacadas (texto heroHasta) ≥ 4,5', () => {
-      expect(contraste(c.heroHasta, '#FFFFFF')).toBeGreaterThanOrEqual(4.5);
+    it('la opción elegida (velo primario sobre la tarjeta) se lee ≥ 4,5', () => {
+      const fondo = sobre(c.accentVelo, c.surface);
+      expect(contraste(c.fg, fondo)).toBeGreaterThanOrEqual(4.5);
+      expect(contraste(c.accent, fondo)).toBeGreaterThanOrEqual(4.5);
     });
 
-    it.each(['surface', 'surfaceAlt', 'bg'] as const)('el borde de campos y controles sobre %s ≥ 3 (WCAG 1.4.11)', (fondo) => {
+    it.each(['heroDesde', 'heroMedio', 'heroHasta'] as const)('las píldoras del bloque destacado (velo sobre %s) se leen ≥ 4,5', (parada) => {
+      const fondo = sobre(c.heroVelo, c[parada]);
+      expect(contraste(c.sobreHero, fondo)).toBeGreaterThanOrEqual(4.5);
+      expect(contraste(c.sobreHeroSuave, fondo)).toBeGreaterThanOrEqual(4.5);
+    });
+
+    it('la cabecera y la barra inferior se leen ≥ 4,5', () => {
+      const fondo = sobre(c.cabecera, c.bg);
+      for (const t of [c.fg, c.muted, c.accent]) expect(contraste(t, fondo)).toBeGreaterThanOrEqual(4.5);
+    });
+
+    it.each(['surface', 'surfaceAlt', 'bg'] as const)('el borde de campos sobre %s ≥ 3 (WCAG 1.4.11)', (fondo) => {
       expect(contraste(c.bordeCampo, c[fondo])).toBeGreaterThanOrEqual(3);
     });
 
-    it('el lima de los gráficos sobre el degradé ≥ 3 (objetos gráficos)', () => {
-      expect(contraste(c.lima, c.heroDesde)).toBeGreaterThanOrEqual(3);
-      expect(contraste(c.lima, c.heroHasta)).toBeGreaterThanOrEqual(3);
+    it.each(['heroDesde', 'heroMedio', 'heroHasta'] as const)('los gráficos sobre %s ≥ 3 (objetos gráficos)', (parada) => {
+      expect(contraste(c.lima, c[parada])).toBeGreaterThanOrEqual(3);
+      expect(contraste(c.lima, sobre(c.heroRiel, c[parada]))).toBeGreaterThanOrEqual(3);
+      expect(contraste(c.heroAcento, c[parada])).toBeGreaterThanOrEqual(3);
     });
   });
 });

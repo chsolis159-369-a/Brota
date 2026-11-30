@@ -9,7 +9,7 @@ import { useEnHero } from './Hero';
 
 type Props = TextProps & {
   variante?: VarianteTexto;
-  /** Token de color del tema. Por defecto: fg (o muted para "secundario"). */
+  /** Token de color del tema. Por defecto: fg (muted para "secundario" y accent para "antetitulo"). */
   color?: keyof Colores;
 };
 
@@ -24,7 +24,7 @@ export function Texto({ variante = 'cuerpo', color, style, accessibilityRole, ..
   const enHero = useEnHero();
   const escala = useEscalaLetra();
   const base = TEXTO[variante];
-  const tono = color ?? (variante === 'secundario' ? 'muted' : 'fg');
+  const tono = color ?? (variante === 'secundario' ? 'muted' : variante === 'antetitulo' ? 'accent' : 'fg');
   // Sobre el degradé de una tarjeta destacada todo el texto es claro (secundario, un poco más suave).
   const valor = enHero ? (tono === 'muted' ? c.sobreHeroSuave : c.sobreHero) : c[tono];
   return (

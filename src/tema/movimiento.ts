@@ -4,6 +4,10 @@ import { AccessibilityInfo } from 'react-native';
 /** Duración de las transiciones de pantalla (D-32): suaves, de 150 a 250 ms, sin rebotes. */
 export const DURACION_TRANSICION = 200;
 
+/** Al tocar, botones y tarjetas se achican un poco (D-41): 150 ms, sin rebote. */
+export const DURACION_TOQUE = 150;
+export const ESCALA_TOQUE = { boton: 0.97, tarjeta: 0.99 } as const;
+
 /**
  * Verdadero si el sistema tiene activado "reducir movimiento" (AccessibilityInfo): entonces la app no
  * anima las transiciones. Se actualiza si la persona cambia la opción con la app abierta.

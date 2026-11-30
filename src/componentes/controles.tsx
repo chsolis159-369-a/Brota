@@ -40,7 +40,7 @@ export function Boton({ texto, onPress, variante = 'primario', icono, disabled, 
   let colorIcono: string;
   if (enHero && (variante === 'primario' || variante === 'fantasma')) {
     const lleno = variante === 'primario';
-    caja = { backgroundColor: lleno ? '#FFFFFF' : 'transparent', borderColor: lleno ? '#FFFFFF' : c.sobreHeroSuave };
+    caja = { backgroundColor: lleno ? c.botonHero : 'transparent', borderColor: lleno ? c.botonHero : c.sobreHeroSuave };
     color = lleno ? 'heroHasta' : 'sobreHero';
     colorIcono = lleno ? c.heroHasta : c.sobreHero;
   } else if (variante === 'primario') {
@@ -48,9 +48,9 @@ export function Boton({ texto, onPress, variante = 'primario', icono, disabled, 
     color = 'sobreAccent';
     colorIcono = c.sobreAccent;
   } else if (variante === 'peligroLleno') {
-    caja = { backgroundColor: c.alertSoft, borderColor: c.alert };
-    color = 'alert';
-    colorIcono = c.alert;
+    caja = { backgroundColor: c.alertSoft, borderColor: c.alertSoft };
+    color = 'sobreAlertSoft';
+    colorIcono = c.sobreAlertSoft;
   } else {
     const peligro = variante === 'peligro';
     caja = { backgroundColor: c.surface, borderColor: peligro ? c.alert : c.accent };
@@ -177,9 +177,9 @@ export function colorTono(c: Colores, tono: Tono): { fuerte: string; suave: stri
     case 'gold':
       return { fuerte: c.gold, suave: c.goldSoft };
     case 'alert':
-      return { fuerte: c.alert, suave: c.alertSoft };
+      return { fuerte: c.sobreAlertSoft, suave: c.alertSoft };
     case 'info':
-      return { fuerte: c.info, suave: c.infoSoft };
+      return { fuerte: c.sobreInfoSoft, suave: c.infoSoft };
     case 'neutro':
       return { fuerte: c.muted, suave: c.surfaceAlt };
     default:
@@ -244,12 +244,12 @@ export function Mensaje({ children, tipo }: { children: string; tipo: 'ok' | 'al
   const { c } = useTema();
   const enHero = useEnHero();
   const ok = tipo === 'ok';
-  const fondo = enHero ? 'rgba(255, 255, 255, 0.16)' : ok ? c.accentSoft : c.alertSoft;
-  const colorIcono = enHero ? c.lima : ok ? c.ok : c.alert;
+  const fondo = enHero ? c.heroVelo : ok ? c.accentSoft : c.alertSoft;
+  const colorIcono = enHero ? c.lima : ok ? c.ok : c.sobreAlertSoft;
   return (
     <View style={[estilos.mensaje, { backgroundColor: fondo }]}>
       <Icono nombre={ok ? 'tarea' : 'alerta'} color={colorIcono} tamano={TAMANO_ICONO.chico} />
-      <Texto variante="cuerpoFuerte" color={ok ? 'ok' : 'alert'} style={estilos.flex}>
+      <Texto variante="cuerpoFuerte" color={ok ? 'ok' : 'sobreAlertSoft'} style={estilos.flex}>
         {children}
       </Texto>
     </View>

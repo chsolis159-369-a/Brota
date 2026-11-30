@@ -22,7 +22,7 @@ export function Anillo({ progreso, tamano = 72 }: { progreso: number; tamano?: n
   const C = 2 * Math.PI * r;
   return (
     <Svg width={tamano} height={tamano} viewBox="0 0 64 64" accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-      <Circle cx={32} cy={32} r={r} stroke={enHero ? 'rgba(255, 255, 255, 0.22)' : c.border} strokeWidth={7} fill="none" />
+      <Circle cx={32} cy={32} r={r} stroke={enHero ? c.heroRiel : c.border} strokeWidth={7} fill="none" />
       <Circle
         cx={32}
         cy={32}
@@ -63,7 +63,7 @@ export function Barra({ valor }: { valor: number }) {
   const { c } = useTema();
   const enHero = useEnHero();
   return (
-    <View style={[estilos.barra, { backgroundColor: enHero ? 'rgba(255, 255, 255, 0.22)' : c.border }]}>
+    <View style={[estilos.barra, { backgroundColor: enHero ? c.heroRiel : c.border }]}>
       <View
         style={[
           estilos.barraLlena,

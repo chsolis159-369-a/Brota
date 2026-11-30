@@ -19,7 +19,8 @@
     "verificar": "npm run typecheck && npm run lint && npm run lint:contenido && npm run contenido:check && npm test && npm run test:prototipo"
   },
   "dependencies": {
-    "@expo-google-fonts/fraunces": "^0.4.1",
+    "@expo-google-fonts/literata": "^0.4.3",
+    "@expo-google-fonts/material-symbols": "^0.4.55",
     "@expo-google-fonts/nunito-sans": "^0.4.2",
     "@supabase/supabase-js": "^2.119.2",
     "expo": "~58.0.26",

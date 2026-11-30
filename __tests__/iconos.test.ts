@@ -37,8 +37,15 @@ describe('Íconos (D-33)', () => {
     expect(android.filter((n) => !(n in MATERIAL))).toEqual([]);
   });
 
-  test('un solo estilo: de línea, sin rellenos', () => {
+  test('un solo estilo: de línea; la versión rellena queda aparte (D-41)', () => {
     expect(ios.filter((n) => n.includes('.fill'))).toEqual([]);
+  });
+
+  test('en iOS, las versiones rellenas existen en SF Symbols 4.2 o anterior', () => {
+    const versiones = versionesSF();
+    const rellenos = Object.values(ICONOS).flatMap((d) => (d.iosRelleno ? [d.iosRelleno] : []));
+    expect(rellenos.length).toBeGreaterThan(30);
+    expect(rellenos.filter((n) => !n.endsWith('.fill') || !((versiones.get(n) ?? Infinity) <= SF_MAXIMA))).toEqual([]);
   });
 
   test('cada pestaña tiene un ícono distinto', () => {

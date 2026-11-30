@@ -17,7 +17,7 @@ type Props = { children: string; tono?: Extract<keyof Colores, 'muted' | 'gold' 
 export function Etiqueta({ children, tono = 'muted', icono, style }: Props) {
   const { c } = useTema();
   const enHero = useEnHero();
-  const fondo = enHero ? 'rgba(255, 255, 255, 0.18)' : tono === 'gold' ? c.goldSoft : tono === 'ok' ? c.accentSoft : c.surfaceAlt;
+  const fondo = enHero ? c.heroVelo : tono === 'gold' ? c.goldSoft : tono === 'ok' ? c.accentSoft : c.surfaceAlt;
   const borde = enHero ? 'transparent' : tono === 'muted' ? c.border : 'transparent';
   return (
     <View style={[estilos.tag, { backgroundColor: fondo, borderColor: borde }, style]}>

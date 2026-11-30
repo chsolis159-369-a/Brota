@@ -1,0 +1,40 @@
+/**
+ * Medidas de BROTA (D-41, sobre D-32): espaciado, radios, trazos y alturas. Las pantallas no escriben
+ * números de margen, relleno, radio ni tamaño: los toman de acá.
+ */
+
+/** Pasos de espaciado: 4, 8, 14, 16 y 20, con dos extremos para separaciones mínimas y grandes. */
+export const ESPACIO = { xxs: 2, xs: 4, sm: 8, md: 14, lg: 16, xl: 20, xxl: 32 } as const;
+
+/** Radios: píldora para chips; 12 para botones y tarjetas; 16 para el bloque destacado; 8 para lo interno. */
+export const RADIO = { interno: 8, control: 12, tarjeta: 12, grande: 16, pildora: 999 } as const;
+
+/** Grosor de los trazos: separadores, bordes de campos y el anillo de la opción elegida. */
+export const TRAZO = { fino: 1, control: 1.5, anillo: 2 } as const;
+
+/** Medidas compartidas de diseño (márgenes, columnas y alturas). */
+export const MEDIDAS = {
+  /** Margen de pantalla. */
+  margen: 20,
+  /** Separación entre columnas y entre tarjetas. */
+  gutter: 16,
+  separacion: 16,
+  /** Relleno interno de las tarjetas. */
+  rellenoTarjeta: 16,
+  radioTarjeta: RADIO.tarjeta,
+  radioControl: RADIO.control,
+  /** Columna centrada: en tablets no se estira más. */
+  anchoMaximo: 640,
+  /** Objetivo táctil mínimo (accesibilidad). */
+  toque: 48,
+  /** Alto del botón principal. */
+  botonPrincipal: 52,
+  /** Alto de la cabecera fija. */
+  cabecera: 64,
+  /** Cuadro de ícono de las tarjetas. */
+  cuadroIcono: 40,
+  /** Alto de las barras de progreso (y de cada segmento). */
+  barra: 8,
+  /** Aire al final de una pantalla con scroll. */
+  finDeScroll: 40,
+} as const;

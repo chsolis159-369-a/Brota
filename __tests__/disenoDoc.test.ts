@@ -9,12 +9,15 @@ import { claro, oscuro, type Colores } from '@/tema/colores';
 
 const doc = readFileSync(join(__dirname, '..', 'diseno', 'DESIGN.md'), 'utf8');
 
-/** Filas de la tabla de colores: | `token` | #claro | #oscuro | uso | */
+/** Filas de la tabla de colores: | `token` | #claro | #oscuro | uso | (6 dígitos, u 8 con transparencia). */
 const filas = new Map(
-  [...doc.matchAll(/^\|\s*`(\w+)`\s*\|\s*(#[0-9A-Fa-f]{6})\s*\|\s*(#[0-9A-Fa-f]{6})\s*\|/gm)].map((m) => [m[1]!, { claro: m[2]!, oscuro: m[3]! }]),
+  [...doc.matchAll(/^\|\s*`(\w+)`\s*\|\s*(#[0-9A-Fa-f]{6}(?:[0-9A-Fa-f]{2})?)\s*\|\s*(#[0-9A-Fa-f]{6}(?:[0-9A-Fa-f]{2})?)\s*\|/gm)].map((m) => [
+    m[1]!,
+    { claro: m[2]!, oscuro: m[3]! },
+  ]),
 );
 
-const esHex = (v: string) => /^#[0-9A-F]{6}$/i.test(v);
+const esHex = (v: string) => /^#[0-9A-F]{6}([0-9A-F]{2})?$/i.test(v);
 const tokensHex = (Object.keys(claro) as (keyof Colores)[]).filter((k) => esHex(claro[k]));
 
 describe('diseno/DESIGN.md', () => {
@@ -26,9 +29,8 @@ describe('diseno/DESIGN.md', () => {
     expect(filas.get(token)).toEqual({ claro: claro[token].toUpperCase(), oscuro: oscuro[token].toUpperCase() });
   });
 
-  it('describe las sombras tal como están en el código', () => {
-    expect(doc).toContain(claro.sombra);
-    expect(oscuro.sombra).toBe('');
-    expect(claro.sombraBoton).toBe('');
+  it.each(['sombra', 'sombraBoton', 'sombraHero'] as const)('describe la sombra %s tal como está en el código', (k) => {
+    expect(doc).toContain(claro[k]);
+    expect(doc).toContain(oscuro[k]);
   });
 });
