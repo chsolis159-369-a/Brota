@@ -27,8 +27,9 @@ appId: com.brota.app
     id: "medicion-ppfd"
 - inputText: "400"
 - hideKeyboard
-# scrollUntilVisible desliza desde el centro, y ahí suele quedar un campo del formulario: en Android el campo
-# se queda con el gesto y la pantalla no baja. Se desliza por el margen izquierdo, fuera de los campos.
+# Desde acá hasta salir del cultivo no se usa scrollUntilVisible: desliza desde el centro de la pantalla, y ahí
+# queda un campo del formulario de medición. En Android el campo toma el gesto como un toque, abre el teclado y la
+# pantalla no baja. Se desliza por el margen izquierdo, fuera de los campos, y después se comprueba lo buscado.
 - repeat:
     times: 8
     while:
@@ -40,20 +41,44 @@ appId: com.brota.app
           end: "3%, 35%"
 - tapOn:
     id: "guardar-medicion"
-- scrollUntilVisible:
-    element:
-      text: "Demasiada luz para siembra .recomendado 150–300.. Alejá la lámpara para evitar estrés lumínico."
-- scrollUntilVisible:
-    element:
-      text: "Registro rápido: riego"
-- scrollUntilVisible:
-    element:
-      id: "eliminar-cultivo"
+- repeat:
+    times: 8
+    while:
+      notVisible: "Demasiada luz para siembra .recomendado 150–300.. Alejá la lámpara para evitar estrés lumínico."
+    commands:
+      - swipe:
+          start: "3%, 75%"
+          end: "3%, 35%"
+- assertVisible: "Demasiada luz para siembra .recomendado 150–300.. Alejá la lámpara para evitar estrés lumínico."
+- repeat:
+    times: 8
+    while:
+      notVisible: "Registro rápido: riego"
+    commands:
+      - swipe:
+          start: "3%, 75%"
+          end: "3%, 35%"
+- assertVisible: "Registro rápido: riego"
+- repeat:
+    times: 8
+    while:
+      notVisible:
+        id: "eliminar-cultivo"
+    commands:
+      - swipe:
+          start: "3%, 75%"
+          end: "3%, 35%"
 - tapOn:
     id: "eliminar-cultivo"
-- scrollUntilVisible:
-    element:
-      id: "confirmar-eliminar"
+- repeat:
+    times: 8
+    while:
+      notVisible:
+        id: "confirmar-eliminar"
+    commands:
+      - swipe:
+          start: "3%, 75%"
+          end: "3%, 35%"
 - tapOn:
     id: "confirmar-eliminar"
 # Al volver, la lista conserva dónde había quedado: se sube hasta el título.
