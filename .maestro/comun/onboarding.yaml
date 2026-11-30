@@ -5,6 +5,18 @@ appId: com.brota.app
     clearState: true
     permissions:
       all: deny
+# A veces el emulador de CI muestra "System UI isn't responding" encima de la app (no es de BROTA): se
+# elige "Wait" y se sigue. Pasó en la corrida de 16fbd05, con la bienvenida ya en pantalla.
+- extendedWaitUntil:
+    visible: "Bienvenido a BROTA|.*isn.t responding.*"
+    timeout: 20000
+- runFlow:
+    when:
+      visible: ".*isn.t responding.*"
+    commands:
+      - tapOn: "Wait"
+      - waitForAnimationToEnd:
+          timeout: 3000
 - assertVisible: "Bienvenido a BROTA"
 - tapOn: "Siguiente"
 - assertVisible: "Tareas, registros y logros"
