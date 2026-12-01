@@ -11,7 +11,8 @@ Cerrado el 2026-11-23 sobre el prototipo v9 (`prueba 0.9`). Reglas en `CLAUDE.md
 | H4 · Exámenes en el servidor y constancia | hecho: Edge Function `examenes` y pantallas de examen, resultado y constancia (D-39, D-40); falta el flujo de Maestro del examen (necesita H6) |
 | H5 · Plan y Agente | hecho: Agente con IA (D-27), fotos (D-30), reconocimiento (D-31) y cobro de Pro con RevenueCat (D-47) |
 | Marca y diseño | logo de plántula de cannabis (D-28) y rediseño visual (D-29) |
-| Publicación en Google Play | fases 1 a 3 hechas: EAS, permisos, privacidad y términos reales, reportes del guía y borrado en el servidor (D-45, D-46), cobro con RevenueCat (D-47) y un anuncio por foto con plant.id solo en Pro (D-48); fases 4 a 6 en curso |
+| Publicación en Google Play | fases 1 a 4 hechas: EAS, permisos, privacidad y términos reales, reportes del guía y borrado en el servidor (D-45, D-46), cobro con RevenueCat (D-47), un anuncio por foto con plant.id solo en Pro (D-48) y AdMob real con consentimiento (D-49); fases 5 y 6 en curso |
+| Siguiente paso de anuncios | verificación del lado del servidor (SSV) de AdMob para los anuncios con recompensa de preguntas (D-38) y de fotos (D-48): que el servidor confirme el anuncio visto antes de sumar preguntas o aceptar la foto |
 | H6 · Sincronización, cuenta, observabilidad y builds | en parte: `eas.json` y builds de EAS (D-45), borrado de la cuenta en el servidor y privacidad real (D-46); falta sincronización, inicio de sesión, Sentry y PostHog |
 
 ## 0. Prerrequisitos

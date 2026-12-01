@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
@@ -14,6 +14,7 @@ import { URL_PRIVACIDAD, URL_TERMINOS } from '@/config/legal';
 import { IDIOMA_POR_DEFECTO, IDIOMAS } from '@/i18n';
 import { PERFILES } from '@/reglas/dominio';
 import { useApp } from '@/store/app';
+import { abrirOpcionesDePrivacidad, hayOpcionesDePrivacidad } from '@/servicios/admob';
 import { hayCompras, URL_SUSCRIPCIONES_TIENDA } from '@/servicios/compras';
 import { abrirEnlace } from '@/servicios/enlaces';
 import { useDatos } from '@/store/datos';
@@ -37,6 +38,18 @@ export default function PantallaConfiguracion() {
   const conSuscripcion = plan === 'pro' && hayCompras();
   const gestionar = () => void abrirEnlace(gestion ?? URL_SUSCRIPCIONES_TIENDA);
   const [confirmar, setConfirmar] = useState(false);
+  // «Privacidad de los anuncios» (D-49): solo en Gratis y si Google dice que el formulario es obligatorio.
+  const [privacidadAnuncios, setPrivacidadAnuncios] = useState(false);
+  useEffect(() => {
+    if (plan !== 'gratis') return;
+    let vigente = true;
+    void hayOpcionesDePrivacidad().then((x) => {
+      if (vigente) setPrivacidadAnuncios(x);
+    });
+    return () => {
+      vigente = false;
+    };
+  }, [plan]);
   const [verPrivacidad, setVerPrivacidad] = useState(false);
   const [verTerminos, setVerTerminos] = useState(false);
 
@@ -137,6 +150,16 @@ export default function PantallaConfiguracion() {
       ) : (
         <Boton texto={t('privacidad.ver')} variante="secundario" onPress={() => setVerPrivacidad(true)} />
       )}
+      {privacidadAnuncios && plan === 'gratis' ? (
+        <Boton
+          texto={t('configuracion.privacidadAnuncios')}
+          variante="secundario"
+          icono="privacidad"
+          onPress={() => void abrirOpcionesDePrivacidad()}
+          style={estilos.arriba}
+          testID="privacidad-anuncios"
+        />
+      ) : null}
       {verTerminos ? (
         <Tarjeta style={estilos.arriba}>
           <Texto variante="cuerpoFuerte">{t('terminos.titulo')}</Texto>

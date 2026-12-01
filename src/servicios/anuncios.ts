@@ -1,10 +1,12 @@
 import { Platform } from 'react-native';
 
+import { opcionesDePedido, prepararAnuncios } from './admob';
+
 /**
  * Anuncios con recompensa de Google AdMob (D-38, D-48). Dos lugares, cada uno con su bloque: `preguntas` (sumar
  * preguntas al guía al llegar al límite) y `foto` (analizar una foto en Gratis). En desarrollo, o sin el bloque
  * real, se usan los bloques de PRUEBA de Google. Después de mostrar un anuncio se precarga el próximo, así la
- * siguiente vez aparece enseguida. Solo anuncios no personalizados: no hace falta pedir permiso de seguimiento.
+ * siguiente vez aparece enseguida. Antes del primero, el consentimiento y la configuración de AdMob (D-49).
  */
 export type ResultadoAnuncio = 'recompensa' | 'cerrado' | 'error';
 export type LugarAnuncio = 'preguntas' | 'foto';
@@ -35,22 +37,13 @@ const ESPERA_MS = 20_000;
 type Ads = typeof import('react-native-google-mobile-ads');
 type Anuncio = import('react-native-google-mobile-ads').RewardedAd;
 
-let iniciado: Promise<unknown> | null = null;
-
-/** El módulo de anuncios, iniciado una vez. null si no está (pruebas) o si no se pudo iniciar. */
+/** El módulo de anuncios listo para pedir. null si no está (pruebas), no arrancó o no hay consentimiento. */
 async function modulo(): Promise<Ads | null> {
-  try {
-    // eslint-disable-next-line @typescript-eslint/no-require-imports
-    const ads = require('react-native-google-mobile-ads') as Ads;
-    iniciado ??= ads.default().initialize();
-    await iniciado;
-    return ads;
-  } catch {
-    return null;
-  }
+  const listo = await prepararAnuncios();
+  return listo?.puedePedir ? listo.ads : null;
 }
 
-const opciones = () => ({ requestNonPersonalizedAdsOnly: true });
+const opciones = () => opcionesDePedido();
 
 /** Anuncio precargado por lugar, para mostrarlo enseguida la próxima vez. */
 const precargados = new Map<LugarAnuncio, { anuncio: Anuncio; fallo: boolean; quitar: () => void }>();

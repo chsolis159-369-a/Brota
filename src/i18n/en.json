@@ -681,7 +681,8 @@
     "formaAyuda": "We pick the recommended modules based on how you grow.",
     "planActual": "Your plan: {{plan}}",
     "documentos": "Privacy and terms",
-    "version": "Version {{v}}"
+    "version": "Version {{v}}",
+    "privacidadAnuncios": "Ad privacy"
   },
   "terminos": {
     "titulo": "Terms and conditions",

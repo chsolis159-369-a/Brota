@@ -681,7 +681,8 @@
     "formaAyuda": "Scegliamo i moduli consigliati in base al tuo modo di coltivare.",
     "planActual": "Il tuo piano: {{plan}}",
     "documentos": "Privacy e termini",
-    "version": "Versione {{v}}"
+    "version": "Versione {{v}}",
+    "privacidadAnuncios": "Privacy degli annunci"
   },
   "terminos": {
     "titulo": "Termini e condizioni",

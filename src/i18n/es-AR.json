@@ -681,7 +681,8 @@
     "formaAyuda": "Elegimos los módulos recomendados según tu forma de cultivar.",
     "planActual": "Tu plan: {{plan}}",
     "documentos": "Privacidad y términos",
-    "version": "Versión {{v}}"
+    "version": "Versión {{v}}",
+    "privacidadAnuncios": "Privacidad de los anuncios"
   },
   "terminos": {
     "titulo": "Términos y condiciones",

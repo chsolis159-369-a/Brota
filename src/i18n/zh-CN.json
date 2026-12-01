@@ -681,7 +681,8 @@
     "formaAyuda": "我们会根据你的种植方式推荐模块。",
     "planActual": "你的方案：{{plan}}",
     "documentos": "隐私和条款",
-    "version": "版本 {{v}}"
+    "version": "版本 {{v}}",
+    "privacidadAnuncios": "广告隐私"
   },
   "terminos": {
     "titulo": "条款和条件",

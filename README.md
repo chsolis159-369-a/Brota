@@ -113,6 +113,16 @@ En la app (se incluyen en el bundle; no van secretos acá):
 | `EXPO_PUBLIC_ADMOB_REWARDED_IOS` | Bloque de anuncios con recompensa de AdMob para iOS (D-38). Sin él se usan los de prueba de Google |
 | `EXPO_PUBLIC_ADMOB_REWARDED_FOTO_ANDROID` | Bloque con recompensa para analizar una foto en Gratis, Android (D-48). Sin él, el de prueba |
 | `EXPO_PUBLIC_ADMOB_REWARDED_FOTO_IOS` | Bloque con recompensa para analizar una foto en Gratis, iOS (D-48). Sin él, el de prueba |
+| `EXPO_PUBLIC_ADMOB_DISPOSITIVOS_PRUEBA` | IDs de tus teléfonos de prueba de anuncios, separados por comas (D-49): ven anuncios de prueba aunque el build sea de producción |
+
+Al compilar (no van en el JavaScript de la app; las lee `plugins/admob.js`, D-49):
+
+| Variable | Para qué |
+|---|---|
+| `ADMOB_ANDROID_APP_ID` | ID de la app en AdMob para Android (`ca-app-pub-…~…`). Sin él, el de prueba de Google |
+| `ADMOB_IOS_APP_ID` | ID de la app en AdMob para iOS. Sin él, el de prueba de Google |
+
+En desarrollo los anuncios siempre usan los bloques de prueba de Google, aunque estén cargados los reales.
 
 Solo en el servidor (secretos de las Edge Functions de Supabase, nunca en la app):
 

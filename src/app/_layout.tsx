@@ -13,10 +13,12 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 
 import { NOMBRE_BD, prepararBaseDatos } from '@/db';
+import { prepararAnuncios } from '@/servicios/admob';
 import { reintentarBorradoPendiente } from '@/servicios/cuenta';
 import { iniciarPlan } from '@/store/plan';
 import { capturarErrores } from '@/servicios/errores';
 import { borrarArchivo } from '@/servicios/fotos';
+import { useApp } from '@/store/app';
 import { useDatos } from '@/store/datos';
 import { aplicarPreferencias } from '@/store/preferencias';
 import { animacionPantallas, useMovimientoReducido } from '@/tema/movimiento';
@@ -38,6 +40,8 @@ function CargarDatos() {
       await useDatos.getState().cargar(db, { borrarArchivo });
       iniciarPlan();
       void reintentarBorradoPendiente();
+      // En Gratis, el consentimiento de los anuncios se pide al abrir, antes del primer anuncio (D-49).
+      if (useApp.getState().plan === 'gratis' && useDatos.getState().perfil.onboarded) void prepararAnuncios();
     })();
   }, [db]);
   return null;

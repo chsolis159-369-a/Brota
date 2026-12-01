@@ -681,7 +681,8 @@
     "formaAyuda": "Nous choisissons les modules recommandés selon ta façon de cultiver.",
     "planActual": "Ton offre : {{plan}}",
     "documentos": "Confidentialité et conditions",
-    "version": "Version {{v}}"
+    "version": "Version {{v}}",
+    "privacidadAnuncios": "Confidentialité des annonces"
   },
   "terminos": {
     "titulo": "Conditions générales",
