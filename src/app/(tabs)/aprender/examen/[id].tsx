@@ -106,14 +106,14 @@ export default function FichaExamen() {
               <Mensaje tipo="alerta">{textoError(error)}</Mensaje>
             </View>
           ) : null}
-          {error === 'pro' ? <Boton texto={t('planes.verPlanes')} variante="secundario" icono="pro" onPress={() => router.navigate('/plan')} /> : null}
+          {error === 'pro' ? <Boton texto={t('planes.verPlanes')} variante="secundario" icono="pro" onPress={() => router.navigate({ pathname: '/plan', params: { origen: 'examen' } })} /> : null}
         </>
       ) : (
         <>
           <Tarjeta tono="alta">
             <ItemIcono icono={d.motivo.tipo === 'pro' ? 'pro' : 'bloqueado'} tono="neutro" texto={motivo(d.motivo)} />
           </Tarjeta>
-          {d.motivo.tipo === 'pro' ? <Boton texto={t('planes.verPlanes')} icono="pro" onPress={() => router.navigate('/plan')} /> : null}
+          {d.motivo.tipo === 'pro' ? <Boton texto={t('planes.verPlanes')} icono="pro" onPress={() => router.navigate({ pathname: '/plan', params: { origen: 'examen' } })} /> : null}
         </>
       )}
     </Pantalla>

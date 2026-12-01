@@ -30,7 +30,36 @@
     "elegir": "Elegir {{plan}}",
     "elegirMensual": "Elegir Pro mensual · US$ 5.99",
     "elegirAnual": "Elegir Pro anual · US$ 49.99",
-    "cobroLocal": "El cobro real se conecta después. Por ahora el cambio es solo local."
+    "cobroLocal": "El cobro real se conecta después. Por ahora el cambio es solo local.",
+    "porMes": "{{precio}} por mes",
+    "porAnio": "{{precio}} por año",
+    "precioTienda": "{{mensual}} · o {{anual}}",
+    "comprarMensual": "Elegir Pro mensual · {{precio}} por mes",
+    "comprarAnual": "Elegir Pro anual · {{precio}} por año",
+    "pruebaMensual": "Probá {{dias}} días gratis · después {{precio}} por mes",
+    "pruebaAnual": "Probá {{dias}} días gratis · después {{precio}} por año",
+    "renovacion": "La suscripción se renueva automáticamente al final de cada período, salvo que la canceles al menos 24 horas antes en {{tienda}}. Si empezás con días gratis y cancelás antes de que terminen, no se te cobra nada.",
+    "tiendaAndroid": "Google Play (Pagos y suscripciones > Suscripciones)",
+    "tiendaIos": "los Ajustes del iPhone (tu cuenta > Suscripciones)",
+    "restaurar": "Restaurar compras",
+    "gestionar": "Gestionar suscripción",
+    "sinPrecios": "No pude cargar los precios de la tienda. Revisá tu conexión y probá de nuevo.",
+    "reintentar": "Reintentar",
+    "sinCobro": "El cobro de Pro todavía no está disponible en esta versión.",
+    "compra": {
+      "ok": "¡Listo! Ya tenés Pro.",
+      "pendiente": "Tu pago quedó pendiente. Cuando la tienda lo confirme, se activa Pro.",
+      "sin_conexion": "No hay conexión. Probá de nuevo en un rato.",
+      "ya_suscripto": "Ya tenés esta suscripción. Tocá «Restaurar compras».",
+      "error": "No se pudo completar la compra. Probá de nuevo."
+    },
+    "restaurado": {
+      "pro": "Listo: recuperamos tu suscripción Pro.",
+      "sin_compras": "No encontramos una suscripción activa en tu cuenta de la tienda.",
+      "sin_conexion": "No hay conexión. Probá de nuevo en un rato.",
+      "error": "No se pudo restaurar. Probá de nuevo en un rato."
+    },
+    "borrarConPro": "Borrar la cuenta no cancela tu suscripción Pro: cancelala en la tienda para que no se renueve."
   },
   "opinion": {
     "titulo": "Tu opinión de la prueba",
@@ -582,7 +611,22 @@
     "entrada": "{{fecha}} · {{tipo}}",
     "zonaPeligro": "Zona de peligro",
     "eliminar": "Eliminar este cultivo",
-    "confirmarEliminar": "Sí, eliminar y perder su bitácora"
+    "confirmarEliminar": "Sí, eliminar y perder su bitácora",
+    "exportar": {
+      "titulo": "Exportar",
+      "generar": "Generar texto de la bitácora",
+      "ocultar": "Ocultar texto",
+      "copiar": "Copiar al portapapeles",
+      "ayuda": "Si el botón no copia, seleccioná el texto y copialo a mano.",
+      "cabecera": "BROTA · {{nombre}} ({{tipo}}, {{ubicacion}})",
+      "etapa": "Etapa actual: {{etapa}} · Desde: {{fecha}}",
+      "bitacora": "BITÁCORA",
+      "registro": "{{fecha}} | {{tipo}} | {{nota}}",
+      "sinRegistros": "Sin registros",
+      "mediciones": "MEDICIONES",
+      "medicion": "{{fecha}} | PPFD {{ppfd}} | Altura {{altura}} cm | Temp {{temp}} °C | HR {{hr}} %",
+      "sinMediciones": "Sin mediciones"
+    }
   },
   "categorias": {
     "todas": "Todas",

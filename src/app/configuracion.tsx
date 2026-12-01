@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
-import { Boton, Chip, Fila, PildoraVolver, Subtitulo } from '@/componentes/controles';
+import { Boton, Chip, Fila, Mensaje, PildoraVolver, Subtitulo } from '@/componentes/controles';
 import { Icono } from '@/componentes/Icono';
 import { Pantalla } from '@/componentes/Pantalla';
 import { Presionable } from '@/componentes/Presionable';
@@ -14,6 +14,7 @@ import { URL_PRIVACIDAD, URL_TERMINOS } from '@/config/legal';
 import { IDIOMA_POR_DEFECTO, IDIOMAS } from '@/i18n';
 import { PERFILES } from '@/reglas/dominio';
 import { useApp } from '@/store/app';
+import { hayCompras, URL_SUSCRIPCIONES_TIENDA } from '@/servicios/compras';
 import { abrirEnlace } from '@/servicios/enlaces';
 import { useDatos } from '@/store/datos';
 import { MODOS_TEMA, TAMANOS_LETRA, usePreferencias } from '@/store/preferencias';
@@ -31,6 +32,10 @@ export default function PantallaConfiguracion() {
   const { idioma, tamanoLetra, tema, setIdioma, setTamanoLetra, setTema } = usePreferencias();
   const perfil = useDatos((s) => s.perfil.perfil);
   const plan = useApp((s) => s.plan);
+  const gestion = useApp((s) => s.gestion);
+  // Con Pro y cobro real: gestionar o cancelar la suscripción en la tienda (D-47).
+  const conSuscripcion = plan === 'pro' && hayCompras();
+  const gestionar = () => void abrirEnlace(gestion ?? URL_SUSCRIPCIONES_TIENDA);
   const [confirmar, setConfirmar] = useState(false);
   const [verPrivacidad, setVerPrivacidad] = useState(false);
   const [verTerminos, setVerTerminos] = useState(false);
@@ -80,9 +85,23 @@ export default function PantallaConfiguracion() {
         <Texto variante="secundario">{t('configuracion.formaAyuda')}</Texto>
         <View style={[estilos.separador, { backgroundColor: c.border }]} />
         <Texto variante="cuerpo">{t('configuracion.planActual', { plan: plan === 'gratis' ? t('planes.gratis') : t('planes.pro') })}</Texto>
-        <Boton texto={t('planes.verPlanes')} variante="secundario" onPress={() => router.navigate('/plan')} style={estilos.arriba} />
+        <Boton
+          texto={t('planes.verPlanes')}
+          variante="secundario"
+          onPress={() => router.navigate({ pathname: '/plan', params: { origen: 'configuracion' } })}
+          style={estilos.arriba}
+        />
+        {conSuscripcion ? (
+          <Boton texto={t('planes.gestionar')} variante="secundario" icono="ajustes" onPress={gestionar} testID="gestionar-suscripcion" />
+        ) : null}
         {confirmar ? (
           <View style={estilos.arriba}>
+            {plan === 'pro' ? (
+              <>
+                <Mensaje tipo="alerta">{t('planes.borrarConPro')}</Mensaje>
+                {conSuscripcion ? <Boton texto={t('planes.gestionar')} variante="secundario" onPress={gestionar} style={estilos.arriba} /> : null}
+              </>
+            ) : null}
             <Texto variante="cuerpo">{t('privacidad.confirmarTexto')}</Texto>
             <Boton
               texto={t('privacidad.confirmar')}

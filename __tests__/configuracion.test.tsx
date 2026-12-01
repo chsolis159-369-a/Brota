@@ -104,6 +104,20 @@ describe('Configuración', () => {
     expect(mockRouter.back).toHaveBeenCalled();
   });
 
+  it('con Pro y cobro real: gestionar la suscripción y aviso de que borrar no la cancela (D-47)', async () => {
+    process.env.EXPO_PUBLIC_REVENUECAT_IOS_KEY = 'appl_prueba';
+    try {
+      useApp.setState({ plan: 'pro', gestion: 'https://tienda/gestion' });
+      await render(<PantallaConfiguracion />);
+      await fireEvent.press(screen.getByTestId('gestionar-suscripcion'));
+      expect(abrirEnlace).toHaveBeenCalledWith('https://tienda/gestion');
+      await fireEvent.press(screen.getByTestId('borrar-cuenta'));
+      expect(screen.getByText('Borrar la cuenta no cancela tu suscripción Pro: cancelala en la tienda para que no se renueve.')).toBeTruthy();
+    } finally {
+      delete process.env.EXPO_PUBLIC_REVENUECAT_IOS_KEY;
+    }
+  });
+
   it('el idioma por defecto es español y se puede elegir', async () => {
     expect(i18n.language).toBe('es-AR');
     await render(<PantallaConfiguracion />);

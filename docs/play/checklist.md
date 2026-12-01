@@ -50,7 +50,8 @@ npx eas-cli@latest build --platform android --profile production
 - Crear el proyecto en [RevenueCat](https://app.revenuecat.com) y la app de **Google Play** con el paquete `com.brota.app`.
 - Conectarla con una **cuenta de servicio de Google Play** (RevenueCat explica el paso a paso; hay que darle permisos de finanzas en Play Console).
 - Entitlement **`pro`**, con los dos productos. **Offering por defecto** con los paquetes mensual y anual.
-- Claves: la **pública** de Android (empieza con `goog_`) va a EAS con `tools\cargar-claves-eas.ps1`; la **secreta** va a GitHub con `tools\cargar-claves.ps1` (el servidor la usa para confirmar quién es Pro).
+- Claves: la **pública** de Android (empieza con `goog_`) va a EAS con `tools\cargar-claves-eas.ps1`; la **secreta** va a GitHub con `gh secret set REVENUECAT_SECRET_KEY --repo chsolis159-369-a/Brota` (el servidor la usa para confirmar quién es Pro) y después se vuelve a publicar con `gh workflow run supabase.yml --repo chsolis159-369-a/Brota`.
+- En RevenueCat > Project settings, dejá la **restauración** en el comportamiento por defecto (transferir las compras al usuario nuevo): así «Restaurar compras» funciona después de reinstalar la app.
 
 ## 7. AdMob
 

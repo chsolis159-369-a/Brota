@@ -71,7 +71,7 @@ export default function Cultivos() {
       {lleno ? (
         <Tarjeta tono="alta">
           <ItemIcono icono="pro" tono="gold" titulo={t('cultivos.limiteTitulo')} texto={t('cultivos.limiteTexto', { n: LIMITE_GRATIS })} style={estilos.limite} />
-          <Boton texto={t('planes.verPlanes')} onPress={() => router.navigate('/plan')} flecha testID="ver-planes-limite" />
+          <Boton texto={t('planes.verPlanes')} onPress={() => router.navigate({ pathname: '/plan', params: { origen: 'cultivos' } })} flecha testID="ver-planes-limite" />
         </Tarjeta>
       ) : (
         <Boton

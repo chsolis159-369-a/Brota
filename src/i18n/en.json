@@ -30,7 +30,36 @@
     "elegir": "Choose {{plan}}",
     "elegirMensual": "Choose Pro monthly · US$ 5.99",
     "elegirAnual": "Choose Pro yearly · US$ 49.99",
-    "cobroLocal": "Real billing will be connected later. For now the change is only on this device."
+    "cobroLocal": "Real billing will be connected later. For now the change is only on this device.",
+    "porMes": "{{precio}} per month",
+    "porAnio": "{{precio}} per year",
+    "precioTienda": "{{mensual}} · or {{anual}}",
+    "comprarMensual": "Choose Pro monthly · {{precio}} per month",
+    "comprarAnual": "Choose Pro yearly · {{precio}} per year",
+    "pruebaMensual": "Try {{dias}} days free · then {{precio}} per month",
+    "pruebaAnual": "Try {{dias}} days free · then {{precio}} per year",
+    "renovacion": "The subscription renews automatically at the end of each period unless you cancel it at least 24 hours before in {{tienda}}. If you start with free days and cancel before they end, you won't be charged.",
+    "tiendaAndroid": "Google Play (Payments & subscriptions > Subscriptions)",
+    "tiendaIos": "iPhone Settings (your account > Subscriptions)",
+    "restaurar": "Restore purchases",
+    "gestionar": "Manage subscription",
+    "sinPrecios": "I couldn't load the store prices. Check your connection and try again.",
+    "reintentar": "Try again",
+    "sinCobro": "Paying for Pro isn't available in this version yet.",
+    "compra": {
+      "ok": "Done! You have Pro now.",
+      "pendiente": "Your payment is pending. Pro will turn on when the store confirms it.",
+      "sin_conexion": "No connection. Try again in a while.",
+      "ya_suscripto": "You already have this subscription. Tap “Restore purchases”.",
+      "error": "The purchase couldn't be completed. Please try again."
+    },
+    "restaurado": {
+      "pro": "Done: we recovered your Pro subscription.",
+      "sin_compras": "We didn't find an active subscription in your store account.",
+      "sin_conexion": "No connection. Try again in a while.",
+      "error": "Couldn't restore. Try again in a while."
+    },
+    "borrarConPro": "Deleting the account doesn’t cancel your Pro subscription: cancel it in the store so it doesn’t renew."
   },
   "opinion": {
     "titulo": "Your feedback on the beta",
@@ -582,7 +611,22 @@
     "entrada": "{{fecha}} · {{tipo}}",
     "zonaPeligro": "Danger zone",
     "eliminar": "Delete this crop",
-    "confirmarEliminar": "Yes, delete it and lose its grow log"
+    "confirmarEliminar": "Yes, delete it and lose its grow log",
+    "exportar": {
+      "titulo": "Export",
+      "generar": "Generate log text",
+      "ocultar": "Hide text",
+      "copiar": "Copy to clipboard",
+      "ayuda": "If the button doesn't copy, select the text and copy it by hand.",
+      "cabecera": "BROTA · {{nombre}} ({{tipo}}, {{ubicacion}})",
+      "etapa": "Current stage: {{etapa}} · Since: {{fecha}}",
+      "bitacora": "LOG",
+      "registro": "{{fecha}} | {{tipo}} | {{nota}}",
+      "sinRegistros": "No entries",
+      "mediciones": "MEASUREMENTS",
+      "medicion": "{{fecha}} | PPFD {{ppfd}} | Height {{altura}} cm | Temp {{temp}} °C | RH {{hr}} %",
+      "sinMediciones": "No measurements"
+    }
   },
   "categorias": {
     "todas": "All",

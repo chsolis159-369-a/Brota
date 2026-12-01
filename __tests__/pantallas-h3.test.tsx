@@ -64,7 +64,7 @@ describe('Aprender', () => {
     await fireEvent.press(screen.getByTestId('modulo-suelo'));
     expect(mockRouter.push).toHaveBeenCalledWith({ pathname: '/aprender/modulo/[id]', params: { id: 'suelo' } });
     await fireEvent.press(screen.getByTestId('modulo-diagnostico'));
-    expect(mockRouter.navigate).toHaveBeenCalledWith('/plan');
+    expect(mockRouter.navigate).toHaveBeenCalledWith({ pathname: '/plan', params: { origen: 'modulo' } });
   });
 
   it('filtra por categoría', async () => {
@@ -161,7 +161,7 @@ describe('Glosario y ficha de examen', () => {
     await render(<FichaExamen />);
     expect(screen.getByText('Disponible en el plan Pro')).toBeTruthy();
     await fireEvent.press(screen.getByText('Ver planes'));
-    expect(mockRouter.navigate).toHaveBeenCalledWith('/plan');
+    expect(mockRouter.navigate).toHaveBeenCalledWith({ pathname: '/plan', params: { origen: 'examen' } });
   });
 });
 

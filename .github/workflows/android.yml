@@ -71,8 +71,9 @@ jobs:
         run: |
           manifiesto=$(find android/app/build/intermediates -path '*release*' -name AndroidManifest.xml | grep -i merged | head -1)
           echo "Manifest final: $manifiesto"
-          grep -o 'uses-permission[^>]*' "$manifiesto" | grep -o 'android:name="[^"]*"' | sort -u
-          grep -o '<uses-sdk[^>]*>' "$manifiesto" | head -1
+          # Los elementos pueden ocupar varias líneas: se juntan antes de buscarlos.
+          tr '\n' ' ' < "$manifiesto" | grep -o '<uses-permission[^>]*>' | grep -o 'android:name="[^"]*"\|android:maxSdkVersion="[^"]*"' | paste -sd ' ' | sed 's/ android:name=/\nandroid:name=/g'
+          tr '\n' ' ' < "$manifiesto" | grep -o '<uses-sdk[^>]*>' | head -1
           grep -E '^reactNativeArchitectures' android/gradle.properties || echo 'reactNativeArchitectures sin definir'
 
       - name: Guardar el APK

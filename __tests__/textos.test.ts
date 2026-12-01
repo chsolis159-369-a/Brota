@@ -64,6 +64,14 @@ const NUEVOS = new Set([
   'privacidad.verWeb',
   'privacidad.confirmarTexto',
   ...(esAR.privacidad.items as string[]).map((_, i) => `privacidad.items.${i}`),
+  // Cobro con RevenueCat (D-47): precios y prueba gratis de la tienda, renovación, restaurar, gestionar y resultados.
+  ...['porMes', 'porAnio', 'precioTienda', 'comprarMensual', 'comprarAnual', 'pruebaMensual', 'pruebaAnual', 'renovacion', 'tiendaAndroid', 'tiendaIos', 'restaurar', 'gestionar', 'sinPrecios', 'reintentar', 'sinCobro', 'borrarConPro'].map(
+    (k) => `planes.${k}`,
+  ),
+  ...Object.keys(esAR.planes.compra).map((k) => `planes.compra.${k}`),
+  ...Object.keys(esAR.planes.restaurado).map((k) => `planes.restaurado.${k}`),
+  // La línea de una medición al exportar: el prototipo la arma con partes sueltas (textoExport).
+  'cultivo.exportar.medicion',
 ]);
 
 /** Hojas de un objeto de textos, con su clave completa. */

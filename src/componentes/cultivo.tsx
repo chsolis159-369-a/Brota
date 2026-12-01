@@ -1,3 +1,4 @@
+import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
@@ -114,3 +115,22 @@ const estilos = StyleSheet.create({
   flex: { flex: 1 },
   ultimo: { marginTop: ESPACIO.xs },
 });
+
+/** Texto de la bitácora para copiar (textoExport del prototipo). */
+export function textoExportar(c: CultivoCompleto, t: TFunction): string {
+  const v = (x: number | null) => (x ?? '-') as string | number;
+  return [
+    t('cultivo.exportar.cabecera', { nombre: c.nombre, tipo: c.tipo, ubicacion: t(`cultivos.ubicaciones.${c.ubicacion}`) }),
+    t('cultivo.exportar.etapa', { etapa: t(`etapas.${c.etapa}`), fecha: c.fecha.slice(0, 10) }),
+    '',
+    t('cultivo.exportar.bitacora'),
+    ...(c.bitacora.length
+      ? c.bitacora.map((r) => t('cultivo.exportar.registro', { fecha: r.fecha, tipo: t(`tiposRegistro.${r.tipo}`), nota: r.nota }))
+      : [t('cultivo.exportar.sinRegistros')]),
+    '',
+    t('cultivo.exportar.mediciones'),
+    ...(c.mediciones.length
+      ? c.mediciones.map((m) => t('cultivo.exportar.medicion', { fecha: m.fecha, ppfd: v(m.ppfd), altura: v(m.alturaCm), temp: v(m.temp), hr: v(m.humedad) }))
+      : [t('cultivo.exportar.sinMediciones')]),
+  ].join('\n');
+}

@@ -1,3 +1,4 @@
+import * as Clipboard from 'expo-clipboard';
 import { Image } from 'expo-image';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
@@ -18,7 +19,7 @@ import {
   PildoraVolver,
   Subtitulo,
 } from '@/componentes/controles';
-import { datosSalud, PildoraSalud, useTextoProximo } from '@/componentes/cultivo';
+import { datosSalud, PildoraSalud, textoExportar, useTextoProximo } from '@/componentes/cultivo';
 import { Etiqueta } from '@/componentes/Etiqueta';
 import { Vacio } from '@/componentes/estados';
 import { MedidorVPD, SparkPPFD } from '@/componentes/graficos';
@@ -32,6 +33,7 @@ import { ETAPAS, TIPOS_REGISTRO, TOPE_MED_DIA, TOPE_REG_DIA, type TipoRegistro }
 import { diasDesde, hoyStr } from '@/reglas/fechas';
 import { evaluarAltura, evaluarPPFD, vpd } from '@/reglas/mediciones';
 import { elegirFoto } from '@/servicios/fotos';
+import { useApp } from '@/store/app';
 import { useDatos, type CultivoCompleto, type FormMedicion } from '@/store/datos';
 import { useEscalaLetra } from '@/store/preferencias';
 import { ESPACIO, MEDIDAS, RADIO, superficie, TRAZO, useTema } from '@/tema/useTema';
@@ -205,6 +207,8 @@ function Detalle({ c }: { c: CultivoCompleto }) {
         </View>
       </Tarjeta>
 
+      <Exportar c={c} />
+
       <Subtitulo>{t('cultivo.bitacora')}</Subtitulo>
       <FilaDeslizable>
         {(['Todas', ...TIPOS_REGISTRO] as const).map((tipo) => (
@@ -295,6 +299,60 @@ function LuzYAmbiente({ c, med, setMed, guardar }: { c: CultivoCompleto; med: Fo
   );
 }
 
+/**
+ * Exportar la bitácora como texto para copiar (exportHTML del prototipo, solo en Pro). En Gratis es un punto de
+ * paywall (D-47): dice que está en el plan Pro y lleva a Planes.
+ */
+function Exportar({ c }: { c: CultivoCompleto }) {
+  const { t } = useTranslation();
+  const tema = useTema();
+  const router = useRouter();
+  const plan = useApp((s) => s.plan);
+  const [abierto, setAbierto] = useState(false);
+  return (
+    <>
+      <Subtitulo>{t('cultivo.exportar.titulo')}</Subtitulo>
+      <Tarjeta>
+        {plan === 'pro' ? (
+          <>
+            <Boton
+              texto={abierto ? t('cultivo.exportar.ocultar') : t('cultivo.exportar.generar')}
+              variante="secundario"
+              icono="registros"
+              onPress={() => setAbierto(!abierto)}
+              style={estilos.sinMargenAbajo}
+              testID="exportar-bitacora"
+            />
+            {abierto ? (
+              <>
+                <View style={[estilos.exportado, { backgroundColor: tema.c.surfaceAlt }]}>
+                  <Texto variante="codigo" selectable>
+                    {textoExportar(c, t)}
+                  </Texto>
+                </View>
+                <Boton texto={t('cultivo.exportar.copiar')} onPress={() => void Clipboard.setStringAsync(textoExportar(c, t))} testID="copiar-bitacora" />
+                <Texto variante="secundario">{t('cultivo.exportar.ayuda')}</Texto>
+              </>
+            ) : null}
+          </>
+        ) : (
+          <>
+            <ItemIcono icono="pro" texto={t('motivos.pro')} style={estilos.ayudaFotos} />
+            <Boton
+              texto={t('planes.verPlanes')}
+              variante="secundario"
+              icono="pro"
+              onPress={() => router.navigate({ pathname: '/plan', params: { origen: 'exportar' } })}
+              style={estilos.sinMargenAbajo}
+              testID="exportar-pro"
+            />
+          </>
+        )}
+      </Tarjeta>
+    </>
+  );
+}
+
 function Figura({ uri, alt, pie }: { uri: string; alt: string; pie: string }) {
   return (
     <View style={estilos.figura}>
@@ -333,5 +391,7 @@ const estilos = StyleSheet.create({
   fotos: { flexDirection: 'row', flexWrap: 'wrap', gap: ESPACIO.sm, marginTop: ESPACIO.sm },
   figura: { width: '48.5%', gap: ESPACIO.xs },
   imagen: { width: '100%', aspectRatio: 1, borderRadius: RADIO.control },
+  exportado: { marginVertical: ESPACIO.md, padding: ESPACIO.md, borderRadius: RADIO.interno },
+  sinMargenAbajo: { marginBottom: 0 },
   entrada: { flexDirection: 'row', alignItems: 'center', gap: ESPACIO.md, borderRadius: RADIO.tarjeta, padding: MEDIDAS.rellenoTarjeta, marginBottom: ESPACIO.md },
 });

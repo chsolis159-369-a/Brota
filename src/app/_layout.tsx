@@ -14,6 +14,7 @@ import { useEffect } from 'react';
 
 import { NOMBRE_BD, prepararBaseDatos } from '@/db';
 import { reintentarBorradoPendiente } from '@/servicios/cuenta';
+import { iniciarPlan } from '@/store/plan';
 import { capturarErrores } from '@/servicios/errores';
 import { borrarArchivo } from '@/servicios/fotos';
 import { useDatos } from '@/store/datos';
@@ -27,14 +28,17 @@ capturarErrores();
 aplicarPreferencias();
 
 /**
- * Carga los datos locales (perfil, cultivos, actividad y progreso) al abrir la app y, si quedó pendiente un
- * borrado de la cuenta en el servidor (sin conexión al borrar), lo reintenta (D-46).
+ * Carga los datos locales (perfil, cultivos, actividad y progreso) al abrir la app; después conecta la
+ * suscripción (D-47) y, si quedó pendiente un borrado de la cuenta en el servidor, lo reintenta (D-46).
  */
 function CargarDatos() {
   const db = useSQLiteContext();
   useEffect(() => {
-    void useDatos.getState().cargar(db, { borrarArchivo });
-    void reintentarBorradoPendiente();
+    void (async () => {
+      await useDatos.getState().cargar(db, { borrarArchivo });
+      iniciarPlan();
+      void reintentarBorradoPendiente();
+    })();
   }, [db]);
   return null;
 }

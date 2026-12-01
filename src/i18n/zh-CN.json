@@ -30,7 +30,36 @@
     "elegir": "选择{{plan}}",
     "elegirMensual": "选择 Pro 月付 · US$ 5.99",
     "elegirAnual": "选择 Pro 年付 · US$ 49.99",
-    "cobroLocal": "真实付款稍后接入。目前的更改只在本设备上生效。"
+    "cobroLocal": "真实付款稍后接入。目前的更改只在本设备上生效。",
+    "porMes": "每月 {{precio}}",
+    "porAnio": "每年 {{precio}}",
+    "precioTienda": "{{mensual}} · 或 {{anual}}",
+    "comprarMensual": "选择 Pro 月度 · 每月 {{precio}}",
+    "comprarAnual": "选择 Pro 年度 · 每年 {{precio}}",
+    "pruebaMensual": "免费试用 {{dias}} 天 · 之后每月 {{precio}}",
+    "pruebaAnual": "免费试用 {{dias}} 天 · 之后每年 {{precio}}",
+    "renovacion": "订阅会在每个周期结束时自动续订，除非你至少提前 24 小时在 {{tienda}} 中取消。如果你先使用免费天数并在结束前取消，不会收取任何费用。",
+    "tiendaAndroid": "Google Play（付款和订阅 > 订阅）",
+    "tiendaIos": "iPhone 设置（你的账户 > 订阅）",
+    "restaurar": "恢复购买",
+    "gestionar": "管理订阅",
+    "sinPrecios": "无法加载商店价格。请检查网络后重试。",
+    "reintentar": "重试",
+    "sinCobro": "此版本暂不支持购买 Pro。",
+    "compra": {
+      "ok": "完成！你已拥有 Pro。",
+      "pendiente": "你的付款正在处理中。商店确认后 Pro 将自动开通。",
+      "sin_conexion": "没有网络连接，请稍后再试。",
+      "ya_suscripto": "你已经拥有此订阅。请点击“恢复购买”。",
+      "error": "购买未能完成，请重试。"
+    },
+    "restaurado": {
+      "pro": "完成：已恢复你的 Pro 订阅。",
+      "sin_compras": "没有在你的商店账户中找到有效订阅。",
+      "sin_conexion": "没有网络连接，请稍后再试。",
+      "error": "无法恢复，请稍后再试。"
+    },
+    "borrarConPro": "删除账户不会取消你的 Pro 订阅：请在商店中取消，以免自动续订。"
   },
   "opinion": {
     "titulo": "你对测试版的意见",
@@ -582,7 +611,22 @@
     "entrada": "{{fecha}} · {{tipo}}",
     "zonaPeligro": "危险操作",
     "eliminar": "删除这个种植项目",
-    "confirmarEliminar": "是的，删除并清除它的日志"
+    "confirmarEliminar": "是的，删除并清除它的日志",
+    "exportar": {
+      "titulo": "导出",
+      "generar": "生成日志文本",
+      "ocultar": "隐藏文本",
+      "copiar": "复制到剪贴板",
+      "ayuda": "如果按钮无法复制，请选中文本手动复制。",
+      "cabecera": "BROTA · {{nombre}}（{{tipo}}，{{ubicacion}}）",
+      "etapa": "当前阶段：{{etapa}} · 开始于：{{fecha}}",
+      "bitacora": "日志",
+      "registro": "{{fecha}} | {{tipo}} | {{nota}}",
+      "sinRegistros": "没有记录",
+      "mediciones": "测量",
+      "medicion": "{{fecha}} | PPFD {{ppfd}} | 高度 {{altura}} cm | 温度 {{temp}} °C | 湿度 {{hr}} %",
+      "sinMediciones": "没有测量数据"
+    }
   },
   "categorias": {
     "todas": "全部",

@@ -83,6 +83,16 @@ La app se compila para la tienda con EAS (D-45). La lista completa de pasos, en 
 - **Permisos**: `app.json` bloquea la ubicación precisa y la ventana flotante (`blockedPermissions`) y declara la facturación de Google Play. El workflow de Android lista en su registro los permisos del manifest final; cada uno está explicado en D-45.
 - **Sitio web**: la carpeta `web/` (inicio, privacidad, términos, cómo borrar los datos y `app-ads.txt`) se publica con GitHub Pages en un repositorio público aparte, `chsolis159-369-a.github.io`. Antes, reemplazá `CORREO-DE-CONTACTO` y el ID de editor de AdMob.
 
+## Suscripción Pro (RevenueCat)
+
+El cobro de Pro usa RevenueCat (D-47): entitlement `pro`, offering por defecto con los paquetes mensual (`brota_pro_mensual`) y anual (`brota_pro_anual`), y la prueba de 14 días como oferta de la tienda. La app necesita un development build o un build de EAS (Expo Go no procesa compras). Sin `EXPO_PUBLIC_REVENUECAT_ANDROID_KEY` (o la de iOS), la app queda en modo simulado: en una versión publicada nadie es Pro y Plan avisa que el cobro no está disponible; en desarrollo el plan se elige a mano.
+
+**Probar una compra sin pagar:**
+1. En Play Console > Configuración > **Pruebas de licencias**, agregá los correos de Google de quienes prueban.
+2. Subí un build de producción a la **prueba interna** e instalá la app desde el enlace de la prueba (no el APK de GitHub: tiene otra firma).
+3. En Plan, elegí Pro: Google muestra tarjetas de prueba («Tarjeta de prueba: siempre se aprueba», y otras que rechazan o dejan el pago pendiente). Con esas cuentas no se cobra nada y los períodos duran minutos (la renovación mensual, unos 5 minutos), así se ven la prueba gratis, las renovaciones y la cancelación.
+4. La compra aparece en el panel de RevenueCat (como *sandbox*) y el servidor la reconoce para el Examen final y el historial del guía (con hasta 5 minutos de demora, por la caché).
+
 ## Logo e íconos
 
 El logo (una plántula de cannabis saliendo de la tierra, D-28) parte de la foto `assets/marca/brota-foto.jpg` (versión realista hecha con Google Stitch, D-37); el ícono monocromático de Android sale del dibujo de `tools/marca/`. Para cambiarlo, reemplazá la foto (1024 × 1024) o editá el dibujo y corré `node tools/marca/generar-marca.js`: regenera el ícono de la app, el ícono adaptable y monocromático de Android, la pantalla de carga, los SVG de `assets/marca/` y `assets/images/logo.png` (el logo dentro de la app). Con `--vista <carpeta>` genera solo una vista previa.

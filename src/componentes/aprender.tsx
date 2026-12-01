@@ -1,4 +1,5 @@
 import { Image } from 'expo-image';
+import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
@@ -23,7 +24,7 @@ import { TAMANO_ICONO, type NombreIcono } from '@/tema/iconos';
 import { OPACIDAD } from '@/tema/movimiento';
 import { ESPACIO, MEDIDAS, RADIO, TRAZO, useTema } from '@/tema/useTema';
 
-import { Medalla, PildoraVolver } from './controles';
+import { Boton, Medalla, PildoraVolver } from './controles';
 import { Etiqueta } from './Etiqueta';
 import { Barra } from './graficos';
 import { useEnHero } from './Hero';
@@ -77,6 +78,7 @@ export function useTextoMotivoExamen() {
 export function ResumenNivel() {
   const { t } = useTranslation();
   const { c } = useTema();
+  const router = useRouter();
   const enHero = useEnHero();
   const a = useAprendizaje();
   const { nivel, puntos } = a;
@@ -116,6 +118,17 @@ export function ResumenNivel() {
       </View>
       <View style={[estilos.divisor, { backgroundColor: enHero ? c.heroRiel : c.border }]} />
       <Texto variante="secundario">{textoNivel}</Texto>
+      {m.tipo === 'pendiente' && a.plan !== 'pro' ? (
+        // Aviso de Maestro pendiente: punto de paywall (D-47).
+        <Boton
+          texto={t('planes.verPlanes')}
+          variante="secundario"
+          icono="pro"
+          onPress={() => router.navigate({ pathname: '/plan', params: { origen: 'maestro' } })}
+          style={estilos.botonPlanes}
+          testID="maestro-ver-planes"
+        />
+      ) : null}
       <Texto variante="secundario" style={estilos.resumen}>
         {t('aprender.resumen', { a: aprobados, n: delPlan.length, e: a.examenesAprobados, t: EXAMENES.length })}
       </Texto>
@@ -198,6 +211,7 @@ const estilos = StyleSheet.create({
   nivel: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: ESPACIO.md },
   encoger: { flexShrink: 1 },
   resumen: { marginTop: ESPACIO.xs },
+  botonPlanes: { marginTop: ESPACIO.sm, marginBottom: ESPACIO.xs },
   extremos: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', gap: ESPACIO.sm },
   derecha: { marginLeft: 'auto', textAlign: 'right' },
   divisor: { height: TRAZO.fino, marginVertical: ESPACIO.md },

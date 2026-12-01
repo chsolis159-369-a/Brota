@@ -1,5 +1,6 @@
-# Plan (D-25): elegir Pro (cambio local de la versión de prueba). Borrar la cuenta con confirmación (D-26),
-# desde Configuración > Perfil (D-35).
+# Plan (D-47): el APK de GitHub Actions no tiene la clave de RevenueCat, así que la versión publicada avisa que el
+# cobro de Pro no está disponible y nadie es Pro. Borrar la cuenta con confirmación (D-26), desde
+# Configuración > Perfil (D-35).
 appId: com.brota.app
 ---
 - runFlow: comun/onboarding.yaml
@@ -7,12 +8,8 @@ appId: com.brota.app
 - assertVisible: "Planes"
 - scrollUntilVisible:
     element:
-      id: "elegir-pro-mensual"
-- tapOn:
-    id: "elegir-pro-mensual"
-- scrollUntilVisible:
-    element:
-      text: "Plan actual"
+      id: "sin-cobro"
+- assertVisible: "El cobro de Pro todavía no está disponible en esta versión."
 # El engranaje está en el encabezado: si la pantalla quedó bajada, se sube.
 - scrollUntilVisible:
     element:
@@ -23,7 +20,7 @@ appId: com.brota.app
 - assertVisible: "Configuración"
 - scrollUntilVisible:
     element:
-      text: "Tu plan: Pro"
+      text: "Tu plan: Gratis"
 - scrollUntilVisible:
     element:
       id: "borrar-cuenta"

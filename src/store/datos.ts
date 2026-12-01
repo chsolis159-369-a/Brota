@@ -39,6 +39,7 @@ import { numero } from '@/reglas/mediciones';
 import type { EstadoExamen, Ledger, ProgresoModulo } from '@/reglas/puntos';
 import { almacen } from '@/servicios/almacen';
 import { registrarEvento } from '@/servicios/analytics';
+import { cerrarSesionCompras } from '@/servicios/compras';
 import { borrarCuentaServidor } from '@/servicios/cuenta';
 
 import { useApp } from './app';
@@ -92,7 +93,10 @@ type EstadoDatos = {
   /** Guarda el resultado de un test: mejor marca, día de estudio y evento. Devuelve los puntos nuevos. */
   terminarTest: (moduloId: string, r: ResultadoTest) => Promise<{ gan: number; mejor: number }>;
   /** Cambio de plan solo en el teléfono (versión de prueba, D-25). */
+  /** Solo en desarrollo, sin cobro real (D-47): cambia el plan a mano. */
   elegirPlanLocal: (plan: Plan) => Promise<void>;
+  /** El plan que confirma la tienda (RevenueCat), guardado como caché para abrir sin conexión. */
+  aplicarPlanDeTienda: (plan: Plan) => Promise<void>;
   /** Borra todos los datos del dispositivo, incluidas las fotos. */
   borrarTodo: () => Promise<void>;
 };
@@ -269,6 +273,13 @@ export const useDatos = create<EstadoDatos>()((set, get) => ({
     await get().recargar();
   },
 
+  async aplicarPlanDeTienda(plan) {
+    useApp.getState().setPlan(plan);
+    if (!db || get().perfil.plan === plan) return;
+    await actualizarPerfil(db, { plan }, deps.ahora());
+    await get().recargar();
+  },
+
   async borrarTodo() {
     const fotos = get().cultivos.flatMap((c) => c.fotos.map((f) => f.uri));
     await borrarTodosLosDatos(base(), deps.ahora());
@@ -277,6 +288,9 @@ export const useDatos = create<EstadoDatos>()((set, get) => ({
     // También la cuenta anónima y lo que guarda el servidor: uso del guía, exámenes y reportes (D-46). Si no
     // hay conexión, queda pendiente y se reintenta al abrir la app.
     void borrarCuentaServidor();
+    // La suscripción sigue en la tienda (se recupera con «Restaurar compras»), pero deja de estar ligada a esta cuenta.
+    void cerrarSesionCompras();
+    useApp.getState().setGestion(null);
     set({ vistasTest: {}, examenes: {} });
     await get().recargar();
   },

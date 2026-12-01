@@ -30,7 +30,36 @@
     "elegir": "Choisir {{plan}}",
     "elegirMensual": "Choisir Pro mensuel · US$ 5.99",
     "elegirAnual": "Choisir Pro annuel · US$ 49.99",
-    "cobroLocal": "Le paiement réel sera connecté plus tard. Pour l'instant, le changement ne vaut que sur cet appareil."
+    "cobroLocal": "Le paiement réel sera connecté plus tard. Pour l'instant, le changement ne vaut que sur cet appareil.",
+    "porMes": "{{precio}} par mois",
+    "porAnio": "{{precio}} par an",
+    "precioTienda": "{{mensual}} · ou {{anual}}",
+    "comprarMensual": "Choisir Pro mensuel · {{precio}} par mois",
+    "comprarAnual": "Choisir Pro annuel · {{precio}} par an",
+    "pruebaMensual": "Essaie {{dias}} jours gratuits · puis {{precio}} par mois",
+    "pruebaAnual": "Essaie {{dias}} jours gratuits · puis {{precio}} par an",
+    "renovacion": "L'abonnement se renouvelle automatiquement à la fin de chaque période, sauf si tu l'annules au moins 24 heures avant dans {{tienda}}. Si tu commences par des jours gratuits et que tu annules avant la fin, rien n'est facturé.",
+    "tiendaAndroid": "Google Play (Paiements et abonnements > Abonnements)",
+    "tiendaIos": "les Réglages de l'iPhone (ton compte > Abonnements)",
+    "restaurar": "Restaurer les achats",
+    "gestionar": "Gérer l'abonnement",
+    "sinPrecios": "Je n'ai pas pu charger les prix de la boutique. Vérifie ta connexion et réessaie.",
+    "reintentar": "Réessayer",
+    "sinCobro": "Le paiement de Pro n'est pas encore disponible dans cette version.",
+    "compra": {
+      "ok": "C'est fait ! Tu as Pro.",
+      "pendiente": "Ton paiement est en attente. Pro sera activé quand la boutique le confirmera.",
+      "sin_conexion": "Pas de connexion. Réessaie dans un moment.",
+      "ya_suscripto": "Tu as déjà cet abonnement. Touche « Restaurer les achats ».",
+      "error": "L'achat n'a pas pu aboutir. Réessaie."
+    },
+    "restaurado": {
+      "pro": "C'est fait : nous avons récupéré ton abonnement Pro.",
+      "sin_compras": "Nous n'avons trouvé aucun abonnement actif sur ton compte de la boutique.",
+      "sin_conexion": "Pas de connexion. Réessaie dans un moment.",
+      "error": "Impossible de restaurer. Réessaie dans un moment."
+    },
+    "borrarConPro": "Supprimer le compte n'annule pas ton abonnement Pro : annule-le dans la boutique pour qu'il ne se renouvelle pas."
   },
   "opinion": {
     "titulo": "Ton avis sur la bêta",
@@ -582,7 +611,22 @@
     "entrada": "{{fecha}} · {{tipo}}",
     "zonaPeligro": "Zone de danger",
     "eliminar": "Supprimer cette culture",
-    "confirmarEliminar": "Oui, supprimer et perdre son journal"
+    "confirmarEliminar": "Oui, supprimer et perdre son journal",
+    "exportar": {
+      "titulo": "Exporter",
+      "generar": "Générer le texte du journal",
+      "ocultar": "Masquer le texte",
+      "copiar": "Copier dans le presse-papiers",
+      "ayuda": "Si le bouton ne copie pas, sélectionne le texte et copie-le à la main.",
+      "cabecera": "BROTA · {{nombre}} ({{tipo}}, {{ubicacion}})",
+      "etapa": "Stade actuel : {{etapa}} · Depuis : {{fecha}}",
+      "bitacora": "JOURNAL",
+      "registro": "{{fecha}} | {{tipo}} | {{nota}}",
+      "sinRegistros": "Aucune entrée",
+      "mediciones": "MESURES",
+      "medicion": "{{fecha}} | PPFD {{ppfd}} | Hauteur {{altura}} cm | Temp {{temp}} °C | HR {{hr}} %",
+      "sinMediciones": "Aucune mesure"
+    }
   },
   "categorias": {
     "todas": "Toutes",

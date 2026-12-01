@@ -2,7 +2,8 @@
  * Render de las pantallas de H2 con datos reales (store + SQLite en memoria).
  * Verifica textos del prototipo y acciones principales sin emulador.
  */
-import { fireEvent, render, screen } from '@testing-library/react-native';
+import { act, fireEvent, render, screen } from '@testing-library/react-native';
+import * as Clipboard from 'expo-clipboard';
 
 import DetalleCultivo from '@/app/(tabs)/cultivos/[id]';
 import Cultivos from '@/app/(tabs)/cultivos/index';
@@ -10,6 +11,7 @@ import Hoy from '@/app/(tabs)/index';
 import Onboarding from '@/app/onboarding';
 import { inicializarDatos, migrar } from '@/db';
 import '@/i18n';
+import { useApp } from '@/store/app';
 import { useClima } from '@/store/clima';
 import { useDatos } from '@/store/datos';
 
@@ -26,6 +28,7 @@ jest.mock('expo-router', () => ({
   useFocusEffect: () => {},
 }));
 jest.mock('@/servicios/fotos', () => ({ elegirFoto: jest.fn(async () => 'file:///fotos/nueva.jpg'), borrarArchivo: jest.fn() }));
+jest.mock('expo-clipboard', () => ({ setStringAsync: jest.fn(async () => true) }));
 
 const S = () => useDatos.getState();
 
@@ -133,7 +136,7 @@ describe('Cultivos', () => {
     expect(screen.getByText('Incluye 3 cultivos propios. Pro es ilimitado.')).toBeTruthy();
     expect(screen.queryByText('+ Nuevo cultivo')).toBeNull();
     await fireEvent.press(screen.getByText('Ver planes'));
-    expect(mockRouter.navigate).toHaveBeenCalledWith('/plan');
+    expect(mockRouter.navigate).toHaveBeenCalledWith({ pathname: '/plan', params: { origen: 'cultivos' } });
   });
 
   it('filtra por ubicación y alertas', async () => {
@@ -182,6 +185,23 @@ describe('Detalle de cultivo', () => {
     await fireEvent.press(screen.getByText('Sí, eliminar y perder su bitácora'));
     expect(mockRouter.back).toHaveBeenCalled();
     expect(S().cultivos.some((c) => c.id === r.id)).toBe(false);
+  });
+
+  it('exportar la bitácora: en Pro genera el texto y lo copia; en Gratis lleva a Planes (D-47)', async () => {
+    mockParams = { id: 'ejemplo-1' };
+    useApp.setState({ plan: 'gratis' });
+    await render(<DetalleCultivo />);
+    await fireEvent.press(screen.getByTestId('exportar-pro'));
+    expect(mockRouter.navigate).toHaveBeenCalledWith({ pathname: '/plan', params: { origen: 'exportar' } });
+    await act(async () => useApp.setState({ plan: 'pro' }));
+    await fireEvent.press(screen.getByTestId('exportar-bitacora'));
+    expect(screen.getByText(/^BROTA · Albahaca 1 \(Albahaca, interior\)/)).toBeTruthy();
+    expect(screen.getByText('Ocultar texto')).toBeTruthy();
+    await fireEvent.press(screen.getByTestId('copiar-bitacora'));
+    const copiado = (Clipboard.setStringAsync as jest.Mock).mock.calls[0][0] as string;
+    expect(copiado).toMatch(/^BROTA · Albahaca 1 \(Albahaca, interior\)\nEtapa actual: Crecimiento · Desde: \d{4}-\d{2}-\d{2}\n\nBITÁCORA\n/);
+    expect(copiado).toContain('| Riego | Riego ligero; tierra seca a 3 cm');
+    expect(copiado).toMatch(/\nMEDICIONES\n.* \| PPFD 420 \| Altura 35 cm \| Temp 24 °C \| HR 60 %/);
   });
 
   it('un cultivo de exterior no tiene mediciones de luz', async () => {

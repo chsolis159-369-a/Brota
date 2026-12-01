@@ -13,8 +13,10 @@ export type { Plan };
 export type MensajeChat = { de: 'agente' | 'vos'; t: string; foto?: string; reco?: Reconocimiento; ia?: boolean };
 
 type EstadoApp = {
-  /** Plan vigente. En H5 lo decide el entitlement `pro` de RevenueCat; mientras tanto, el perfil local. */
+  /** Plan vigente: lo decide el entitlement `pro` de RevenueCat (D-47); sin cobro real, el perfil local. */
   plan: Plan;
+  /** Página para gestionar o cancelar la suscripción (la da RevenueCat), si hay una activa. */
+  gestion: string | null;
   /** Ciclo elegido para Pro (solo para la opinión de la prueba, como el prototipo). */
   ciclo: 'mensual' | 'anual';
   /** Hay un examen en curso: se bloquean las otras pestañas. */
@@ -22,6 +24,7 @@ type EstadoApp = {
   /** Conversación con el Agente durante la sesión (como el prototipo: no se guarda). */
   chat: MensajeChat[];
   setPlan: (plan: Plan) => void;
+  setGestion: (gestion: string | null) => void;
   setCiclo: (ciclo: 'mensual' | 'anual') => void;
   setExamenEnCurso: (v: boolean) => void;
   agregarAlChat: (...mensajes: MensajeChat[]) => void;
@@ -30,10 +33,12 @@ type EstadoApp = {
 
 export const useApp = create<EstadoApp>()((set, get) => ({
   plan: 'gratis',
+  gestion: null,
   ciclo: 'mensual',
   examenEnCurso: false,
   chat: [],
   setPlan: (plan) => set({ plan }),
+  setGestion: (gestion) => set({ gestion }),
   setCiclo: (ciclo) => set({ ciclo }),
   setExamenEnCurso: (examenEnCurso) => set({ examenEnCurso }),
   agregarAlChat: (...mensajes) => set({ chat: [...get().chat, ...mensajes] }),

@@ -81,7 +81,7 @@ export default function Aprender() {
                 testID={`modulo-${mod.id}`}
                 onPress={() => {
                   if (dis.ok) router.push({ pathname: '/aprender/modulo/[id]', params: { id: mod.id } });
-                  else if (dis.motivo.tipo === 'pro') router.navigate('/plan');
+                  else if (dis.motivo.tipo === 'pro') router.navigate({ pathname: '/plan', params: { origen: 'modulo' } });
                 }}
                 style={estilos.tarjeta}>
                 <View style={estilos.cabezaModulo}>

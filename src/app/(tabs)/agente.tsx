@@ -1,4 +1,5 @@
 import { Image } from 'expo-image';
+import { useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
@@ -97,6 +98,9 @@ export default function Agente() {
   // Al llegar al límite de preguntas en Gratis se ofrece ver un anuncio para sumar más (D-38).
   const [ofrecerAnuncio, setOfrecerAnuncio] = useState(false);
   const [viendoAnuncio, setViendoAnuncio] = useState(false);
+  // Al llegar al límite en Gratis también se ofrece Pro: más preguntas y el historial de cada cultivo (D-47).
+  const [ofrecerPro, setOfrecerPro] = useState(false);
+  const router = useRouter();
   const conIA = hayAgenteIA();
   // Con letra grande los dos botones de foto van uno debajo del otro (D-44).
   const letraGrande = useLetraGrande();
@@ -152,6 +156,7 @@ export default function Agente() {
               : `${t('agente.sinConexion')} ${textoRespuesta(respuestaPorReglas(texto))}`;
       useApp.getState().agregarAlChat({ de: 'agente', t: aviso });
       if (motivo === 'limite' && plan === 'gratis' && ANUNCIOS_AGENTE) setOfrecerAnuncio(true);
+      if (motivo === 'limite' && plan === 'gratis') setOfrecerPro(true);
     } finally {
       setPensando(false);
     }
@@ -287,6 +292,15 @@ export default function Agente() {
           onPress={() => void verAnuncio()}
           disabled={viendoAnuncio}
           testID="ver-anuncio"
+        />
+      ) : null}
+      {ofrecerPro && !pensando ? (
+        <Boton
+          texto={t('planes.verPlanes')}
+          variante="secundario"
+          icono="pro"
+          onPress={() => router.navigate({ pathname: '/plan', params: { origen: 'agente' } })}
+          testID="agente-ver-planes"
         />
       ) : null}
       {pensando ? (
