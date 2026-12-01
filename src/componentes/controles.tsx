@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react';
-import { StyleSheet, TextInput, useWindowDimensions, View, type TextInputProps, type ViewStyle } from 'react-native';
+import { ScrollView, StyleSheet, TextInput, useWindowDimensions, View, type TextInputProps, type ViewStyle } from 'react-native';
 
 import type { Colores } from '@/tema/colores';
 import { TAMANO_ICONO, type NombreIcono } from '@/tema/iconos';
@@ -118,16 +118,115 @@ export function PildoraVolver({ texto, onPress, testID }: { texto: string; onPre
   );
 }
 
+type BotonRapidoProps = {
+  texto: string;
+  onPress: () => void;
+  testID?: string;
+  icono?: NombreIcono;
+  /**
+   * Dentro de una fila deslizable (D-44): toma el ancho de su texto en lugar de repartirse la fila. Con
+   * `apilado`, el ícono va arriba del texto (los tipos de registro del cultivo).
+   */
+  enFila?: boolean;
+  apilado?: boolean;
+};
+
 /** Botón de acción rápida (.quick del prototipo): tarjeta de chip suave con ícono y texto en el primario. */
-export function BotonRapido({ texto, onPress, testID, icono }: { texto: string; onPress: () => void; testID?: string; icono?: NombreIcono }) {
+export function BotonRapido({ texto, onPress, testID, icono, enFila = false, apilado = false }: BotonRapidoProps) {
   const { c } = useTema();
   return (
-    <Presionable onPress={onPress} testID={testID} accessibilityRole="button" escala="tarjeta" style={[estilos.rapido, { backgroundColor: c.accentSoft }]}>
-      {icono ? <Icono nombre={icono} color={c.accent} tamano={TAMANO_ICONO.chico} /> : null}
+    <Presionable
+      onPress={onPress}
+      testID={testID}
+      accessibilityRole="button"
+      escala="tarjeta"
+      style={[estilos.rapido, enFila || apilado ? estilos.rapidoEnFila : null, apilado ? estilos.rapidoApilado : null, { backgroundColor: c.accentSoft }]}>
+      {icono ? <Icono nombre={icono} color={c.accent} tamano={apilado ? TAMANO_ICONO.normal : TAMANO_ICONO.chico} /> : null}
       <Texto variante="cuerpoFuerte" color="accent" style={estilos.centro}>
         {texto}
       </Texto>
     </Presionable>
+  );
+}
+
+/**
+ * Fila que se desliza de costado (D-44): chips o botones rápidos en una sola línea que llega hasta el borde de
+ * la pantalla, para que se note que sigue. Con letra grande no se apila: se sigue deslizando.
+ */
+export function FilaDeslizable({ children, testID }: { children: ReactNode; testID?: string }) {
+  return (
+    <ScrollView
+      horizontal
+      showsHorizontalScrollIndicator={false}
+      testID={testID}
+      style={estilos.deslizable}
+      contentContainerStyle={estilos.deslizableContenido}>
+      {children}
+    </ScrollView>
+  );
+}
+
+type OpcionSegmentada<T extends string> = { valor: T; texto: string; testID?: string };
+
+/**
+ * Control segmentado (D-44): opciones del mismo ancho dentro de una píldora con el borde sutil. La elegida va en
+ * el primario, en negrita y con tilde (el estado no depende solo del color). Módulos y Exámenes en Aprender.
+ */
+export function Segmentado<T extends string>({ opciones, valor, onCambio }: { opciones: OpcionSegmentada<T>[]; valor: T; onCambio: (v: T) => void }) {
+  const { c } = useTema();
+  return (
+    <View accessibilityRole="tablist" style={[estilos.segmentado, { backgroundColor: c.surfaceAlt, borderColor: c.border }]}>
+      {opciones.map((o) => {
+        const activo = o.valor === valor;
+        return (
+          <Presionable
+            key={o.valor}
+            onPress={() => onCambio(o.valor)}
+            testID={o.testID}
+            accessibilityRole="tab"
+            accessibilityState={{ selected: activo }}
+            style={[estilos.opcionSegmentada, activo ? { backgroundColor: c.accent } : null]}>
+            {activo ? <Icono nombre="check" color={c.sobreAccent} tamano={TAMANO_ICONO.chico} /> : null}
+            <Texto variante={activo ? 'cuerpoFuerte' : 'cuerpo'} color={activo ? 'sobreAccent' : 'fg'} style={estilos.textoChip}>
+              {o.texto}
+            </Texto>
+          </Presionable>
+        );
+      })}
+    </View>
+  );
+}
+
+type DesplegableProps = {
+  /** Lo que se ve siempre, a la izquierda de la flecha (título y resumen). */
+  cabecera: ReactNode;
+  children: ReactNode;
+  /** Empieza abierto. */
+  abierto?: boolean;
+  testID?: string;
+};
+
+/**
+ * Bloque que se abre y se cierra (D-44): cabecera tocable con una flecha (abajo cerrado, arriba abierto) y el
+ * contenido debajo. El lector de pantalla anuncia si está abierto. Lo usan "Luz y ambiente" en el cultivo y el
+ * "Por qué:" del consejo del día en el Agente.
+ */
+export function Desplegable({ cabecera, children, abierto: inicial = false, testID }: DesplegableProps) {
+  const { c } = useTema();
+  const [abierto, setAbierto] = useState(inicial);
+  return (
+    <>
+      <Presionable
+        onPress={() => setAbierto(!abierto)}
+        testID={testID}
+        accessibilityRole="button"
+        accessibilityState={{ expanded: abierto }}
+        style={estilos.desplegable}>
+        <View style={estilos.flex}>{cabecera}</View>
+        <Icono nombre={abierto ? 'plegar' : 'desplegar'} color={c.accent} />
+      </Presionable>
+      {abierto ? children : null}
+    </>
   );
 }
 
@@ -297,20 +396,23 @@ export const ANCHO_MINIMO_DATO = 104;
 /**
  * Grilla de datos (.stats). El ancho mínimo de cada recuadro crece con la letra del sistema: con letra
  * grande, los recuadros pasan a la línea siguiente en lugar de partir las palabras ("cultivo-s").
+ * `compacta` (D-44, detalle del cultivo): sin cuadro de ícono y centrada, para que ocupe menos alto.
  */
-export function Estadisticas({ items }: { items: ItemEstadistica[] }) {
+export function Estadisticas({ items, compacta = false }: { items: ItemEstadistica[]; compacta?: boolean }) {
   const { c } = useTema();
   const { fontScale } = useWindowDimensions();
   const minWidth = ANCHO_MINIMO_DATO * Math.max(1, fontScale || 1);
   return (
     <View style={estilos.stats}>
       {items.map((it) => (
-        <View key={it.etiqueta} style={[estilos.stat, { minWidth }, superficie(c)]} accessible>
-          {it.icono ? <Medalla icono={it.icono} tono={it.tono} tamano={MEDIDAS.cuadroIconoChico} /> : null}
-          <Texto variante={it.texto ? 'cuerpoFuerte' : 'numero'} color="fg" style={estilos.valor}>
+        <View key={it.etiqueta} style={[estilos.stat, compacta ? estilos.statCompacta : null, { minWidth }, superficie(c)]} accessible>
+          {it.icono && !compacta ? <Medalla icono={it.icono} tono={it.tono} tamano={MEDIDAS.cuadroIconoChico} /> : null}
+          <Texto variante={it.texto ? 'cuerpoFuerte' : 'numero'} color="fg" style={compacta ? estilos.centro : estilos.valor}>
             {String(it.valor)}
           </Texto>
-          <Texto variante="secundario">{it.etiqueta}</Texto>
+          <Texto variante="secundario" style={compacta ? estilos.centro : null}>
+            {it.etiqueta}
+          </Texto>
         </View>
       ))}
     </View>
@@ -394,6 +496,31 @@ const estilos = StyleSheet.create({
     paddingHorizontal: ESPACIO.md,
     minHeight: MEDIDAS.toque,
   },
+  rapidoEnFila: { flexGrow: 0, flexBasis: 'auto' },
+  rapidoApilado: { flexDirection: 'column', gap: ESPACIO.xs, minWidth: MEDIDAS.botonApilado, paddingHorizontal: ESPACIO.sm },
+  deslizable: { flexGrow: 0, marginHorizontal: -MEDIDAS.margen, marginTop: ESPACIO.xs, marginBottom: MEDIDAS.separacion },
+  deslizableContenido: { flexDirection: 'row', gap: ESPACIO.sm, paddingHorizontal: MEDIDAS.margen },
+  segmentado: {
+    flexDirection: 'row',
+    gap: ESPACIO.xs,
+    padding: ESPACIO.xs,
+    borderWidth: TRAZO.fino,
+    borderRadius: RADIO.pildora,
+    marginTop: ESPACIO.xs,
+    marginBottom: MEDIDAS.separacion,
+  },
+  opcionSegmentada: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: ESPACIO.xs,
+    borderRadius: RADIO.pildora,
+    paddingVertical: ESPACIO.xs,
+    paddingHorizontal: ESPACIO.md,
+    minHeight: MEDIDAS.toque,
+  },
+  desplegable: { flexDirection: 'row', alignItems: 'center', gap: ESPACIO.md, minHeight: MEDIDAS.toque },
   opcion: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -418,6 +545,7 @@ const estilos = StyleSheet.create({
   itemTextos: { gap: ESPACIO.xxs },
   stats: { flexDirection: 'row', flexWrap: 'wrap', gap: ESPACIO.md, marginVertical: MEDIDAS.separacion },
   stat: { flexGrow: 1, flexBasis: '28%', borderRadius: RADIO.tarjeta, padding: ESPACIO.md, gap: ESPACIO.xs },
+  statCompacta: { paddingVertical: ESPACIO.sm, gap: 0, alignItems: 'center', justifyContent: 'center' },
   valor: { marginTop: ESPACIO.xs },
   h3: { marginTop: ESPACIO.xxl, marginBottom: ESPACIO.md, gap: ESPACIO.xxs },
   mensaje: {

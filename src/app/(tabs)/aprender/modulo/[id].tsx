@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
-import { BarraVolver, useAprendizaje } from '@/componentes/aprender';
+import { BarraVolver, PortadaModulo, useAprendizaje } from '@/componentes/aprender';
 import { Boton, Explicacion, Medalla, Mensaje, Opcion } from '@/componentes/controles';
 import { Etiqueta } from '@/componentes/Etiqueta';
 import { BarraSegmentada, Emblema } from '@/componentes/graficos';
@@ -55,7 +55,7 @@ function Contenido({ m }: { m: Modulo }) {
 
 /**
  * Lección (D-41): bloque destacado del módulo con la lección en curso, la categoría, el título y el avance en
- * segmentos; debajo, el título de la lección y su texto en la letra de lectura (17/26).
+ * segmentos; debajo, la foto del módulo (D-44), el título de la lección y su texto en la letra de lectura (17/26).
  */
 function Lecciones({ m, i, setI, empezarTest }: { m: Modulo; i: number; setI: (i: number) => void; empezarTest: () => void }) {
   const { t } = useTranslation();
@@ -77,6 +77,7 @@ function Lecciones({ m, i, setI, empezarTest }: { m: Modulo; i: number; setI: (i
           <Texto variante="cuerpo">{m.aviso}</Texto>
         </Explicacion>
       ) : null}
+      <PortadaModulo id={m.id} />
       <Texto variante="seccion" style={estilos.tituloLeccion}>
         {l.t}
       </Texto>

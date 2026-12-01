@@ -58,4 +58,11 @@ export const MEDIDAS = {
   sello: 56,
   /** Anillo de tareas del día. */
   anillo: 84,
+  /** Foto de un módulo (D-44): portada de la lección (alto) y miniatura cuadrada de la lista de Aprender. */
+  portadaModulo: 190,
+  miniaturaModulo: 72,
+  /** Ancho mínimo de cada etapa en la fila de etapas del cultivo, con la letra normal (D-44). */
+  etapaMinima: 80,
+  /** Ancho mínimo de un botón rápido con el ícono arriba del texto, en una fila deslizable (D-44). */
+  botonApilado: 88,
 } as const;

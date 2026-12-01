@@ -3,8 +3,8 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
-import { ResumenNivel, useAprendizaje, useTextoMotivoExamen } from '@/componentes/aprender';
-import { Boton, Chip, Fila, ItemIcono, Medalla } from '@/componentes/controles';
+import { MiniaturaModulo, ResumenNivel, useAprendizaje, useTextoMotivoExamen } from '@/componentes/aprender';
+import { Boton, Chip, FilaDeslizable, ItemIcono, Medalla, Segmentado } from '@/componentes/controles';
 import { Etiqueta } from '@/componentes/Etiqueta';
 import { Barra } from '@/componentes/graficos';
 import { Hero } from '@/componentes/Hero';
@@ -17,28 +17,25 @@ import { MODULOS } from '@/contenido';
 import type { Categoria } from '@/contenido/tipos';
 import { EXAMENES, moduloAprobado } from '@/reglas/aprendizaje';
 import { APROBAR_EXAMEN, MAX_PTS_MODULO } from '@/reglas/dominio';
-import { NIVELES } from '@/reglas/niveles';
 import { estrellas } from '@/reglas/test';
-import { TAMANO_ICONO } from '@/tema/iconos';
-import { ESPACIO, RADIO, useTema } from '@/tema/useTema';
+import { ESPACIO, useTema } from '@/tema/useTema';
 
 const CATEGORIAS: ('todas' | Exclude<Categoria, 'cannabis'>)[] = ['todas', 'huerta', 'nutricion', 'hidro', 'inerte', 'luz', 'plagas'];
 
 /**
- * Aprender (aprenderHTML del prototipo), D-41: el nivel en el bloque destacado, los niveles en píldoras (los
- * alcanzados con tilde), y los módulos y exámenes como tarjetas con su cuadro de ícono. Lo bloqueado va en el
- * tono más bajo, con candado y la palabra "Bloqueado": el estado no depende solo del color.
+ * Aprender (aprenderHTML del prototipo), D-41 y D-44: el nivel en el bloque destacado con la barra hasta el
+ * siguiente nivel; Módulos y Exámenes en un control segmentado; los temas en una fila deslizable, y los módulos
+ * como tarjetas con su foto. Lo bloqueado va en el tono más bajo, con candado y la palabra "Bloqueado": el
+ * estado no depende solo del color.
  */
 export default function Aprender() {
   const { t } = useTranslation();
-  const { c } = useTema();
   const router = useRouter();
   const a = useAprendizaje();
   const motivoModulo = useTextoMotivoModulo();
   const [sec, setSec] = useState<'modulos' | 'examenes'>('modulos');
   const [cat, setCat] = useState<(typeof CATEGORIAS)[number]>('todas');
 
-  const { nivel } = a;
   const lista = MODULOS.filter((x) => cat === 'todas' || x.cat === cat);
 
   return (
@@ -47,34 +44,24 @@ export default function Aprender() {
         <ResumenNivel />
       </Hero>
 
-      <View style={estilos.niveles}>
-        {NIVELES.map((n, k) => {
-          const alcanzado = nivel.idx >= k;
-          return (
-            <View key={n.t} style={[estilos.nv, { backgroundColor: alcanzado ? c.accentSoft : c.surfaceAlt }]}>
-              {alcanzado ? <Icono nombre="check" color={c.accent} tamano={TAMANO_ICONO.chico} /> : null}
-              <Texto variante="etiqueta" color={alcanzado ? 'fg' : 'muted'}>
-                {t('aprender.nivelChip', { t: t(`niveles.${n.t}`), min: n.min })}
-              </Texto>
-            </View>
-          );
-        })}
-      </View>
-
-      <Fila>
-        <Chip texto={t('aprender.modulos')} activo={sec === 'modulos'} onPress={() => setSec('modulos')} testID="sec-modulos" />
-        <Chip texto={t('aprender.examenes')} activo={sec === 'examenes'} onPress={() => setSec('examenes')} testID="sec-examenes" />
-      </Fila>
+      <Segmentado
+        opciones={[
+          { valor: 'modulos', texto: t('aprender.modulos'), testID: 'sec-modulos' },
+          { valor: 'examenes', texto: t('aprender.examenes'), testID: 'sec-examenes' },
+        ]}
+        valor={sec}
+        onCambio={setSec}
+      />
 
       {sec === 'examenes' ? (
         <ListaExamenes />
       ) : (
         <>
-          <Fila>
+          <FilaDeslizable>
             {CATEGORIAS.map((k) => (
               <Chip key={k} texto={t(`categorias.${k}`)} activo={cat === k} onPress={() => setCat(k)} />
             ))}
-          </Fila>
+          </FilaDeslizable>
           {lista.map((mod) => {
             const dis = a.disponibleModulo(mod.id);
             const prog = a.datos.progreso[mod.id];
@@ -97,25 +84,30 @@ export default function Aprender() {
                   else if (dis.motivo.tipo === 'pro') router.navigate('/plan');
                 }}
                 style={estilos.tarjeta}>
-                <View style={estilos.cabeza}>
-                  <Medalla icono={dis.ok ? mod.cat : 'bloqueado'} tono={dis.ok ? 'accent' : 'neutro'} relleno={apr} />
-                  <View style={[estilos.titulo, estilos.flex]}>
-                    <Texto variante="subtitulo" color={dis.ok ? 'fg' : 'muted'} style={estilos.encoger}>
-                      {mod.t}
-                    </Texto>
-                    {mod.pro ? <Etiqueta tono="gold">{t('comun.pro')}</Etiqueta> : null}
+                <View style={estilos.cabezaModulo}>
+                  <MiniaturaModulo id={mod.id} icono={mod.cat} bloqueado={!dis.ok} />
+                  <View style={[estilos.flex, estilos.textosModulo]}>
+                    <View style={estilos.cabeza}>
+                      <View style={[estilos.titulo, estilos.flex]}>
+                        <Texto variante="subtitulo" color={dis.ok ? 'fg' : 'muted'} style={estilos.encoger}>
+                          {mod.t}
+                        </Texto>
+                        {mod.pro ? <Etiqueta tono="gold">{t('comun.pro')}</Etiqueta> : null}
+                      </View>
+                      {dis.ok ? (
+                        <Texto variante="cuerpo" color="gold" style={estilos.estrellas}>
+                          {estrellas(hecho ? prog.mejorAciertos : 0)}
+                        </Texto>
+                      ) : null}
+                    </View>
+                    <Texto variante="secundario">{mod.d}</Texto>
+                    {dis.ok ? null : (
+                      <Etiqueta icono="bloqueado" style={estilos.etiquetaBloqueo}>
+                        {t('aprender.bloqueado')}
+                      </Etiqueta>
+                    )}
                   </View>
-                  {dis.ok ? (
-                    <Texto variante="cuerpo" color="gold" style={estilos.estrellas}>
-                      {estrellas(hecho ? prog.mejorAciertos : 0)}
-                    </Texto>
-                  ) : (
-                    <Etiqueta icono="bloqueado" style={estilos.sinMargen}>
-                      {t('aprender.bloqueado')}
-                    </Etiqueta>
-                  )}
                 </View>
-                <Texto variante="secundario">{mod.d}</Texto>
                 <Texto variante="etiqueta" color={apr ? 'ok' : 'muted'}>
                   {estado}
                 </Texto>
@@ -184,17 +176,10 @@ function ListaExamenes() {
 
 const estilos = StyleSheet.create({
   cabeza: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: ESPACIO.md },
-  niveles: { flexDirection: 'row', flexWrap: 'wrap', gap: ESPACIO.sm, marginBottom: ESPACIO.md },
-  nv: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: ESPACIO.xs,
-    borderRadius: RADIO.pildora,
-    paddingHorizontal: ESPACIO.md,
-    paddingVertical: ESPACIO.xs,
-  },
+  cabezaModulo: { flexDirection: 'row', alignItems: 'flex-start', gap: ESPACIO.md },
+  textosModulo: { gap: ESPACIO.xxs },
+  etiquetaBloqueo: { alignSelf: 'flex-start', marginLeft: 0, marginTop: ESPACIO.xs },
   flex: { flex: 1 },
-  sinMargen: { marginLeft: 0 },
   tarjeta: { gap: ESPACIO.xs },
   titulo: { flexDirection: 'row', alignItems: 'center', flexShrink: 1, flexWrap: 'wrap' },
   encoger: { flexShrink: 1 },

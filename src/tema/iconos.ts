@@ -41,6 +41,9 @@ export const ICONOS = {
   glosario: r('character.book.closed', 'dictionary'),
   volver: i('chevron.left', 'chevron_left'),
   ir: i('chevron.right', 'chevron_right'),
+  /** Flecha de un bloque que se abre y se cierra (D-44): abajo cerrado, arriba abierto. */
+  desplegar: i('chevron.down', 'expand_more'),
+  plegar: i('chevron.up', 'expand_less'),
   /** Flecha del botón principal (D-41). */
   flecha: i('arrow.right', 'arrow_forward'),
   ubicacion: i('mappin.and.ellipse', 'location_on'),
