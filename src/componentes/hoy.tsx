@@ -8,6 +8,7 @@ import { LOGROS, type IdLogro, type MotivoModulo, type Recomendacion } from '@/r
 import { nivelPorPuntos } from '@/reglas/niveles';
 import { descripcionClima } from '@/servicios/clima';
 import { useClima } from '@/store/clima';
+import { useLetraGrande } from '@/store/preferencias';
 import { TAMANO_ICONO } from '@/tema/iconos';
 import { FUENTES } from '@/tema/tipografia';
 import { ESPACIO, MEDIDAS, RADIO, superficie, TRAZO, useTema } from '@/tema/useTema';
@@ -41,7 +42,16 @@ export function useTextoMotivoModulo() {
 export function FilaTarea({ tarea, onPress, primera = false }: { tarea: Tarea; onPress: () => void; primera?: boolean }) {
   const { t } = useTranslation();
   const { c } = useTema();
+  // Con letra grande la píldora de puntos va debajo del texto: al lado lo dejaba sin ancho (D-44).
+  const apilar = useLetraGrande();
   const texto = t(`tareas.${tarea.tipo}`, { nombre: tarea.cultivoNombre });
+  const puntos = (
+    <View style={[estilos.pts, apilar ? estilos.ptsApilado : null, { backgroundColor: tarea.hecha ? c.surface : c.accentSoft }]}>
+      <Texto variante="etiqueta" color="accent">
+        {t('tareas.puntos', { pts: tarea.puntos, dificultad: t(`tareas.dificultad.${tarea.dificultad}`) })}
+      </Texto>
+    </View>
+  );
   return (
     <Presionable
       onPress={onPress}
@@ -54,16 +64,11 @@ export function FilaTarea({ tarea, onPress, primera = false }: { tarea: Tarea; o
       <View style={[estilos.check, { borderColor: c.accent, backgroundColor: tarea.hecha ? c.accent : 'transparent' }]}>
         {tarea.hecha ? <Icono nombre="check" color={c.sobreAccent} tamano={TAMANO_ICONO.chico} /> : null}
       </View>
-      <Texto
-        variante="cuerpo"
-        color={tarea.hecha ? 'muted' : 'fg'}
-        style={[estilos.flex, tarea.hecha ? estilos.tachado : null]}>
-        {texto}
-      </Texto>
-      <View style={[estilos.pts, { backgroundColor: tarea.hecha ? c.surface : c.accentSoft }]}>
-        <Texto variante="etiqueta" color="accent">
-          {t('tareas.puntos', { pts: tarea.puntos, dificultad: t(`tareas.dificultad.${tarea.dificultad}`) })}
+      <View style={[estilos.flex, apilar ? estilos.textoApilado : estilos.textoEnFila]}>
+        <Texto variante="cuerpo" color={tarea.hecha ? 'muted' : 'fg'} style={[estilos.encoger, tarea.hecha ? estilos.tachado : null]}>
+          {texto}
         </Texto>
+        {puntos}
       </View>
     </Presionable>
   );
@@ -306,6 +311,10 @@ const estilos = StyleSheet.create({
   },
   tachado: { textDecorationLine: 'line-through' },
   pts: { flexShrink: 0, borderRadius: RADIO.pildora, paddingHorizontal: ESPACIO.sm, paddingVertical: ESPACIO.xs },
+  ptsApilado: { alignSelf: 'flex-start' },
+  textoEnFila: { flexDirection: 'row', alignItems: 'center', gap: ESPACIO.md },
+  textoApilado: { gap: ESPACIO.xs },
+  encoger: { flexShrink: 1, flexGrow: 1 },
   badges: { flexDirection: 'row', flexWrap: 'wrap', gap: ESPACIO.sm },
   badge: {
     width: '48.5%',

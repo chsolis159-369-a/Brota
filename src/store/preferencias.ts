@@ -1,4 +1,4 @@
-import { Appearance } from 'react-native';
+import { Appearance, useWindowDimensions } from 'react-native';
 import { create } from 'zustand';
 
 import i18n, { IDIOMA_POR_DEFECTO, IDIOMAS, type Idioma } from '@/i18n';
@@ -75,3 +75,12 @@ export function aplicarPreferencias() {
 
 /** Escala del texto según el tamaño de letra elegido. */
 export const useEscalaLetra = (): number => usePreferencias((s) => ESCALA_LETRA[s.tamanoLetra]);
+
+/** Desde qué escala total (letra del sistema por la de Configuración) las filas apretadas se apilan (D-44). */
+export const ESCALA_APILAR = 1.5;
+
+/** Verdadero si, sumando la letra del sistema y la de Configuración, el texto está a ×1,5 o más. */
+export function useLetraGrande(): boolean {
+  const { fontScale } = useWindowDimensions();
+  return (fontScale || 1) * useEscalaLetra() >= ESCALA_APILAR;
+}

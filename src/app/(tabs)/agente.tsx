@@ -33,6 +33,7 @@ import { fotoParaAnalizar } from '@/servicios/fotoAgente';
 import { useApp, type MensajeChat } from '@/store/app';
 import { useClima } from '@/store/clima';
 import { useDatos, type CultivoCompleto } from '@/store/datos';
+import { useLetraGrande } from '@/store/preferencias';
 import { TAMANO_ICONO } from '@/tema/iconos';
 import { ESPACIO, MEDIDAS, RADIO, superficie, TRAZO, useTema } from '@/tema/useTema';
 
@@ -93,6 +94,8 @@ export default function Agente() {
   const [ofrecerAnuncio, setOfrecerAnuncio] = useState(false);
   const [viendoAnuncio, setViendoAnuncio] = useState(false);
   const conIA = hayAgenteIA();
+  // Con letra grande los dos botones de foto van uno debajo del otro (D-44).
+  const letraGrande = useLetraGrande();
   const conFotos = conIA && FOTO_AGENTE;
 
   useEffect(() => {
@@ -218,7 +221,7 @@ export default function Agente() {
               onPress={() => void analizarFoto('camara')}
               disabled={!!pensando}
               testID="foto-camara"
-              style={estilos.botonFoto}
+              style={letraGrande ? estilos.botonFotoApilado : estilos.botonFoto}
             />
             <Boton
               texto={t('agente.foto.elegir')}
@@ -227,7 +230,7 @@ export default function Agente() {
               onPress={() => void analizarFoto('galeria')}
               disabled={!!pensando}
               testID="foto-galeria"
-              style={estilos.botonFoto}
+              style={letraGrande ? estilos.botonFotoApilado : estilos.botonFoto}
             />
           </View>
           <View style={estilos.pista}>
@@ -383,6 +386,7 @@ const estilos = StyleSheet.create({
   cabeceraFoto: { paddingTop: 0, marginBottom: ESPACIO.md },
   botonesFoto: { flexDirection: 'row', flexWrap: 'wrap', gap: ESPACIO.sm, marginBottom: ESPACIO.md },
   botonFoto: { flexGrow: 1, flexBasis: '45%', marginBottom: 0, paddingHorizontal: ESPACIO.md },
+  botonFotoApilado: { flexGrow: 1, flexBasis: '100%', marginBottom: 0 },
   pista: { flexDirection: 'row', alignItems: 'flex-start', gap: ESPACIO.sm },
   filaVos: { alignItems: 'flex-end', marginBottom: ESPACIO.md },
   filaAgente: { flexDirection: 'row', alignItems: 'flex-end', gap: ESPACIO.sm, marginBottom: ESPACIO.md },

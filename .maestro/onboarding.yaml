@@ -3,9 +3,14 @@ appId: com.brota.app
 ---
 - runFlow: comun/onboarding.yaml
 - assertVisible: "Plan gratis"
-- assertVisible: "Recomendado para tu forma de cultivar"
-- assertVisible: "Qué es la hidroponía"
-- assertVisible: "Mientras tanto, para sumar puntos"
+# Desde D-44 las tareas van primero y la tarjeta para aprender queda debajo: arriba el módulo para sumar puntos
+# y, en una línea con candado, el recomendado para la forma de cultivar elegida (hidroponía), todavía bloqueado.
+- scrollUntilVisible:
+    element:
+      text: "Mientras tanto, para sumar puntos"
+- scrollUntilVisible:
+    element:
+      text: "Recomendado para tu forma de cultivar: Qué es la hidroponía · .*"
 - scrollUntilVisible:
     element:
       text: "Albahaca 1"
