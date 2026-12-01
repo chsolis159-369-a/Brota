@@ -17,7 +17,9 @@ const TITULOS: VarianteTexto[] = ['marca', 'marcaGrande', 'titulo', 'tituloGrand
 
 /**
  * Texto con la escala del rediseño. Respeta el tamaño de letra del sistema (allowFontScaling) y suma el
- * tamaño elegido en Configuración (D-35).
+ * tamaño elegido en Configuración (D-35). En Android corta las líneas con la estrategia simple (D-44): con la
+ * de alta calidad, que viene por defecto, a veces mide una línea de más y deja un hueco debajo del texto (se
+ * veía en Plan con la letra al máximo).
  */
 export function Texto({ variante = 'cuerpo', color, style, accessibilityRole, ...resto }: Props) {
   const { c } = useTema();
@@ -29,6 +31,7 @@ export function Texto({ variante = 'cuerpo', color, style, accessibilityRole, ..
   const valor = enHero ? (tono === 'muted' ? c.sobreHeroSuave : c.sobreHero) : c[tono];
   return (
     <Text
+      textBreakStrategy="simple"
       accessibilityRole={accessibilityRole ?? (TITULOS.includes(variante) ? 'header' : undefined)}
       style={[base, escala !== 1 ? { fontSize: base.fontSize * escala, lineHeight: base.lineHeight * escala } : null, { color: valor }, style]}
       {...resto}

@@ -90,7 +90,7 @@ Literata (títulos y números destacados) y Nunito Sans (todo lo demás). Mayús
 | `pestana` | Nunito Sans Regular | 13/18 | Pestañas |
 | `codigo` | Monoespaciada del sistema (Menlo en iOS) | 13/18 | Textos para copiar (opinión de la prueba) |
 
-El texto crece con la letra del sistema y con el tamaño elegido en Configuración: Normal ×1, Grande ×1,15, Muy grande ×1,3 (D-35).
+El texto crece con la letra del sistema y con el tamaño elegido en Configuración: Normal ×1, Grande ×1,15, Muy grande ×1,3 (D-35). En Android las líneas se cortan con la estrategia simple (D-44), para que la medida del texto no deje una línea vacía debajo.
 
 ## Medidas
 
