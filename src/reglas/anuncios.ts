@@ -46,3 +46,57 @@ export function trasAnuncioFoto(r: ResultadoAnuncioFoto): 'enviar' | 'pendiente'
   if (r === 'cerrado') return 'pendiente';
   return 'enviar_sin_anuncio';
 }
+
+/* ---------- Intersticial al terminar un test de módulo y nativos (D-50) ---------- */
+
+/** Topes del intersticial: uno cada 2 tests terminados, 5 minutos entre uno y otro, 4 por día. */
+export const INTERSTICIAL = { cadaTests: 2, minutosEntre: 5, maxPorDia: 4, minutosTrasOtroAnuncio: 2 } as const;
+
+/** Lo que se recuerda para decidir el próximo intersticial (se guarda en el teléfono). */
+export type EstadoAnuncios = {
+  /** Tests de módulo terminados desde el último intersticial. */
+  testsDesdeUltimo: number;
+  /** Cuándo se mostró el último intersticial (ms). */
+  ultimoIntersticial: number | null;
+  /** Día (AAAA-MM-DD) de `mostradosHoy`. */
+  dia: string;
+  mostradosHoy: number;
+  /** Cuándo se mostró el último anuncio de cualquier tipo (ms). */
+  ultimoAnuncio: number | null;
+};
+
+export const ESTADO_ANUNCIOS_INICIAL: EstadoAnuncios = { testsDesdeUltimo: 0, ultimoIntersticial: null, dia: '', mostradosHoy: 0, ultimoAnuncio: null };
+
+const MINUTO = 60_000;
+
+/** Suma un test terminado (lo cuenta aunque no se muestre anuncio). */
+export const conTestTerminado = (e: EstadoAnuncios): EstadoAnuncios => ({ ...e, testsDesdeUltimo: e.testsDesdeUltimo + 1 });
+
+/**
+ * ¿Se puede mostrar el intersticial al terminar este test? (después de sumarlo con `conTestTerminado`). Como mucho
+ * uno cada 2 tests terminados, con al menos 5 minutos entre uno y otro, hasta 4 por día, nunca justo después de
+ * otro anuncio (2 minutos) y nunca el primer día de uso.
+ */
+export function puedeMostrarIntersticial(e: EstadoAnuncios, ahora: number, hoy: string, primerDia: boolean): boolean {
+  if (primerDia) return false;
+  if (e.testsDesdeUltimo < INTERSTICIAL.cadaTests) return false;
+  if ((e.dia === hoy ? e.mostradosHoy : 0) >= INTERSTICIAL.maxPorDia) return false;
+  if (e.ultimoIntersticial !== null && ahora - e.ultimoIntersticial < INTERSTICIAL.minutosEntre * MINUTO) return false;
+  if (e.ultimoAnuncio !== null && ahora - e.ultimoAnuncio < INTERSTICIAL.minutosTrasOtroAnuncio * MINUTO) return false;
+  return true;
+}
+
+/** Después de mostrar un intersticial: vuelve a contar los tests y suma uno al día. */
+export const conIntersticial = (e: EstadoAnuncios, ahora: number, hoy: string): EstadoAnuncios => ({
+  testsDesdeUltimo: 0,
+  ultimoIntersticial: ahora,
+  dia: hoy,
+  mostradosHoy: (e.dia === hoy ? e.mostradosHoy : 0) + 1,
+  ultimoAnuncio: ahora,
+});
+
+/** Después de mostrar otro anuncio (con recompensa): cuenta para «nunca justo después de otro anuncio». */
+export const conOtroAnuncio = (e: EstadoAnuncios, ahora: number): EstadoAnuncios => ({ ...e, ultimoAnuncio: ahora });
+
+/** Tarjetas de anuncio nativo: en Gratis, con los anuncios prendidos y nunca el primer día de uso. */
+export const puedeMostrarNativo = (e: { plan: Plan; activos: boolean; primerDia: boolean }): boolean => e.plan === 'gratis' && e.activos && !e.primerDia;

@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
+import { AnuncioNativo } from '@/componentes/AnuncioNativo';
 import { BarraVolver, PortadaModulo, useAprendizaje } from '@/componentes/aprender';
 import { Boton, Explicacion, Medalla, Mensaje, Opcion } from '@/componentes/controles';
 import { Etiqueta } from '@/componentes/Etiqueta';
@@ -24,6 +25,9 @@ import {
   type PreguntaArmada,
   type ResultadoTest,
 } from '@/reglas/test';
+import { anunciosGratisActivos } from '@/config/flags';
+import { intersticialAlTerminarTest, precargarIntersticial } from '@/servicios/intersticial';
+import { useApp } from '@/store/app';
 import { useDatos } from '@/store/datos';
 import { ESPACIO, MEDIDAS, RADIO, useTema } from '@/tema/useTema';
 
@@ -44,6 +48,8 @@ export default function PantallaModulo() {
 function Contenido({ m }: { m: Modulo }) {
   const [fase, setFase] = useState<Fase>({ tipo: 'leccion', i: 0 });
   const empezarTest = () => {
+    // En Gratis se precarga el intersticial por si toca al terminar (D-50).
+    if (useApp.getState().plan === 'gratis' && anunciosGratisActivos()) void precargarIntersticial();
     const pregs = armarTest(m, useDatos.getState().vistasTest[m.id] ?? []);
     useDatos.getState().recordarVistas(m.id, pregs.map((q) => q.p));
     setFase({ tipo: 'test', pregs, q: 0, resp: null, respuestas: [] });
@@ -89,6 +95,7 @@ function Lecciones({ m, i, setI, empezarTest }: { m: Modulo; i: number; setI: (i
           <Texto variante="cuerpo">{t('aprender.comoAprobar', { a: APROBAR_MODULO, n: PREGS_TEST })}</Texto>
         </Explicacion>
       ) : null}
+      <AnuncioNativo />
       <Boton
         texto={ultima ? t('aprender.hacerTest', { n: PREGS_TEST }) : t('aprender.siguienteLeccion')}
         onPress={() => (ultima ? empezarTest() : setI(i + 1))}
@@ -111,15 +118,19 @@ function Test({ m, fase, setFase }: { m: Modulo; fase: Extract<Fase, { tipo: 'te
   const preg = pregs[q]!;
   const n = pregs.length;
   const respondida = resp !== null;
+  const [terminando, setTerminando] = useState(false);
 
   const responder = (idx: number) => {
     if (!respondida) setFase({ ...fase, resp: idx, respuestas: [...fase.respuestas, idx] });
   };
   const siguiente = async () => {
-    if (!respondida) return;
+    if (!respondida || terminando) return;
     if (q < n - 1) return setFase({ ...fase, q: q + 1, resp: null });
+    setTerminando(true);
     const r = corregirTest(pregs, fase.respuestas);
     const { gan, mejor } = await useDatos.getState().terminarTest(m.id, r);
+    // Intersticial (D-50): solo en Gratis, antes del resultado y si los topes lo permiten.
+    if (useApp.getState().plan === 'gratis' && anunciosGratisActivos()) await intersticialAlTerminarTest();
     setFase({ tipo: 'resultado', pregs, r, gan, mejor });
   };
 
@@ -162,7 +173,7 @@ function Test({ m, fase, setFase }: { m: Modulo; fase: Extract<Fase, { tipo: 'te
               </Texto>
             </Explicacion>
           </View>
-          <Boton texto={q < n - 1 ? t('test.siguiente') : t('test.verPuntaje')} onPress={() => void siguiente()} flecha testID="test-siguiente" />
+          <Boton texto={q < n - 1 ? t('test.siguiente') : t('test.verPuntaje')} onPress={() => void siguiente()} disabled={terminando} flecha testID="test-siguiente" />
         </>
       ) : null}
     </Pantalla>

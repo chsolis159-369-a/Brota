@@ -24,7 +24,8 @@
       "Modulo di diagnosi avanzata di parassiti e carenze",
       "Esame finale con attestato e livello Maestro coltivatore",
       "Esporta il diario come testo da copiare",
-      "Guida che usa lo storico di ogni coltivazione"
+      "Guida che usa lo storico di ogni coltivazione",
+      "Senza annunci"
     ],
     "actual": "Piano attuale",
     "elegir": "Scegli {{plan}}",
@@ -710,5 +711,8 @@
     "Cultivador": "Coltivatore",
     "Cultivador experto": "Coltivatore esperto",
     "Maestro de cultivo": "Maestro coltivatore"
+  },
+  "anuncios": {
+    "etiqueta": "Annuncio"
   }
 }

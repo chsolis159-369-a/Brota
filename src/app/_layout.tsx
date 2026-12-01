@@ -14,6 +14,7 @@ import { useEffect } from 'react';
 
 import { NOMBRE_BD, prepararBaseDatos } from '@/db';
 import { prepararAnuncios } from '@/servicios/admob';
+import { anotarPrimerUso } from '@/servicios/frecuenciaAnuncios';
 import { reintentarBorradoPendiente } from '@/servicios/cuenta';
 import { iniciarPlan } from '@/store/plan';
 import { capturarErrores } from '@/servicios/errores';
@@ -38,6 +39,8 @@ function CargarDatos() {
   useEffect(() => {
     void (async () => {
       await useDatos.getState().cargar(db, { borrarArchivo });
+      // El primer día de uso no hay intersticiales ni nativos (D-50).
+      anotarPrimerUso();
       iniciarPlan();
       void reintentarBorradoPendiente();
       // En Gratis, el consentimiento de los anuncios se pide al abrir, antes del primer anuncio (D-49).

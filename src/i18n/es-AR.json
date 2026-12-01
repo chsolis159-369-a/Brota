@@ -24,7 +24,8 @@
       "Módulo de diagnóstico avanzado de plagas y carencias",
       "Examen final con constancia y nivel Maestro de cultivo",
       "Exportar la bitácora como texto para copiar",
-      "Agente que usa el historial de cada cultivo"
+      "Agente que usa el historial de cada cultivo",
+      "Sin anuncios"
     ],
     "actual": "Plan actual",
     "elegir": "Elegir {{plan}}",
@@ -710,5 +711,8 @@
     "Cultivador": "Cultivador",
     "Cultivador experto": "Cultivador experto",
     "Maestro de cultivo": "Maestro de cultivo"
+  },
+  "anuncios": {
+    "etiqueta": "Anuncio"
   }
 }

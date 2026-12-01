@@ -24,7 +24,8 @@
       "Module de diagnostic avancé des ravageurs et des carences",
       "Examen final avec attestation et niveau Maître cultivateur",
       "Exporter le journal en texte à copier",
-      "Guide qui utilise l'historique de chaque culture"
+      "Guide qui utilise l'historique de chaque culture",
+      "Sans annonces"
     ],
     "actual": "Offre actuelle",
     "elegir": "Choisir {{plan}}",
@@ -710,5 +711,8 @@
     "Cultivador": "Cultivateur",
     "Cultivador experto": "Cultivateur expert",
     "Maestro de cultivo": "Maître cultivateur"
+  },
+  "anuncios": {
+    "etiqueta": "Annonce"
   }
 }

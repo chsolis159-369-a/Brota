@@ -74,6 +74,9 @@ const NUEVOS = new Set([
   'cultivo.exportar.medicion',
   // Un anuncio por foto en Gratis (D-48).
   ...['anuncioGratis', 'pendiente', 'verAnuncio', 'pasarPro', 'descartar', 'sinAnuncio'].map((k) => `agente.foto.${k}`),
+  // Intersticial y anuncios nativos en Gratis (D-50): la etiqueta «Anuncio» y «Sin anuncios» entre lo que suma Pro.
+  'anuncios.etiqueta',
+  'planes.itemsPro.5',
 ]);
 
 /** Hojas de un objeto de textos, con su clave completa. */

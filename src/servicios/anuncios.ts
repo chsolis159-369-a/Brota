@@ -1,6 +1,7 @@
 import { Platform } from 'react-native';
 
 import { opcionesDePedido, prepararAnuncios } from './admob';
+import { anotarOtroAnuncio } from './frecuenciaAnuncios';
 
 /**
  * Anuncios con recompensa de Google AdMob (D-38, D-48). Dos lugares, cada uno con su bloque: `preguntas` (sumar
@@ -115,6 +116,8 @@ export async function verAnuncioConRecompensa(lugar: LugarAnuncio = 'preguntas')
       if (!pre || pre.fallo) anuncio.load();
     }
   });
+  // Se vio un anuncio: no se pone un intersticial justo después (D-50).
+  if (resultado !== 'error') anotarOtroAnuncio();
   void precargarAnuncio(lugar);
   return resultado;
 }

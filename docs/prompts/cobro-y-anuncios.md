@@ -1,10 +1,10 @@
-# Prompt para Claude Code · BROTA lista para cobrar, con un anuncio por foto
+# Prompt para Claude Code · BROTA lista para cobrar, con anuncios en el plan Gratis
 
 > Abrí la carpeta BROTA en VS Code y pegá en el chat de Claude Code todo lo que está debajo de la línea.
 
 ---
 
-Quiero publicar BROTA en Google Play y que gane plata: la suscripción Pro cobrada de verdad, anuncios reales y, en el Agente, una publicidad por cada foto en el plan Gratis. Dejala lista para eso.
+Quiero publicar BROTA en Google Play y que gane plata: la suscripción Pro cobrada de verdad, anuncios reales en el plan Gratis (en el Agente, una publicidad por cada foto, y algunos lugares más que te marco abajo). Dejala lista para eso.
 
 ## Reglas para este trabajo
 - Leé `CLAUDE.md`, `AGENTS.md`, `PLAN.md` y `DECISIONS.md` (llega a D-44) y respetalos. En especial: textos nuevos en los cinco idiomas y en la lista de textos nuevos de `__tests__/textos.test.ts`; antes de tocar APIs de Expo o EAS, leé la documentación de la versión del `package.json` (SDK 58); dependencias con `npx expo install`; nada a mano en `android/` ni `ios/` (CNG); sin claves, modo simulado (D-09).
@@ -20,6 +20,7 @@ Quiero publicar BROTA en Google Play y que gane plata: la suscripción Pro cobra
 4. **plant.id (Kindwise) solo en Pro.** En Gratis la foto la analiza solo Claude. Motivo (anotalo en DECISIONS): cada foto pide especie y salud (`health: 'all'`), o sea 2 créditos, unos €0,10 a precio base, y un anuncio con recompensa en Latinoamérica rinde del orden de US$0,002.
 5. **Límites de D-34 sin cambios** (Gratis 6 preguntas por día, Pro 30, fotos 10), pero el de fotos pasa a ser por plan para poder bajarlo rápido. La foto sigue contando como una pregunta del día.
 6. **Primero lo que pide Google Play**, así arranco la prueba cerrada (12 testers durante 14 días seguidos) mientras hacés el cobro y los anuncios.
+7. **Más anuncios en Gratis, fuera del Agente**: un intersticial al terminar los tests de módulo (con tope) y tarjetas de anuncio nativo en Hoy y en Aprender. Sin banners ni anuncios al abrir la app: rinden poco y cansan en una app que se abre varias veces por día. Nada de anuncios en los datos de la persona (cultivos y bitácora) ni en exámenes. Con Pro, ningún anuncio en ningún lado.
 
 ## Fase 1 · Un build que Google Play acepte
 - **EAS**: `eas.json` con perfiles `development`, `preview` (APK para instalar a mano, con anuncios de prueba) y `production` (AAB, `autoIncrement`), `cli.appVersionSource: "remote"` y `submit.production.android` con `track: "internal"` y `releaseStatus: "draft"`. Sin valores en `eas.json`.
@@ -65,11 +66,25 @@ Quiero publicar BROTA en Google Play y que gane plata: la suscripción Pro cobra
 - En Android, que la personalización la decida el consentimiento (los anuncios personalizados rinden más donde están permitidos); en iOS siguen los no personalizados, sin pedir seguimiento (D-38). Actualizá la privacidad.
 - La verificación del lado del servidor (SSV) de AdMob para los dos flujos queda para después: anotala en PLAN.md como siguiente paso.
 
-## Fase 5 · Clima con uso comercial
+## Fase 5 · Más anuncios en Gratis, fuera del Agente
+Solo en Gratis. Sumá "Sin anuncios" a lo que incluye Pro en la pantalla Plan (texto nuevo).
+- **Intersticial al terminar un test de módulo**: después de tocar "Ver mi puntaje" en la última pregunta y antes de la pantalla de resultado, con una pausa corta antes de mostrarlo (en el test se toca rápido y así se evitan toques sin querer). Es el final de un tramo de contenido, donde Google Play acepta un anuncio de pantalla completa, y AdMob recomienda mostrarlo antes de la pantalla con los botones para seguir, no después. El tope va en una función pura de `src/reglas/`, con pruebas: como mucho uno cada 2 tests terminados, con al menos 5 minutos entre uno y otro, hasta 4 por día, nunca justo después de otro anuncio y nunca el primer día de uso. Se precarga al empezar el test; si al terminar no está listo, se sigue sin anuncio (no se hace esperar a nadie). Nada de intersticiales al empezar un test, una lección o un examen.
+- **Anuncio nativo**: una tarjeta con la etiqueta "Anuncio" arriba, hecha con `src/tema` pero distinta del contenido (fondo o borde propio) y con separación clara de los botones, para que no se toque sin querer. Componente reutilizable `AnuncioNativo` con `NativeAdView` de `react-native-google-mobile-ads`. Va en:
+  - Hoy: una tarjeta al final, debajo del clima y el consejo del día.
+  - Aprender > Módulos: una tarjeta después del tercer módulo de la lista (con el filtro de categoría que esté elegido).
+  - Al final de cada lección, después del texto y antes del botón "Siguiente lección" o "Hacer el test".
+  - Glosario: una tarjeta después del décimo término (o al final, si hay menos).
+  Si no hay anuncio, la tarjeta no ocupa lugar. Nada de nativos el primer día de uso.
+- **Sin anuncios** en: onboarding, Mis cultivos, detalle de cultivo y bitácora, exámenes y constancia, Plan, Configuración, ni al abrir o volver a la app. Sin banners.
+- Bloques nuevos: `EXPO_PUBLIC_ADMOB_INTERSTICIAL_ANDROID` / `EXPO_PUBLIC_ADMOB_INTERSTICIAL_IOS` y `EXPO_PUBLIC_ADMOB_NATIVO_ANDROID` / `EXPO_PUBLIC_ADMOB_NATIVO_IOS` (sin ellos, los de prueba de Google). Sumalos a `tools/cargar-claves-eas.ps1` y al README.
+- Bandera `ANUNCIOS_GRATIS = true` en `src/config/flags.ts` para apagar de golpe intersticiales y nativos. En los flujos de Maestro de GitHub Actions van apagados o simulados, para que no rompan las pruebas.
+- Accesibilidad: el lector de pantalla dice "Anuncio"; que funcionen en modo oscuro y con letra grande, y que pase `__tests__/sinValoresFijos.test.ts`.
+
+## Fase 6 · Clima con uso comercial
 El plan gratis de Open-Meteo no permite uso comercial, y con suscripción y anuncios la app pasa a serlo. Elegí la opción más simple y anotala en DECISIONS: (a) plan comercial de Open-Meteo con la clave en una Edge Function (secreto `OPEN_METEO_API_KEY`, nunca en la app; la clave la consigo yo), o (b) otro proveedor detrás de `ProveedorClima` cuyos términos actuales permitan uso comercial gratis (con la atribución que pida), verificado en esos términos.
 
 ## Pruebas y cierre
-- Jest: compras con RevenueCat simulado, la regla del anuncio por foto, `uso`, `reportar`, plant.id solo en Pro, límites sincronizados, textos e idiomas. Maestro: paywall desde cada punto y foto en Gratis con anuncio (si en CI el anuncio no es confiable, un modo simulado de anuncios solo para pruebas).
+- Jest: compras con RevenueCat simulado, la regla del anuncio por foto, el tope de los intersticiales, que con Pro no se pida ningún anuncio, `uso`, `reportar`, plant.id solo en Pro, límites sincronizados, textos e idiomas. Maestro: paywall desde cada punto y foto en Gratis con anuncio (si en CI el anuncio no es confiable, un modo simulado de anuncios solo para pruebas).
 - DECISIONS desde D-45, una por tema. PLAN.md: H5 hecho y lo adelantado de H6 marcado. README: variables nuevas, cómo compilar para Play y cómo probar una compra sin pagar.
 - Al final, mostrame `docs/play/checklist.md`.
 
@@ -80,7 +95,7 @@ El plan gratis de Open-Meteo no permite uso comercial, y con suscripción y anun
 4. Subir el primer AAB a mano a prueba interna y después a prueba cerrada. Con cuenta personal: 12 testers anotados durante 14 días seguidos (arrancar cuanto antes).
 5. Crear `brota_pro_mensual` y `brota_pro_anual` con la oferta de 14 días gratis y precios en pesos para Argentina.
 6. RevenueCat: proyecto, app de Android con la cuenta de servicio de Google Play, entitlement `pro`, offering por defecto y claves (la pública a EAS; la secreta a GitHub con `tools/cargar-claves.ps1`).
-7. AdMob: app, dos bloques con recompensa (preguntas y fotos), mensaje de consentimiento, mi teléfono como dispositivo de prueba y `app-ads.txt` con mi ID. Ojo con D-38: el logo de plántula de cannabis puede limitar los anuncios.
+7. AdMob: app, cuatro bloques (con recompensa para preguntas, con recompensa para fotos, intersticial para los tests de módulo y nativo para Hoy y Aprender), mensaje de consentimiento, mi teléfono como dispositivo de prueba y `app-ads.txt` con mi ID. Ojo con D-38: el logo de plántula de cannabis puede limitar los anuncios.
 8. Testers de licencia para probar compras sin pagar.
 9. Desinstalar la APK de prueba antes de instalar la de Play (tiene otra firma).
 10. Clima comercial si se eligió Open-Meteo; contador por monotributo y exportación de servicios; abogado para términos, privacidad y defensa del consumidor (botón de baja y de arrepentimiento).

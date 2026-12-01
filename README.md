@@ -113,6 +113,11 @@ En la app (se incluyen en el bundle; no van secretos acá):
 | `EXPO_PUBLIC_ADMOB_REWARDED_IOS` | Bloque de anuncios con recompensa de AdMob para iOS (D-38). Sin él se usan los de prueba de Google |
 | `EXPO_PUBLIC_ADMOB_REWARDED_FOTO_ANDROID` | Bloque con recompensa para analizar una foto en Gratis, Android (D-48). Sin él, el de prueba |
 | `EXPO_PUBLIC_ADMOB_REWARDED_FOTO_IOS` | Bloque con recompensa para analizar una foto en Gratis, iOS (D-48). Sin él, el de prueba |
+| `EXPO_PUBLIC_ADMOB_INTERSTICIAL_ANDROID` | Bloque intersticial de AdMob para Android: al terminar algunos tests de módulo en Gratis, con tope (D-50). Sin él, el de prueba |
+| `EXPO_PUBLIC_ADMOB_INTERSTICIAL_IOS` | Bloque intersticial de AdMob para iOS (D-50). Sin él, el de prueba |
+| `EXPO_PUBLIC_ADMOB_NATIVO_ANDROID` | Bloque de anuncios nativos de AdMob para Android: tarjetas «Anuncio» en Hoy, Aprender, las lecciones y el glosario en Gratis (D-50). Sin él, el de prueba |
+| `EXPO_PUBLIC_ADMOB_NATIVO_IOS` | Bloque de anuncios nativos de AdMob para iOS (D-50). Sin él, el de prueba |
+| `EXPO_PUBLIC_ANUNCIOS_APAGADOS` | Con `1`, sin intersticiales ni tarjetas de anuncio (D-50). Solo para el APK de GitHub Actions, así los flujos de Maestro no dependen de anuncios; no se carga en EAS |
 | `EXPO_PUBLIC_ADMOB_DISPOSITIVOS_PRUEBA` | IDs de tus teléfonos de prueba de anuncios, separados por comas (D-49): ven anuncios de prueba aunque el build sea de producción |
 
 Al compilar (no van en el JavaScript de la app; las lee `plugins/admob.js`, D-49):

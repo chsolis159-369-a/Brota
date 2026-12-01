@@ -1,8 +1,9 @@
 import { useRouter } from 'expo-router';
-import { useState } from 'react';
+import { Fragment, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
+import { AnuncioNativo } from '@/componentes/AnuncioNativo';
 import { MiniaturaModulo, ResumenNivel, useAprendizaje, useTextoMotivoExamen } from '@/componentes/aprender';
 import { Boton, Chip, FilaDeslizable, ItemIcono, Medalla, Segmentado } from '@/componentes/controles';
 import { Etiqueta } from '@/componentes/Etiqueta';
@@ -62,7 +63,7 @@ export default function Aprender() {
               <Chip key={k} texto={t(`categorias.${k}`)} activo={cat === k} onPress={() => setCat(k)} />
             ))}
           </FilaDeslizable>
-          {lista.map((mod) => {
+          {lista.map((mod, i) => {
             const dis = a.disponibleModulo(mod.id);
             const prog = a.datos.progreso[mod.id];
             const hecho = prog !== undefined;
@@ -74,45 +75,47 @@ export default function Aprender() {
                 : t('aprender.sinIntentar', { max: MAX_PTS_MODULO })
               : motivoModulo(dis.motivo);
             return (
-              <TarjetaToque
-                key={mod.id}
-                tono={dis.ok ? 'elevada' : 'base'}
-                accessibilityState={{ disabled: !dis.ok }}
-                testID={`modulo-${mod.id}`}
-                onPress={() => {
-                  if (dis.ok) router.push({ pathname: '/aprender/modulo/[id]', params: { id: mod.id } });
-                  else if (dis.motivo.tipo === 'pro') router.navigate({ pathname: '/plan', params: { origen: 'modulo' } });
-                }}
-                style={estilos.tarjeta}>
-                <View style={estilos.cabezaModulo}>
-                  <MiniaturaModulo id={mod.id} icono={mod.cat} bloqueado={!dis.ok} />
-                  <View style={[estilos.flex, estilos.textosModulo]}>
-                    <View style={estilos.cabeza}>
-                      <View style={[estilos.titulo, estilos.flex]}>
-                        <Texto variante="subtitulo" color={dis.ok ? 'fg' : 'muted'} style={estilos.encoger}>
-                          {mod.t}
-                        </Texto>
-                        {mod.pro ? <Etiqueta tono="gold">{t('comun.pro')}</Etiqueta> : null}
+              <Fragment key={mod.id}>
+                <TarjetaToque
+                  tono={dis.ok ? 'elevada' : 'base'}
+                  accessibilityState={{ disabled: !dis.ok }}
+                  testID={`modulo-${mod.id}`}
+                  onPress={() => {
+                    if (dis.ok) router.push({ pathname: '/aprender/modulo/[id]', params: { id: mod.id } });
+                    else if (dis.motivo.tipo === 'pro') router.navigate({ pathname: '/plan', params: { origen: 'modulo' } });
+                  }}
+                  style={estilos.tarjeta}>
+                  <View style={estilos.cabezaModulo}>
+                    <MiniaturaModulo id={mod.id} icono={mod.cat} bloqueado={!dis.ok} />
+                    <View style={[estilos.flex, estilos.textosModulo]}>
+                      <View style={estilos.cabeza}>
+                        <View style={[estilos.titulo, estilos.flex]}>
+                          <Texto variante="subtitulo" color={dis.ok ? 'fg' : 'muted'} style={estilos.encoger}>
+                            {mod.t}
+                          </Texto>
+                          {mod.pro ? <Etiqueta tono="gold">{t('comun.pro')}</Etiqueta> : null}
+                        </View>
+                        {dis.ok ? (
+                          <Texto variante="cuerpo" color="gold" style={estilos.estrellas}>
+                            {estrellas(hecho ? prog.mejorAciertos : 0)}
+                          </Texto>
+                        ) : null}
                       </View>
-                      {dis.ok ? (
-                        <Texto variante="cuerpo" color="gold" style={estilos.estrellas}>
-                          {estrellas(hecho ? prog.mejorAciertos : 0)}
-                        </Texto>
-                      ) : null}
+                      <Texto variante="secundario">{mod.d}</Texto>
+                      {dis.ok ? null : (
+                        <Etiqueta icono="bloqueado" style={estilos.etiquetaBloqueo}>
+                          {t('aprender.bloqueado')}
+                        </Etiqueta>
+                      )}
                     </View>
-                    <Texto variante="secundario">{mod.d}</Texto>
-                    {dis.ok ? null : (
-                      <Etiqueta icono="bloqueado" style={estilos.etiquetaBloqueo}>
-                        {t('aprender.bloqueado')}
-                      </Etiqueta>
-                    )}
                   </View>
-                </View>
-                <Texto variante="etiqueta" color={apr ? 'ok' : 'muted'}>
-                  {estado}
-                </Texto>
-                {dis.ok ? <Barra valor={hecho ? pts / MAX_PTS_MODULO : 0} /> : null}
-              </TarjetaToque>
+                  <Texto variante="etiqueta" color={apr ? 'ok' : 'muted'}>
+                    {estado}
+                  </Texto>
+                  {dis.ok ? <Barra valor={hecho ? pts / MAX_PTS_MODULO : 0} /> : null}
+                </TarjetaToque>
+                {i === 2 ? <AnuncioNativo /> : null}
+              </Fragment>
             );
           })}
           <Boton texto={t('aprender.glosario')} variante="secundario" icono="glosario" onPress={() => router.push('/aprender/glosario')} testID="glosario" />

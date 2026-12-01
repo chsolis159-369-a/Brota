@@ -41,6 +41,7 @@ import { almacen } from '@/servicios/almacen';
 import { registrarEvento } from '@/servicios/analytics';
 import { cerrarSesionCompras } from '@/servicios/compras';
 import { borrarCuentaServidor } from '@/servicios/cuenta';
+import { borrarMemoriaDeAnuncios } from '@/servicios/frecuenciaAnuncios';
 
 import { useApp } from './app';
 
@@ -285,6 +286,8 @@ export const useDatos = create<EstadoDatos>()((set, get) => ({
     await borrarTodosLosDatos(base(), deps.ahora());
     fotos.forEach((u) => deps.borrarArchivo(u));
     almacen.borrar(CLAVE_EXAMENES);
+    // Y la memoria de los anuncios (topes del intersticial y primer día de uso, D-50).
+    borrarMemoriaDeAnuncios();
     // También la cuenta anónima y lo que guarda el servidor: uso del guía, exámenes y reportes (D-46). Si no
     // hay conexión, queda pendiente y se reintenta al abrir la app.
     void borrarCuentaServidor();

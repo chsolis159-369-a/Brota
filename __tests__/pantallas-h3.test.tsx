@@ -2,7 +2,7 @@
  * Render de las pantallas de H3 (Aprender) y de las versiones sin servidor de Agente y Plan (D-25),
  * con datos reales (store + SQLite en memoria).
  */
-import { fireEvent, render, screen } from '@testing-library/react-native';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import * as Clipboard from 'expo-clipboard';
 
 import Agente from '@/app/(tabs)/agente';
@@ -13,6 +13,7 @@ import PantallaModulo from '@/app/(tabs)/aprender/modulo/[id]';
 import PantallaPlan from '@/app/(tabs)/plan';
 import { inicializarDatos, migrar } from '@/db';
 import i18n from '@/i18n';
+import { intersticialAlTerminarTest, precargarIntersticial } from '@/servicios/intersticial';
 import { useApp } from '@/store/app';
 import { useClima } from '@/store/clima';
 import { useDatos } from '@/store/datos';
@@ -31,6 +32,9 @@ jest.mock('expo-router', () => ({
 }));
 jest.mock('expo-clipboard', () => ({ setStringAsync: jest.fn(async () => true) }));
 jest.mock('@/servicios/fotos', () => ({ elegirFoto: jest.fn(), borrarArchivo: jest.fn() }));
+jest.mock('@/servicios/intersticial', () => ({ precargarIntersticial: jest.fn(async () => {}), intersticialAlTerminarTest: jest.fn(async () => false) }));
+const mockPrecargar = jest.mocked(precargarIntersticial);
+const mockIntersticial = jest.mocked(intersticialAlTerminarTest);
 
 const S = () => useDatos.getState();
 const aprobar = async (id: string) => S().terminarTest(id, { aciertos: 2, puntos: 30, bonus: 0, total: 30, aprobado: true, perfecto: false });
@@ -121,6 +125,43 @@ describe('Módulo', () => {
     expect(screen.getByText('Solo cuenta tu mejor resultado en cada módulo: repetir el test sirve para aprender, no para sumar de más.')).toBeTruthy();
     expect(S().progreso.suelo).toBeDefined();
     expect(S().estudio).toHaveLength(1);
+  });
+
+  /** Abre el test de Suelo y responde las 3 preguntas; la última con «Ver mi puntaje». */
+  const hacerTest = async () => {
+    mockParams = { id: 'suelo' };
+    await render(<PantallaModulo />);
+    await fireEvent.press(screen.getByText('Siguiente lección'));
+    await fireEvent.press(screen.getByText('Siguiente lección'));
+    await fireEvent.press(screen.getByText('Hacer el test (3 preguntas)'));
+    for (let i = 0; i < 3; i++) {
+      await fireEvent.press(screen.getByTestId('opcion-0'));
+      await fireEvent.press(screen.getByTestId('test-siguiente'));
+    }
+  };
+
+  it('en Gratis, el intersticial se precarga al empezar y va antes del resultado (D-50)', async () => {
+    let cerrar: (visto: boolean) => void = () => {};
+    mockIntersticial.mockImplementationOnce(() => new Promise<boolean>((r) => (cerrar = r)));
+    await hacerTest();
+    expect(mockPrecargar).toHaveBeenCalledTimes(1);
+    await waitFor(() => expect(mockIntersticial).toHaveBeenCalledTimes(1));
+    // Mientras tanto, ni el resultado ni un segundo toque.
+    expect(screen.queryByText('Resultado · Suelo, compost y acolchado')).toBeNull();
+    await fireEvent.press(screen.getByTestId('test-siguiente'));
+    expect(mockIntersticial).toHaveBeenCalledTimes(1);
+    await act(async () => cerrar(true));
+    expect(await screen.findByText('Resultado · Suelo, compost y acolchado')).toBeTruthy();
+    expect(S().progreso.suelo).toBeDefined();
+  });
+
+  it('en Pro no se piden anuncios al hacer el test (D-50)', async () => {
+    // Como al comprar: el plan queda en el teléfono y en el perfil (al guardar el test se recarga el perfil).
+    await S().aplicarPlanDeTienda('pro');
+    await hacerTest();
+    expect(await screen.findByText('Resultado · Suelo, compost y acolchado')).toBeTruthy();
+    expect(mockPrecargar).not.toHaveBeenCalled();
+    expect(mockIntersticial).not.toHaveBeenCalled();
   });
 
   it('las etiquetas de dificultad del test', async () => {

@@ -24,7 +24,8 @@
       "Advanced diagnosis module for pests and deficiencies",
       "Final exam with a certificate and the Master Grower level",
       "Export the grow log as text to copy",
-      "Guide that uses the history of each crop"
+      "Guide that uses the history of each crop",
+      "No ads"
     ],
     "actual": "Current plan",
     "elegir": "Choose {{plan}}",
@@ -710,5 +711,8 @@
     "Cultivador": "Grower",
     "Cultivador experto": "Expert grower",
     "Maestro de cultivo": "Master Grower"
+  },
+  "anuncios": {
+    "etiqueta": "Ad"
   }
 }

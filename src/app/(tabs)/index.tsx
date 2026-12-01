@@ -7,6 +7,7 @@ import { CANNABIS_HABILITADO } from '@/config/flags';
 import { MODULOS } from '@/contenido';
 import { Boton, Estadisticas, Mensaje, Subtitulo } from '@/componentes/controles';
 import { TarjetaCultivo } from '@/componentes/cultivo';
+import { AnuncioNativo } from '@/componentes/AnuncioNativo';
 import { Anillo } from '@/componentes/graficos';
 import { Vacio } from '@/componentes/estados';
 import { Hero } from '@/componentes/Hero';
@@ -96,6 +97,7 @@ export default function Hoy() {
 
       <Subtitulo>{t('hoy.climaYConsejo')}</Subtitulo>
       <ClimaConsejo ahora={ahora} />
+      <AnuncioNativo />
     </Pantalla>
   );
 }

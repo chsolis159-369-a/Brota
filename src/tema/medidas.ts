@@ -65,4 +65,6 @@ export const MEDIDAS = {
   etapaMinima: 80,
   /** Ancho mínimo de un botón rápido con el ícono arriba del texto, en una fila deslizable (D-44). */
   botonApilado: 88,
+  /** Imagen o video de una tarjeta de anuncio nativo (D-50). */
+  mediaAnuncio: 160,
 } as const;
