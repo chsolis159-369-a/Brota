@@ -12,7 +12,7 @@ import { TAMANO_ICONO } from '@/tema/iconos';
 import { FUENTES } from '@/tema/tipografia';
 import { ESPACIO, MEDIDAS, RADIO, superficie, TRAZO, useTema } from '@/tema/useTema';
 
-import { Boton, Explicacion, Medalla } from './controles';
+import { Boton, Desplegable, Explicacion, Medalla } from './controles';
 import { LineasCargando, Vacio } from './estados';
 import { Icono } from './Icono';
 import { Presionable } from './Presionable';
@@ -34,8 +34,11 @@ export function useTextoMotivoModulo() {
   };
 }
 
-/** Fila de tarea del día (.task). Se marca y desmarca; hecha, pasa al chip suave y se tacha. */
-export function FilaTarea({ tarea, onPress }: { tarea: Tarea; onPress: () => void }) {
+/**
+ * Fila de tarea del día (.task). Se marca y desmarca; hecha, se tacha y el casillero se llena. Desde D-44 las
+ * tareas van todas en una tarjeta, separadas por una línea sutil (`primera` no la lleva).
+ */
+export function FilaTarea({ tarea, onPress, primera = false }: { tarea: Tarea; onPress: () => void; primera?: boolean }) {
   const { t } = useTranslation();
   const { c } = useTema();
   const texto = t(`tareas.${tarea.tipo}`, { nombre: tarea.cultivoNombre });
@@ -47,7 +50,7 @@ export function FilaTarea({ tarea, onPress }: { tarea: Tarea; onPress: () => voi
       accessibilityRole="checkbox"
       accessibilityState={{ checked: tarea.hecha }}
       accessibilityLabel={`${texto}. ${t('tareas.puntos', { pts: tarea.puntos, dificultad: t(`tareas.dificultad.${tarea.dificultad}`) })}`}
-      style={[estilos.tarea, superficie(c), tarea.hecha ? { backgroundColor: c.accentSoft, borderColor: c.accentSoft } : null]}>
+      style={[estilos.tarea, primera ? null : { borderTopWidth: TRAZO.fino, borderTopColor: c.border }]}>
       <View style={[estilos.check, { borderColor: c.accent, backgroundColor: tarea.hecha ? c.accent : 'transparent' }]}>
         {tarea.hecha ? <Icono nombre="check" color={c.sobreAccent} tamano={TAMANO_ICONO.chico} /> : null}
       </View>
@@ -63,6 +66,17 @@ export function FilaTarea({ tarea, onPress }: { tarea: Tarea; onPress: () => voi
         </Texto>
       </View>
     </Presionable>
+  );
+}
+
+/** Tareas de hoy en una sola tarjeta (D-44), una debajo de la otra. */
+export function ListaTareas({ tareas, alternar }: { tareas: Tarea[]; alternar: (id: string) => void }) {
+  return (
+    <Tarjeta style={estilos.listaTareas}>
+      {tareas.map((tarea, i) => (
+        <FilaTarea key={tarea.id} tarea={tarea} primera={i === 0} onPress={() => alternar(tarea.id)} />
+      ))}
+    </Tarjeta>
   );
 }
 
@@ -91,15 +105,67 @@ export function Logros({ obtenidos }: { obtenidos: Record<IdLogro, boolean> }) {
   );
 }
 
-/** Clima y consejo del día (consejoHTML del prototipo). */
-export function ClimaConsejo({ ahora }: { ahora: Date }) {
+/**
+ * Clima y consejo del día (consejoHTML del prototipo). `compacto` (D-44, Agente): el clima de hoy en una
+ * tarjeta corta, sin la ciudad ni el pronóstico de los próximos días, y el consejo aparte, con el "Por qué:"
+ * plegado (se abre al tocarlo).
+ */
+export function ClimaConsejo({ ahora, compacto = false }: { ahora: Date; compacto?: boolean }) {
   const { t } = useTranslation();
+  const { c } = useTema();
   const { clima, ciudad, cargando } = useClima();
   const tips = t('tips', { returnObjects: true }) as string[];
   const porque = t('tipsPorque', { returnObjects: true }) as string[];
   const dias = t('clima.diasSemana', { returnObjects: true }) as string[];
   const i = ahora.getDate() % tips.length;
   const tip = tips[i];
+  if (compacto) {
+    return (
+      <>
+        <Tarjeta>
+          {clima ? (
+            <View style={estilos.climaFila} accessible>
+              <Medalla icono={descripcionClima(clima.hoy.codigo)} tono="info" />
+              <View style={estilos.flex}>
+                <View style={estilos.climaCompacto}>
+                  <Texto variante="numero">{t('clima.grados', { t: clima.hoy.t })}</Texto>
+                  <Texto variante="cuerpo">{t(`clima.desc.${descripcionClima(clima.hoy.codigo)}`)}</Texto>
+                </View>
+                <Texto variante="secundario">{t('clima.lluviaViento', { lluvia: clima.hoy.lluvia, viento: clima.hoy.viento })}</Texto>
+              </View>
+            </View>
+          ) : cargando ? (
+            <LineasCargando />
+          ) : (
+            <Vacio icono="nublado">{t('clima.sinPronostico')}</Vacio>
+          )}
+        </Tarjeta>
+        <Explicacion icono="consejo">
+          <Texto variante="cuerpo">
+            <Texto variante="cuerpoFuerte" color="accent">
+              {t('clima.consejoDelDia')}
+            </Texto>{' '}
+            {tip}
+          </Texto>
+          {porque[i] ? (
+            <View style={[estilos.porqueCompacto, { borderTopColor: c.border }]}>
+              <Desplegable
+                cabecera={
+                  <Texto variante="cuerpoFuerte" color="accent">
+                    {t('clima.porQue')}
+                  </Texto>
+                }
+                testID="consejo-porque">
+                <Texto variante="secundario" color="fg" style={estilos.porqueTexto}>
+                  {porque[i]}
+                </Texto>
+              </Desplegable>
+            </View>
+          ) : null}
+        </Explicacion>
+      </>
+    );
+  }
   return (
     <Tarjeta>
       {clima ? (
@@ -141,7 +207,11 @@ export function ClimaConsejo({ ahora }: { ahora: Date }) {
   );
 }
 
-/** Tarjetas de recomendación de Hoy (recomendacionHTML del prototipo). */
+/**
+ * Tarjetas de recomendación de Hoy (recomendacionHTML del prototipo). Desde D-44 el módulo para empezar y el
+ * recomendado para tu forma de cultivar van en una sola tarjeta: arriba el que se puede empezar y, si el
+ * recomendado todavía está bloqueado, una línea con candado debajo que dice cuál es y cuándo se desbloquea.
+ */
 export function TarjetasRecomendacion({ r, intentado }: { r: Recomendacion; intentado: (id: string) => boolean }) {
   const { t } = useTranslation();
   const { c } = useTema();
@@ -156,35 +226,43 @@ export function TarjetasRecomendacion({ r, intentado }: { r: Recomendacion; inte
       testID={`empezar-${id}`}
     />
   );
+  // El que se puede empezar: el recomendado si está libre; si no, otro módulo libre.
+  const principal = r.propio?.disponible.ok
+    ? { etiqueta: t('recomendacion.propio'), modulo: r.propio.modulo }
+    : r.otro
+      ? { etiqueta: t(`recomendacion.${r.otro.titulo}`), modulo: r.otro.modulo }
+      : r.propio
+        ? { etiqueta: t('recomendacion.propio'), modulo: r.propio.modulo }
+        : null;
+  const bloqueado = r.propio && !r.propio.disponible.ok ? { modulo: r.propio.modulo, motivo: motivo(r.propio.disponible.motivo) } : null;
   return (
     <>
-      {r.propio ? (
+      {principal ? (
         <Tarjeta style={estilos.recomendacion}>
           <Texto variante="etiqueta" color="accent">
-            {t('recomendacion.propio')}
+            {principal.etiqueta}
           </Texto>
-          <Texto variante="subtitulo">{r.propio.modulo.t}</Texto>
-          <Texto variante="secundario">{r.propio.modulo.d}</Texto>
-          {r.propio.disponible.ok ? (
-            empezar(r.propio.modulo.id)
-          ) : (
+          <Texto variante="subtitulo">{principal.modulo.t}</Texto>
+          <Texto variante="secundario">{principal.modulo.d}</Texto>
+          {bloqueado && principal.modulo.id === bloqueado.modulo.id ? (
+            // Solo está el recomendado y está bloqueado: el motivo, como en el prototipo.
             <View style={[estilos.bloqueo, { backgroundColor: c.surfaceAlt }]}>
               <Icono nombre="bloqueado" color={c.muted} tamano={TAMANO_ICONO.chico} />
               <Texto variante="secundario" style={estilos.flex}>
-                {t('recomendacion.bloqueado', { motivo: motivo(r.propio.disponible.motivo) })}
+                {t('recomendacion.bloqueado', { motivo: bloqueado.motivo })}
               </Texto>
             </View>
+          ) : (
+            empezar(principal.modulo.id)
           )}
-        </Tarjeta>
-      ) : null}
-      {r.otro ? (
-        <Tarjeta style={estilos.recomendacion}>
-          <Texto variante="etiqueta" color="accent">
-            {t(`recomendacion.${r.otro.titulo}`)}
-          </Texto>
-          <Texto variante="subtitulo">{r.otro.modulo.t}</Texto>
-          <Texto variante="secundario">{r.otro.modulo.d}</Texto>
-          {empezar(r.otro.modulo.id)}
+          {bloqueado && principal.modulo.id !== bloqueado.modulo.id ? (
+            <View style={[estilos.pendiente, { borderTopColor: c.border }]} accessible>
+              <Icono nombre="bloqueado" color={c.muted} tamano={TAMANO_ICONO.chico} />
+              <Texto variante="secundario" style={estilos.flex}>
+                {`${t('recomendacion.propio')}: ${bloqueado.modulo.t} · ${bloqueado.motivo}`}
+              </Texto>
+            </View>
+          ) : null}
         </Tarjeta>
       ) : null}
       {r.examen ? (
@@ -209,14 +287,12 @@ export function TarjetasRecomendacion({ r, intentado }: { r: Recomendacion; inte
 
 const estilos = StyleSheet.create({
   flex: { flex: 1 },
+  listaTareas: { paddingVertical: ESPACIO.xs },
   tarea: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: ESPACIO.md,
-    borderRadius: RADIO.tarjeta,
     paddingVertical: ESPACIO.md,
-    paddingHorizontal: ESPACIO.md,
-    marginBottom: ESPACIO.sm,
     minHeight: MEDIDAS.botonPrincipal,
   },
   check: {
@@ -242,11 +318,15 @@ const estilos = StyleSheet.create({
     minHeight: MEDIDAS.botonPrincipal,
   },
   climaFila: { flexDirection: 'row', alignItems: 'center', gap: ESPACIO.md },
+  climaCompacto: { flexDirection: 'row', alignItems: 'baseline', flexWrap: 'wrap', columnGap: ESPACIO.sm },
+  porqueCompacto: { borderTopWidth: TRAZO.fino, marginTop: ESPACIO.sm },
+  porqueTexto: { paddingBottom: ESPACIO.sm },
   climaGrados: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', gap: ESPACIO.md },
   dias: { marginTop: ESPACIO.sm },
   porque: { marginTop: ESPACIO.sm },
   negrita: { fontFamily: FUENTES.textoBold },
   recomendacion: { gap: ESPACIO.xs },
   bloqueo: { flexDirection: 'row', alignItems: 'flex-start', gap: ESPACIO.sm, borderRadius: RADIO.interno, padding: ESPACIO.md, marginTop: ESPACIO.sm },
+  pendiente: { flexDirection: 'row', alignItems: 'flex-start', gap: ESPACIO.sm, borderTopWidth: TRAZO.fino, paddingTop: ESPACIO.md, marginTop: ESPACIO.md },
   botonTarjeta: { marginTop: ESPACIO.sm, marginBottom: 0 },
 });

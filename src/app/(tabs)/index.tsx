@@ -10,7 +10,7 @@ import { TarjetaCultivo } from '@/componentes/cultivo';
 import { Anillo } from '@/componentes/graficos';
 import { Vacio } from '@/componentes/estados';
 import { Hero } from '@/componentes/Hero';
-import { ClimaConsejo, FilaTarea, Logros, TarjetasRecomendacion } from '@/componentes/hoy';
+import { ClimaConsejo, ListaTareas, Logros, TarjetasRecomendacion } from '@/componentes/hoy';
 import { Pantalla } from '@/componentes/Pantalla';
 import { Tarjeta } from '@/componentes/Tarjeta';
 import { Texto } from '@/componentes/Texto';
@@ -22,6 +22,10 @@ import { useDatos } from '@/store/datos';
 import { resumenHoy } from '@/store/derivados';
 import { ESPACIO } from '@/tema/useTema';
 
+/**
+ * Hoy (hoyHTML del prototipo). D-44: primero el resumen y las tareas de hoy (en una sola tarjeta), después una
+ * sola tarjeta para seguir aprendiendo, los datos y el resto (cultivos, logros, clima y consejo).
+ */
 export default function Hoy() {
   const { t } = useTranslation();
   const router = useRouter();
@@ -56,6 +60,22 @@ export default function Hoy() {
         </View>
       </Hero>
 
+      <Subtitulo>{t('hoy.tituloTareas')}</Subtitulo>
+      {total === 0 ? (
+        <Tarjeta>
+          <Vacio icono="cultivo">{t('hoy.sinCultivos')}</Vacio>
+          <Boton texto={t('hoy.crearPrimero')} onPress={() => router.navigate({ pathname: '/cultivos', params: { crear: '1' } })} style={estilos.boton} />
+        </Tarjeta>
+      ) : (
+        <ListaTareas tareas={r.tareas} alternar={(id) => void datos.alternarTarea(id)} />
+      )}
+      {total > 0 && r.hechas === total ? <Mensaje tipo="ok">{t('hoy.todasHechas')}</Mensaje> : null}
+      {total > 0 ? (
+        <Texto variante="secundario" style={estilos.tope}>
+          {t('hoy.topeTareas', { pts: r.ptsTareasHoy, tope: TOPE_TAREAS_DIA })}
+        </Texto>
+      ) : null}
+
       <TarjetasRecomendacion r={r.recomendacion} intentado={(id) => datos.progreso[id] !== undefined} />
 
       <Estadisticas
@@ -65,18 +85,6 @@ export default function Hoy() {
           { valor: t(`niveles.${r.nivel.t}`), etiqueta: t('hoy.nivel'), texto: true, icono: 'nivel' },
         ]}
       />
-
-      <Subtitulo>{t('hoy.tituloTareas')}</Subtitulo>
-      {total === 0 ? (
-        <Tarjeta>
-          <Vacio icono="cultivo">{t('hoy.sinCultivos')}</Vacio>
-          <Boton texto={t('hoy.crearPrimero')} onPress={() => router.navigate({ pathname: '/cultivos', params: { crear: '1' } })} style={estilos.boton} />
-        </Tarjeta>
-      ) : (
-        r.tareas.map((tarea) => <FilaTarea key={tarea.id} tarea={tarea} onPress={() => void datos.alternarTarea(tarea.id)} />)
-      )}
-      {total > 0 && r.hechas === total ? <Mensaje tipo="ok">{t('hoy.todasHechas')}</Mensaje> : null}
-      {total > 0 ? <Texto variante="secundario">{t('hoy.topeTareas', { pts: r.ptsTareasHoy, tope: TOPE_TAREAS_DIA })}</Texto> : null}
 
       <Subtitulo>{t('hoy.tusCultivos')}</Subtitulo>
       {datos.cultivos.map((c) => (
@@ -96,4 +104,5 @@ const estilos = StyleSheet.create({
   hero: { flexDirection: 'row', alignItems: 'center', gap: ESPACIO.lg },
   flex: { flex: 1 },
   boton: { marginTop: ESPACIO.sm, marginBottom: 0 },
+  tope: { marginBottom: ESPACIO.xl },
 });

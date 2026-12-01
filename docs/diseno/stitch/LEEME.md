@@ -57,3 +57,17 @@ Ajustes del 2026-11-30 (segunda parte), para que coincidan con la app:
 - Configuración 2 usa la píldora «← Volver», igual que la 1.
 
 Las versiones anteriores siguen en el proyecto, pero fuera del lienzo. Queda un detalle menor: en la captura de la Ficha del examen hay un espacio vacío debajo de la barra de pestañas.
+
+## Propuestas de mejora y fotos de los módulos (D-44)
+
+Pedido del usuario del 2026-11-30: mejorar Hoy, Aprender, el Agente y el detalle del cultivo, y sumar fotos a la información de los módulos. En el mismo proyecto quedaron las propuestas que eligió, con el título «Propuesta · …»:
+
+| Pantalla | Id en Stitch |
+|---|---|
+| Hoy A (tareas primero) | `5047a334…` |
+| Aprender A (barra de nivel, control segmentado) | `d988760e…` |
+| Agente A (clima corto, «Por qué:» plegado) | `fcbfed30…` |
+| Cultivo A (registro rápido arriba, «Luz y ambiente» plegado) | `364a102f…` |
+| Lección A (foto de portada) | `c2c2a3d9…` |
+
+Se implementaron con los textos de la app, no con los de Stitch. Las 17 fotos de los módulos son pantallas de imagen del proyecto (sin personas ni texto); sus copias recortadas a 1024 × 576 están en `assets/modulos`.

@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
-import { Boton, BotonRapido, Campo, Fila, ItemIcono, Subtitulo } from '@/componentes/controles';
+import { Boton, BotonRapido, Campo, Fila, FilaDeslizable, ItemIcono, Subtitulo } from '@/componentes/controles';
 import { Etiqueta } from '@/componentes/Etiqueta';
 import { Barra } from '@/componentes/graficos';
 import { ClimaConsejo } from '@/componentes/hoy';
@@ -75,7 +75,8 @@ const historialParaServidor = (chat: MensajeChat[]) =>
 /**
  * Agente (agenteHTML del prototipo). Con servidor responde con IA (Edge Function `agente`, D-27) y
  * analiza fotos de la planta, hojas, plagas o insectos (D-30); sin servidor o sin conexión, responde
- * con las reglas del prototipo.
+ * con las reglas del prototipo. D-44: el clima en una tarjeta corta, el "Por qué:" del consejo plegado, los dos
+ * botones de foto lado a lado y las preguntas rápidas en una fila que se desliza.
  */
 export default function Agente() {
   const { t, i18n } = useTranslation();
@@ -205,18 +206,19 @@ export default function Agente() {
 
   return (
     <Pantalla titulo={t('titulos.agente')}>
-      <ClimaConsejo ahora={new Date()} />
+      <ClimaConsejo ahora={new Date()} compacto />
 
       {conFotos ? (
         <Tarjeta grande>
           <ItemIcono icono="camara" titulo={t('agente.foto.titulo')} texto={t('agente.foto.ayuda')} style={estilos.cabeceraFoto} />
-          <View>
+          <View style={estilos.botonesFoto}>
             <Boton
               texto={t('agente.foto.sacar')}
               icono="camara"
               onPress={() => void analizarFoto('camara')}
               disabled={!!pensando}
               testID="foto-camara"
+              style={estilos.botonFoto}
             />
             <Boton
               texto={t('agente.foto.elegir')}
@@ -225,6 +227,7 @@ export default function Agente() {
               onPress={() => void analizarFoto('galeria')}
               disabled={!!pensando}
               testID="foto-galeria"
+              style={estilos.botonFoto}
             />
           </View>
           <View style={estilos.pista}>
@@ -237,11 +240,11 @@ export default function Agente() {
       ) : null}
 
       <Subtitulo>{t('agente.preguntasRapidas')}</Subtitulo>
-      <Fila>
+      <FilaDeslizable>
         {PREGUNTAS_RAPIDAS.map((p, i) => (
-          <BotonRapido key={p} texto={t(`agente.rapidas.${i}`)} onPress={() => void enviar(t(`agente.rapidas.${i}`))} testID={`pregunta-${i}`} />
+          <BotonRapido key={p} texto={t(`agente.rapidas.${i}`)} onPress={() => void enviar(t(`agente.rapidas.${i}`))} testID={`pregunta-${i}`} enFila />
         ))}
-      </Fila>
+      </FilaDeslizable>
 
       <Subtitulo>{t('agente.chat')}</Subtitulo>
       {chat.map((m, i) => (
@@ -378,6 +381,8 @@ function Burbuja({ m, ultima, alt }: { m: MensajeChat; ultima: boolean; alt: str
 const estilos = StyleSheet.create({
   flex: { flex: 1 },
   cabeceraFoto: { paddingTop: 0, marginBottom: ESPACIO.md },
+  botonesFoto: { flexDirection: 'row', flexWrap: 'wrap', gap: ESPACIO.sm, marginBottom: ESPACIO.md },
+  botonFoto: { flexGrow: 1, flexBasis: '45%', marginBottom: 0, paddingHorizontal: ESPACIO.md },
   pista: { flexDirection: 'row', alignItems: 'flex-start', gap: ESPACIO.sm },
   filaVos: { alignItems: 'flex-end', marginBottom: ESPACIO.md },
   filaAgente: { flexDirection: 'row', alignItems: 'flex-end', gap: ESPACIO.sm, marginBottom: ESPACIO.md },

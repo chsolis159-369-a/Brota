@@ -12,7 +12,7 @@ import Aprender from '@/app/(tabs)/aprender/index';
 import PantallaModulo from '@/app/(tabs)/aprender/modulo/[id]';
 import PantallaPlan from '@/app/(tabs)/plan';
 import { inicializarDatos, migrar } from '@/db';
-import '@/i18n';
+import i18n from '@/i18n';
 import { useApp } from '@/store/app';
 import { useClima } from '@/store/clima';
 import { useDatos } from '@/store/datos';
@@ -105,6 +105,8 @@ describe('Módulo', () => {
     await render(<PantallaModulo />);
     expect(screen.getByText('Lección 1 de 3')).toBeTruthy();
     expect(screen.getByText('Textura y materia orgánica')).toBeTruthy();
+    // La foto del módulo va de portada (D-44); es decorativa, así que el lector de pantalla no la ve.
+    expect(screen.getByTestId('portada-suelo', { includeHiddenElements: true })).toBeTruthy();
     await fireEvent.press(screen.getByText('Siguiente lección'));
     await fireEvent.press(screen.getByText('Siguiente lección'));
     expect(screen.getByText('Para aprobar el módulo tenés que acertar 2 de 3. Podés repetir el test: las preguntas cambian.')).toBeTruthy();
@@ -170,6 +172,25 @@ describe('Agente', () => {
     await fireEvent.press(screen.getByTestId('pregunta-0'));
     expect(screen.getByText(/^Las hojas amarillas suelen indicar/)).toBeTruthy();
     expect(screen.getByText('Modo de ejemplo sin conexión: las respuestas salen de reglas simples. El guía real se conecta con el backend.')).toBeTruthy();
+  });
+
+  it('muestra el clima en corto y el "Por qué:" del consejo plegado hasta tocarlo (D-44)', async () => {
+    useClima.setState({
+      clima: {
+        hoy: { t: 22, min: 14, max: 27, lluvia: 10, viento: 12, codigo: 2 },
+        dias: [{ fecha: '2030-01-02', max: 19, min: 12, lluvia: 70, codigo: 61 }],
+        consultado: new Date().toISOString(),
+      },
+    });
+    await render(<Agente />);
+    expect(screen.getByText('Lluvia 10% · viento 12 km/h')).toBeTruthy();
+    expect(screen.queryByText('Hoy en Buenos Aires')).toBeNull();
+    const porque = i18n.t('tipsPorque', { returnObjects: true }) as string[];
+    const i = new Date().getDate() % (i18n.t('tips', { returnObjects: true }) as string[]).length;
+    expect(screen.getByText('Por qué:')).toBeTruthy();
+    expect(screen.queryByText(porque[i]!)).toBeNull();
+    await fireEvent.press(screen.getByTestId('consejo-porque'));
+    expect(screen.getByText(porque[i]!)).toBeTruthy();
   });
 
   it('se niega a hablar de dosis, consumo o venta', async () => {

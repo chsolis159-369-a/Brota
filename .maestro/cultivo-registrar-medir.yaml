@@ -17,19 +17,44 @@ appId: com.brota.app
       id: "registro-Riego"
 - tapOn:
     id: "registro-Riego"
-- scrollUntilVisible:
-    element:
-      text: "Cada registro suma 2 pts .hoy 1 de 5.. Cada medición de luz suma 4 pts .hoy 0 de 2.."
-- scrollUntilVisible:
-    element:
-      id: "medicion-ppfd"
+# Desde acá hasta salir del cultivo no se usa scrollUntilVisible: desliza desde el centro de la pantalla, y ahí
+# puede quedar un campo (el detalle del registro rápido o uno de la medición). En Android el campo toma el gesto
+# como un toque, abre el teclado y la pantalla no baja. Se desliza por el margen izquierdo, fuera de los campos,
+# y después se comprueba lo buscado.
+- repeat:
+    times: 8
+    while:
+      notVisible: "Cada registro suma 2 pts .hoy 1 de 5.. Cada medición de luz suma 4 pts .hoy 0 de 2.."
+    commands:
+      - swipe:
+          start: "3%, 75%"
+          end: "3%, 35%"
+- assertVisible: "Cada registro suma 2 pts .hoy 1 de 5.. Cada medición de luz suma 4 pts .hoy 0 de 2.."
+# "Luz y ambiente" empieza plegado (D-44): se abre para medir.
+- repeat:
+    times: 8
+    while:
+      notVisible:
+        id: "abrir-luz"
+    commands:
+      - swipe:
+          start: "3%, 75%"
+          end: "3%, 35%"
+- tapOn:
+    id: "abrir-luz"
+- repeat:
+    times: 8
+    while:
+      notVisible:
+        id: "medicion-ppfd"
+    commands:
+      - swipe:
+          start: "3%, 75%"
+          end: "3%, 35%"
 - tapOn:
     id: "medicion-ppfd"
 - inputText: "400"
 - hideKeyboard
-# Desde acá hasta salir del cultivo no se usa scrollUntilVisible: desliza desde el centro de la pantalla, y ahí
-# queda un campo del formulario de medición. En Android el campo toma el gesto como un toque, abre el teclado y la
-# pantalla no baja. Se desliza por el margen izquierdo, fuera de los campos, y después se comprueba lo buscado.
 - repeat:
     times: 8
     while:

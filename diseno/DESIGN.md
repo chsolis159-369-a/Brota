@@ -99,7 +99,7 @@ De `src/tema/medidas.ts` (D-41):
 - **Espaciado** (`ESPACIO`): 2, 4, 8, 14, 16, 20 y 32 px. Margen de pantalla 20; separación entre columnas y tarjetas 16.
 - **Radios** (`RADIO`): píldora (999) para chips y etiquetas; 12 para botones, campos y tarjetas; 16 para el bloque destacado, las tarjetas grandes y las burbujas del chat; 8 para lo interno; 4 para la punta de una burbuja.
 - **Trazos** (`TRAZO`): 1 (separadores), 1,5 (campos) y 2 (anillo de la opción elegida y foco).
-- **Alturas** (`MEDIDAS`): objetivo táctil 48; botón principal 52; cabecera fija 64; cuadro de ícono 40; barras de progreso 8; emblema del resultado 128 (112 en el test de módulo); sello de la constancia 56; anillo de tareas 84; casilla de una tarea 28; logo 36 en la cabecera, 28 en el chat y 104 en el onboarding.
+- **Alturas** (`MEDIDAS`): objetivo táctil 48; botón principal 52; cabecera fija 64; cuadro de ícono 40; barras de progreso 8; emblema del resultado 128 (112 en el test de módulo); sello de la constancia 56; anillo de tareas 84; casilla de una tarea 28; logo 36 en la cabecera, 28 en el chat y 104 en el onboarding; foto de un módulo de 190 de alto en la lección y de 72 × 72 en la lista (D-44); ancho mínimo de una etapa del cultivo 80 y de un botón rápido apilado 88.
 - Columna centrada de hasta 640 px de ancho. Relleno de tarjeta 16. Aire al final de cada pantalla: 40.
 
 ## Referencia de Stitch
@@ -123,11 +123,14 @@ De `src/componentes`:
 - **Chip**: píldora de 48 px, relleno 8 × 16; inactivo sobre `accentSoft` con texto `fg`; activo en `accent` con texto `sobreAccent` en negrita y un tilde.
 - **Píldora para volver**: arriba de cada pantalla interna, píldora de 48 px sobre `accentSoft` con el texto del prototipo ("← Exámenes") en `accent`. Junto a ella, el **chip de nivel**: etiqueta dorada con el ícono de medalla relleno y el nombre del nivel.
 - **Opción** (preguntas): tarjeta seleccionable de 52 px, radio 12, con anillo de 2 px (sin elegir, en `border`). Elegida: anillo `accent`, fondo `accentVelo`, texto en negrita y la etiqueta "Seleccionada" con tilde. Después de responder un test: la correcta con anillo `ok`, fondo `accentSoft` y tilde relleno; la incorrecta con anillo `alert`, fondo `alertSoft`, texto `sobreAlertSoft` y alerta rellena.
-- **Botón rápido**: dos por fila, tarjeta `accentSoft` de radio 12 con ícono y texto en `accent`.
+- **Botón rápido**: dos por fila, tarjeta `accentSoft` de radio 12 con ícono y texto en `accent`. En una fila deslizable (D-44) toma el ancho de su texto; apilado (tipos de registro del cultivo), el ícono de 22 va arriba del texto y mide al menos 88 de ancho.
+- **Fila deslizable** (D-44): chips o botones rápidos en una sola línea que se desliza de costado y llega hasta el borde de la pantalla (temas de Aprender, preguntas rápidas del Agente, tipos de registro y filtros de la bitácora). Con letra grande no se apila.
+- **Control segmentado** (D-44): opciones del mismo ancho dentro de una píldora `surfaceAlt` con borde sutil y 4 de relleno; la elegida en `accent` con texto `sobreAccent` en negrita y tilde. Módulos y Exámenes en Aprender.
+- **Desplegable** (D-44): cabecera tocable de al menos 48 px con la flecha en `accent` (abajo cerrado, arriba abierto) y el contenido debajo; el lector de pantalla anuncia si está abierto. "Luz y ambiente" en el cultivo (plegado muestra el resultado de la última medición) y el "Por qué:" del consejo en el Agente.
 - **Campo**: etiqueta siempre visible arriba (`secundario` en `fg`), radio 12, borde 1,5 en `bordeCampo`, texto de 17; con foco, borde 2 en `accent`; sin placeholder.
 - **Medalla (cuadro de ícono)**: cuadrado de 40 px (36 en las estadísticas) con esquinas de 8, sobre el fondo suave de su tono, con el ícono de 22 px en el color fuerte (relleno en los logros). Por defecto en `accent` sobre `accentSoft`; el neutro (bloqueado, vacío) en `muted` sobre `border`, para que se vea también sobre la tarjeta base; con color propio solo el clima (`infoSoft` con `sobreInfoSoft`) y la salud del cultivo (bien, atención o problema).
 - **Ítem con ícono**: fila con el cuadro de ícono de 40 px, un título opcional (`cuerpoFuerte`) y su texto; para listas de reglas, beneficios u opciones.
-- **Estadísticas**: recuadros en fila (tarjeta de radio 12, relleno 14) con cuadro de ícono de 36, número y etiqueta; con letra grande bajan de línea.
+- **Estadísticas**: recuadros en fila (tarjeta de radio 12, relleno 14) con cuadro de ícono de 36, número y etiqueta; con letra grande bajan de línea. La compacta (detalle del cultivo, D-44) va sin cuadro de ícono y centrada.
 - **Etiqueta**: píldora chica sin borde (relleno 2 × 8, texto `etiqueta`) sobre `accentSoft` (tonos `muted` y `ok`) o `goldSoft` (tono `gold`, con ícono relleno), con ícono opcional. En los resultados, como pastillas centradas con el conteo y los puntos (D-40).
 - **Mensaje**: chip suave (`accentSoft` con texto `ok`, o `alertSoft` con texto `sobreAlertSoft`), radio 12, con ícono relleno.
 - **Explicación / consejo**: fondo `accentSoft`, radio 12, ícono de lamparita.
@@ -136,18 +139,18 @@ De `src/componentes`:
 - **Gráficos**: anillo de progreso y barras con `lima` sobre `heroRiel` en el bloque destacado; barras de progreso de 8 px en píldora.
 - **Barra segmentada** (tests, exámenes y lecciones): un segmento de 8 px por pregunta o lección, los resueltos en `accent` (`lima` sobre `heroRiel` en el bloque destacado) con un tilde debajo (hasta 12 segmentos). Para los lectores de pantalla es una barra de progreso con su valor.
 - **Emblema (resultado)**: círculo de 128 px (112 en el test de módulo) con anillo punteado de 2,5 en `gold` y destellos `gold` y `accent` si se aprobó, interior `goldSoft` y centro `heroDesde` con el ícono de logro relleno de 36 px en `sobreHero`; sin aprobar, anillo `bordeCampo`, interior `surfaceAlt` y el ícono de examen en `muted`. Entra con una escala de 0,85 a 1 en 400 ms (D-40).
-- **Resumen de nivel**: nivel en Literata, puntos, barra y lo que falta; en el bloque destacado de Aprender y en una tarjeta debajo del resultado de un examen.
+- **Resumen de nivel**: nivel en Literata, puntos, barra con el nivel actual y el siguiente debajo ("Inexperto · 0" y "Aprendiz · 60", D-44), una línea sutil y lo que falta; en el bloque destacado de Aprender y en una tarjeta debajo del resultado de un examen.
+- **Foto del módulo** (D-44): en la lección, a todo el ancho entre el bloque destacado y el título, 190 de alto, radio 16 y borde sutil; en la lista de Aprender, miniatura de 72 × 72 con radio 12 en lugar del cuadro de ícono (bloqueado: atenuada a 0,5 con un candado en un círculo `surface`). Son decorativas: los lectores de pantalla las saltean.
 - **Repaso de preguntas**: tarjeta con un cuadro de ícono de 36 px a la izquierda: `accentSoft` con tilde `accent` si estuvo bien, `alertSoft` con alerta `sobreAlertSoft` si no.
 - **Recompensa**: tarjeta `goldSoft` de radio 12 con el cuadro de ícono dorado (estrella rellena) y los puntos en `gold` negrita (resultado del test).
 - **Reloj del examen**: píldora de 48 px sobre `accentSoft` con el ícono de reloj; en el último minuto pasa a `alertSoft` con texto `sobreAlertSoft` y el ícono relleno.
 - **Certificado** (constancia): tarjeta de radio 16 con degradé de `certificadoDesde` a `certificadoHasta`, `sombraHero`, sello redondo de 56 px (borde 2 en `gold`, fondo `goldSoft`, ícono relleno) y el texto en `sobreHero`.
 - **Píldora de salud** (cultivos): chip suave del tono de la salud (`accentSoft` con `ok`, `goldSoft` con `gold`, `alertSoft` con `sobreAlertSoft`), ícono relleno y el texto del estado.
 - **Burbujas del chat**: radio 16 con la punta en 4; las tuyas en `accent` con `sobreAccent`, las del guía en tarjeta con el logo de 28 px al lado.
-- **Tarea del día**: tarjeta de 52 px con una casilla redonda de 28 (borde 2 en `accent`; hecha, llena con tilde), el texto (tachado y en `muted` si está hecha, sobre `accentSoft`) y una píldora con los puntos y la dificultad en `etiqueta` `accent`.
+- **Tareas del día** (D-44): todas en una tarjeta, una por fila de al menos 52 px separadas por una línea sutil, con una casilla redonda de 28 (borde 2 en `accent`; hecha, llena con tilde), el texto (tachado y en `muted` si está hecha) y una píldora con los puntos y la dificultad en `etiqueta` `accent`.
 - **Logros**: dos por fila; los obtenidos sobre `goldSoft` con el trofeo relleno en `gold`, los que faltan en el tono base con candado.
-- **Recomendación** (Hoy): tarjeta con la etiqueta en `accent`, el módulo en `subtitulo`, su descripción y el botón con flecha; si está bloqueado, un panel interno `surfaceAlt` con candado y el motivo.
+- **Recomendación** (Hoy): una sola tarjeta con la etiqueta en `accent`, el módulo en `subtitulo`, su descripción y el botón con flecha. Si el recomendado para tu forma de cultivar está bloqueado y hay otro módulo libre, el libre va arriba y el recomendado en una línea con candado debajo, separada por una línea sutil (D-44); si no hay otro, un panel interno `surfaceAlt` con candado y el motivo.
 - **Plan**: tarjeta de radio 16 por plan; Pro con su cuadro de ícono y "Recomendado" a la derecha; precio en `titulo`; beneficios con tilde de círculo; el plan actual con el anillo de 2 px en `accent`. La opinión de la prueba va en un panel interno `surfaceAlt` con letra `codigo`.
-- **Niveles**: píldoras con texto `etiqueta`; los alcanzados sobre `accentSoft` con tilde, los que faltan sobre `surfaceAlt` en `muted`.
 
 ## Íconos
 
@@ -156,6 +159,7 @@ De `src/tema/iconos.ts` (D-33):
 - Un solo estilo: de línea, con el mismo grosor en toda la app. Material Symbols (grosor normal) en Android y SF Symbols (solo hasta la versión 4.2, iOS 16.4) en iOS, con la misma idea en las dos plataformas.
 - Versión rellena (D-41) solo para estados activos y logros: en Android, la fuente Material Symbols rellena; en iOS, el símbolo `.fill` cuando existe en SF Symbols 4.2 (si no, queda de línea).
 - Dos tamaños fijos: 18 px (chico) y 22 px (normal), más uno de 36 px solo para el emblema de un resultado (D-40). Son decorativos: los lectores de pantalla los saltean.
+- Flecha de un desplegable: `chevron.down` / `expand_more` cerrado y `chevron.up` / `expand_less` abierto (D-44).
 - Pestañas: Hoy (calendario), Cultivos (plántula), Agente (globo de conversación), Aprender (birrete), Plan (insignia de Pro). Barra inferior en `cabecera`; la activa va en `accent`, con la etiqueta en negrita y, en iOS, el ícono relleno cuando existe. En Android la barra nativa dibuja los íconos de línea y marca la activa con su píldora (`accentSoft`).
 
 ## Movimiento

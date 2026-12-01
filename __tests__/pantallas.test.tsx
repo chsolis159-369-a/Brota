@@ -89,6 +89,14 @@ describe('Hoy', () => {
     expect(screen.getByText('Tareas de hoy: 5 de 40 pts posibles por día. Registros, mediciones y estudio suman aparte.')).toBeTruthy();
   });
 
+  it('una sola tarjeta para aprender: el módulo para empezar y el recomendado bloqueado debajo (D-44)', async () => {
+    await S().elegirPerfil('hidro');
+    await render(<Hoy />);
+    expect(screen.getByText('Mientras tanto, para sumar puntos')).toBeTruthy();
+    expect(screen.getByText('Empezar este módulo')).toBeTruthy();
+    expect(screen.getByText('Recomendado para tu forma de cultivar: Qué es la hidroponía · Se desbloquea al llegar a Aprendiz (60 pts)')).toBeTruthy();
+  });
+
   it('sin cultivos invita a crear el primero', async () => {
     for (const c of S().cultivos) await S().eliminarCultivo(c.id);
     await render(<Hoy />);
@@ -143,6 +151,10 @@ describe('Detalle de cultivo', () => {
     mockParams = { id: 'ejemplo-1' };
     await render(<DetalleCultivo />);
     expect(screen.getByText('Albahaca 1')).toBeTruthy();
+    // Luz y ambiente empieza plegado, con el resultado de la última medición a la vista (D-44).
+    expect(screen.getByText('Última medición: Intensidad dentro del rango recomendado (300–600).')).toBeTruthy();
+    expect(screen.queryByText('Guardar medición')).toBeNull();
+    await fireEvent.press(screen.getByTestId('abrir-luz'));
     expect(screen.getByText('Intensidad dentro del rango recomendado (300–600).')).toBeTruthy();
     expect(screen.getByText('Altura razonable. Confirmá la recomendación del fabricante.')).toBeTruthy();
     expect(screen.getByText('VPD 1.19 kPa · zona orientativa 0,8 a 1,2 kPa')).toBeTruthy();
@@ -159,6 +171,8 @@ describe('Detalle de cultivo', () => {
     await fireEvent.press(screen.getByTestId('registro-Riego'));
     expect(screen.getByText('Registro rápido: riego')).toBeTruthy();
     expect(screen.getByText('Cada registro suma 2 pts (hoy 1 de 5). Cada medición de luz suma 4 pts (hoy 0 de 2).')).toBeTruthy();
+    expect(screen.getByText('Cargá una medición cuando quieras; la app la compara con la etapa.')).toBeTruthy();
+    await fireEvent.press(screen.getByTestId('abrir-luz'));
     await fireEvent.changeText(screen.getByLabelText('PPFD medido (µmol/m²/s)'), '100');
     await fireEvent.press(screen.getByText('Guardar medición'));
     expect(screen.getByText('Poca luz para siembra (recomendado 150–300). Acercá la lámpara o subí la potencia.')).toBeTruthy();
