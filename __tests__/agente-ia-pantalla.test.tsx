@@ -22,18 +22,23 @@ jest.mock('@/servicios/agenteIA', () => {
     preguntarAgenteIA: (...a: unknown[]) => mockPreguntar(...a),
     sumarPreguntasPorAnuncio: (...a: unknown[]) => mockSumar(...a),
     reportarRespuesta: (...a: unknown[]) => mockReportar(...a),
+    consultarUso: (...a: unknown[]) => mockUso(...a),
   };
 });
 const mockSumar = jest.fn();
 const mockReportar = jest.fn();
+const mockUso = jest.fn();
+/** Uso de hoy con lugar para preguntas y fotos (D-48). */
+const USO = { pro: false, preguntas: { usadas: 1, limite: 6, extra: 0 }, fotos: { usadas: 0, limite: 10 }, anuncios: { vistos: 0, tope: 3 } };
 const mockAnuncio = jest.fn();
-jest.mock('@/servicios/anuncios', () => ({ verAnuncioConRecompensa: (...a: unknown[]) => mockAnuncio(...a) }));
+jest.mock('@/servicios/anuncios', () => ({ verAnuncioConRecompensa: (...a: unknown[]) => mockAnuncio(...a), precargarAnuncio: async () => {} }));
 const mockFoto = jest.fn();
 jest.mock('@/servicios/fotoAgente', () => ({ fotoParaAnalizar: (...a: unknown[]) => mockFoto(...a) }));
 const FOTO = { uri: 'file:///cache/hoja.jpg', base64: '/9j/4AAQ', tipo: 'image/jpeg' };
 /** Respuesta de la IA sin reconocimiento (D-31). */
 const ia = (texto: string) => ({ texto, reconocimiento: null });
-jest.mock('expo-router', () => ({ useRouter: () => ({}), useLocalSearchParams: () => ({}), useFocusEffect: () => {} }));
+const mockNavegar = jest.fn();
+jest.mock('expo-router', () => ({ useRouter: () => ({ navigate: mockNavegar }), useLocalSearchParams: () => ({}), useFocusEffect: () => {} }));
 
 beforeEach(async () => {
   mockPreguntar.mockReset();
@@ -41,6 +46,9 @@ beforeEach(async () => {
   mockSumar.mockReset();
   mockAnuncio.mockReset();
   mockReportar.mockReset();
+  mockUso.mockReset();
+  mockUso.mockResolvedValue(USO);
+  mockNavegar.mockReset();
   const db = abrirBaseDePrueba();
   await migrar(db);
   await inicializarDatos(db);
@@ -168,7 +176,8 @@ describe('Agente con IA', () => {
     expect(screen.queryByTestId('ver-anuncio')).toBeNull();
   });
 
-  it('saca una foto, la manda con la pregunta escrita y muestra el análisis', async () => {
+  it('saca una foto, la manda con la pregunta escrita y muestra el análisis (Pro: sin anuncio)', async () => {
+    useApp.setState({ plan: 'pro' });
     mockFoto.mockResolvedValue({ tipo: 'ok', foto: FOTO });
     mockPreguntar.mockResolvedValue(ia('Veo pulgones en el envés. Aislá la planta y revisá cada dos días.'));
     await render(<Agente />);
@@ -181,7 +190,8 @@ describe('Agente con IA', () => {
     expect(screen.getByText('Veo pulgones en el envés. Aislá la planta y revisá cada dos días.')).toBeTruthy();
   });
 
-  it('una foto sin pregunta se manda igual (el servidor usa una pregunta por defecto)', async () => {
+  it('una foto sin pregunta se manda igual (el servidor usa una pregunta por defecto) (Pro: sin anuncio)', async () => {
+    useApp.setState({ plan: 'pro' });
     mockFoto.mockResolvedValue({ tipo: 'ok', foto: FOTO });
     mockPreguntar.mockResolvedValue(ia('Es una vaquita: es benéfica, no la elimines.'));
     await render(<Agente />);
@@ -198,7 +208,8 @@ describe('Agente con IA', () => {
     expect(screen.getByText(/^Para sacar fotos, BROTA necesita permiso para usar la cámara/)).toBeTruthy();
   });
 
-  it('avisa cuando se llega al límite de fotos del día', async () => {
+  it('avisa cuando se llega al límite de fotos del día (Pro: sin anuncio)', async () => {
+    useApp.setState({ plan: 'pro' });
     mockFoto.mockResolvedValue({ tipo: 'ok', foto: FOTO });
     mockPreguntar.mockRejectedValue(new ErrorAgente('limite_fotos'));
     await render(<Agente />);
@@ -206,7 +217,8 @@ describe('Agente con IA', () => {
     expect(screen.getByText('Llegaste al límite de 10 fotos por día. Mañana podés mandar más.')).toBeTruthy();
   });
 
-  it('el historial que va al servidor marca los mensajes que tenían foto', async () => {
+  it('el historial que va al servidor marca los mensajes que tenían foto (Pro: sin anuncio)', async () => {
+    useApp.setState({ plan: 'pro' });
     mockFoto.mockResolvedValue({ tipo: 'ok', foto: FOTO });
     mockPreguntar.mockResolvedValueOnce(ia('Es oídio.')).mockResolvedValueOnce(ia('Sí, sacá esas hojas.'));
     await render(<Agente />);
@@ -218,6 +230,68 @@ describe('Agente con IA', () => {
     ]);
   });
 
+  it('en Gratis la foto queda pendiente hasta ver un anuncio; visto completo, se manda (D-48)', async () => {
+    mockFoto.mockResolvedValue({ tipo: 'ok', foto: FOTO });
+    mockAnuncio.mockResolvedValue('recompensa');
+    mockPreguntar.mockResolvedValue(ia('Veo pulgones.'));
+    await render(<Agente />);
+    expect(screen.getByText('En Gratis, cada foto se analiza después de un anuncio corto. Con Pro, sin anuncios.')).toBeTruthy();
+    await fireEvent.changeText(screen.getByLabelText('Escribí tu pregunta'), '¿Qué bichos son?');
+    await fireEvent.press(screen.getByText('Sacar foto'));
+    expect(screen.getByText('Para analizar la foto, mirá un anuncio corto.')).toBeTruthy();
+    expect(mockPreguntar).not.toHaveBeenCalled();
+    await fireEvent.press(screen.getByTestId('foto-ver-anuncio'));
+    expect(mockAnuncio).toHaveBeenCalledWith('foto');
+    expect(mockPreguntar.mock.calls[0][0]).toMatchObject({ pregunta: '¿Qué bichos son?', foto: { datos: '/9j/4AAQ' }, historial: [] });
+    expect(screen.getByText('Veo pulgones.')).toBeTruthy();
+    expect(screen.queryByText('Para analizar la foto, mirá un anuncio corto.')).toBeNull();
+  });
+
+  it('si el anuncio se cierra antes, la foto sigue pendiente; si no hay anuncio, se manda igual con un aviso', async () => {
+    mockFoto.mockResolvedValue({ tipo: 'ok', foto: FOTO });
+    mockPreguntar.mockResolvedValue(ia('Es oídio.'));
+    await render(<Agente />);
+    await fireEvent.press(screen.getByText('Sacar foto'));
+    mockAnuncio.mockResolvedValueOnce('cerrado');
+    await fireEvent.press(screen.getByTestId('foto-ver-anuncio'));
+    expect(mockPreguntar).not.toHaveBeenCalled();
+    expect(screen.getByText('Para analizar la foto, mirá un anuncio corto.')).toBeTruthy();
+    mockAnuncio.mockResolvedValueOnce('error');
+    await fireEvent.press(screen.getByTestId('foto-ver-anuncio'));
+    expect(screen.getByText('No había un anuncio disponible: analizo la foto igual.')).toBeTruthy();
+    expect(mockPreguntar).toHaveBeenCalledTimes(1);
+    expect(screen.getByText('Es oídio.')).toBeTruthy();
+  });
+
+  it('sin fotos o preguntas hoy, o sin conexión, avisa sin anuncio', async () => {
+    mockFoto.mockResolvedValue({ tipo: 'ok', foto: FOTO });
+    await render(<Agente />);
+    mockUso.mockResolvedValueOnce({ ...USO, fotos: { usadas: 10, limite: 10 } });
+    await fireEvent.press(screen.getByText('Sacar foto'));
+    expect(screen.getByText('Llegaste al límite de 10 fotos por día. Mañana podés mandar más.')).toBeTruthy();
+    mockUso.mockResolvedValueOnce({ ...USO, preguntas: { usadas: 6, limite: 6, extra: 0 } });
+    await fireEvent.press(screen.getByText('Sacar foto'));
+    expect(screen.getByText(/^Llegaste al límite de preguntas al guía por hoy/)).toBeTruthy();
+    expect(screen.getByText('Ver un anuncio y sumar 3 preguntas')).toBeTruthy();
+    mockUso.mockRejectedValueOnce(new ErrorAgente('sin_conexion'));
+    await fireEvent.press(screen.getByText('Sacar foto'));
+    expect(screen.getByText(/^No pude analizar la foto porque no hay conexión/)).toBeTruthy();
+    expect(screen.queryByTestId('foto-ver-anuncio')).toBeNull();
+    expect(mockAnuncio).not.toHaveBeenCalled();
+    expect(mockPreguntar).not.toHaveBeenCalled();
+  });
+
+  it('una foto pendiente se puede descartar o llevar a Pro', async () => {
+    mockFoto.mockResolvedValue({ tipo: 'ok', foto: FOTO });
+    await render(<Agente />);
+    await fireEvent.press(screen.getByText('Sacar foto'));
+    await fireEvent.press(screen.getByTestId('foto-pasar-pro'));
+    expect(mockNavegar).toHaveBeenCalledWith({ pathname: '/plan', params: { origen: 'foto' } });
+    await fireEvent.press(screen.getByTestId('foto-descartar'));
+    expect(screen.queryByText('Para analizar la foto, mirá un anuncio corto.')).toBeNull();
+    expect(screen.queryByLabelText('Foto subida por el usuario')).toBeNull();
+  });
+
   it('sin conexión responde con las reglas y lo aclara', async () => {
     mockPreguntar.mockRejectedValue(new ErrorAgente('sin_conexion'));
     await render(<Agente />);
@@ -225,7 +299,8 @@ describe('Agente con IA', () => {
     expect(screen.getByText(/^No pude conectarme con el guía\. Te respondo con reglas simples: Revisá el envés de las hojas/)).toBeTruthy();
   });
 
-  it('reconoce con fotos y preguntas: candidatos, certeza y opciones como botones (D-31)', async () => {
+  it('reconoce con fotos y preguntas: candidatos, certeza y opciones como botones (D-31) (Pro: sin anuncio)', async () => {
+    useApp.setState({ plan: 'pro' });
     mockFoto.mockResolvedValue({ tipo: 'ok', foto: FOTO });
     mockPreguntar
       .mockResolvedValueOnce({

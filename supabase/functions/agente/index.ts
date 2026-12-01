@@ -10,6 +10,9 @@
  * - Anuncios con recompensa (D-38): `{ accion: "anuncio" }` suma preguntas para hoy, con tope diario.
  * - Reportes (D-46): `{ accion: "reportar", texto, motivo, comentario, idioma }` guarda el reporte de una
  *   respuesta del guía en reportes_ia (lo pide Google Play), con un tope por usuario cada 24 horas.
+ * - Uso de hoy (D-48): `{ accion: "uso" }` devuelve si es Pro, las preguntas y las fotos usadas con sus límites y
+ *   los anuncios vistos con su tope (la app decide con eso si pide un anuncio antes de mandar una foto).
+ * - plant.id solo en Pro (D-48, `KINDWISE_EN_GRATIS`); el límite de fotos es por plan.
  * - Límite diario y memoria según el plan (D-34): Pro (entitlement `pro` de RevenueCat, H5) usa el historial
  *   de los cultivos y 30 preguntas por día; Gratis, los datos básicos y 6 preguntas por día.
  * Secretos (nunca en la app): ANTHROPIC_API_KEY, ANTHROPIC_MODEL (opcional), REVENUECAT_SECRET_KEY (H5),
@@ -24,8 +27,10 @@ import {
   ANUNCIOS_POR_DIA,
   LIMITE_DIARIO,
   PREGUNTAS_POR_ANUNCIO,
+  armarUso,
   esPedidoDeAnuncio,
   esPedidoDeReporte,
+  esPedidoDeUso,
   LIMITE_FOTOS_DIARIO,
   MAX_REPORTES_DIA,
   MODELO_POR_DEFECTO,
@@ -38,10 +43,12 @@ import {
   pedidoPlantId,
   respuestaDelModelo,
   validarPedido,
+  usaServicioDeReconocimiento,
   validarReporte,
   type CandidatoServicio,
   type Foto,
 } from '../_shared/agente.ts';
+import { diaArgentina } from '../_shared/examenes.ts';
 import { esPro } from '../_shared/revenuecat.ts';
 
 const CORS = {
@@ -121,6 +128,23 @@ Deno.serve(async (req) => {
     return json({ extra: PREGUNTAS_POR_ANUNCIO, restantes: Math.max(0, ANUNCIOS_POR_DIA - Number(anuncios)) });
   }
 
+  // Uso de hoy (D-48): para decidir en la app si una foto en Gratis pide antes un anuncio. Solo lee.
+  if (esPedidoDeUso(cuerpo)) {
+    const pro = await esPro(user.id).catch(() => false);
+    const admin = createClient(url, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
+    const { data: fila, error: errorUso } = await admin
+      .from('agente_uso')
+      .select('preguntas, fotos, extra, anuncios')
+      .eq('usuario', user.id)
+      .eq('dia', diaArgentina())
+      .maybeSingle();
+    if (errorUso) {
+      console.error('agente_uso', errorUso.message);
+      return json({ error: 'servidor' }, 500);
+    }
+    return json(armarUso(fila, pro));
+  }
+
   // Reporte de una respuesta del guía (D-46): lo guarda solo el servidor, con un tope cada 24 horas.
   if (esPedidoDeReporte(cuerpo)) {
     const r = validarReporte(cuerpo);
@@ -158,7 +182,7 @@ Deno.serve(async (req) => {
     p_usuario: user.id,
     p_limite: pro ? LIMITE_DIARIO.pro : LIMITE_DIARIO.gratis,
     p_foto: conFoto,
-    p_limite_fotos: LIMITE_FOTOS_DIARIO,
+    p_limite_fotos: pro ? LIMITE_FOTOS_DIARIO.pro : LIMITE_FOTOS_DIARIO.gratis,
   });
   if (errorUso) {
     console.error('agente_consumir', errorUso.message);
@@ -170,7 +194,8 @@ Deno.serve(async (req) => {
     return json({ error: 'servidor' }, 500);
   }
 
-  const servicio = v.pedido.foto ? await reconocerConServicio(v.pedido.foto) : [];
+  // plant.id solo si el servidor confirmó Pro (D-48): cada consulta consume créditos de Kindwise.
+  const servicio = v.pedido.foto && usaServicioDeReconocimiento(pro) ? await reconocerConServicio(v.pedido.foto) : [];
 
   try {
     const respuesta = await anthropic.beta.messages.create({

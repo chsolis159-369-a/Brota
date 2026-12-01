@@ -154,7 +154,13 @@
       "sinPermiso": "To take photos, BROTA needs permission to use the camera. You can grant it in the phone settings or choose a photo from the gallery.",
       "error": "I couldn't open the photo. Try again or choose another one.",
       "sinConexion": "I couldn't analyze the photo because there's no connection to the guide. Try again in a while.",
-      "limite": "You've reached the limit of {{n}} photos per day. You can send more tomorrow."
+      "limite": "You've reached the limit of {{n}} photos per day. You can send more tomorrow.",
+      "anuncioGratis": "On Free, each photo is analyzed after a short ad. With Pro, no ads.",
+      "pendiente": "To analyze the photo, watch a short ad.",
+      "verAnuncio": "Watch ad and analyze",
+      "pasarPro": "Go Pro: no ads",
+      "descartar": "Discard",
+      "sinAnuncio": "No ad was available: I'm analyzing the photo anyway."
     },
     "reco": {
       "titulo": "What it could be",

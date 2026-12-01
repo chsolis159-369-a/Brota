@@ -9,6 +9,12 @@ export const FOTO_AGENTE = true;
 /** Anuncios con recompensa en el Agente para sumar preguntas en Gratis (D-38, pedido del usuario). */
 export const ANUNCIOS_AGENTE = true;
 
+/**
+ * En Gratis, cada foto al guía se analiza después de un anuncio con recompensa que la persona elige ver (D-48,
+ * pedido del usuario). Si no hay anuncio disponible, la foto se analiza igual. En Pro no hay anuncios.
+ */
+export const ANUNCIO_POR_FOTO = true;
+
 /** Versión pública de prueba: muestra la etiqueta "Prueba" y oculta Business. */
 export const VERSION_PRUEBA = true;
 

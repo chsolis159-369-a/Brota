@@ -32,6 +32,11 @@ export const PREGUNTAS_AGENTE_GRATIS = 6;
 /** Anuncio con recompensa (D-38): preguntas extra por anuncio visto y anuncios como máximo por día. */
 export const PREGUNTAS_POR_ANUNCIO = 3;
 export const ANUNCIOS_POR_DIA = 3;
+/**
+ * Fotos por día al Agente, por plan (D-48; antes un solo límite de 10, D-30). La app las usa sin conexión; con
+ * conexión, las que devuelve el servidor. Una prueba verifica que coincidan con LIMITE_FOTOS_DIARIO del servidor.
+ */
+export const FOTOS_AGENTE_DIA = { gratis: 10, pro: 10 } as const;
 
 export const PTS_REGISTRO = 2;
 export const PTS_MEDICION = 4;

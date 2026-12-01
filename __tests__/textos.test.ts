@@ -72,6 +72,8 @@ const NUEVOS = new Set([
   ...Object.keys(esAR.planes.restaurado).map((k) => `planes.restaurado.${k}`),
   // La línea de una medición al exportar: el prototipo la arma con partes sueltas (textoExport).
   'cultivo.exportar.medicion',
+  // Un anuncio por foto en Gratis (D-48).
+  ...['anuncioGratis', 'pendiente', 'verAnuncio', 'pasarPro', 'descartar', 'sinAnuncio'].map((k) => `agente.foto.${k}`),
 ]);
 
 /** Hojas de un objeto de textos, con su clave completa. */

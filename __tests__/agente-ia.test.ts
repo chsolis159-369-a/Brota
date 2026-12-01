@@ -8,7 +8,7 @@ import { REGLAS_AGENTE } from '@/reglas/agente';
 import { IDIOMAS } from '@/i18n';
 import * as Dominio from '@/reglas/dominio';
 import { PREGUNTAS_AGENTE_GRATIS } from '@/reglas/dominio';
-import { ErrorAgente, hayAgenteIA, preguntarAgenteIA, reportarRespuesta, sumarPreguntasPorAnuncio } from '@/servicios/agenteIA';
+import { consultarUso, ErrorAgente, hayAgenteIA, preguntarAgenteIA, reportarRespuesta, sumarPreguntasPorAnuncio } from '@/servicios/agenteIA';
 
 import {
   ANUNCIOS_POR_DIA,
@@ -16,6 +16,10 @@ import {
   PREGUNTAS_POR_ANUNCIO,
   esPedidoDeAnuncio,
   esPedidoDeReporte,
+  esPedidoDeUso,
+  armarUso,
+  KINDWISE_EN_GRATIS,
+  usaServicioDeReconocimiento,
   IDIOMAS_RESPUESTA,
   LIMITE_DIARIO,
   LIMITE_FOTOS_DIARIO,
@@ -65,7 +69,9 @@ describe('reglas del agente con IA', () => {
     expect(MODELO_POR_DEFECTO).toBe('claude-sonnet-5-5');
     expect(LIMITE_DIARIO).toEqual({ gratis: 6, pro: 30 });
     expect(LIMITE_DIARIO.gratis).toBe(PREGUNTAS_AGENTE_GRATIS);
-    expect(LIMITE_FOTOS_DIARIO).toBe(10);
+    // El de fotos es por plan desde D-48 y la app usa el mismo sin conexión.
+    expect(LIMITE_FOTOS_DIARIO).toEqual({ gratis: 10, pro: 10 });
+    expect(Dominio.FOTOS_AGENTE_DIA).toEqual(LIMITE_FOTOS_DIARIO);
   });
 
   it('el prompt de sistema conserva las reglas del prototipo', () => {
@@ -306,6 +312,42 @@ describe('servicio de la app', () => {
     const tope = clienteSimulado(true, { data: null, error: { context: { status: 429 } } });
     await expect(reportarRespuesta(reporte, tope.cliente)).rejects.toEqual(new ErrorAgente('tope_reportes'));
     await expect(reportarRespuesta(reporte, null)).rejects.toMatchObject({ motivo: 'sin_conexion' });
+  });
+});
+
+describe('uso de hoy y plant.id (D-48)', () => {
+  it('arma el uso con la fila del día (o en cero) y los límites del plan', () => {
+    expect(esPedidoDeUso({ accion: 'uso' })).toBe(true);
+    expect(esPedidoDeUso({ accion: 'reportar' })).toBe(false);
+    expect(armarUso(null, false)).toEqual({
+      pro: false,
+      preguntas: { usadas: 0, limite: 6, extra: 0 },
+      fotos: { usadas: 0, limite: 10 },
+      anuncios: { vistos: 0, tope: 3 },
+    });
+    expect(armarUso({ preguntas: 4, fotos: 2, extra: 3, anuncios: 1 }, true)).toEqual({
+      pro: true,
+      preguntas: { usadas: 4, limite: 30, extra: 3 },
+      fotos: { usadas: 2, limite: 10 },
+      anuncios: { vistos: 1, tope: 3 },
+    });
+  });
+
+  it('plant.id solo si el servidor confirma Pro', () => {
+    expect(KINDWISE_EN_GRATIS).toBe(false);
+    expect(usaServicioDeReconocimiento(true)).toBe(true);
+    expect(usaServicioDeReconocimiento(false)).toBe(false);
+  });
+
+  it('la app pide el uso con la acción "uso"; si falla, "sin_conexion"', async () => {
+    const uso = armarUso({ preguntas: 1 }, false);
+    const invoke = jest.fn(async () => ({ data: uso, error: null }));
+    const cliente = { auth: { getSession: jest.fn(async () => ({ data: { session: {} } })) }, functions: { invoke } } as unknown as SupabaseClient;
+    expect(await consultarUso(cliente)).toEqual(uso);
+    expect(invoke).toHaveBeenCalledWith('agente', { body: { accion: 'uso' } });
+    invoke.mockResolvedValueOnce({ data: null, error: { context: { status: 500 } } } as never);
+    await expect(consultarUso(cliente)).rejects.toMatchObject({ motivo: 'sin_conexion' });
+    await expect(consultarUso(null)).rejects.toMatchObject({ motivo: 'sin_conexion' });
   });
 });
 

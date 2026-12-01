@@ -111,6 +111,8 @@ En la app (se incluyen en el bundle; no van secretos acá):
 | `EXPO_PUBLIC_REVENUECAT_ANDROID_KEY` | Clave pública de RevenueCat para Android |
 | `EXPO_PUBLIC_ADMOB_REWARDED_ANDROID` | Bloque de anuncios con recompensa de AdMob para Android (D-38). Sin él se usan los de prueba de Google |
 | `EXPO_PUBLIC_ADMOB_REWARDED_IOS` | Bloque de anuncios con recompensa de AdMob para iOS (D-38). Sin él se usan los de prueba de Google |
+| `EXPO_PUBLIC_ADMOB_REWARDED_FOTO_ANDROID` | Bloque con recompensa para analizar una foto en Gratis, Android (D-48). Sin él, el de prueba |
+| `EXPO_PUBLIC_ADMOB_REWARDED_FOTO_IOS` | Bloque con recompensa para analizar una foto en Gratis, iOS (D-48). Sin él, el de prueba |
 
 Solo en el servidor (secretos de las Edge Functions de Supabase, nunca en la app):
 
@@ -120,7 +122,7 @@ Solo en el servidor (secretos de las Edge Functions de Supabase, nunca en la app
 | `ANTHROPIC_API_KEY` | API de Claude para el Agente |
 | `ANTHROPIC_MODEL` | Modelo del Agente; por defecto `claude-sonnet-5-5` |
 | `REVENUECAT_SECRET_KEY` | Validar el entitlement `pro` antes del Examen final y del historial del Agente |
-| `KINDWISE_API_KEY` | Opcional: reconocimiento de especies y problemas con plant.id antes de Claude (D-31). Consume créditos por foto |
+| `KINDWISE_API_KEY` | Opcional: reconocimiento de especies y problemas con plant.id antes de Claude (D-31), solo en Pro (D-48). Consume créditos por foto. Se carga como secreto de GitHub y el workflow de Supabase lo pasa a la función |
 
 Sin estas variables la app funciona en modo local: exámenes y Agente avisan que requieren conexión y el plan queda en Gratis (D-09).
 

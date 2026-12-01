@@ -14,15 +14,16 @@ import { Pantalla } from '@/componentes/Pantalla';
 import { Presionable } from '@/componentes/Presionable';
 import { Tarjeta } from '@/componentes/Tarjeta';
 import { Texto } from '@/componentes/Texto';
-import { ANUNCIOS_AGENTE, FOTO_AGENTE } from '@/config/flags';
+import { ANUNCIO_POR_FOTO, ANUNCIOS_AGENTE, FOTO_AGENTE } from '@/config/flags';
 import { PREGUNTAS_RAPIDAS, responder, type RespuestaAgente } from '@/reglas/agente';
 import { diasDeCultivo } from '@/reglas/cultivos';
-import { ANUNCIOS_POR_DIA, PREGUNTAS_POR_ANUNCIO } from '@/reglas/dominio';
+import { decidirFoto, trasAnuncioFoto } from '@/reglas/anuncios';
+import { ANUNCIOS_POR_DIA, FOTOS_AGENTE_DIA, PREGUNTAS_POR_ANUNCIO } from '@/reglas/dominio';
 import { preguntasDeLaRonda, resumenReconocimiento } from '@/reglas/reconocimiento';
 import {
+  consultarUso,
   ErrorAgente,
   hayAgenteIA,
-  LIMITE_FOTOS_DIARIO,
   MOTIVOS_REPORTE,
   preguntarAgenteIA,
   reportarRespuesta,
@@ -31,8 +32,9 @@ import {
   type Foto,
   type MotivoReporte,
   type Reconocimiento,
+  type UsoAgente,
 } from '@/servicios/agenteIA';
-import { verAnuncioConRecompensa } from '@/servicios/anuncios';
+import { precargarAnuncio, verAnuncioConRecompensa } from '@/servicios/anuncios';
 import { lluviaManana } from '@/servicios/clima';
 import { fotoParaAnalizar } from '@/servicios/fotoAgente';
 import { useApp, type MensajeChat } from '@/store/app';
@@ -120,14 +122,18 @@ export default function Agente() {
 
   /**
    * Agrega el mensaje del usuario al chat, manda la pregunta (y la foto, si hay) al servidor y agrega la
-   * respuesta. El historial se toma antes de sumar el mensaje nuevo, que va aparte.
+   * respuesta. El historial se toma antes de sumar el mensaje nuevo, que va aparte. Una foto que esperaba un
+   * anuncio (D-48) ya está en el chat: se manda desde su lugar (`pendiente`), con el historial anterior a ella.
    */
-  const consultar = async (mensaje: MensajeChat, foto?: Foto) => {
-    const chatPrevio = useApp.getState().chat;
+  const consultar = async (mensaje: MensajeChat, foto?: Foto, pendiente?: MensajeChat) => {
+    const chatActual = useApp.getState().chat;
+    const lugar = pendiente ? chatActual.indexOf(pendiente) : -1;
+    const chatPrevio = lugar >= 0 ? chatActual.slice(0, lugar) : chatActual;
     const historial = historialParaServidor(chatPrevio);
     // Una foto nueva empieza otra ronda de reconocimiento.
     const preguntasHechas = foto ? 0 : preguntasDeLaRonda(chatPrevio);
-    useApp.getState().agregarAlChat(mensaje);
+    if (lugar >= 0) useApp.getState().actualizarMensaje(lugar, mensaje);
+    else useApp.getState().agregarAlChat(mensaje);
     const texto = mensaje.t;
     setPensando(foto ? 'foto' : 'texto');
     try {
@@ -150,7 +156,7 @@ export default function Agente() {
         motivo === 'limite'
           ? t('agente.limite')
           : motivo === 'limite_fotos'
-            ? t('agente.foto.limite', { n: LIMITE_FOTOS_DIARIO })
+            ? t('agente.foto.limite', { n: FOTOS_AGENTE_DIA[plan] })
             : foto
               ? t('agente.foto.sinConexion')
               : `${t('agente.sinConexion')} ${textoRespuesta(respuestaPorReglas(texto))}`;
@@ -167,7 +173,7 @@ export default function Agente() {
     if (viendoAnuncio) return;
     setViendoAnuncio(true);
     try {
-      const resultado = await verAnuncioConRecompensa();
+      const resultado = await verAnuncioConRecompensa('preguntas');
       if (resultado === 'cerrado') return;
       if (resultado === 'error') {
         useApp.getState().agregarAlChat({ de: 'agente', t: t('agente.anuncio.error') });
@@ -213,7 +219,62 @@ export default function Agente() {
       return;
     }
     setPregunta('');
-    await consultar({ de: 'vos', t: texto, foto: r.foto.uri }, { tipo: r.foto.tipo, datos: r.foto.base64 });
+    const mensaje: MensajeChat = { de: 'vos', t: texto, foto: r.foto.uri };
+    const foto: Foto = { tipo: r.foto.tipo, datos: r.foto.base64 };
+    // En Gratis, la foto se analiza después de un anuncio corto (D-48). Antes se mira el uso de hoy: sin fotos o
+    // preguntas, o sin conexión, se avisa sin anuncio.
+    if (plan === 'gratis' && ANUNCIO_POR_FOTO) {
+      setPensando('texto');
+      let uso: UsoAgente | 'sin_conexion';
+      try {
+        uso = await consultarUso();
+      } catch {
+        uso = 'sin_conexion';
+      } finally {
+        setPensando(false);
+      }
+      const decision = decidirFoto({ plan, anuncioPorFoto: ANUNCIO_POR_FOTO, prohibida: false, uso });
+      const avisar = (aviso: string) => useApp.getState().agregarAlChat(mensaje, { de: 'agente', t: aviso });
+      if (decision === 'sin_conexion') return avisar(t('agente.foto.sinConexion'));
+      if (decision === 'limite_preguntas') {
+        avisar(t('agente.limite'));
+        if (ANUNCIOS_AGENTE) setOfrecerAnuncio(true);
+        setOfrecerPro(true);
+        return;
+      }
+      if (decision === 'limite_fotos') {
+        avisar(t('agente.foto.limite', { n: uso === 'sin_conexion' ? FOTOS_AGENTE_DIA.gratis : uso.fotos.limite }));
+        setOfrecerPro(true);
+        return;
+      }
+      if (decision === 'anuncio') {
+        useApp.getState().agregarAlChat({ ...mensaje, pendiente: foto });
+        void precargarAnuncio('foto');
+        return;
+      }
+    }
+    await consultar(mensaje, foto);
+  };
+
+  /**
+   * Foto pendiente (D-48): con el anuncio visto completo se manda; si se cerró antes, sigue pendiente; si no había
+   * anuncio, se manda igual con un aviso. Nunca se traba por falta de anuncios.
+   */
+  const verAnuncioFoto = async (m: MensajeChat) => {
+    if (viendoAnuncio || pensando || !m.pendiente) return;
+    setViendoAnuncio(true);
+    const resultado = await verAnuncioConRecompensa('foto');
+    setViendoAnuncio(false);
+    const accion = trasAnuncioFoto(resultado);
+    if (accion === 'pendiente' || !useApp.getState().chat.includes(m)) return;
+    const { pendiente, ...enviado } = m;
+    if (accion === 'enviar_sin_anuncio') useApp.getState().agregarAlChat({ de: 'agente', t: t('agente.foto.sinAnuncio') });
+    await consultar(enviado, pendiente, m);
+  };
+
+  const descartarFoto = (m: MensajeChat) => {
+    const lugar = useApp.getState().chat.indexOf(m);
+    if (lugar >= 0) useApp.getState().quitarMensaje(lugar);
   };
 
   return (
@@ -248,6 +309,14 @@ export default function Agente() {
               {t('agente.foto.pista')}
             </Texto>
           </View>
+          {plan === 'gratis' && ANUNCIO_POR_FOTO ? (
+            <View style={[estilos.pista, estilos.arriba]}>
+              <Icono nombre="anuncio" color={c.muted} tamano={TAMANO_ICONO.chico} />
+              <Texto variante="secundario" style={estilos.flex}>
+                {t('agente.foto.anuncioGratis')}
+              </Texto>
+            </View>
+          ) : null}
         </Tarjeta>
       ) : null}
 
@@ -263,6 +332,27 @@ export default function Agente() {
         <View key={i}>
           <Burbuja m={m} ultima={i === chat.length - 1} alt={t('agente.foto.alt')} />
           {m.ia ? <ReportarRespuesta texto={m.t} idioma={i18n.language} indice={i} /> : null}
+          {m.pendiente ? (
+            <Tarjeta style={estilos.pendiente}>
+              <Texto variante="cuerpo">{t('agente.foto.pendiente')}</Texto>
+              <Boton
+                texto={viendoAnuncio ? t('agente.anuncio.cargando') : t('agente.foto.verAnuncio')}
+                icono="anuncio"
+                onPress={() => void verAnuncioFoto(m)}
+                disabled={viendoAnuncio || !!pensando}
+                style={estilos.arriba}
+                testID="foto-ver-anuncio"
+              />
+              <Boton
+                texto={t('agente.foto.pasarPro')}
+                variante="secundario"
+                icono="pro"
+                onPress={() => router.navigate({ pathname: '/plan', params: { origen: 'foto' } })}
+                testID="foto-pasar-pro"
+              />
+              <Boton texto={t('agente.foto.descartar')} variante="secundario" onPress={() => descartarFoto(m)} style={estilos.sinMargenAbajo} testID="foto-descartar" />
+            </Tarjeta>
+          ) : null}
         </View>
       ))}
       {(() => {
@@ -491,6 +581,8 @@ const estilos = StyleSheet.create({
     paddingRight: ESPACIO.md,
   },
   reporte: { marginLeft: MEDIDAS.avatar + ESPACIO.sm, marginBottom: ESPACIO.md },
+  pendiente: { marginLeft: MEDIDAS.avatar + ESPACIO.sm, marginBottom: ESPACIO.md, gap: ESPACIO.xs },
+  arriba: { marginTop: ESPACIO.sm },
   sinMargenAbajo: { marginBottom: 0 },
   reco: { borderTopWidth: TRAZO.fino, paddingTop: ESPACIO.sm, gap: ESPACIO.sm },
   recoCabecera: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: ESPACIO.xs },

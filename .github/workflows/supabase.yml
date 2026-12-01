@@ -68,12 +68,15 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           ANTHROPIC_MODEL: ${{ vars.ANTHROPIC_MODEL }}
           REVENUECAT_SECRET_KEY: ${{ secrets.REVENUECAT_SECRET_KEY }}
+          # Opcional (D-31): plant.id de Kindwise, solo para las fotos de usuarios Pro (D-48).
+          KINDWISE_API_KEY: ${{ secrets.KINDWISE_API_KEY }}
         run: |
           archivo="$RUNNER_TEMP/funciones.env"
           : > "$archivo"
           [ -n "$ANTHROPIC_API_KEY" ] && printf 'ANTHROPIC_API_KEY=%s\n' "$ANTHROPIC_API_KEY" >> "$archivo"
           [ -n "$ANTHROPIC_MODEL" ] && printf 'ANTHROPIC_MODEL=%s\n' "$ANTHROPIC_MODEL" >> "$archivo"
           [ -n "$REVENUECAT_SECRET_KEY" ] && printf 'REVENUECAT_SECRET_KEY=%s\n' "$REVENUECAT_SECRET_KEY" >> "$archivo"
+          [ -n "$KINDWISE_API_KEY" ] && printf 'KINDWISE_API_KEY=%s\n' "$KINDWISE_API_KEY" >> "$archivo"
           if [ -s "$archivo" ]; then supabase secrets set --env-file "$archivo" --yes; fi
           rm -f "$archivo"
       - name: Publicar las funciones

@@ -61,8 +61,43 @@ export const MAX_MENSAJE_HISTORIAL = 1200;
 export const MAX_CULTIVOS = 3;
 export const MAX_REGISTROS = 5;
 
-/** Fotos para analizar por usuario y por día, además del límite de preguntas (D-30). */
-export const LIMITE_FOTOS_DIARIO = 10;
+/**
+ * Fotos para analizar por usuario y por día, además del límite de preguntas (D-30). Por plan desde D-48, para
+ * poder bajarlo rápido en uno solo; una prueba verifica que coincida con el de la app (src/reglas/dominio.ts).
+ */
+export const LIMITE_FOTOS_DIARIO = { gratis: 10, pro: 10 } as const;
+
+/**
+ * plant.id (Kindwise) solo en Pro (D-48): cada foto pide especie y salud (2 créditos, unos € 0,10 a precio base)
+ * y un anuncio con recompensa rinde del orden de US$ 0,002. En Gratis la foto la analiza solo Claude.
+ */
+export const KINDWISE_EN_GRATIS = false;
+
+/** ¿Se consulta plant.id con esta foto? Solo si el servidor confirmó Pro (o si se habilita para Gratis). */
+export const usaServicioDeReconocimiento = (pro: boolean): boolean => pro || KINDWISE_EN_GRATIS;
+
+/** ¿El cuerpo pide el uso de hoy (D-48)? */
+export const esPedidoDeUso = (cuerpo: unknown): boolean =>
+  !!cuerpo && typeof cuerpo === 'object' && (cuerpo as Record<string, unknown>).accion === 'uso';
+
+/** Uso del guía hoy: lo que devuelve `accion: "uso"` (D-48). */
+export type UsoAgente = {
+  pro: boolean;
+  preguntas: { usadas: number; limite: number; extra: number };
+  fotos: { usadas: number; limite: number };
+  anuncios: { vistos: number; tope: number };
+};
+
+/** Arma el uso de hoy con la fila de agente_uso (o sin fila, si todavía no preguntó nada). */
+export function armarUso(fila: { preguntas?: number; fotos?: number; extra?: number; anuncios?: number } | null, pro: boolean): UsoAgente {
+  const plan = pro ? 'pro' : 'gratis';
+  return {
+    pro,
+    preguntas: { usadas: fila?.preguntas ?? 0, limite: LIMITE_DIARIO[plan], extra: fila?.extra ?? 0 },
+    fotos: { usadas: fila?.fotos ?? 0, limite: LIMITE_FOTOS_DIARIO[plan] },
+    anuncios: { vistos: fila?.anuncios ?? 0, tope: ANUNCIOS_POR_DIA },
+  };
+}
 /** Tamaño máximo de la foto en base64 (la app la manda achicada a 1280 px, unos 300 KB). */
 export const MAX_FOTO_BASE64 = 2_000_000;
 export const TIPOS_FOTO = ['image/jpeg', 'image/png', 'image/webp'] as const;

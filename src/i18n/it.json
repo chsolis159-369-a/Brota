@@ -154,7 +154,13 @@
       "sinPermiso": "Per scattare foto, BROTA ha bisogno del permesso di usare la fotocamera. Puoi darlo nelle impostazioni del telefono o scegliere una foto dalla galleria.",
       "error": "Non sono riuscito ad aprire la foto. Riprova o scegline un'altra.",
       "sinConexion": "Non sono riuscito ad analizzare la foto perché non c'è connessione con la guida. Riprova tra poco.",
-      "limite": "Hai raggiunto il limite di {{n}} foto al giorno. Domani puoi inviarne altre."
+      "limite": "Hai raggiunto il limite di {{n}} foto al giorno. Domani puoi inviarne altre.",
+      "anuncioGratis": "Con Gratis, ogni foto si analizza dopo un breve annuncio. Con Pro, senza annunci.",
+      "pendiente": "Per analizzare la foto, guarda un breve annuncio.",
+      "verAnuncio": "Guarda l'annuncio e analizza",
+      "pasarPro": "Passa a Pro: senza annunci",
+      "descartar": "Scarta",
+      "sinAnuncio": "Non c'era un annuncio disponibile: analizzo comunque la foto."
     },
     "reco": {
       "titulo": "Cosa può essere",

@@ -1,9 +1,9 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 
-import type { Candidato, Certeza, CultivoContexto, Foto, MotivoReporte, Reconocimiento, Turno } from '../../supabase/functions/_shared/agente';
+import type { Candidato, Certeza, CultivoContexto, Foto, MotivoReporte, Reconocimiento, Turno, UsoAgente } from '../../supabase/functions/_shared/agente';
 import { asegurarSesion, supabase } from './supabase';
 
-export type { Candidato, Certeza, CultivoContexto, Foto, MotivoReporte, Reconocimiento, Turno };
+export type { Candidato, Certeza, CultivoContexto, Foto, MotivoReporte, Reconocimiento, Turno, UsoAgente };
 export { LIMITE_FOTOS_DIARIO, MAX_PREGUNTAS_RECO, MOTIVOS_REPORTE } from '../../supabase/functions/_shared/agente';
 
 /** Motivo por el que el Agente con IA no respondió. */
@@ -107,4 +107,20 @@ export async function reportarRespuesta(reporte: PedidoReporte, cliente: Supabas
     throw new ErrorAgente('sin_conexion');
   }
   if (!data?.ok) throw new ErrorAgente('sin_conexion');
+}
+
+/**
+ * Uso del guía hoy (D-48): si es Pro, preguntas y fotos usadas con sus límites y anuncios vistos con su tope.
+ * Lanza ErrorAgente('sin_conexion') si no se puede saber.
+ */
+export async function consultarUso(cliente: SupabaseClient | null = supabase): Promise<UsoAgente> {
+  if (!cliente) throw new ErrorAgente('sin_conexion');
+  try {
+    await asegurarSesion(cliente);
+  } catch {
+    throw new ErrorAgente('sin_conexion');
+  }
+  const { data, error } = await cliente.functions.invoke<UsoAgente>('agente', { body: { accion: 'uso' } });
+  if (error || !data || typeof data.preguntas?.usadas !== 'number' || typeof data.fotos?.limite !== 'number') throw new ErrorAgente('sin_conexion');
+  return data;
 }
