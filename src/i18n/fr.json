@@ -56,16 +56,24 @@
     "ver": "Voir comment nous traitons tes données",
     "ocultar": "Masquer",
     "tusDatos": "Tes données",
-    "version": "Version bêta. Le texte définitif sur la confidentialité sera publié avant le lancement.",
+    "version": "Dernière mise à jour : 1er décembre 2026.",
     "items": [
-      "Nous enregistrons ce que tu saisis : cultures, entrées, mesures, photos, progression et résultats d'examens.",
-      "Tes cultures, entrées, mesures et ta progression restent sur ton téléphone. Les questions et les photos que tu envoies au guide passent par notre serveur et par le service d'intelligence artificielle uniquement pour te répondre : nous ne conservons pas les photos.",
-      "Tu peux supprimer ton compte et toutes les données depuis Réglages > Profil.",
-      "Avec l'offre Gratuite, tu peux regarder des pubs Google AdMob pour avoir plus de questions pour le guide. Ce sont des pubs non personnalisées : nous n'utilisons pas tes données pour les choisir."
+      "Tes cultures, le journal, les mesures, les photos de tes cultures, les tâches et ta progression restent uniquement sur ton téléphone.",
+      "Nous ne te demandons ni nom, ni e-mail, ni numéro de téléphone : l'app utilise un compte anonyme. Notre serveur garde l'utilisation quotidienne du guide, tes examens et les signalements de réponses que tu envoies.",
+      "Ce que tu envoies au guide (ta question, les derniers messages et les données de tes cultures ; en Pro, aussi tes entrées du journal) va à notre serveur et à Claude, d'Anthropic, uniquement pour te répondre. Les photos aussi ; en Pro, également à plant.id (Kindwise). Nous ne gardons ni les photos ni les conversations.",
+      "L'offre Gratuite affiche des annonces Google AdMob, qui utilisent l'identifiant publicitaire du téléphone. Là où la loi l'exige, tu choisis dans l'avis de consentement si elles sont personnalisées et tu peux le modifier dans Réglages > Confidentialité des annonces. Pro n'a pas d'annonces.",
+      "L'abonnement se paie avec Google Play ou l'App Store : nous ne voyons jamais les données de ta carte. RevenueCat nous confirme si tu as Pro, avec l'identifiant anonyme de ton compte.",
+      "Pour la météo, nous utilisons ta position approximative (jamais la position précise) : nous l'envoyons à un service de prévisions, elle n'est ni enregistrée ni envoyée à notre serveur.",
+      "Pour l'instant, nous n'utilisons aucun service de statistiques ni de rapport d'erreurs, et nous ne vendons pas tes données.",
+      "Tu peux supprimer ton compte et toutes tes données, sur le téléphone et sur le serveur, depuis Réglages > Profil. Supprimer le compte n'annule pas l'abonnement.",
+      "Tu peux demander l'accès, la rectification, la mise à jour ou la suppression de tes données (loi argentine 25.326) à l'adresse e-mail indiquée dans la politique complète.",
+      "La personne concernée a le droit d'accéder gratuitement à ses données personnelles à des intervalles d'au moins six mois, sauf si un intérêt légitime est démontré, conformément à l'article 14, alinéa 3 de la loi nº 25.326.",
+      "L'AGENCE D'ACCÈS À L'INFORMATION PUBLIQUE, en tant qu'Organe de Contrôle de la loi nº 25.326, est habilitée à traiter les plaintes et réclamations des personnes lésées dans leurs droits par le non-respect des règles en vigueur en matière de protection des données personnelles."
     ],
     "borrar": "Supprimer mon compte et toutes les données",
-    "confirmarTexto": "Les cultures, le journal, la progression, les examens et les tâches seront supprimés de cet appareil. C'est irréversible.",
-    "confirmar": "Confirmer la suppression"
+    "confirmarTexto": "Cela supprime les cultures, le journal, la progression, les examens et les tâches de cet appareil, ainsi que ton compte anonyme et ce que garde le serveur (utilisation du guide, examens et signalements). C’est irréversible.",
+    "confirmar": "Confirmer la suppression",
+    "verWeb": "Lire la politique complète"
   },
   "agente": {
     "saludo": "Bonjour, je suis ton guide de culture. Pose-moi tes questions ou utilise les questions rapides.",
@@ -139,6 +147,22 @@
       "listo": "C'est fait : tu as {{n}} questions de plus pour aujourd'hui. Tu peux continuer.",
       "tope": "Tu as déjà vu les {{n}} pubs du jour. Tes questions reviennent demain.",
       "error": "Aucune pub n'est disponible pour l'instant. Réessaie dans un moment."
+    },
+    "reporte": {
+      "boton": "Signaler",
+      "a11y": "Signaler cette réponse du guide",
+      "titulo": "Quel est le problème de cette réponse ?",
+      "motivos": {
+        "ofensiva": "Offensante",
+        "peligrosa": "Dangereuse",
+        "incorrecta": "Incorrecte",
+        "otra": "Autre"
+      },
+      "comentario": "Commentaire (facultatif)",
+      "enviar": "Envoyer le signalement",
+      "gracias": "Merci, nous allons l'examiner.",
+      "error": "Je n'ai pas pu envoyer le signalement. Réessaie dans un moment.",
+      "tope": "Tu as atteint la limite de signalements pour aujourd'hui. Réessaie demain."
     }
   },
   "aprender": {
@@ -612,18 +636,21 @@
   "terminos": {
     "titulo": "Conditions générales",
     "ver": "Voir les conditions générales",
-    "version": "Version bêta. Le texte définitif sera publié avant le lancement.",
+    "version": "Dernière mise à jour : 1er décembre 2026.",
     "items": [
-      "BROTA est une app pour suivre tes cultures et apprendre à leur sujet. En l'utilisant, tu acceptes ces conditions.",
-      "Le contenu est éducatif et général. Il ne remplace pas l'avis d'un agronome ou d'un technicien : face à un problème grave, consulte un professionnel.",
-      "Le guide utilise l'intelligence artificielle et peut se tromper. Vérifie ses réponses avant d'appliquer un traitement.",
-      "BROTA ne donne pas d'informations sur les doses, la consommation ou la vente de substances.",
-      "Tu es responsable de respecter les lois de ton pays concernant ce que tu cultives.",
-      "L'offre Pro se paie par les achats de l'App Store ou de Google Play. L'abonnement se renouvelle automatiquement jusqu'à ce que tu l'annules depuis ton compte de la boutique, au moins 24 heures avant la fin de la période.",
-      "L'attestation de l'Examen final est une reconnaissance interne de BROTA, sans valeur académique ni juridique.",
+      "BROTA est une app pour tenir le journal de tes cultures et apprendre à les soigner. En l'utilisant, tu acceptes ces conditions.",
+      "Le contenu est éducatif et général. Il ne remplace pas l'avis d'un agronome ou d'un technicien : en cas de problème grave, consulte un professionnel.",
+      "Les réponses du guide sont générées par une intelligence artificielle et peuvent contenir des erreurs. Vérifie-les avant d'appliquer un traitement. Si l'une d'elles te semble offensante, dangereuse ou incorrecte, signale-la avec « Signaler ».",
+      "BROTA ne donne aucune information sur les doses, la consommation ou la vente de substances. Tu es responsable de respecter les lois de ton pays sur ce que tu cultives.",
+      "L'offre Gratuite ne coûte rien et inclut des annonces Google AdMob. L'offre Pro est un abonnement payant, sans annonces.",
+      "Pro se paie avec Google Play ou l'App Store, au mois ou à l'année. Si la boutique te propose un essai gratuit, il est facturé à la fin, sauf si tu l'annules avant.",
+      "L'abonnement se renouvelle automatiquement jusqu'à ce que tu l'annules depuis ton compte de la boutique, au moins 24 heures avant la fin de la période. Les paiements et remboursements sont gérés par la boutique. En Argentine, tu peux révoquer l'achat dans un délai de 10 jours (loi 24.240).",
+      "Supprimer ton compte ou désinstaller l'app n'annule pas l'abonnement. Si tu changes de téléphone, utilise « Restaurer les achats » dans Offre.",
+      "Les points, les niveaux et l'attestation de l'Examen final sont une reconnaissance interne de BROTA, sans valeur académique ni légale.",
       "Tu peux supprimer ton compte et toutes tes données quand tu veux, depuis Réglages > Profil.",
-      "Nous pouvons mettre à jour ces conditions. Si le changement est important, nous te prévenons dans l'app."
-    ]
+      "Nous pouvons mettre à jour ces conditions ; si le changement est important, nous te prévenons dans l'app. Elles sont régies par les lois de la République argentine."
+    ],
+    "verWeb": "Lire les conditions complètes"
   },
   "niveles": {
     "Inexperto": "Débutant",

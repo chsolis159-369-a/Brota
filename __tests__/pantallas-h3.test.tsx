@@ -235,7 +235,7 @@ describe('Plan', () => {
     await fireEvent.changeText(screen.getByLabelText('¿Qué te gustó? ¿Qué falló o te confundió?'), 'Muy clara');
     await fireEvent.press(screen.getByText('Copiar mi opinión'));
     const copiado = (Clipboard.setStringAsync as jest.Mock).mock.calls[0][0] as string;
-    expect(copiado).toMatch(/^BROTA prueba 0\.9 · \d{4}-\d{2}-\d{2}\nPlan: Gratis\nCalificación: 4\/5\nCultivos propios: 0\n/);
+    expect(copiado).toMatch(/^BROTA 1\.0\.0 · \d{4}-\d{2}-\d{2}\nPlan: Gratis\nCalificación: 4\/5\nCultivos propios: 0\n/);
     expect(copiado).toMatch(/Errores capturados: ninguno\n\nComentario:\nMuy clara$/);
   });
 

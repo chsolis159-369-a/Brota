@@ -9,6 +9,7 @@ import PantallaConfiguracion from '@/app/configuracion';
 import { Texto } from '@/componentes/Texto';
 import { inicializarDatos, migrar } from '@/db';
 import i18n from '@/i18n';
+import { abrirEnlace } from '@/servicios/enlaces';
 import { useApp } from '@/store/app';
 import { useDatos } from '@/store/datos';
 import { ESCALA_LETRA, usePreferencias } from '@/store/preferencias';
@@ -21,6 +22,7 @@ jest.setTimeout(20000);
 const mockRouter = { push: jest.fn(), navigate: jest.fn(), back: jest.fn(), replace: jest.fn() };
 jest.mock('expo-router', () => ({ useRouter: () => mockRouter, router: { push: jest.fn() } }));
 jest.mock('@/servicios/fotos', () => ({ elegirFoto: jest.fn(), borrarArchivo: jest.fn() }));
+jest.mock('@/servicios/enlaces', () => ({ abrirEnlace: jest.fn(async () => {}) }));
 
 const S = () => useDatos.getState();
 
@@ -76,10 +78,14 @@ describe('Configuración', () => {
   it('privacidad y términos se despliegan y se ocultan', async () => {
     await render(<PantallaConfiguracion />);
     await fireEvent.press(screen.getByText('Ver cómo tratamos tus datos'));
-    expect(screen.getByText('Podés borrar tu cuenta y todos los datos desde Configuración > Perfil.')).toBeTruthy();
+    expect(screen.getByText(/^Podés borrar tu cuenta y todos tus datos, del teléfono y del servidor/)).toBeTruthy();
+    // Las leyendas de la Ley 25.326 (D-45).
+    expect(screen.getByText(/^La AGENCIA DE ACCESO A LA INFORMACIÓN PÚBLICA/)).toBeTruthy();
+    await fireEvent.press(screen.getByTestId('privacidad-web'));
+    expect(abrirEnlace).toHaveBeenCalledWith('https://chsolis159-369-a.github.io/privacidad.html');
     await fireEvent.press(screen.getByTestId('ver-terminos'));
     expect(screen.getByText('Términos y condiciones')).toBeTruthy();
-    expect(screen.getByText(/^El guía usa inteligencia artificial y puede equivocarse/)).toBeTruthy();
+    expect(screen.getByText(/^Las respuestas del guía las genera una inteligencia artificial/)).toBeTruthy();
     for (const boton of screen.getAllByText('Ocultar')) await fireEvent.press(boton);
     expect(screen.queryByText('Términos y condiciones')).toBeNull();
     expect(screen.queryByText('Tus datos')).toBeNull();
@@ -88,7 +94,7 @@ describe('Configuración', () => {
   it('borrar la cuenta es un enlace chico que pide confirmación, borra todo y vuelve', async () => {
     await render(<PantallaConfiguracion />);
     await fireEvent.press(screen.getByTestId('borrar-cuenta'));
-    expect(screen.getByText('Se eliminan cultivos, bitácora, progreso, exámenes y tareas de este dispositivo. No se puede deshacer.')).toBeTruthy();
+    expect(screen.getByText(/^Se eliminan cultivos, bitácora, progreso, exámenes y tareas de este dispositivo, y tu cuenta anónima/)).toBeTruthy();
     await fireEvent.press(screen.getByText('Cancelar'));
     expect(S().cultivos).toHaveLength(2);
     await fireEvent.press(screen.getByTestId('borrar-cuenta'));

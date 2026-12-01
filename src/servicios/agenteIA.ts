@@ -1,14 +1,14 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 
-import type { Candidato, Certeza, CultivoContexto, Foto, Reconocimiento, Turno } from '../../supabase/functions/_shared/agente';
+import type { Candidato, Certeza, CultivoContexto, Foto, MotivoReporte, Reconocimiento, Turno } from '../../supabase/functions/_shared/agente';
 import { asegurarSesion, supabase } from './supabase';
 
-export type { Candidato, Certeza, CultivoContexto, Foto, Reconocimiento, Turno };
-export { LIMITE_FOTOS_DIARIO, MAX_PREGUNTAS_RECO } from '../../supabase/functions/_shared/agente';
+export type { Candidato, Certeza, CultivoContexto, Foto, MotivoReporte, Reconocimiento, Turno };
+export { LIMITE_FOTOS_DIARIO, MAX_PREGUNTAS_RECO, MOTIVOS_REPORTE } from '../../supabase/functions/_shared/agente';
 
 /** Motivo por el que el Agente con IA no respondió. */
 export class ErrorAgente extends Error {
-  constructor(readonly motivo: 'limite' | 'limite_fotos' | 'sin_conexion' | 'tope_anuncios') {
+  constructor(readonly motivo: 'limite' | 'limite_fotos' | 'sin_conexion' | 'tope_anuncios' | 'tope_reportes') {
     super(motivo);
   }
 }
@@ -85,4 +85,26 @@ export async function sumarPreguntasPorAnuncio(cliente: SupabaseClient | null = 
   }
   if (typeof data?.extra !== 'number') throw new ErrorAgente('sin_conexion');
   return { extra: data.extra, restantes: data.restantes ?? 0 };
+}
+
+export type PedidoReporte = { texto: string; motivo: MotivoReporte; comentario: string; idioma: string };
+
+/**
+ * Reporta una respuesta del guía con IA (D-46): la guarda el servidor para revisarla. Lanza
+ * ErrorAgente('tope_reportes') si se pasó el tope diario y ErrorAgente('sin_conexion') ante cualquier otra falla.
+ */
+export async function reportarRespuesta(reporte: PedidoReporte, cliente: SupabaseClient | null = supabase): Promise<void> {
+  if (!cliente) throw new ErrorAgente('sin_conexion');
+  try {
+    await asegurarSesion(cliente);
+  } catch {
+    throw new ErrorAgente('sin_conexion');
+  }
+  const { data, error } = await cliente.functions.invoke<{ ok?: boolean }>('agente', { body: { accion: 'reportar', ...reporte } });
+  if (error) {
+    const contexto = (error as { context?: ContextoError }).context;
+    if (contexto?.status === 429) throw new ErrorAgente('tope_reportes');
+    throw new ErrorAgente('sin_conexion');
+  }
+  if (!data?.ok) throw new ErrorAgente('sin_conexion');
 }

@@ -9,3 +9,7 @@ verify_jwt = true
 [functions.examenes]
 # Exámenes en el servidor (H4): exige un JWT válido de Supabase.
 verify_jwt = true
+
+[functions.borrar-cuenta]
+# Borra la cuenta y los datos del usuario en el servidor (D-46): exige un JWT válido de Supabase.
+verify_jwt = true

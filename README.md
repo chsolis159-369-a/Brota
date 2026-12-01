@@ -68,7 +68,20 @@ El Agente responde con IA a través de la Edge Function `agente` (D-27). La form
 
 Las claves secretas nunca se pegan en el código ni en el chat: van solo en *Secrets* de GitHub. También se pueden cargar desde la terminal con `gh secret set NOMBRE` (pide el valor sin mostrarlo).
 
-El Agente también analiza fotos de la planta, hojas, plagas o insectos (D-30): hasta 10 fotos por usuario y por día, además de las 30 preguntas.
+El Agente también analiza fotos de la planta, hojas, plagas o insectos (D-30): hasta 10 fotos por usuario y por día, además de las preguntas del plan.
+
+El mismo workflow publica `borrar-cuenta` (D-46), que borra la cuenta anónima y sus datos del servidor cuando se usa «Borrar mi cuenta y todos los datos», y aplica la tabla `reportes_ia`, donde la función `agente` guarda las respuestas del guía que se reportan desde la app.
+
+## Publicar en Google Play (EAS)
+
+La app se compila para la tienda con EAS (D-45). La lista completa de pasos, en orden, está en [`docs/play/checklist.md`](docs/play/checklist.md); los textos para Play Console, en [`docs/play/`](docs/play/).
+
+- **Perfiles** (`eas.json`): `development` (development build), `preview` (APK para instalar a mano, con los anuncios de prueba de Google) y `production` (AAB para la tienda, con las cuatro arquitecturas: armeabi-v7a, arm64-v8a, x86 y x86_64). La versión visible (`1.0.0`) está en `app.json` y `package.json`; el *versionCode* lo lleva EAS (`appVersionSource: remote`, `autoIncrement`). `eas.json` no tiene valores.
+- **Variables de producción**: van como variables de entorno de EAS (entorno `production`; las de Supabase y RevenueCat también en `preview`). `powershell -ExecutionPolicy Bypass -File toolscargar-claves-eas.ps1` pide cada dato en la ventana y lo carga con `npx eas-cli env:set`, sin dejarlo en archivos ni en el registro.
+- **Primer build**: `npx eas-cli@latest login`, el script de variables y `npx eas-cli@latest build --platform android --profile production`. El envío a la tienda: `npx eas-cli@latest submit --platform android --profile production` (prueba interna, como borrador; el primer AAB se sube a mano).
+- **Firma**: la clave de subida la crea y la guarda EAS en el primer build de producción. Para tener una copia: `npx eas-cli@latest credentials --platform android` → perfil *production* → *Keystore* → *Download existing keystore*. Guardala (con sus contraseñas) **fuera del repositorio**, en un gestor de contraseñas o un pendrive. `*.keystore` y `*.jks` están en `.gitignore`.
+- **Permisos**: `app.json` bloquea la ubicación precisa y la ventana flotante (`blockedPermissions`) y declara la facturación de Google Play. El workflow de Android lista en su registro los permisos del manifest final; cada uno está explicado en D-45.
+- **Sitio web**: la carpeta `web/` (inicio, privacidad, términos, cómo borrar los datos y `app-ads.txt`) se publica con GitHub Pages en un repositorio público aparte, `chsolis159-369-a.github.io`. Antes, reemplazá `CORREO-DE-CONTACTO` y el ID de editor de AdMob.
 
 ## Logo e íconos
 

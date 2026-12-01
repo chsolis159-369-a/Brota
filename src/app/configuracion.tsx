@@ -10,9 +10,11 @@ import { Presionable } from '@/componentes/Presionable';
 import { Tarjeta } from '@/componentes/Tarjeta';
 import { Texto } from '@/componentes/Texto';
 import { VERSION_APP } from '@/config/flags';
+import { URL_PRIVACIDAD, URL_TERMINOS } from '@/config/legal';
 import { IDIOMA_POR_DEFECTO, IDIOMAS } from '@/i18n';
 import { PERFILES } from '@/reglas/dominio';
 import { useApp } from '@/store/app';
+import { abrirEnlace } from '@/servicios/enlaces';
 import { useDatos } from '@/store/datos';
 import { MODOS_TEMA, TAMANOS_LETRA, usePreferencias } from '@/store/preferencias';
 import { TAMANO_ICONO, type NombreIcono } from '@/tema/iconos';
@@ -110,7 +112,8 @@ export default function PantallaConfiguracion() {
           {(t('privacidad.items', { returnObjects: true }) as string[]).map((item) => (
             <Item key={item} texto={item} icono="privacidad" />
           ))}
-          <Boton texto={t('privacidad.ocultar')} variante="secundario" onPress={() => setVerPrivacidad(false)} style={estilos.arriba} />
+          <Boton texto={t('privacidad.verWeb')} variante="secundario" icono="ir" onPress={() => void abrirEnlace(URL_PRIVACIDAD)} style={estilos.arriba} testID="privacidad-web" />
+          <Boton texto={t('privacidad.ocultar')} variante="secundario" onPress={() => setVerPrivacidad(false)} />
         </Tarjeta>
       ) : (
         <Boton texto={t('privacidad.ver')} variante="secundario" onPress={() => setVerPrivacidad(true)} />
@@ -124,7 +127,8 @@ export default function PantallaConfiguracion() {
           {(t('terminos.items', { returnObjects: true }) as string[]).map((item) => (
             <Item key={item} texto={item} icono="terminos" />
           ))}
-          <Boton texto={t('privacidad.ocultar')} variante="secundario" onPress={() => setVerTerminos(false)} style={estilos.arriba} />
+          <Boton texto={t('terminos.verWeb')} variante="secundario" icono="ir" onPress={() => void abrirEnlace(URL_TERMINOS)} style={estilos.arriba} testID="terminos-web" />
+          <Boton texto={t('privacidad.ocultar')} variante="secundario" onPress={() => setVerTerminos(false)} />
         </Tarjeta>
       ) : (
         <Boton texto={t('terminos.ver')} variante="secundario" onPress={() => setVerTerminos(true)} style={estilos.arriba} testID="ver-terminos" />

@@ -3,13 +3,14 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
-import { Boton, BotonRapido, Campo, Fila, FilaDeslizable, ItemIcono, Subtitulo } from '@/componentes/controles';
+import { Boton, BotonRapido, Campo, Chip, Fila, FilaDeslizable, ItemIcono, Mensaje, Subtitulo } from '@/componentes/controles';
 import { Etiqueta } from '@/componentes/Etiqueta';
 import { Barra } from '@/componentes/graficos';
 import { ClimaConsejo } from '@/componentes/hoy';
 import { Icono } from '@/componentes/Icono';
 import { Logo } from '@/componentes/Logo';
 import { Pantalla } from '@/componentes/Pantalla';
+import { Presionable } from '@/componentes/Presionable';
 import { Tarjeta } from '@/componentes/Tarjeta';
 import { Texto } from '@/componentes/Texto';
 import { ANUNCIOS_AGENTE, FOTO_AGENTE } from '@/config/flags';
@@ -21,10 +22,13 @@ import {
   ErrorAgente,
   hayAgenteIA,
   LIMITE_FOTOS_DIARIO,
+  MOTIVOS_REPORTE,
   preguntarAgenteIA,
+  reportarRespuesta,
   sumarPreguntasPorAnuncio,
   type CultivoContexto,
   type Foto,
+  type MotivoReporte,
   type Reconocimiento,
 } from '@/servicios/agenteIA';
 import { verAnuncioConRecompensa } from '@/servicios/anuncios';
@@ -135,7 +139,7 @@ export default function Agente() {
         idioma: i18n.language,
         ...(foto ? { foto } : {}),
       });
-      useApp.getState().agregarAlChat({ de: 'agente', t: respuesta.texto, ...(respuesta.reconocimiento ? { reco: respuesta.reconocimiento } : {}) });
+      useApp.getState().agregarAlChat({ de: 'agente', t: respuesta.texto, ia: true, ...(respuesta.reconocimiento ? { reco: respuesta.reconocimiento } : {}) });
     } catch (e) {
       const motivo = e instanceof ErrorAgente ? e.motivo : 'sin_conexion';
       const aviso =
@@ -251,7 +255,10 @@ export default function Agente() {
 
       <Subtitulo>{t('agente.chat')}</Subtitulo>
       {chat.map((m, i) => (
-        <Burbuja key={i} m={m} ultima={i === chat.length - 1} alt={t('agente.foto.alt')} />
+        <View key={i}>
+          <Burbuja m={m} ultima={i === chat.length - 1} alt={t('agente.foto.alt')} />
+          {m.ia ? <ReportarRespuesta texto={m.t} idioma={i18n.language} indice={i} /> : null}
+        </View>
       ))}
       {(() => {
         // Opciones de la pregunta de reconocimiento (D-31): solo en el último mensaje del guía.
@@ -308,6 +315,67 @@ export default function Agente() {
         </Texto>
       </View>
     </Pantalla>
+  );
+}
+
+/**
+ * Reportar una respuesta del guía con IA (D-46, lo pide Google Play): un enlace chico debajo de la respuesta
+ * (área táctil de 48 px) que abre el motivo y un comentario opcional. Al enviarlo, el servidor lo guarda.
+ */
+function ReportarRespuesta({ texto, idioma, indice }: { texto: string; idioma: string; indice: number }) {
+  const { t } = useTranslation();
+  const { c } = useTema();
+  const [estado, setEstado] = useState<'cerrado' | 'abierto' | 'enviando' | 'enviado'>('cerrado');
+  const [motivo, setMotivo] = useState<MotivoReporte | null>(null);
+  const [comentario, setComentario] = useState('');
+  const [aviso, setAviso] = useState<string | null>(null);
+
+  const enviar = async () => {
+    if (!motivo || estado === 'enviando') return;
+    setEstado('enviando');
+    setAviso(null);
+    try {
+      await reportarRespuesta({ texto, motivo, comentario: comentario.trim(), idioma });
+      setEstado('enviado');
+    } catch (e) {
+      setAviso(e instanceof ErrorAgente && e.motivo === 'tope_reportes' ? t('agente.reporte.tope') : t('agente.reporte.error'));
+      setEstado('abierto');
+    }
+  };
+
+  if (estado === 'enviado') {
+    return (
+      <View style={estilos.reporte} accessibilityLiveRegion="polite">
+        <Mensaje tipo="ok">{t('agente.reporte.gracias')}</Mensaje>
+      </View>
+    );
+  }
+  if (estado === 'cerrado') {
+    return (
+      <Presionable
+        onPress={() => setEstado('abierto')}
+        accessibilityRole="button"
+        accessibilityLabel={t('agente.reporte.a11y')}
+        testID={`reportar-${indice}`}
+        style={estilos.enlaceReporte}>
+        <Icono nombre="reportar" color={c.muted} tamano={TAMANO_ICONO.chico} />
+        <Texto variante="secundario">{t('agente.reporte.boton')}</Texto>
+      </Presionable>
+    );
+  }
+  return (
+    <Tarjeta style={estilos.reporte}>
+      <Texto variante="cuerpoFuerte">{t('agente.reporte.titulo')}</Texto>
+      <Fila>
+        {MOTIVOS_REPORTE.map((m) => (
+          <Chip key={m} texto={t(`agente.reporte.motivos.${m}`)} activo={motivo === m} onPress={() => setMotivo(m)} testID={`motivo-${m}`} />
+        ))}
+      </Fila>
+      <Campo etiqueta={t('agente.reporte.comentario')} value={comentario} onChangeText={setComentario} multiline maxLength={500} testID="comentario-reporte" />
+      {aviso ? <Mensaje tipo="alerta">{aviso}</Mensaje> : null}
+      <Boton texto={t('agente.reporte.enviar')} onPress={() => void enviar()} disabled={!motivo || estado === 'enviando'} testID="enviar-reporte" />
+      <Boton texto={t('comun.cancelar')} variante="secundario" onPress={() => setEstado('cerrado')} style={estilos.sinMargenAbajo} />
+    </Tarjeta>
   );
 }
 
@@ -397,6 +465,19 @@ const estilos = StyleSheet.create({
   campo: { marginTop: ESPACIO.sm },
   pie: { flexDirection: 'row', alignItems: 'flex-start', gap: ESPACIO.sm, marginTop: ESPACIO.xs, padding: ESPACIO.md, borderRadius: RADIO.control },
   opciones: { marginLeft: MEDIDAS.avatar + ESPACIO.sm, marginBottom: ESPACIO.md },
+  enlaceReporte: {
+    alignSelf: 'flex-start',
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: ESPACIO.xs,
+    minHeight: MEDIDAS.toque,
+    marginLeft: MEDIDAS.avatar + ESPACIO.sm,
+    marginTop: -ESPACIO.sm,
+    marginBottom: ESPACIO.xs,
+    paddingRight: ESPACIO.md,
+  },
+  reporte: { marginLeft: MEDIDAS.avatar + ESPACIO.sm, marginBottom: ESPACIO.md },
+  sinMargenAbajo: { marginBottom: 0 },
   reco: { borderTopWidth: TRAZO.fino, paddingTop: ESPACIO.sm, gap: ESPACIO.sm },
   recoCabecera: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: ESPACIO.xs },
   candidato: { flexDirection: 'row', alignItems: 'center', gap: ESPACIO.sm },

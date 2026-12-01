@@ -1,0 +1,3 @@
+# app-ads.txt de BROTA (D-45). Reemplazá pub-0000000000000000 por tu ID de editor de AdMob
+# (AdMob > Configuración > Información de la cuenta > ID de editor) antes de publicar el sitio.
+google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0

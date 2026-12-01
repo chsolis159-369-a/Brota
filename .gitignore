@@ -17,6 +17,7 @@ android/
 .env.*
 !.env.example
 *.jks
+*.keystore
 *.p8
 *.p12
 *.key

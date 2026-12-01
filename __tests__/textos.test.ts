@@ -30,7 +30,6 @@ const NUEVOS = new Set([
   'clima.porQue',
   ...[0, 1, 2, 3, 4, 5, 6].map((i) => `tipsPorque.${i}`),
   // Versión interina de Aprender, Agente y Plan sin servidor (D-25).
-  'privacidad.items.1',
   // Agente con IA (D-27).
   'agente.modoIA',
   'agente.pensando',
@@ -48,16 +47,23 @@ const NUEVOS = new Set([
   // Configuración y términos genéricos, pedido del usuario (D-35). El borrado se mudó a Configuración > Perfil.
   ...Object.keys(hojasDe('configuracion')),
   ...Object.keys(hojasDe('terminos')),
-  'privacidad.items.2',
   // Anuncios con recompensa en el Agente, pedido del usuario (D-38).
   ...['boton', 'cargando', 'listo', 'tope', 'error'].map((k) => `agente.anuncio.${k}`),
-  'privacidad.items.3',
   // Exámenes en el servidor (D-39): reloj para lectores de pantalla y avisos sin conexión o sin requisitos.
   'examenes.curso.tiempo',
   'examenes.errores.sinConexion',
   'examenes.errores.requisitos',
   // Rediseño D-41: etiqueta de la opción elegida en un examen (el estado no depende solo del color).
   'examenes.curso.seleccionada',
+  // Publicación en Google Play (D-45, D-46): reportar respuestas del guía, borrado también en el servidor y
+  // privacidad real, con las leyendas de la Ley 25.326.
+  ...['boton', 'a11y', 'titulo', 'motivos.ofensiva', 'motivos.peligrosa', 'motivos.incorrecta', 'motivos.otra', 'comentario', 'enviar', 'gracias', 'error', 'tope'].map(
+    (k) => `agente.reporte.${k}`,
+  ),
+  'privacidad.version',
+  'privacidad.verWeb',
+  'privacidad.confirmarTexto',
+  ...(esAR.privacidad.items as string[]).map((_, i) => `privacidad.items.${i}`),
 ]);
 
 /** Hojas de un objeto de textos, con su clave completa. */

@@ -13,6 +13,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 
 import { NOMBRE_BD, prepararBaseDatos } from '@/db';
+import { reintentarBorradoPendiente } from '@/servicios/cuenta';
 import { capturarErrores } from '@/servicios/errores';
 import { borrarArchivo } from '@/servicios/fotos';
 import { useDatos } from '@/store/datos';
@@ -25,11 +26,15 @@ capturarErrores();
 // Idioma y modo de pantalla elegidos en Configuración (D-35), antes de dibujar la primera pantalla.
 aplicarPreferencias();
 
-/** Carga los datos locales (perfil, cultivos, actividad y progreso) al abrir la app. */
+/**
+ * Carga los datos locales (perfil, cultivos, actividad y progreso) al abrir la app y, si quedó pendiente un
+ * borrado de la cuenta en el servidor (sin conexión al borrar), lo reintenta (D-46).
+ */
 function CargarDatos() {
   const db = useSQLiteContext();
   useEffect(() => {
     void useDatos.getState().cargar(db, { borrarArchivo });
+    void reintentarBorradoPendiente();
   }, [db]);
   return null;
 }

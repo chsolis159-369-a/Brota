@@ -21,9 +21,11 @@ jest.mock('@/servicios/agenteIA', () => {
     hayAgenteIA: () => true,
     preguntarAgenteIA: (...a: unknown[]) => mockPreguntar(...a),
     sumarPreguntasPorAnuncio: (...a: unknown[]) => mockSumar(...a),
+    reportarRespuesta: (...a: unknown[]) => mockReportar(...a),
   };
 });
 const mockSumar = jest.fn();
+const mockReportar = jest.fn();
 const mockAnuncio = jest.fn();
 jest.mock('@/servicios/anuncios', () => ({ verAnuncioConRecompensa: (...a: unknown[]) => mockAnuncio(...a) }));
 const mockFoto = jest.fn();
@@ -38,6 +40,7 @@ beforeEach(async () => {
   mockFoto.mockReset();
   mockSumar.mockReset();
   mockAnuncio.mockReset();
+  mockReportar.mockReset();
   const db = abrirBaseDePrueba();
   await migrar(db);
   await inicializarDatos(db);
@@ -66,6 +69,36 @@ describe('Agente con IA', () => {
     expect(pedido.mes).toBeGreaterThanOrEqual(1);
     // El saludo inicial no se manda como historial.
     expect(pedido.historial).toEqual([]);
+  });
+
+  it('una respuesta de la IA se puede reportar con un motivo y un comentario (D-46)', async () => {
+    mockPreguntar.mockResolvedValue(ia('Regá todos los días.'));
+    mockReportar.mockResolvedValue(undefined);
+    await render(<Agente />);
+    // El saludo no es de la IA: no se reporta.
+    expect(screen.queryByTestId('reportar-0')).toBeNull();
+    await preguntar('¿Cada cuánto riego?');
+    await fireEvent.press(screen.getByTestId('reportar-2'));
+    expect(screen.getByText('¿Qué problema tiene esta respuesta?')).toBeTruthy();
+    await fireEvent.press(screen.getByTestId('motivo-incorrecta'));
+    await fireEvent.changeText(screen.getByLabelText('Comentario (opcional)'), '  Es demasiado riego  ');
+    await fireEvent.press(screen.getByTestId('enviar-reporte'));
+    expect(mockReportar).toHaveBeenCalledWith({ texto: 'Regá todos los días.', motivo: 'incorrecta', comentario: 'Es demasiado riego', idioma: 'es-AR' });
+    expect(screen.getByText('Gracias, lo vamos a revisar.')).toBeTruthy();
+  });
+
+  it('si no se puede enviar el reporte, lo avisa y deja reintentar; las respuestas por reglas no se reportan', async () => {
+    mockPreguntar.mockResolvedValue(ia('Regá todos los días.'));
+    mockReportar.mockRejectedValueOnce(new ErrorAgente('sin_conexion'));
+    await render(<Agente />);
+    await preguntar('¿Cada cuánto riego?');
+    await fireEvent.press(screen.getByTestId('reportar-2'));
+    await fireEvent.press(screen.getByTestId('motivo-ofensiva'));
+    await fireEvent.press(screen.getByTestId('enviar-reporte'));
+    expect(screen.getByText('No pude enviar el reporte. Probá de nuevo en un rato.')).toBeTruthy();
+    // La negativa por reglas (dosis) no es de la IA: no tiene "Reportar".
+    await preguntar('¿qué dosis uso?');
+    expect(screen.queryByTestId('reportar-4')).toBeNull();
   });
 
   it('en Pro manda el contexto de los cultivos (el servidor lo verifica)', async () => {

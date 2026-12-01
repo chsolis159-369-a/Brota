@@ -8,8 +8,9 @@ export type { Plan };
 /**
  * Mensaje del chat con el Agente. `foto`: URI local de la foto que mandó el usuario (D-30).
  * `reco`: candidatos, pregunta y avisos del reconocimiento con fotos y preguntas (D-31).
+ * `ia`: respuesta generada por la IA (se puede reportar, D-46); las de reglas y los avisos no lo tienen.
  */
-export type MensajeChat = { de: 'agente' | 'vos'; t: string; foto?: string; reco?: Reconocimiento };
+export type MensajeChat = { de: 'agente' | 'vos'; t: string; foto?: string; reco?: Reconocimiento; ia?: boolean };
 
 type EstadoApp = {
   /** Plan vigente. En H5 lo decide el entitlement `pro` de RevenueCat; mientras tanto, el perfil local. */

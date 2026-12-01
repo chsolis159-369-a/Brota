@@ -24,6 +24,34 @@ export const ANUNCIOS_POR_DIA = 3;
 /** ¿El cuerpo pide sumar las preguntas de un anuncio visto en lugar de hacer una pregunta? */
 export const esPedidoDeAnuncio = (cuerpo: unknown): boolean =>
   !!cuerpo && typeof cuerpo === 'object' && (cuerpo as Record<string, unknown>).accion === 'anuncio';
+
+/**
+ * Reportar una respuesta del guía con IA (D-46, lo pide Google Play): motivo, comentario opcional y el texto
+ * reportado, recortado. Un tope diario por usuario acota el abuso.
+ */
+export const MOTIVOS_REPORTE = ['ofensiva', 'peligrosa', 'incorrecta', 'otra'] as const;
+export type MotivoReporte = (typeof MOTIVOS_REPORTE)[number];
+export const MAX_TEXTO_REPORTE = 2000;
+export const MAX_COMENTARIO_REPORTE = 500;
+export const MAX_REPORTES_DIA = 20;
+
+export type Reporte = { texto: string; motivo: MotivoReporte; comentario: string | null; idioma: string };
+
+/** ¿El cuerpo pide reportar una respuesta del guía? */
+export const esPedidoDeReporte = (cuerpo: unknown): boolean =>
+  !!cuerpo && typeof cuerpo === 'object' && (cuerpo as Record<string, unknown>).accion === 'reportar';
+
+/** Valida y recorta un reporte. El idioma desconocido queda en es-AR. */
+export function validarReporte(cuerpo: unknown): { ok: true; reporte: Reporte } | { ok: false; error: string } {
+  if (!cuerpo || typeof cuerpo !== 'object') return { ok: false, error: 'pedido_invalido' };
+  const c = cuerpo as Record<string, unknown>;
+  const texto = typeof c.texto === 'string' ? c.texto.trim().slice(0, MAX_TEXTO_REPORTE) : '';
+  if (!texto) return { ok: false, error: 'texto' };
+  if (typeof c.motivo !== 'string' || !(MOTIVOS_REPORTE as readonly string[]).includes(c.motivo)) return { ok: false, error: 'motivo' };
+  const comentario = typeof c.comentario === 'string' ? c.comentario.trim().slice(0, MAX_COMENTARIO_REPORTE) : '';
+  const idioma = typeof c.idioma === 'string' && c.idioma in IDIOMAS_RESPUESTA ? c.idioma : 'es-AR';
+  return { ok: true, reporte: { texto, motivo: c.motivo as MotivoReporte, comentario: comentario || null, idioma } };
+}
 export const MAX_PREGUNTA = 500;
 /** Mensajes previos del chat que se mandan como contexto (Pro). */
 export const MAX_HISTORIAL = 6;

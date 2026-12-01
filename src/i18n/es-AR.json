@@ -56,16 +56,24 @@
     "ver": "Ver cómo tratamos tus datos",
     "ocultar": "Ocultar",
     "tusDatos": "Tus datos",
-    "version": "Versión de prueba. El texto final de privacidad se publica antes del lanzamiento.",
+    "version": "Última actualización: 1 de diciembre de 2026.",
     "items": [
-      "Guardamos lo que cargás: cultivos, registros, mediciones, fotos, progreso y resultados de exámenes.",
-      "Tus cultivos, registros, mediciones y progreso quedan en tu teléfono. Las preguntas y las fotos que le mandás al guía viajan a nuestro servidor y al servicio de inteligencia artificial solo para responderte: no guardamos las fotos.",
-      "Podés borrar tu cuenta y todos los datos desde Configuración > Perfil.",
-      "En el plan Gratis podés ver anuncios de Google AdMob para sumar preguntas al guía. Son anuncios no personalizados: no usamos tus datos para elegirlos."
+      "Tus cultivos, la bitácora, las mediciones, las fotos de tus cultivos, las tareas y tu progreso quedan solo en tu teléfono.",
+      "No te pedimos nombre, correo ni teléfono: la app usa una cuenta anónima. En nuestro servidor guardamos el uso diario del guía, tus exámenes y los reportes de respuestas que hagas.",
+      "Lo que le mandás al guía (tu pregunta, los últimos mensajes y datos de tus cultivos; en Pro, también tus registros) viaja a nuestro servidor y a Claude, de Anthropic, solo para responderte. Las fotos también; en Pro, además, a plant.id (Kindwise). No guardamos las fotos ni las conversaciones.",
+      "En el plan Gratis hay anuncios de Google AdMob, que usan el identificador de publicidad del teléfono. Donde la ley lo pide, elegís en el aviso de consentimiento si son personalizados y podés cambiarlo en Configuración > Privacidad de los anuncios. Con Pro no hay anuncios.",
+      "La suscripción se paga con Google Play o App Store: no vemos los datos de tu tarjeta. RevenueCat nos confirma si tenés Pro, con el identificador anónimo de tu cuenta.",
+      "Para el clima usamos tu ubicación aproximada (nunca la precisa): se la mandamos a un servicio de pronóstico y no se guarda ni llega a nuestro servidor.",
+      "Por ahora no usamos servicios de métricas ni de reporte de errores, y no vendemos tus datos.",
+      "Podés borrar tu cuenta y todos tus datos, del teléfono y del servidor, desde Configuración > Perfil. Borrar la cuenta no cancela la suscripción.",
+      "Podés pedir el acceso, la rectificación, la actualización o la supresión de tus datos (Ley 25.326) al correo que figura en la política completa.",
+      "El titular de los datos personales tiene la facultad de ejercer el derecho de acceso a los mismos en forma gratuita a intervalos no inferiores a seis meses, salvo que se acredite un interés legítimo al efecto conforme lo establecido en el artículo 14, inciso 3 de la Ley Nº 25.326.",
+      "La AGENCIA DE ACCESO A LA INFORMACIÓN PÚBLICA, en su carácter de Órgano de Control de la Ley Nº 25.326, tiene la atribución de atender las denuncias y reclamos que interpongan quienes resulten afectados en sus derechos por incumplimiento de las normas vigentes en materia de protección de datos personales."
     ],
     "borrar": "Borrar mi cuenta y todos los datos",
-    "confirmarTexto": "Se eliminan cultivos, bitácora, progreso, exámenes y tareas de este dispositivo. No se puede deshacer.",
-    "confirmar": "Confirmar borrado"
+    "confirmarTexto": "Se eliminan cultivos, bitácora, progreso, exámenes y tareas de este dispositivo, y tu cuenta anónima con lo que guarda el servidor (uso del guía, exámenes y reportes). No se puede deshacer.",
+    "confirmar": "Confirmar borrado",
+    "verWeb": "Leer la política completa"
   },
   "agente": {
     "saludo": "Hola, soy tu guía de cultivo. Preguntame lo que quieras o usá las preguntas rápidas.",
@@ -139,6 +147,22 @@
       "listo": "Listo: sumaste {{n}} preguntas más para hoy. Ya podés seguir preguntando.",
       "tope": "Ya viste los {{n}} anuncios de hoy. Mañana tenés tus preguntas de nuevo.",
       "error": "No hay un anuncio disponible ahora. Probá de nuevo en un rato."
+    },
+    "reporte": {
+      "boton": "Reportar",
+      "a11y": "Reportar esta respuesta del guía",
+      "titulo": "¿Qué problema tiene esta respuesta?",
+      "motivos": {
+        "ofensiva": "Ofensiva",
+        "peligrosa": "Peligrosa",
+        "incorrecta": "Incorrecta",
+        "otra": "Otra"
+      },
+      "comentario": "Comentario (opcional)",
+      "enviar": "Enviar reporte",
+      "gracias": "Gracias, lo vamos a revisar.",
+      "error": "No pude enviar el reporte. Probá de nuevo en un rato.",
+      "tope": "Llegaste al límite de reportes por hoy. Probá mañana."
     }
   },
   "aprender": {
@@ -612,18 +636,21 @@
   "terminos": {
     "titulo": "Términos y condiciones",
     "ver": "Ver términos y condiciones",
-    "version": "Versión de prueba. El texto final se publica antes del lanzamiento.",
+    "version": "Última actualización: 1 de diciembre de 2026.",
     "items": [
-      "BROTA es una app para registrar tus cultivos y aprender sobre ellos. Al usarla aceptás estos términos.",
+      "BROTA es una app para llevar la bitácora de tus cultivos y aprender sobre ellos. Al usarla aceptás estos términos.",
       "El contenido es educativo y general. No reemplaza el consejo de un ingeniero agrónomo o de un técnico: ante un problema grave, consultá a un profesional.",
-      "El guía usa inteligencia artificial y puede equivocarse. Revisá sus respuestas antes de aplicar cualquier tratamiento.",
-      "BROTA no da información sobre dosis, consumo ni venta de sustancias.",
-      "Sos responsable de cumplir las leyes de tu país sobre lo que cultivás.",
-      "El plan Pro se paga con las compras de App Store o Google Play. La suscripción se renueva sola hasta que la canceles desde tu cuenta de la tienda, al menos 24 horas antes de que termine el período.",
-      "La constancia del Examen final es un reconocimiento interno de BROTA, sin validez académica ni legal.",
+      "Las respuestas del guía las genera una inteligencia artificial y pueden tener errores. Revisalas antes de aplicar cualquier tratamiento. Si una te parece ofensiva, peligrosa o incorrecta, reportala con «Reportar».",
+      "BROTA no da información sobre dosis, consumo ni venta de sustancias. Sos responsable de cumplir las leyes de tu país sobre lo que cultivás.",
+      "El plan Gratis no tiene costo e incluye anuncios de Google AdMob. El plan Pro es una suscripción paga y no tiene anuncios.",
+      "Pro se paga con Google Play o App Store, por mes o por año. Si la tienda te ofrece una prueba gratis, al terminar se cobra, salvo que la canceles antes.",
+      "La suscripción se renueva sola hasta que la canceles desde tu cuenta de la tienda, al menos 24 horas antes de que termine el período. Los cobros y los reembolsos los gestiona la tienda. En la Argentina podés revocar la contratación dentro de los 10 días (Ley 24.240).",
+      "Borrar tu cuenta o desinstalar la app no cancela la suscripción. Si cambiás de teléfono, usá «Restaurar compras» en Plan.",
+      "Los puntos, los niveles y la constancia del Examen final son un reconocimiento interno de BROTA, sin validez académica ni legal.",
       "Podés borrar tu cuenta y todos tus datos cuando quieras, desde Configuración > Perfil.",
-      "Podemos actualizar estos términos. Si el cambio es importante, te avisamos en la app."
-    ]
+      "Podemos actualizar estos términos; si el cambio es importante, te avisamos en la app. Se rigen por las leyes de la República Argentina."
+    ],
+    "verWeb": "Leer los términos completos"
   },
   "niveles": {
     "Inexperto": "Inexperto",

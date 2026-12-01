@@ -56,16 +56,24 @@
     "ver": "See how we handle your data",
     "ocultar": "Hide",
     "tusDatos": "Your data",
-    "version": "Beta version. The final privacy text will be published before launch.",
+    "version": "Last updated: December 1, 2026.",
     "items": [
-      "We store what you enter: crops, entries, measurements, photos, progress and exam results.",
-      "Your crops, entries, measurements and progress stay on your phone. The questions and photos you send to the guide travel to our server and to the artificial intelligence service only to answer you: we don't keep the photos.",
-      "You can delete your account and all data from Settings > Profile.",
-      "On the Free plan you can watch Google AdMob ads to get more questions for the guide. They're non-personalized ads: we don't use your data to choose them."
+      "Your crops, log, measurements, crop photos, tasks and progress stay only on your phone.",
+      "We don't ask for your name, email or phone number: the app uses an anonymous account. Our server keeps your daily guide usage, your exams and any answer reports you send.",
+      "What you send the guide (your question, the latest messages and your crop data; in Pro, also your log entries) goes to our server and to Claude, by Anthropic, only to answer you. So do photos; in Pro, also to plant.id (Kindwise). We don’t keep photos or conversations.",
+      "The Free plan shows Google AdMob ads, which use your phone’s advertising ID. Where the law requires it, you choose in the consent notice whether they are personalized, and you can change it in Settings > Ad privacy. Pro has no ads.",
+      "The subscription is paid through Google Play or the App Store: we never see your card details. RevenueCat confirms whether you have Pro, using your account’s anonymous ID.",
+      "For the weather we use your approximate location (never the precise one): we send it to a forecast service, and it is not stored or sent to our server.",
+      "For now we don't use analytics or crash-reporting services, and we don't sell your data.",
+      "You can delete your account and all your data, on the phone and on the server, from Settings > Profile. Deleting the account doesn’t cancel the subscription.",
+      "You can request access to, correction, update or deletion of your data (Argentine Law 25,326) at the email address listed in the full policy.",
+      "The data subject has the right to access their personal data free of charge at intervals of no less than six months, unless a legitimate interest is shown, as provided in article 14, paragraph 3 of Law No. 25,326.",
+      "The AGENCY FOR ACCESS TO PUBLIC INFORMATION, as the Control Body of Law No. 25,326, is empowered to handle complaints and claims filed by anyone whose rights are affected by non-compliance with the personal data protection rules in force."
     ],
     "borrar": "Delete my account and all data",
-    "confirmarTexto": "Crops, grow log, progress, exams and tasks will be deleted from this device. This can't be undone.",
-    "confirmar": "Confirm deletion"
+    "confirmarTexto": "This deletes crops, log, progress, exams and tasks from this device, plus your anonymous account and what the server keeps (guide usage, exams and reports). It can’t be undone.",
+    "confirmar": "Confirm deletion",
+    "verWeb": "Read the full policy"
   },
   "agente": {
     "saludo": "Hi, I'm your growing guide. Ask me anything or use the quick questions.",
@@ -139,6 +147,22 @@
       "listo": "Done: you got {{n}} more questions for today. You can keep asking.",
       "tope": "You've watched today's {{n}} ads. Your questions reset tomorrow.",
       "error": "No ad is available right now. Try again in a while."
+    },
+    "reporte": {
+      "boton": "Report",
+      "a11y": "Report this answer from the guide",
+      "titulo": "What's wrong with this answer?",
+      "motivos": {
+        "ofensiva": "Offensive",
+        "peligrosa": "Dangerous",
+        "incorrecta": "Incorrect",
+        "otra": "Other"
+      },
+      "comentario": "Comment (optional)",
+      "enviar": "Send report",
+      "gracias": "Thanks, we'll review it.",
+      "error": "I couldn't send the report. Please try again in a while.",
+      "tope": "You've reached today's report limit. Try again tomorrow."
     }
   },
   "aprender": {
@@ -612,18 +636,21 @@
   "terminos": {
     "titulo": "Terms and conditions",
     "ver": "See terms and conditions",
-    "version": "Beta version. The final text will be published before launch.",
+    "version": "Last updated: December 1, 2026.",
     "items": [
-      "BROTA is an app to log your crops and learn about them. By using it you accept these terms.",
-      "The content is educational and general. It doesn't replace the advice of an agronomist or a specialist: for a serious problem, consult a professional.",
-      "The guide uses artificial intelligence and can make mistakes. Check its answers before applying any treatment.",
-      "BROTA doesn't give information about doses, consumption or sale of substances.",
-      "You're responsible for complying with the laws of your country regarding what you grow.",
-      "The Pro plan is paid through App Store or Google Play purchases. The subscription renews automatically until you cancel it from your store account, at least 24 hours before the period ends.",
-      "The Final exam certificate is an internal BROTA recognition, with no academic or legal validity.",
+      "BROTA is an app to keep a log of your crops and learn about them. By using it you accept these terms.",
+      "The content is educational and general. It doesn't replace the advice of an agronomist or technician: for a serious problem, consult a professional.",
+      "The guide’s answers are generated by artificial intelligence and may contain mistakes. Check them before applying any treatment. If one seems offensive, dangerous or incorrect, report it with “Report”.",
+      "BROTA doesn't give information about doses, consumption or sale of substances. You're responsible for complying with your country's laws about what you grow.",
+      "The Free plan costs nothing and includes Google AdMob ads. The Pro plan is a paid subscription with no ads.",
+      "Pro is paid through Google Play or the App Store, monthly or yearly. If the store offers you a free trial, you are charged when it ends unless you cancel before.",
+      "The subscription renews automatically until you cancel it from your store account, at least 24 hours before the period ends. Charges and refunds are handled by the store. In Argentina you can revoke the purchase within 10 days (Law 24,240).",
+      "Deleting your account or uninstalling the app doesn’t cancel the subscription. If you change phones, use “Restore purchases” in Plan.",
+      "Points, levels and the Final exam certificate are an internal BROTA recognition, with no academic or legal validity.",
       "You can delete your account and all your data whenever you want, from Settings > Profile.",
-      "We may update these terms. If the change is important, we'll let you know in the app."
-    ]
+      "We may update these terms; if the change is important, we’ll let you know in the app. They are governed by the laws of the Argentine Republic."
+    ],
+    "verWeb": "Read the full terms"
   },
   "niveles": {
     "Inexperto": "Novice",

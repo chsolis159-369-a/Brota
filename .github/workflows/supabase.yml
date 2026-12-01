@@ -31,6 +31,7 @@ jobs:
         run: |
           deno check --config supabase/functions/agente/deno.json supabase/functions/agente/index.ts
           deno check --config supabase/functions/examenes/deno.json supabase/functions/examenes/index.ts
+          deno check --config supabase/functions/borrar-cuenta/deno.json supabase/functions/borrar-cuenta/index.ts
 
   desplegar:
     name: Migraciones, secretos y publicación
@@ -79,3 +80,4 @@ jobs:
         run: |
           supabase functions deploy agente --use-api --yes
           supabase functions deploy examenes --use-api --yes
+          supabase functions deploy borrar-cuenta --use-api --yes

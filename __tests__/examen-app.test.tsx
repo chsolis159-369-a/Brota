@@ -15,6 +15,7 @@ import PantallaExamenEnCurso from '@/app/(tabs)/aprender/examen/curso';
 import FichaExamen from '@/app/(tabs)/aprender/examen/[id]';
 import { inicializarDatos, migrar } from '@/db';
 import '@/i18n';
+import { borrarCuentaServidor } from '@/servicios/cuenta';
 import * as Servicio from '@/servicios/examenes';
 import { useApp } from '@/store/app';
 import { useDatos } from '@/store/datos';
@@ -46,6 +47,7 @@ jest.mock('expo-router', () => ({
 }));
 jest.mock('expo-clipboard', () => ({ setStringAsync: jest.fn(async () => true) }));
 jest.mock('@/servicios/fotos', () => ({ elegirFoto: jest.fn(), borrarArchivo: jest.fn() }));
+jest.mock('@/servicios/cuenta', () => ({ borrarCuentaServidor: jest.fn(async () => 'ok'), reintentarBorradoPendiente: jest.fn(async () => null) }));
 jest.mock('@/servicios/examenes', () => {
   const real = jest.requireActual('@/servicios/examenes');
   return {
@@ -249,9 +251,9 @@ describe('sesión del examen', () => {
     expect(M.estadoExamenes).not.toHaveBeenCalled();
   });
 
-  it('"Borrar mi cuenta" también borra los exámenes del servidor', async () => {
+  it('"Borrar mi cuenta" también borra la cuenta y los exámenes del servidor (D-46)', async () => {
     await S().borrarTodo();
-    expect(M.borrarExamenes).toHaveBeenCalled();
+    expect(borrarCuentaServidor).toHaveBeenCalled();
   });
 });
 

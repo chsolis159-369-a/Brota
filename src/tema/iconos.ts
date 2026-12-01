@@ -53,6 +53,8 @@ export const ICONOS = {
   ajustes: r('gearshape', 'settings'),
   terminos: r('doc.text', 'description'),
   anuncio: r('play.rectangle', 'smart_display'),
+  /** Reportar una respuesta del guía con IA (D-46). */
+  reportar: r('flag', 'flag'),
   // Dónde está el cultivo (plantillas)
   interior: r('house', 'home'),
   exterior: r('sun.max', 'sunny'),

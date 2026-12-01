@@ -8,6 +8,8 @@
  *   confianza, una pregunta con opciones, foto puntual, derivar). Si está KINDWISE_API_KEY, antes consulta
  *   el servicio plant.id con la foto y le pasa el resultado al modelo como un dato más.
  * - Anuncios con recompensa (D-38): `{ accion: "anuncio" }` suma preguntas para hoy, con tope diario.
+ * - Reportes (D-46): `{ accion: "reportar", texto, motivo, comentario, idioma }` guarda el reporte de una
+ *   respuesta del guía en reportes_ia (lo pide Google Play), con un tope por usuario cada 24 horas.
  * - Límite diario y memoria según el plan (D-34): Pro (entitlement `pro` de RevenueCat, H5) usa el historial
  *   de los cultivos y 30 preguntas por día; Gratis, los datos básicos y 6 preguntas por día.
  * Secretos (nunca en la app): ANTHROPIC_API_KEY, ANTHROPIC_MODEL (opcional), REVENUECAT_SECRET_KEY (H5),
@@ -23,7 +25,9 @@ import {
   LIMITE_DIARIO,
   PREGUNTAS_POR_ANUNCIO,
   esPedidoDeAnuncio,
+  esPedidoDeReporte,
   LIMITE_FOTOS_DIARIO,
+  MAX_REPORTES_DIA,
   MODELO_POR_DEFECTO,
   NEGATIVA,
   SISTEMA,
@@ -34,6 +38,7 @@ import {
   pedidoPlantId,
   respuestaDelModelo,
   validarPedido,
+  validarReporte,
   type CandidatoServicio,
   type Foto,
 } from '../_shared/agente.ts';
@@ -114,6 +119,30 @@ Deno.serve(async (req) => {
     }
     if (anuncios === -1) return json({ error: 'tope_anuncios' }, 429);
     return json({ extra: PREGUNTAS_POR_ANUNCIO, restantes: Math.max(0, ANUNCIOS_POR_DIA - Number(anuncios)) });
+  }
+
+  // Reporte de una respuesta del guía (D-46): lo guarda solo el servidor, con un tope cada 24 horas.
+  if (esPedidoDeReporte(cuerpo)) {
+    const r = validarReporte(cuerpo);
+    if (!r.ok) return json({ error: r.error }, 400);
+    const admin = createClient(url, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
+    const desde = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
+    const { count, error: errorCuenta } = await admin
+      .from('reportes_ia')
+      .select('id', { count: 'exact', head: true })
+      .eq('usuario', user.id)
+      .gte('creado', desde);
+    if (errorCuenta) {
+      console.error('reportes_ia', errorCuenta.message);
+      return json({ error: 'servidor' }, 500);
+    }
+    if ((count ?? 0) >= MAX_REPORTES_DIA) return json({ error: 'tope_reportes' }, 429);
+    const { error: errorReporte } = await admin.from('reportes_ia').insert({ usuario: user.id, ...r.reporte });
+    if (errorReporte) {
+      console.error('reportes_ia', errorReporte.message);
+      return json({ error: 'servidor' }, 500);
+    }
+    return json({ ok: true });
   }
 
   const v = validarPedido(cuerpo);

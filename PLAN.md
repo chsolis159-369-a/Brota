@@ -11,7 +11,8 @@ Cerrado el 2026-11-23 sobre el prototipo v9 (`prueba 0.9`). Reglas en `CLAUDE.md
 | H4 · Exámenes en el servidor y constancia | hecho: Edge Function `examenes` y pantallas de examen, resultado y constancia (D-39, D-40); falta el flujo de Maestro del examen (necesita H6) |
 | H5 · Plan y Agente | Agente con IA activo en Supabase (D-27), con análisis de fotos (D-30) y reconocimiento con fotos y preguntas (D-31); RevenueCat pendiente |
 | Marca y diseño | logo de plántula de cannabis (D-28) y rediseño visual (D-29) |
-| H6 · Sincronización, cuenta, observabilidad y builds | pendiente |
+| Publicación en Google Play | fase 1 hecha: EAS, permisos, privacidad y términos reales, reportes del guía y borrado en el servidor (D-45, D-46); fases 2 a 6 en curso |
+| H6 · Sincronización, cuenta, observabilidad y builds | en parte: `eas.json` y builds de EAS (D-45), borrado de la cuenta en el servidor y privacidad real (D-46); falta sincronización, inicio de sesión, Sentry y PostHog |
 
 ## 0. Prerrequisitos
 

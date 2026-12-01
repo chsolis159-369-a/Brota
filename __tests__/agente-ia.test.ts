@@ -8,13 +8,14 @@ import { REGLAS_AGENTE } from '@/reglas/agente';
 import { IDIOMAS } from '@/i18n';
 import * as Dominio from '@/reglas/dominio';
 import { PREGUNTAS_AGENTE_GRATIS } from '@/reglas/dominio';
-import { ErrorAgente, hayAgenteIA, preguntarAgenteIA, sumarPreguntasPorAnuncio } from '@/servicios/agenteIA';
+import { ErrorAgente, hayAgenteIA, preguntarAgenteIA, reportarRespuesta, sumarPreguntasPorAnuncio } from '@/servicios/agenteIA';
 
 import {
   ANUNCIOS_POR_DIA,
   ESQUEMA_RESPUESTA,
   PREGUNTAS_POR_ANUNCIO,
   esPedidoDeAnuncio,
+  esPedidoDeReporte,
   IDIOMAS_RESPUESTA,
   LIMITE_DIARIO,
   LIMITE_FOTOS_DIARIO,
@@ -22,7 +23,10 @@ import {
   MAX_HISTORIAL,
   MAX_PREGUNTA,
   MAX_PREGUNTAS_RECO,
+  MAX_COMENTARIO_REPORTE,
+  MAX_TEXTO_REPORTE,
   MODELO_POR_DEFECTO,
+  MOTIVOS_REPORTE,
   NEGATIVA,
   PALABRAS_PROHIBIDAS,
   PREGUNTA_FOTO,
@@ -39,6 +43,7 @@ import {
   respuestaDelModelo,
   textoDeRespuesta,
   validarPedido,
+  validarReporte,
   type Pedido,
 } from '../supabase/functions/_shared/agente';
 
@@ -287,6 +292,41 @@ describe('servicio de la app', () => {
   it('cualquier otra falla es "sin_conexion"', async () => {
     const s = clienteSimulado(true, { data: null, error: { context: { status: 502 } } });
     await expect(preguntarAgenteIA(p, s.cliente)).rejects.toMatchObject({ motivo: 'sin_conexion' });
+  });
+
+  it('reporta una respuesta con la acción "reportar" (D-46)', async () => {
+    const s = clienteSimulado(true, { data: { ok: true }, error: null });
+    const reporte = { texto: 'Regá todos los días.', motivo: 'incorrecta' as const, comentario: '', idioma: 'es-AR' };
+    await reportarRespuesta(reporte, s.cliente);
+    expect(s.invoke).toHaveBeenCalledWith('agente', { body: { accion: 'reportar', ...reporte } });
+  });
+
+  it('el tope de reportes se distingue; sin servidor, "sin_conexion"', async () => {
+    const reporte = { texto: 'x', motivo: 'otra' as const, comentario: '', idioma: 'es-AR' };
+    const tope = clienteSimulado(true, { data: null, error: { context: { status: 429 } } });
+    await expect(reportarRespuesta(reporte, tope.cliente)).rejects.toEqual(new ErrorAgente('tope_reportes'));
+    await expect(reportarRespuesta(reporte, null)).rejects.toMatchObject({ motivo: 'sin_conexion' });
+  });
+});
+
+describe('reportes de respuestas (D-46)', () => {
+  it('reconoce el pedido de reporte', () => {
+    expect(esPedidoDeReporte({ accion: 'reportar' })).toBe(true);
+    expect(esPedidoDeReporte({ accion: 'anuncio' })).toBe(false);
+    expect(esPedidoDeReporte(null)).toBe(false);
+  });
+
+  it('valida el motivo y el texto, recorta y normaliza', () => {
+    expect(MOTIVOS_REPORTE).toEqual(['ofensiva', 'peligrosa', 'incorrecta', 'otra']);
+    expect(validarReporte({ texto: '  ', motivo: 'otra' })).toEqual({ ok: false, error: 'texto' });
+    expect(validarReporte({ texto: 'hola', motivo: 'spam' })).toEqual({ ok: false, error: 'motivo' });
+    const r = validarReporte({ texto: 'a'.repeat(MAX_TEXTO_REPORTE + 50), motivo: 'peligrosa', comentario: `  ${'b'.repeat(MAX_COMENTARIO_REPORTE + 9)} `, idioma: 'xx' });
+    if (!r.ok) throw new Error(r.error);
+    expect(r.reporte.texto).toHaveLength(MAX_TEXTO_REPORTE);
+    expect(r.reporte.comentario).toHaveLength(MAX_COMENTARIO_REPORTE);
+    expect(r.reporte.idioma).toBe('es-AR');
+    const sinComentario = validarReporte({ texto: 'hola', motivo: 'ofensiva', comentario: '   ', idioma: 'fr' });
+    expect(sinComentario).toEqual({ ok: true, reporte: { texto: 'hola', motivo: 'ofensiva', comentario: null, idioma: 'fr' } });
   });
 });
 

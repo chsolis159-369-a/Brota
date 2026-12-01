@@ -12,5 +12,5 @@ export const ANUNCIOS_AGENTE = true;
 /** Versión pública de prueba: muestra la etiqueta "Prueba" y oculta Business. */
 export const VERSION_PRUEBA = true;
 
-/** Versión visible, igual que VERSION_APP del prototipo. */
-export const VERSION_APP = 'prueba 0.9';
+/** Versión visible (Configuración y opinión de la prueba). Una prueba verifica que sea la de app.json y package.json. */
+export const VERSION_APP = '1.0.0';

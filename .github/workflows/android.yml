@@ -1,6 +1,8 @@
 # Verificación, compilación de Android y flujos de Maestro en Linux (D-23).
 # El APK release (arm64-v8a y x86_64, firmado con la clave de depuración: sirve para probar en un teléfono,
-# no para la tienda) y los resultados de Maestro quedan como artefactos.
+# no para la tienda) y los resultados de Maestro quedan como artefactos. Para Google Play, EAS compila el AAB
+# con el perfil production de eas.json: las cuatro arquitecturas (armeabi-v7a, arm64-v8a, x86 y x86_64) y la
+# firma con la clave de subida que guarda EAS (D-45).
 name: Android
 
 on:
@@ -62,6 +64,16 @@ jobs:
           EXPO_PUBLIC_SUPABASE_URL: ${{ vars.EXPO_PUBLIC_SUPABASE_URL }}
           EXPO_PUBLIC_SUPABASE_ANON_KEY: ${{ vars.EXPO_PUBLIC_SUPABASE_ANON_KEY }}
         run: ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a,x86_64 --no-daemon
+
+      # Lo que mira la tienda: los permisos del manifest final (con los que suman las librerías), el SDK de destino
+      # y las arquitecturas por defecto (las del AAB de EAS). Solo informa; revisarlo al sumar librerías (D-45).
+      - name: Permisos, SDK y arquitecturas del build
+        run: |
+          manifiesto=$(find android/app/build/intermediates -path '*release*' -name AndroidManifest.xml | grep -i merged | head -1)
+          echo "Manifest final: $manifiesto"
+          grep -o 'uses-permission[^>]*' "$manifiesto" | grep -o 'android:name="[^"]*"' | sort -u
+          grep -o '<uses-sdk[^>]*>' "$manifiesto" | head -1
+          grep -E '^reactNativeArchitectures' android/gradle.properties || echo 'reactNativeArchitectures sin definir'
 
       - name: Guardar el APK
         uses: actions/upload-artifact@v7

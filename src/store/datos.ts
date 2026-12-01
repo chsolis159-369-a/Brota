@@ -39,7 +39,7 @@ import { numero } from '@/reglas/mediciones';
 import type { EstadoExamen, Ledger, ProgresoModulo } from '@/reglas/puntos';
 import { almacen } from '@/servicios/almacen';
 import { registrarEvento } from '@/servicios/analytics';
-import { borrarExamenes } from '@/servicios/examenes';
+import { borrarCuentaServidor } from '@/servicios/cuenta';
 
 import { useApp } from './app';
 
@@ -274,8 +274,9 @@ export const useDatos = create<EstadoDatos>()((set, get) => ({
     await borrarTodosLosDatos(base(), deps.ahora());
     fotos.forEach((u) => deps.borrarArchivo(u));
     almacen.borrar(CLAVE_EXAMENES);
-    // Los exámenes viven en el servidor: se borran allá también (si no hay conexión, quedan hasta H6).
-    void borrarExamenes().catch(() => {});
+    // También la cuenta anónima y lo que guarda el servidor: uso del guía, exámenes y reportes (D-46). Si no
+    // hay conexión, queda pendiente y se reintenta al abrir la app.
+    void borrarCuentaServidor();
     set({ vistasTest: {}, examenes: {} });
     await get().recargar();
   },
