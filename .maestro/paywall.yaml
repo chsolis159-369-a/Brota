@@ -5,25 +5,31 @@
 appId: com.brota.app
 ---
 - runFlow: comun/onboarding.yaml
-# Módulo Diagnóstico avanzado (solo Pro).
+# Módulo Diagnóstico avanzado (solo Pro). Es el último de los 17 módulos: con el emulador lento, los 20 segundos
+# por defecto no alcanzaban para bajar y quedaba a medias bajo la barra de pestañas. Más tiempo y centrado.
 - tapOn: "Aprender"
 - scrollUntilVisible:
     element:
       id: "modulo-diagnostico"
+    timeout: 60000
+    centerElement: true
 - tapOn:
     id: "modulo-diagnostico"
 - assertVisible: "Planes"
-# Examen final (Pro).
+# Examen final (Pro). Para volver arriba hay que subir toda la lista de módulos.
 - tapOn: "Aprender"
 - scrollUntilVisible:
     element:
       id: "sec-examenes"
     direction: UP
+    timeout: 60000
 - tapOn:
     id: "sec-examenes"
 - scrollUntilVisible:
     element:
       id: "examen-final"
+    timeout: 40000
+    centerElement: true
 - tapOn:
     id: "examen-final"
 - scrollUntilVisible:
