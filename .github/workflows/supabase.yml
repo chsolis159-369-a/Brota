@@ -49,12 +49,19 @@ jobs:
       - uses: supabase/setup-cli@v3
         with:
           version: 3.3.0
-      # La app inicia una sesión anónima para hablar con el Agente (D-27). Si la API cambia, se avisa y se
-      # sigue: se puede activar a mano en Authentication > Sign In / Providers > Allow anonymous sign-ins.
+      # La app inicia una sesión anónima para hablar con el Agente (D-27). Primero se lee si ya están activadas
+      # (permiso del token «Auth config», lectura) y solo si no lo están se activan (eso pide escritura). Si no se
+      # puede, se avisa y se sigue: se activan a mano en Authentication > Sign In / Providers > Allow anonymous
+      # sign-ins. Los permisos del token están en docs/play/checklist.md, paso 0 (D-53).
       - name: Activar las sesiones anónimas
         run: |
-          estado=$(curl -s -o /dev/null -w '%{http_code}' -X PATCH \
-            "https://api.supabase.com/v1/projects/$PROYECTO/config/auth" \
+          api="https://api.supabase.com/v1/projects/$PROYECTO/config/auth"
+          respuesta=$(curl -sS -w '\n%{http_code}' "$api" -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN")
+          estado=$(printf '%s' "$respuesta" | tail -n1)
+          activadas=$(printf '%s' "$respuesta" | sed '$d' | jq -r '.external_anonymous_users_enabled // empty' 2>/dev/null || true)
+          if [ "$estado" = "200" ] && [ "$activadas" = "true" ]; then echo "Las sesiones anónimas ya están activadas."; exit 0; fi
+          if [ "$estado" != "200" ]; then echo "::warning::No se pudo leer la configuración de Auth (HTTP $estado): el token necesita «Auth config» (lectura)."; fi
+          estado=$(curl -s -o /dev/null -w '%{http_code}' -X PATCH "$api" \
             -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" -H 'Content-Type: application/json' \
             -d '{"external_anonymous_users_enabled": true}')
           if [ "$estado" -ge 200 ] && [ "$estado" -lt 300 ]; then echo "Sesiones anónimas activadas."; else echo "::warning::No se pudieron activar las sesiones anónimas (HTTP $estado): activalas a mano en Supabase."; fi
@@ -72,6 +79,7 @@ jobs:
             -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN")
           estado=$(printf '%s' "$respuesta" | tail -n1)
           cuerpo=$(printf '%s' "$respuesta" | sed '$d')
+          if [ "$estado" = "403" ]; then echo "::error::El token de Supabase no tiene el permiso «Connection pooling» (lectura): ver docs/play/checklist.md, paso 0."; exit 1; fi
           if [ "$estado" != "200" ]; then echo "::error::La API de Supabase no devolvió el pooler (HTTP $estado)."; exit 1; fi
           echo "Poolers del proyecto (tipo, modo, dirección):"
           printf '%s' "$cuerpo" | jq -r '.[] | "  \(.database_type) \(.pool_mode) \(.db_host):\(.db_port)"'
