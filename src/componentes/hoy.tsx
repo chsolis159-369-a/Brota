@@ -6,7 +6,8 @@ import { moduloPorId } from '@/contenido';
 import type { Tarea } from '@/reglas/actividad';
 import { LOGROS, type IdLogro, type MotivoModulo, type Recomendacion } from '@/reglas/aprendizaje';
 import { nivelPorPuntos } from '@/reglas/niveles';
-import { descripcionClima } from '@/servicios/clima';
+import { descripcionClima, URL_OPEN_METEO } from '@/servicios/clima';
+import { abrirEnlace } from '@/servicios/enlaces';
 import { useClima } from '@/store/clima';
 import { useLetraGrande } from '@/store/preferencias';
 import { TAMANO_ICONO } from '@/tema/iconos';
@@ -14,6 +15,7 @@ import { FUENTES } from '@/tema/tipografia';
 import { ESPACIO, MEDIDAS, RADIO, superficie, TRAZO, useTema } from '@/tema/useTema';
 
 import { Boton, Desplegable, Explicacion, Medalla } from './controles';
+import { Enlace } from './Enlace';
 import { LineasCargando, Vacio } from './estados';
 import { Icono } from './Icono';
 import { Presionable } from './Presionable';
@@ -115,6 +117,12 @@ export function Logros({ obtenidos }: { obtenidos: Record<IdLogro, boolean> }) {
  * tarjeta corta, sin la ciudad ni el pronóstico de los próximos días, y el consejo aparte, con el "Por qué:"
  * plegado (se abre al tocarlo).
  */
+/** Crédito de los datos del clima junto al pronóstico, como pide su licencia CC BY 4.0 (D-51). */
+function FuenteClima() {
+  const { t } = useTranslation();
+  return <Enlace texto={t('clima.fuente')} onPress={() => void abrirEnlace(URL_OPEN_METEO)} testID="clima-fuente" />;
+}
+
 export function ClimaConsejo({ ahora, compacto = false }: { ahora: Date; compacto?: boolean }) {
   const { t } = useTranslation();
   const { c } = useTema();
@@ -129,16 +137,19 @@ export function ClimaConsejo({ ahora, compacto = false }: { ahora: Date; compact
       <>
         <Tarjeta>
           {clima ? (
-            <View style={estilos.climaFila} accessible>
-              <Medalla icono={descripcionClima(clima.hoy.codigo)} tono="info" />
-              <View style={estilos.flex}>
-                <View style={estilos.climaCompacto}>
-                  <Texto variante="numero">{t('clima.grados', { t: clima.hoy.t })}</Texto>
-                  <Texto variante="cuerpo">{t(`clima.desc.${descripcionClima(clima.hoy.codigo)}`)}</Texto>
+            <>
+              <View style={estilos.climaFila} accessible>
+                <Medalla icono={descripcionClima(clima.hoy.codigo)} tono="info" />
+                <View style={estilos.flex}>
+                  <View style={estilos.climaCompacto}>
+                    <Texto variante="numero">{t('clima.grados', { t: clima.hoy.t })}</Texto>
+                    <Texto variante="cuerpo">{t(`clima.desc.${descripcionClima(clima.hoy.codigo)}`)}</Texto>
+                  </View>
+                  <Texto variante="secundario">{t('clima.lluviaViento', { lluvia: clima.hoy.lluvia, viento: clima.hoy.viento })}</Texto>
                 </View>
-                <Texto variante="secundario">{t('clima.lluviaViento', { lluvia: clima.hoy.lluvia, viento: clima.hoy.viento })}</Texto>
               </View>
-            </View>
+              <FuenteClima />
+            </>
           ) : cargando ? (
             <LineasCargando />
           ) : (
@@ -191,6 +202,7 @@ export function ClimaConsejo({ ahora, compacto = false }: { ahora: Date; compact
               .map((d) => t('clima.dia', { dia: dias[new Date(d.fecha + 'T12:00:00').getDay()], t: t('clima.grados', { t: d.max }), lluvia: d.lluvia }))
               .join(' · ')}
           </Texto>
+          <FuenteClima />
         </>
       ) : (
         cargando ? <LineasCargando /> : <Vacio icono="nublado">{t('clima.sinPronostico')}</Vacio>

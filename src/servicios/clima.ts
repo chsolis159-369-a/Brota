@@ -1,7 +1,16 @@
+import type { SupabaseClient } from '@supabase/supabase-js';
+
+import { coordenadasClima, urlOpenMeteo } from '../../supabase/functions/_shared/clima';
+
+import { supabase } from './supabase';
+
+export { URL_OPEN_METEO } from '../../supabase/functions/_shared/clima';
+
 /**
- * Clima. La app depende de la interfaz ProveedorClima; la primera implementación es Open-Meteo.
- * Aviso: el plan gratis de Open-Meteo es solo para uso no comercial. Antes de publicar con
- * suscripciones hay que contratar su plan comercial o cambiar de proveedor (CLAUDE.md > Stack).
+ * Clima. La app depende de la interfaz ProveedorClima; el proveedor es Open-Meteo (D-51). Su plan gratis es solo
+ * para uso no comercial y BROTA tiene suscripción y anuncios, así que el pronóstico se pide por la Edge Function
+ * `clima`, que usa la clave del plan comercial (nunca en la app). Los datos llevan el crédito «Open-Meteo.com»
+ * junto a donde se muestran (licencia CC BY 4.0).
  */
 
 export type DiaPronostico = {
@@ -75,19 +84,54 @@ export function desdeOpenMeteo(r: RespuestaOpenMeteo, ahora: Date = new Date()):
   };
 }
 
+/**
+ * Open-Meteo directo, con el plan gratis (no comercial). Solo sin servidor (desarrollo, D-09) o mientras el
+ * servidor no tenga la clave del plan comercial (ver `climaDelServidor`).
+ */
 export const openMeteo: ProveedorClima = {
   async pronostico(lat, lon) {
-    const url =
-      'https://api.open-meteo.com/v1/forecast' +
-      `?latitude=${lat.toFixed(3)}&longitude=${lon.toFixed(3)}` +
-      '&current=temperature_2m,weather_code,wind_speed_10m' +
-      '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max' +
-      '&timezone=auto&forecast_days=5&wind_speed_unit=kmh';
-    const res = await fetch(url);
+    const c = coordenadasClima(lat, lon);
+    if (!c) throw new Error('Coordenadas inválidas');
+    const res = await fetch(urlOpenMeteo(c));
     if (!res.ok) throw new Error(`Open-Meteo respondió ${res.status}`);
     return desdeOpenMeteo((await res.json()) as RespuestaOpenMeteo);
   },
 };
+
+type ContextoError = { status?: number; json?: () => Promise<unknown> };
+
+/** El servidor todavía no da el clima comercial: falta la clave (503 `sin_clave`) o la función no está publicada (404). */
+async function sinClimaComercial(error: unknown): Promise<boolean> {
+  const contexto = (error as { context?: ContextoError } | null)?.context;
+  if (contexto?.status === 404) return true;
+  if (contexto?.status !== 503) return false;
+  try {
+    return ((await contexto.json?.()) as { error?: string } | undefined)?.error === 'sin_clave';
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Pronóstico por la Edge Function `clima` (D-51), con las coordenadas redondeadas a cerca de 1 km. Si el servidor
+ * todavía no tiene la clave del plan comercial, se pide directo al plan gratis (sirve para probar, no para
+ * publicar). Cualquier otra falla se informa: la app sigue con el último pronóstico guardado.
+ */
+export function climaDelServidor(cliente: SupabaseClient, directo: ProveedorClima = openMeteo): ProveedorClima {
+  return {
+    async pronostico(lat, lon) {
+      const c = coordenadasClima(lat, lon);
+      if (!c) throw new Error('Coordenadas inválidas');
+      const { data, error } = await cliente.functions.invoke<RespuestaOpenMeteo>('clima', { body: c });
+      if (!error && data?.current && data.daily) return desdeOpenMeteo(data);
+      if (error && (await sinClimaComercial(error))) return directo.pronostico(c.lat, c.lon);
+      throw new Error('El servidor del clima no respondió');
+    },
+  };
+}
+
+/** El proveedor de la app: el servidor si la app tiene uno (D-51); si no, Open-Meteo directo (D-09). */
+export const proveedorClima = (cliente: SupabaseClient | null = supabase): ProveedorClima => (cliente ? climaDelServidor(cliente) : openMeteo);
 
 /** Ubicación por defecto si no hay permiso de ubicación (D-19). */
 export const UBICACION_POR_DEFECTO = { lat: -34.61, lon: -58.38, ciudad: 'Buenos Aires' };

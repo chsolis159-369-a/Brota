@@ -5,11 +5,11 @@ import { useTranslation } from 'react-i18next';
 import { Platform, StyleSheet, View } from 'react-native';
 
 import { Boton, Campo, Chip, Fila, Medalla, Mensaje, Subtitulo } from '@/componentes/controles';
+import { Enlace } from '@/componentes/Enlace';
 import { Etiqueta } from '@/componentes/Etiqueta';
 import { LineasCargando } from '@/componentes/estados';
 import { Icono } from '@/componentes/Icono';
 import { Pantalla } from '@/componentes/Pantalla';
-import { Presionable } from '@/componentes/Presionable';
 import { Tarjeta } from '@/componentes/Tarjeta';
 import { Texto } from '@/componentes/Texto';
 import { VERSION_APP } from '@/config/flags';
@@ -199,8 +199,8 @@ export default function PantallaPlan() {
           <Boton texto={t('planes.restaurar')} variante="secundario" onPress={() => void alRestaurar()} disabled={ocupado} style={estilos.arriba} testID="restaurar-compras" />
         ) : null}
         <View style={estilos.enlaces}>
-          <EnlaceLegal texto={t('terminos.titulo')} onPress={() => void abrirEnlace(URL_TERMINOS)} />
-          <EnlaceLegal texto={t('privacidad.titulo')} onPress={() => void abrirEnlace(URL_PRIVACIDAD)} />
+          <Enlace texto={t('terminos.titulo')} onPress={() => void abrirEnlace(URL_TERMINOS)} />
+          <Enlace texto={t('privacidad.titulo')} onPress={() => void abrirEnlace(URL_PRIVACIDAD)} />
         </View>
       </CajaPlan>
 
@@ -215,16 +215,6 @@ export default function PantallaPlan() {
 }
 
 /** Enlace de texto a términos o privacidad (área táctil de 48 px). */
-function EnlaceLegal({ texto, onPress }: { texto: string; onPress: () => void }) {
-  return (
-    <Presionable onPress={onPress} accessibilityRole="link" style={estilos.enlace}>
-      <Texto variante="secundario" color="accent" style={estilos.subrayado}>
-        {texto}
-      </Texto>
-    </Presionable>
-  );
-}
-
 /**
  * Caja de un plan. Gratis y Pro con la misma tarjeta (D-32): precios claros, sin bloque destacado ni
  * colores de urgencia. D-42, como "Planes" de Stitch: Pro con su cuadro de ícono y la etiqueta a la derecha,
@@ -337,6 +327,4 @@ const estilos = StyleSheet.create({
   opinion: { marginTop: ESPACIO.md, padding: ESPACIO.md, borderRadius: RADIO.interno },
   copiada: { opacity: OPACIDAD.tocado },
   enlaces: { flexDirection: 'row', flexWrap: 'wrap', columnGap: ESPACIO.xl, marginTop: ESPACIO.xs },
-  enlace: { minHeight: MEDIDAS.toque, justifyContent: 'center' },
-  subrayado: { textDecorationLine: 'underline' },
 });

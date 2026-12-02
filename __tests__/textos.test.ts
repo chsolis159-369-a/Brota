@@ -77,6 +77,8 @@ const NUEVOS = new Set([
   // Intersticial y anuncios nativos en Gratis (D-50): la etiqueta «Anuncio» y «Sin anuncios» entre lo que suma Pro.
   'anuncios.etiqueta',
   'planes.itemsPro.5',
+  // Crédito de los datos del clima, que pide su licencia CC BY 4.0 (D-51).
+  'clima.fuente',
 ]);
 
 /** Hojas de un objeto de textos, con su clave completa. */

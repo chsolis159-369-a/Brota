@@ -93,7 +93,7 @@
       "What you send the guide (your question, the latest messages and your crop data; in Pro, also your log entries) goes to our server and to Claude, by Anthropic, only to answer you. So do photos; in Pro, also to plant.id (Kindwise). We don’t keep photos or conversations.",
       "The Free plan shows Google AdMob ads, which use your phone’s advertising ID. Where the law requires it, you choose in the consent notice whether they are personalized, and you can change it in Settings > Ad privacy. Pro has no ads.",
       "The subscription is paid through Google Play or the App Store: we never see your card details. RevenueCat confirms whether you have Pro, using your account’s anonymous ID.",
-      "For the weather we use your approximate location (never the precise one): we send it to a forecast service, and it is not stored or sent to our server.",
+      "For the weather we use your approximate location (never the precise one), rounded to about 1 km: it goes through our server, which asks Open-Meteo for the forecast, and it is not stored or linked to your account.",
       "For now we don't use analytics or crash-reporting services, and we don't sell your data.",
       "You can delete your account and all your data, on the phone and on the server, from Settings > Profile. Deleting the account doesn’t cancel the subscription.",
       "You can request access to, correction, update or deletion of your data (Argentine Law 25,326) at the email address listed in the full policy.",
@@ -484,7 +484,8 @@
       "Thu",
       "Fri",
       "Sat"
-    ]
+    ],
+    "fuente": "Weather data by Open-Meteo.com"
   },
   "tips": [
     "Before watering, push a finger into the soil or substrate. If it's dry a few centimeters down, water.",

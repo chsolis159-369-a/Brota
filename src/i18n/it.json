@@ -93,7 +93,7 @@
       "Ciò che invii alla guida (la domanda, gli ultimi messaggi e i dati delle tue colture; in Pro, anche le tue registrazioni) arriva al nostro server e a Claude, di Anthropic, solo per risponderti. Anche le foto; in Pro, anche a plant.id (Kindwise). Non conserviamo né le foto né le conversazioni.",
       "Il piano Gratis mostra annunci di Google AdMob, che usano l'ID pubblicità del telefono. Dove la legge lo richiede, scegli nell'avviso di consenso se sono personalizzati e puoi cambiarlo in Impostazioni > Privacy degli annunci. Pro non ha annunci.",
       "L'abbonamento si paga con Google Play o App Store: non vediamo i dati della tua carta. RevenueCat ci conferma se hai Pro, con l'ID anonimo del tuo account.",
-      "Per il meteo usiamo la tua posizione approssimativa (mai quella precisa): la inviamo a un servizio di previsioni e non viene salvata né arriva al nostro server.",
+      "Per il meteo usiamo la tua posizione approssimativa (mai quella precisa), arrotondata a circa 1 km: passa dal nostro server, che chiede le previsioni a Open-Meteo, e non viene salvata né collegata al tuo account.",
       "Per ora non usiamo servizi di statistiche né di segnalazione degli errori, e non vendiamo i tuoi dati.",
       "Puoi eliminare il tuo account e tutti i tuoi dati, dal telefono e dal server, da Impostazioni > Profilo. Eliminare l'account non annulla l'abbonamento.",
       "Puoi chiedere l'accesso, la rettifica, l'aggiornamento o la cancellazione dei tuoi dati (Legge argentina 25.326) all'indirizzo email indicato nell'informativa completa.",
@@ -484,7 +484,8 @@
       "Gio",
       "Ven",
       "Sab"
-    ]
+    ],
+    "fuente": "Dati meteo di Open-Meteo.com"
   },
   "tips": [
     "Prima di irrigare, infila un dito nella terra o nel substrato. Se è asciutto a qualche centimetro, irriga.",

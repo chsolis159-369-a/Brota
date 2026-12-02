@@ -2,7 +2,7 @@ import * as Location from 'expo-location';
 import Storage from 'expo-sqlite/kv-store';
 import { create } from 'zustand';
 
-import { openMeteo, UBICACION_POR_DEFECTO, type Clima, type ProveedorClima } from '@/servicios/clima';
+import { proveedorClima, UBICACION_POR_DEFECTO, type Clima, type ProveedorClima } from '@/servicios/clima';
 
 const CLAVE = 'clima';
 /** Se vuelve a consultar el pronóstico si el guardado tiene más de una hora. */
@@ -47,7 +47,7 @@ export const useClima = create<EstadoClima>()((set, get) => ({
   ciudad: UBICACION_POR_DEFECTO.ciudad,
   cargando: false,
 
-  async actualizar(proveedor = openMeteo) {
+  async actualizar(proveedor = proveedorClima()) {
     if (get().cargando) return;
     set({ cargando: true });
     try {

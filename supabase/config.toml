@@ -13,3 +13,7 @@ verify_jwt = true
 [functions.borrar-cuenta]
 # Borra la cuenta y los datos del usuario en el servidor (D-46): exige un JWT válido de Supabase.
 verify_jwt = true
+
+[functions.clima]
+# Pronóstico de Open-Meteo con el plan comercial (D-51): sin sesión, así el clima se ve desde el primer día.
+verify_jwt = false

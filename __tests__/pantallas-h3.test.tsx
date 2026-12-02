@@ -226,6 +226,7 @@ describe('Agente', () => {
     await render(<Agente />);
     expect(screen.getByText('Lluvia 10% · viento 12 km/h')).toBeTruthy();
     expect(screen.queryByText('Hoy en Buenos Aires')).toBeNull();
+    expect(screen.getByText('Datos del clima: Open-Meteo.com')).toBeTruthy();
     const porque = i18n.t('tipsPorque', { returnObjects: true }) as string[];
     const i = new Date().getDate() % (i18n.t('tips', { returnObjects: true }) as string[]).length;
     expect(screen.getByText('Por qué:')).toBeTruthy();

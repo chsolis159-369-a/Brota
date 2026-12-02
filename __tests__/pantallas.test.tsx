@@ -11,6 +11,7 @@ import Hoy from '@/app/(tabs)/index';
 import Onboarding from '@/app/onboarding';
 import { inicializarDatos, migrar } from '@/db';
 import '@/i18n';
+import * as enlaces from '@/servicios/enlaces';
 import { useApp } from '@/store/app';
 import { useClima } from '@/store/clima';
 import { useDatos } from '@/store/datos';
@@ -83,6 +84,16 @@ describe('Hoy', () => {
     expect(screen.getByText('+15 · Difícil')).toBeTruthy();
     expect(screen.getByText('Hoy en Buenos Aires')).toBeTruthy();
     expect(screen.getByText('Lluvia 10% · viento 12 km/h')).toBeTruthy();
+    // Crédito de los datos junto al pronóstico, como pide su licencia (D-51).
+    const abrir = jest.spyOn(enlaces, 'abrirEnlace').mockResolvedValue();
+    await fireEvent.press(screen.getByText('Datos del clima: Open-Meteo.com'));
+    expect(abrir).toHaveBeenCalledWith('https://open-meteo.com/');
+    abrir.mockRestore();
+  });
+
+  it('sin pronóstico no muestra el crédito del clima', async () => {
+    await render(<Hoy />);
+    expect(screen.queryByTestId('clima-fuente')).toBeNull();
   });
 
   it('marcar una tarea suma puntos y muestra el tope diario', async () => {

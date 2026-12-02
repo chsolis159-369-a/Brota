@@ -93,7 +93,7 @@
       "Lo que le mandás al guía (tu pregunta, los últimos mensajes y datos de tus cultivos; en Pro, también tus registros) viaja a nuestro servidor y a Claude, de Anthropic, solo para responderte. Las fotos también; en Pro, además, a plant.id (Kindwise). No guardamos las fotos ni las conversaciones.",
       "En el plan Gratis hay anuncios de Google AdMob, que usan el identificador de publicidad del teléfono. Donde la ley lo pide, elegís en el aviso de consentimiento si son personalizados y podés cambiarlo en Configuración > Privacidad de los anuncios. Con Pro no hay anuncios.",
       "La suscripción se paga con Google Play o App Store: no vemos los datos de tu tarjeta. RevenueCat nos confirma si tenés Pro, con el identificador anónimo de tu cuenta.",
-      "Para el clima usamos tu ubicación aproximada (nunca la precisa): se la mandamos a un servicio de pronóstico y no se guarda ni llega a nuestro servidor.",
+      "Para el clima usamos tu ubicación aproximada (nunca la precisa), redondeada a cerca de 1 km: pasa por nuestro servidor, que le pide el pronóstico a Open-Meteo, y no se guarda ni se asocia a tu cuenta.",
       "Por ahora no usamos servicios de métricas ni de reporte de errores, y no vendemos tus datos.",
       "Podés borrar tu cuenta y todos tus datos, del teléfono y del servidor, desde Configuración > Perfil. Borrar la cuenta no cancela la suscripción.",
       "Podés pedir el acceso, la rectificación, la actualización o la supresión de tus datos (Ley 25.326) al correo que figura en la política completa.",
@@ -484,7 +484,8 @@
       "Jue",
       "Vie",
       "Sáb"
-    ]
+    ],
+    "fuente": "Datos del clima: Open-Meteo.com"
   },
   "tips": [
     "Antes de regar, metí un dedo en la tierra o el sustrato. Si está seca a unos centímetros, regá.",

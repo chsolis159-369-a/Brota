@@ -2,7 +2,7 @@
  * Configuración para publicar en Google Play (D-45): versión, permisos, perfiles de EAS y archivos que nunca
  * se suben al repositorio.
  */
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { VERSION_APP } from '@/config/flags';
@@ -40,5 +40,21 @@ describe('publicación en Google Play (D-45)', () => {
   it('las claves de firma y los .env nunca se suben', () => {
     const ignorados = leer('.gitignore').split(/\r?\n/);
     expect(ignorados).toEqual(expect.arrayContaining(['*.keystore', '*.jks', '.env', '.env.*']));
+  });
+});
+
+describe('clima con uso comercial (D-51)', () => {
+  it('la función clima no pide sesión, se chequea y se publica con la clave del plan comercial', () => {
+    expect(leer('supabase/config.toml')).toMatch(/[functions.clima][^[]*verify_jwt = false/);
+    const flujo = leer('.github/workflows/supabase.yml');
+    expect(flujo).toContain('deno check --config supabase/functions/clima/deno.json supabase/functions/clima/index.ts');
+    expect(flujo).toContain('OPEN_METEO_API_KEY: ${{ secrets.OPEN_METEO_API_KEY }}');
+    expect(flujo).toContain('supabase functions deploy clima --use-api --no-verify-jwt --yes');
+  });
+
+  it('la clave de Open-Meteo nunca está en la app', () => {
+    const archivos = (dir: string): string[] =>
+      readdirSync(join(RAIZ, dir), { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? archivos(join(dir, e.name)) : [join(dir, e.name)]));
+    for (const f of archivos('src')) expect(leer(f)).not.toContain('OPEN_METEO_API_KEY');
   });
 });

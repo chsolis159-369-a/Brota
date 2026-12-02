@@ -132,6 +132,7 @@ De `src/componentes`:
 - **Ítem con ícono**: fila con el cuadro de ícono de 40 px, un título opcional (`cuerpoFuerte`) y su texto; para listas de reglas, beneficios u opciones.
 - **Estadísticas**: recuadros en fila (tarjeta de radio 12, relleno 14) con cuadro de ícono de 36, número y etiqueta; con letra grande bajan de línea. La compacta (detalle del cultivo, D-44) va sin cuadro de ícono y centrada.
 - **Etiqueta**: píldora chica sin borde (relleno 2 × 8, texto `etiqueta`) sobre `accentSoft` (tonos `muted` y `ok`) o `goldSoft` (tono `gold`, con ícono relleno), con ícono opcional. En los resultados, como pastillas centradas con el conteo y los puntos (D-40).
+- **Enlace**: texto `secundario` en `accent`, subrayado, con al menos 48 px de alto y rol de enlace. Términos y privacidad en Plan y, debajo del pronóstico (en Hoy y en el clima en corto del Agente), el crédito «Datos del clima: Open-Meteo.com», que pide la licencia de esos datos (D-51).
 - **Mensaje**: chip suave (`accentSoft` con texto `ok`, o `alertSoft` con texto `sobreAlertSoft`), radio 12, con ícono relleno.
 - **Explicación / consejo**: fondo `accentSoft`, radio 12, ícono de lamparita.
 - **Subtítulo de sección**: `seccion` en Literata, con un antetítulo opcional arriba.

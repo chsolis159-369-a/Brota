@@ -78,7 +78,7 @@ npx eas-cli@latest build --platform android --profile production
 
 ## 10. Antes de producción
 
-- **Clima con uso comercial:** ver D-51 (si se eligió un plan pago, contratarlo y cargar su clave).
+- **Clima con uso comercial (D-51):** el plan gratis de Open-Meteo no permite apps con suscripción o anuncios. Antes de publicar, contratá el plan **API Standard** en [open-meteo.com/en/pricing](https://open-meteo.com/en/pricing) (precio fijo por mes, 1 millón de consultas: alcanza de sobra, sin cobros por exceso), cargá la clave con `gh secret set OPEN_METEO_API_KEY --repo chsolis159-369-a/Brota` (la pide sin mostrarla) y volvé a publicar con `gh workflow run supabase.yml --repo chsolis159-369-a/Brota`. No hace falta otra versión de la app: apenas el servidor tiene la clave, el clima pasa por el plan comercial.
 - **Contador:** monotributo y exportación de servicios (las tiendas te pagan desde el exterior).
 - **Abogado:** términos, privacidad y defensa del consumidor (botón de baja y de arrepentimiento).
 - **Etiqueta «Prueba»:** la cabecera dice «Plan gratis · Prueba» (`VERSION_PRUEBA`). Decidí si se saca para producción.
