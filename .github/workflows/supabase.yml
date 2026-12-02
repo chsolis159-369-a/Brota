@@ -62,8 +62,30 @@ jobs:
       # piden confirmación, que en GitHub se da con --yes.
       - name: Vincular el proyecto
         run: supabase link --project-ref "$PROYECTO"
+      # GitHub Actions no tiene IPv6 y la conexión directa a la base (db.<proyecto>.supabase.co) es solo IPv6. El
+      # 2026-12-02 `supabase link` terminó sin dejar configurado el pooler (IPv4) y `db push` falló con «IPv6 is not
+      # supported». Por eso la dirección del pooler se pide a la API de Supabase y se pasa con --db-url, en modo
+      # sesión (puerto 5432, el que sirve para migraciones). La contraseña sale del secreto y se oculta en el log.
       - name: Migraciones de la base
-        run: supabase db push --remote --password "$SUPABASE_DB_PASSWORD" --yes
+        run: |
+          respuesta=$(curl -sS -w '\n%{http_code}' "https://api.supabase.com/v1/projects/$PROYECTO/config/database/pooler" \
+            -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN")
+          estado=$(printf '%s' "$respuesta" | tail -n1)
+          cuerpo=$(printf '%s' "$respuesta" | sed '$d')
+          if [ "$estado" != "200" ]; then echo "::error::La API de Supabase no devolvió el pooler (HTTP $estado)."; exit 1; fi
+          echo "Poolers del proyecto (tipo, modo, dirección):"
+          printf '%s' "$cuerpo" | jq -r '.[] | "  \(.database_type) \(.pool_mode) \(.db_host):\(.db_port)"'
+          pooler=$(printf '%s' "$cuerpo" | jq -c '[.[] | select(.database_type == "PRIMARY")][0]')
+          host=$(printf '%s' "$pooler" | jq -r '.db_host')
+          usuario=$(printf '%s' "$pooler" | jq -r '.db_user')
+          base=$(printf '%s' "$pooler" | jq -r '.db_name // "postgres"')
+          # El pooler compartido pide el usuario con el proyecto («postgres.<proyecto>»).
+          case "$usuario" in *.*) ;; *) usuario="$usuario.$PROYECTO" ;; esac
+          if [ -z "$host" ] || [ "$host" = "null" ]; then echo "::error::No se encontró el pooler de la base principal."; exit 1; fi
+          echo "Migraciones por $usuario@$host:5432/$base"
+          clave=$(jq -rn --arg c "$SUPABASE_DB_PASSWORD" '$c | @uri')
+          echo "::add-mask::$clave"
+          supabase db push --db-url "postgresql://$usuario:$clave@$host:5432/$base" --yes
       - name: Secretos de las funciones (nunca van en la app)
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
