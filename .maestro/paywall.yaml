@@ -65,4 +65,4 @@ appId: com.brota.app
     commands:
       - scrollUntilVisible:
           element:
-            text: "En Gratis, cada foto se analiza después de un anuncio corto\. Con Pro, sin anuncios\."
+            text: "En Gratis, cada foto se analiza después de un anuncio corto\\. Con Pro, sin anuncios\\."
