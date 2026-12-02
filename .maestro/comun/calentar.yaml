@@ -1,0 +1,10 @@
+# Calentamiento del emulador de GitHub Actions (D-52). Justo después de instalar la app, a veces el emulador se
+# desconecta unos segundos mientras Maestro instala su driver (DeviceServerDiedException: device offline) y el
+# primer flujo fallaba sin llegar a abrir la app. El workflow corre este flujo antes de la suite y no mira su
+# resultado. No es parte de la suite: está en una subcarpeta.
+appId: com.brota.app
+---
+- launchApp:
+    clearState: true
+- waitForAnimationToEnd:
+    timeout: 5000

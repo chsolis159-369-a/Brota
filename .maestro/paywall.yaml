@@ -1,0 +1,68 @@
+# Puntos de paywall (D-47, D-52): cada uno lleva a Planes. El límite de cultivos está en tope-cultivos.yaml. El
+# aviso de Maestro pendiente (hacen falta 900 puntos), el límite diario del guía y la foto con anuncio (necesitan
+# la IA del servidor, que cobra por pregunta, y el selector de fotos del sistema) se prueban con Jest (D-48); acá
+# se comprueba que la tarjeta de fotos avise el anuncio en Gratis.
+appId: com.brota.app
+---
+- runFlow: comun/onboarding.yaml
+# Módulo Diagnóstico avanzado (solo Pro).
+- tapOn: "Aprender"
+- scrollUntilVisible:
+    element:
+      id: "modulo-diagnostico"
+- tapOn:
+    id: "modulo-diagnostico"
+- assertVisible: "Planes"
+# Examen final (Pro).
+- tapOn: "Aprender"
+- scrollUntilVisible:
+    element:
+      id: "sec-examenes"
+    direction: UP
+- tapOn:
+    id: "sec-examenes"
+- scrollUntilVisible:
+    element:
+      id: "examen-final"
+- tapOn:
+    id: "examen-final"
+- scrollUntilVisible:
+    element:
+      id: "examen-ver-planes"
+- tapOn:
+    id: "examen-ver-planes"
+- assertVisible: "Planes"
+# Exportar la bitácora (Pro), en un cultivo propio. Se baja por el margen izquierdo, fuera de los campos (ver
+# cultivo-registrar-medir.yaml).
+- tapOn: "Cultivos"
+- runFlow:
+    file: comun/crear-cultivo.yaml
+    env:
+      NOMBRE: "Lechuga Planes"
+- tapOn:
+    id: "cultivo-Lechuga Planes"
+- repeat:
+    times: 12
+    while:
+      notVisible:
+        id: "exportar-pro"
+    commands:
+      - swipe:
+          start: "3%, 75%"
+          end: "3%, 35%"
+# Un poco más, para que el botón no quede pegado a la barra de pestañas.
+- swipe:
+    start: "3%, 70%"
+    end: "3%, 50%"
+- tapOn:
+    id: "exportar-pro"
+- assertVisible: "Planes"
+# Agente: con la IA del servidor (el APK de GitHub la trae), la tarjeta de fotos avisa el anuncio en Gratis.
+- tapOn: "Agente"
+- runFlow:
+    when:
+      visible: "Analizar una foto"
+    commands:
+      - scrollUntilVisible:
+          element:
+            text: "En Gratis, cada foto se analiza después de un anuncio corto\. Con Pro, sin anuncios\."

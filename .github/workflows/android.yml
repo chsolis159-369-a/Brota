@@ -113,6 +113,8 @@ jobs:
           # prueba, y una captura que falla no cambia ese resultado.
           script: |
             adb install -r android/app/build/outputs/apk/release/app-release.apk
+            # Calentamiento (D-52): absorbe la desconexión del emulador cuando Maestro instala su driver.
+            maestro test .maestro/comun/calentar.yaml || maestro test .maestro/comun/calentar.yaml || echo "::warning::Falló el calentamiento del emulador"
             maestro test .maestro --format junit --output maestro-resultados.xml || touch maestro-fallo
             # Si la app se cerró sola, el registro de cierres de Android dice por qué (queda en el log y en el artefacto).
             adb logcat -d -b crash > maestro-cierres.txt 2>/dev/null || true

@@ -113,7 +113,9 @@ export default function FichaExamen() {
           <Tarjeta tono="alta">
             <ItemIcono icono={d.motivo.tipo === 'pro' ? 'pro' : 'bloqueado'} tono="neutro" texto={motivo(d.motivo)} />
           </Tarjeta>
-          {d.motivo.tipo === 'pro' ? <Boton texto={t('planes.verPlanes')} icono="pro" onPress={() => router.navigate({ pathname: '/plan', params: { origen: 'examen' } })} /> : null}
+          {d.motivo.tipo === 'pro' ? (
+            <Boton texto={t('planes.verPlanes')} icono="pro" onPress={() => router.navigate({ pathname: '/plan', params: { origen: 'examen' } })} testID="examen-ver-planes" />
+          ) : null}
         </>
       )}
     </Pantalla>

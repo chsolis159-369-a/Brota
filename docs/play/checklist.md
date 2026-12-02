@@ -2,6 +2,12 @@
 
 Lo que hacés vos, en este orden (D-45). El código, la configuración y los textos ya están en el repositorio; acá van las cuentas, las claves y los formularios que solo puede completar la persona dueña de la app.
 
+## 0. Antes de empezar: que el servidor se publique
+
+- El token de Supabase que usa GitHub ya no vale: desde el 29 de noviembre de 2026 la publicación falla con «Invalid access token» (el chequeo de las funciones pasa). Por eso el servidor todavía no tiene lo nuevo, y dos cosas son requisitos de Google Play: **reportar respuestas del guía** y **borrar la cuenta también en el servidor**. Tampoco tiene el uso del día para el anuncio por foto ni el clima comercial.
+- Generá un token nuevo en [supabase.com/dashboard/account/tokens](https://supabase.com/dashboard/account/tokens) («Generate new token», nombre `github`) y cargalo con `gh secret set SUPABASE_ACCESS_TOKEN --repo chsolis159-369-a/Brota` (lo pide sin mostrarlo).
+- Volvé a publicar con `gh workflow run supabase.yml --repo chsolis159-369-a/Brota` y fijate que termine en verde (`gh run list --workflow supabase.yml --limit 1`). Si falla, avisale a Claude.
+
 ## 1. Cuenta de Play Console y la app
 
 - Crear la cuenta de desarrollador en [Play Console](https://play.google.com/console) (pago único de US$ 25). Con cuenta **personal**, Google exige una prueba cerrada con **12 testers durante 14 días seguidos** antes de poder publicar en producción: conviene arrancarla cuanto antes (paso 4).
