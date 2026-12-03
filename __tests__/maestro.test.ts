@@ -7,6 +7,8 @@ import { dirname, join, relative } from 'node:path';
 
 import { loadAll } from 'js-yaml';
 
+import { ID_APP } from '@/config/flags';
+
 const RAIZ = join(__dirname, '..', '.maestro');
 
 /** Todos los .yaml de .maestro, con sus subcarpetas (subflujos y capturas). */
@@ -55,7 +57,7 @@ describe('flujos de Maestro (D-52)', () => {
   it.each(FLUJOS)('%s se puede leer: la app y la lista de comandos', (_nombre, f) => {
     const documentos = leer(f);
     expect(documentos).toHaveLength(2);
-    expect(documentos[0]).toMatchObject({ appId: 'com.brota.app' });
+    expect(documentos[0]).toMatchObject({ appId: ID_APP });
     expect(Array.isArray(documentos[1])).toBe(true);
   });
 

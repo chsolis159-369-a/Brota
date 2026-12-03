@@ -3,6 +3,8 @@ import type { CustomerInfo, PurchasesError, PurchasesPackage } from 'react-nativ
 
 import type { SupabaseClient } from '@supabase/supabase-js';
 
+import { ID_APP } from '@/config/flags';
+
 import { asegurarSesion, supabase } from './supabase';
 
 /**
@@ -196,7 +198,7 @@ export async function restaurarCompras(): Promise<{ resultado: ResultadoRestaura
 
 /** Página de la tienda para gestionar o cancelar la suscripción, si RevenueCat no da una propia. */
 export const URL_SUSCRIPCIONES_TIENDA =
-  Platform.OS === 'ios' ? 'https://apps.apple.com/account/subscriptions' : 'https://play.google.com/store/account/subscriptions?package=com.brota.app';
+  Platform.OS === 'ios' ? 'https://apps.apple.com/account/subscriptions' : `https://play.google.com/store/account/subscriptions?package=${ID_APP}`;
 
 /** Al borrar la cuenta: las compras dejan de estar vinculadas a esta cuenta en el teléfono. */
 export async function cerrarSesionCompras(): Promise<void> {

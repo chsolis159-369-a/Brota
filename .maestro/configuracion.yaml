@@ -1,6 +1,6 @@
 # Configuración (D-35 y D-36): idioma, modo oscuro, letra más grande y vuelta a las pestañas. Al final deja todo
 # como estaba.
-appId: com.brota.app
+appId: com.ceibolabs.brota
 ---
 - runFlow: comun/onboarding.yaml
 - tapOn:

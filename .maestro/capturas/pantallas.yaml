@@ -1,7 +1,7 @@
 # Capturas de las pantallas principales para revisar el diseño (D-29, D-32). No es una prueba: el workflow de
 # Android lo corre aparte en modo claro, en oscuro y con la letra al máximo (MODO=claro, oscuro o grande) y guarda las
 # imágenes en el artefacto "capturas".
-appId: com.brota.app
+appId: com.ceibolabs.brota
 ---
 - runFlow: ../comun/onboarding.yaml
 - takeScreenshot: capturas/${MODO}-1-hoy

@@ -1,6 +1,6 @@
 # Tareas de hoy: marcar suma puntos con el tope diario visible; desmarcar los quita.
 # (La cantidad de tareas depende del pronóstico real: con lluvia mañana aparece el drenaje.)
-appId: com.brota.app
+appId: com.ceibolabs.brota
 ---
 - runFlow: comun/onboarding.yaml
 - scrollUntilVisible:

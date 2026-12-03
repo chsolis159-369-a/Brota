@@ -1,6 +1,6 @@
 # Subflujo: crea un cultivo de interior con el nombre ${NOMBRE} desde la pestaña Cultivos.
 # Con la letra más grande y las etiquetas sobre los campos (D-32), se baja hasta cada control.
-appId: com.brota.app
+appId: com.ceibolabs.brota
 ---
 # "Nuevo cultivo" está arriba: si la pantalla quedó bajada, se sube.
 - scrollUntilVisible:

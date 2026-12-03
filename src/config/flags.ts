@@ -31,5 +31,11 @@ export const anunciosGratisActivos = (): boolean => ANUNCIOS_GRATIS && process.e
 /** Versión pública de prueba: muestra la etiqueta "Prueba" y oculta Business. */
 export const VERSION_PRUEBA = true;
 
+/**
+ * Identificador de la app en las tiendas: paquete de Android y bundle identifier de iOS (D-54). Una prueba verifica
+ * que sea el de app.json y el de los flujos de Maestro.
+ */
+export const ID_APP = 'com.ceibolabs.brota';
+
 /** Versión visible (Configuración y opinión de la prueba). Una prueba verifica que sea la de app.json y package.json. */
 export const VERSION_APP = '1.0.0';

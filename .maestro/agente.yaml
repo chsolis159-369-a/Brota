@@ -1,7 +1,7 @@
 # Agente: pregunta rápida y negativa ante dosis, consumo o venta (enviada con la tecla Enter).
 # Con servidor responde la IA (texto variable) y sin servidor, las reglas (D-25, D-27): el flujo verifica
 # lo que es igual en los dos modos. La negativa siempre la resuelve la app, sin llamar a la IA.
-appId: com.brota.app
+appId: com.ceibolabs.brota
 ---
 - runFlow: comun/onboarding.yaml
 - tapOn: "Agente"

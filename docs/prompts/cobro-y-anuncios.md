@@ -89,7 +89,7 @@ El plan gratis de Open-Meteo no permite uso comercial, y con suscripción y anun
 - Al final, mostrame `docs/play/checklist.md`.
 
 ## `docs/play/checklist.md` (lo que hago yo, en este orden)
-1. Crear la cuenta de Play Console (pago único de US$25) y la app `com.brota.app`.
+1. Crear la cuenta de Play Console (pago único de US$25) y la app `com.ceibolabs.brota`.
 2. `npx eas-cli login`, cargar las variables con `tools/cargar-claves-eas.ps1`, primer build de producción y copia de la clave de subida fuera del repo.
 3. Publicar `web/` en GitHub Pages y completar en Play Console: privacidad, anuncios (sí), ID de publicidad, seguridad de los datos, clasificación y público objetivo.
 4. Subir el primer AAB a mano a prueba interna y después a prueba cerrada. Con cuenta personal: 12 testers anotados durante 14 días seguidos (arrancar cuanto antes).

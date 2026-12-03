@@ -5,7 +5,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { VERSION_APP } from '@/config/flags';
+import { ID_APP, VERSION_APP } from '@/config/flags';
 
 const RAIZ = join(__dirname, '..');
 const leer = (archivo: string) => readFileSync(join(RAIZ, archivo), 'utf8');
@@ -18,6 +18,12 @@ describe('publicación en Google Play (D-45)', () => {
     expect(JSON.parse(leer('package.json')).version).toBe(app.version);
     expect(VERSION_APP).toBe(app.version);
     expect(app.android.versionCode).toBeUndefined();
+  });
+
+  it('el identificador de la app es el de Play Console, igual en Android e iOS (D-54)', () => {
+    expect(ID_APP).toBe('com.ceibolabs.brota');
+    expect(app.android.package).toBe(ID_APP);
+    expect(app.ios.bundleIdentifier).toBe(ID_APP);
   });
 
   it('bloquea la ubicación precisa y la ventana flotante, y declara la facturación de Google Play', () => {

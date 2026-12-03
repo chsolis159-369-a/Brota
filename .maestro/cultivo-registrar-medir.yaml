@@ -1,6 +1,6 @@
 # Crear un cultivo, registrar y medir: puntos con topes y evaluación de la luz.
 # Los textos se buscan con patrones (.*): Maestro interpreta el texto como expresión regular.
-appId: com.brota.app
+appId: com.ceibolabs.brota
 ---
 - runFlow: comun/onboarding.yaml
 - tapOn: "Cultivos"

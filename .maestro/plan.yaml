@@ -1,7 +1,7 @@
 # Plan (D-47): el APK de GitHub Actions no tiene la clave de RevenueCat, así que la versión publicada avisa que el
 # cobro de Pro no está disponible y nadie es Pro. Borrar la cuenta con confirmación (D-26), desde
 # Configuración > Perfil (D-35).
-appId: com.brota.app
+appId: com.ceibolabs.brota
 ---
 - runFlow: comun/onboarding.yaml
 - tapOn: "Plan"

@@ -17,7 +17,7 @@ Lo que hacés vos, en este orden (D-45). El código, la configuración y los tex
 ## 1. Cuenta de Play Console y la app
 
 - Crear la cuenta de desarrollador en [Play Console](https://play.google.com/console) (pago único de US$ 25). Con cuenta **personal**, Google exige una prueba cerrada con **12 testers durante 14 días seguidos** antes de poder publicar en producción: conviene arrancarla cuanto antes (paso 4).
-- Crear la app con el paquete **`com.brota.app`**, idioma predeterminado español (Latinoamérica), app (no juego), gratis (con compras).
+- Crear la app con el paquete **`com.ceibolabs.brota`** (`com.brota.app` ya estaba en uso en Play, D-54), idioma predeterminado español (Latinoamérica), app (no juego), gratis (con compras).
 
 ## 2. EAS: proyecto, variables y primer build de producción
 
@@ -59,7 +59,7 @@ npx eas-cli@latest build --platform android --profile production
 
 ## 6. RevenueCat
 
-- Crear el proyecto en [RevenueCat](https://app.revenuecat.com) y la app de **Google Play** con el paquete `com.brota.app`.
+- Crear el proyecto en [RevenueCat](https://app.revenuecat.com) y la app de **Google Play** con el paquete `com.ceibolabs.brota`.
 - Conectarla con una **cuenta de servicio de Google Play** (RevenueCat explica el paso a paso; hay que darle permisos de finanzas en Play Console).
 - Entitlement **`pro`**, con los dos productos. **Offering por defecto** con los paquetes mensual y anual.
 - Claves: la **pública** de Android (empieza con `goog_`) va a EAS con `tools\cargar-claves-eas.ps1`; la **secreta** va a GitHub con `gh secret set REVENUECAT_SECRET_KEY --repo chsolis159-369-a/Brota` (el servidor la usa para confirmar quién es Pro) y después se vuelve a publicar con `gh workflow run supabase.yml --repo chsolis159-369-a/Brota`.
@@ -87,6 +87,7 @@ npx eas-cli@latest build --platform android --profile production
 ## 9. Antes de instalar la versión de Play
 
 - **Desinstalá la APK de prueba** de GitHub Actions: tiene otra firma y Android no deja instalar encima. Al desinstalar se borran los datos de prueba del teléfono.
+- Si tenés una APK de prueba anterior al cambio de paquete (D-54), figura como otra app (`com.brota.app`) y no se actualiza más: desinstalala también.
 
 ## 10. Antes de producción
 

@@ -1,5 +1,5 @@
 # Plan Gratis: hasta 3 cultivos propios (D-34); los de ejemplo no cuentan. El cuarto muestra el límite.
-appId: com.brota.app
+appId: com.ceibolabs.brota
 ---
 - runFlow: comun/onboarding.yaml
 - tapOn: "Cultivos"

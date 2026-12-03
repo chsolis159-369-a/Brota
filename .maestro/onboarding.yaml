@@ -1,5 +1,5 @@
 # Onboarding completo: 4 pasos, perfil, y la pantalla Hoy con el plan gratis y la recomendación.
-appId: com.brota.app
+appId: com.ceibolabs.brota
 ---
 - runFlow: comun/onboarding.yaml
 - assertVisible: "Plan gratis"

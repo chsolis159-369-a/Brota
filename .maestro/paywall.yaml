@@ -2,7 +2,7 @@
 # aviso de Maestro pendiente (hacen falta 900 puntos), el límite diario del guía y la foto con anuncio (necesitan
 # la IA del servidor, que cobra por pregunta, y el selector de fotos del sistema) se prueban con Jest (D-48); acá
 # se comprueba que la tarjeta de fotos avise el anuncio en Gratis.
-appId: com.brota.app
+appId: com.ceibolabs.brota
 ---
 - runFlow: comun/onboarding.yaml
 # Módulo Diagnóstico avanzado (solo Pro). Es el último de los 17 módulos: con el emulador lento, los 20 segundos

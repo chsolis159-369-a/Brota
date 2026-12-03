@@ -12,11 +12,11 @@
       "android"
     ],
     "ios": {
-      "bundleIdentifier": "com.brota.app",
+      "bundleIdentifier": "com.ceibolabs.brota",
       "supportsTablet": false
     },
     "android": {
-      "package": "com.brota.app",
+      "package": "com.ceibolabs.brota",
       "adaptiveIcon": {
         "backgroundColor": "#1A4A33",
         "foregroundImage": "./assets/images/android-icon-foreground.png",

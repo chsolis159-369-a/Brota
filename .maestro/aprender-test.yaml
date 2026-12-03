@@ -1,6 +1,6 @@
 # Aprender: abrir un módulo, leer las lecciones, hacer el test de 3 preguntas y ver el resultado.
 # Las opciones se mezclan en cada aparición: el flujo elige la primera y verifica el resultado, no la nota.
-appId: com.brota.app
+appId: com.ceibolabs.brota
 ---
 - runFlow: comun/onboarding.yaml
 - tapOn: "Aprender"

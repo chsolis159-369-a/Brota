@@ -2,7 +2,7 @@
 # desconecta unos segundos mientras Maestro instala su driver (DeviceServerDiedException: device offline) y el
 # primer flujo fallaba sin llegar a abrir la app. El workflow corre este flujo antes de la suite y no mira su
 # resultado. No es parte de la suite: está en una subcarpeta.
-appId: com.brota.app
+appId: com.ceibolabs.brota
 ---
 - launchApp:
     clearState: true

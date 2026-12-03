@@ -1,5 +1,5 @@
 # Subflujo: abre la app desde cero y completa el onboarding eligiendo Hidroponía.
-appId: com.brota.app
+appId: com.ceibolabs.brota
 ---
 - launchApp:
     clearState: true
