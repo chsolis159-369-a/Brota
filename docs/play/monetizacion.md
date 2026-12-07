@@ -7,7 +7,7 @@ Reglas: las claves secretas (`sk_…`, el JSON de la cuenta de servicio) nunca v
 ## Dónde estamos (7 de diciembre de 2026, tarde)
 
 - Play Console: la app existe con el paquete `com.ceibolabs.brota` (D-54).
-- Expo: sesión iniciada en la PC y proyecto `@cristian369/brota` vinculado en `app.json` (D-55). En EAS está la clave `goog_` de RevenueCat (production y preview); Supabase y AdMob se vuelven a cargar con `tools\cargar-claves-eas.ps1`, ya corregido (D-57).
+- Expo: sesión iniciada en la PC y proyecto `@cristian369/brota` vinculado en `app.json` (D-55). En EAS están las 8 variables de production (Supabase, RevenueCat y AdMob) y las 3 de preview, comprobadas (D-57).
 - AdMob: la app y los cuatro bloques creados; lo que falta está en el [checklist, paso 7](checklist.md).
 - Supabase: servidor publicado (D-53), listo para validar Pro en cuanto tenga la clave secreta de RevenueCat.
 - Falta: todo RevenueCat, el perfil de pagos, el primer build, los productos y las pruebas de compra.
