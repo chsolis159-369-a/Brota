@@ -4,10 +4,11 @@ Guía en orden para cobrar la suscripción Pro con RevenueCat y Google Play (D-5
 
 Reglas: las claves secretas (`sk_…`, el JSON de la cuenta de servicio) nunca van al chat ni al repositorio. Los builds de EAS, los pagos y los envíos a revisión o a producción se hacen recién después de confirmarlo.
 
-## Dónde estamos (7 de diciembre de 2026)
+## Dónde estamos (7 de diciembre de 2026, tarde)
 
 - Play Console: la app existe con el paquete `com.ceibolabs.brota` (D-54).
-- Expo: sesión iniciada en la PC y proyecto `@cristian369/brota` vinculado en `app.json` (D-55). Las variables de EAS se cargan con `tools\cargar-claves-eas.ps1`.
+- Expo: sesión iniciada en la PC y proyecto `@cristian369/brota` vinculado en `app.json` (D-55). En EAS está la clave `goog_` de RevenueCat (production y preview); Supabase y AdMob se vuelven a cargar con `tools\cargar-claves-eas.ps1`, ya corregido (D-57).
+- AdMob: la app y los cuatro bloques creados; lo que falta está en el [checklist, paso 7](checklist.md).
 - Supabase: servidor publicado (D-53), listo para validar Pro en cuanto tenga la clave secreta de RevenueCat.
 - Falta: todo RevenueCat, el perfil de pagos, el primer build, los productos y las pruebas de compra.
 

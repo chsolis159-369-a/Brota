@@ -20,7 +20,7 @@ Lo que hacés vos, en este orden (D-45). El código, la configuración y los tex
 ## 2. EAS: proyecto, variables y primer build de producción
 
 - **Hecho (7 de diciembre de 2026):** sesión de Expo en la PC (`cristian369`) y proyecto `@cristian369/brota` vinculado en `app.json` (D-55). En PowerShell, `npx.cmd` en lugar de `npx` (la política de ejecución bloquea `npx.ps1`).
-- **Variables:** `powershell -ExecutionPolicy Bypass -File tools\cargar-claves-eas.ps1`. Carga todo al final, después del paso 5. Cada dato es opcional: lo que todavía no tengas (AdMob), lo salteás con Enter y volvés a correr el script después, sin perder lo ya cargado.
+- **Variables:** `powershell -ExecutionPolicy Bypass -File tools\cargar-claves-eas.ps1`. Carga todo al final, después del paso 5, y comprueba en EAS que cada variable haya quedado (D-57: hasta el 7 de diciembre decía «OK» sin cargar nada). Cargadas al 7 de diciembre: solo `EXPO_PUBLIC_REVENUECAT_ANDROID_KEY` (production y preview), a mano; faltan Supabase y AdMob. Cada dato es opcional: lo que todavía no tengas (AdMob), lo salteás con Enter y volvés a correr el script después, sin perder lo ya cargado.
 - **Primer build** (solo con tu OK, porque usa la cuota de EAS): `npx.cmd eas-cli@latest build --platform android --profile production`. Conviene hacerlo con la clave de RevenueCat ya cargada: es el build con el que se prueban las compras ([`monetizacion.md`](monetizacion.md), fase C).
 - En el primer build, EAS pregunta si genera la **clave de subida** (*upload keystore*): respondé que sí. La guarda EAS.
 - **Copia de la clave, fuera del repositorio:** `npx.cmd eas-cli@latest credentials --platform android` → perfil **production** → *Keystore* → *Download existing keystore*. Guardá el archivo y las contraseñas que muestra en un lugar seguro (un gestor de contraseñas o un pendrive), **nunca** dentro de la carpeta del proyecto. Si se pierde, Google permite pedir un cambio de clave de subida, pero lleva días.
@@ -29,7 +29,7 @@ Lo que hacés vos, en este orden (D-45). El código, la configuración y los tex
 ## 3. Sitio web y formularios de la tienda
 
 - **Correo de contacto:** elegí uno para la app (conviene uno nuevo, no el personal) y reemplazá `CORREO-DE-CONTACTO` en los archivos de `web/`. Es el que figura en la privacidad, los términos y la ficha.
-- **GitHub Pages:** creá un repositorio **público** llamado `chsolis159-369-a.github.io` y subí ahí el contenido de la carpeta `web/` (los archivos sueltos en la raíz, con `.nojekyll`). En unos minutos queda en `https://chsolis159-369-a.github.io`.
+- **GitHub Pages:** creá un repositorio **público** llamado `chsolis159-369-a.github.io` y subí ahí el contenido de la carpeta `web/` (los archivos sueltos en la raíz, con `.nojekyll`). En unos minutos queda en `https://chsolis159-369-a.github.io`. `app-ads.txt` ya tiene tu ID de editor (paso 7).
 - En Play Console > Contenido de la app, completá con los textos de esta carpeta:
   - Política de privacidad: `https://chsolis159-369-a.github.io/privacidad.html`.
   - Anuncios: **Sí**. ID de publicidad: **Sí** (publicidad, estadísticas y prevención de fraudes).
@@ -53,16 +53,15 @@ Lo que hacés vos, en este orden (D-45). El código, la configuración y los tex
 
 ## 7. AdMob
 
-- Crear la app en [AdMob](https://admob.google.com) y vincularla con la de Play Console.
-- Crear **cuatro bloques de anuncios**:
-  1. Con recompensa, para sumar preguntas al guía.
-  2. Con recompensa, para analizar fotos.
-  3. Intersticial, para el final de los tests de módulo.
-  4. Nativo, para Hoy, Aprender, las lecciones y el glosario.
-- Cargar el ID de la app y los cuatro bloques en EAS con `tools\cargar-claves-eas.ps1`.
-- **Mensaje de consentimiento:** en AdMob > Privacidad y mensajería, crear el mensaje del RGPD (y el de las leyes de EE. UU. si querés) para la app.
-- Tu teléfono como **dispositivo de prueba** (AdMob > Configuración > Dispositivos de prueba, y en el script), para no generar tráfico inválido al probar el build de producción.
-- Poner tu **ID de editor** en `web/app-ads.txt` (reemplazá `pub-0000000000000000`) y volver a publicar el sitio.
+- **Hecho (7 de diciembre de 2026):** la cuenta, la app BROTA en AdMob (todavía sin tienda) y los cuatro bloques: dos con recompensa (sumar preguntas y analizar fotos), un intersticial (final de los tests de módulo) y un nativo avanzado (Hoy, Aprender, lecciones y glosario). El ID de editor `pub-2686045828442323` ya está en `web/app-ads.txt` (D-58).
+- **Cargar los IDs en EAS:** el 7 de diciembre el script no los cargó aunque dijo que sí (D-57; ya está corregido). Volvé a correr `powershell -ExecutionPolicy Bypass -File tools\cargar-claves-eas.ps1`: Enter en RevenueCat (ya está cargada y no se toca), el ID de la app (`ca-app-pub-…~…`) y los cuatro bloques (`ca-app-pub-…/…`), y Enter en los teléfonos de prueba. Al final el script comprueba en EAS que cada variable esté.
+- **Dispositivo de prueba**, antes de instalar el build de producción: AdMob > **Settings** > **Test devices** > **Add test device**: un nombre, plataforma Android y el ID de publicidad del teléfono (en el teléfono: Ajustes > Google > Anuncios). Empieza a valer en minutos y puede tardar hasta 24 horas. En ese teléfono los anuncios salen marcados «Test Ad» (en los nativos, al principio del título). Nunca toques anuncios reales de tu propia app: es tráfico inválido y AdMob puede limitar o suspender la cuenta. (El paso 5 del script, con el ID que aparece en el registro de Android, es la otra forma; con la de AdMob alcanza.)
+- **Mensaje de consentimiento:** AdMob > **Privacy & messaging** > tarjeta **European regulations** > Create > **Create message**: Select apps > BROTA > Confirm; idioma español (y los que quieras sumar); dejá activada la opción «Do not consent»; Targeting: **Countries subject to GDPR (EEA, UK, and Switzerland)**; la URL de privacidad `https://chsolis159-369-a.github.io/privacidad.html`; **Publish**. La app ya lo muestra con el SDK de consentimiento (D-49). El mensaje de *US state regulations* es opcional.
+- **Pagos:** AdMob > **Payments** > **Set up payments**: tipo de cuenta **Individual** (no se puede cambiar después), nombre igual al de tu cuenta bancaria, una dirección postal donde recibas correo y tu teléfono. Después, los datos fiscales: Payments > Settings > Manage settings > el lápiz junto al país > Manage tax info. La verificación de la cuenta (con los datos de pago) también es requisito para que la app sirva anuncios, y suele tardar hasta 24 horas. Al llegar a US$ 10 de ganancias Google verifica tu identidad y tu dirección (manda un PIN por correo postal, que tarda 2 o 3 semanas) y te pide el medio de cobro; paga una vez por mes, cuando el saldo supera los US$ 100.
+- **Cuando BROTA esté publicada en producción** (en prueba interna o cerrada no se puede vincular):
+  1. Publicá el sitio de `web/` (paso 3) y, en Play Console > **Grow users** > **Store presence** > **Store settings** > Store listing contact details, poné como sitio web `https://chsolis159-369-a.github.io`. `app-ads.txt` tiene que estar en la raíz de ese sitio.
+  2. AdMob > **Apps** > **View all apps** > BROTA > **Add store**: buscá `com.ceibolabs.brota` y agregala. Si la publicaste recién, puede tardar de 24 a 48 horas en aparecer.
+  3. Pasadas 24 horas, AdMob > Apps > **app-ads.txt** > «Check for updates», y en la app, App settings > **Verify app**. Desde enero de 2025 las apps nuevas se verifican con `app-ads.txt`, y recién ahí empieza la revisión de AdMob (2 o 3 días). Hasta que la app quede «Ready», AdMob sirve anuncios de forma limitada.
 - Ojo (D-38): el logo es una plántula de cannabis y las políticas de AdMob restringen los anuncios en apps con referencias a drogas. Puede que AdMob limite o rechace los anuncios; si pasa, avisale a Claude.
 
 ## 8. Probar compras sin pagar

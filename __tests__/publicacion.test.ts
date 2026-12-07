@@ -35,6 +35,11 @@ describe('publicación en Google Play (D-45)', () => {
     expect(pedidos).toEqual(['com.android.vending.BILLING']);
   });
 
+  it('app-ads.txt autoriza a AdMob con el ID de editor de la cuenta (D-58)', () => {
+    const lineas = leer('web/app-ads.txt').split(/\r?\n/).filter((l) => l.trim() && !l.startsWith('#'));
+    expect(lineas).toEqual(['google.com, pub-2686045828442323, DIRECT, f08c47fec0942fa0']);
+  });
+
   it('bloquea la ubicación precisa y la ventana flotante, y declara la facturación de Google Play', () => {
     expect(app.android.blockedPermissions).toEqual(expect.arrayContaining(['android.permission.ACCESS_FINE_LOCATION', 'android.permission.SYSTEM_ALERT_WINDOW']));
     expect(app.android.permissions).toContain('com.android.vending.BILLING');

@@ -1,3 +1,4 @@
-# app-ads.txt de BROTA (D-45). Reemplazá pub-0000000000000000 por tu ID de editor de AdMob
-# (AdMob > Configuración > Información de la cuenta > ID de editor) antes de publicar el sitio.
-google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
+# app-ads.txt de BROTA (D-45, D-58): autoriza a Google AdMob a vender los anuncios de la app con el ID de editor
+# de la cuenta. Va en la raiz del sitio que figura como sitio web en la ficha de Google Play:
+# https://chsolis159-369-a.github.io/app-ads.txt
+google.com, pub-2686045828442323, DIRECT, f08c47fec0942fa0
