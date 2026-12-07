@@ -85,7 +85,7 @@ La app se compila para la tienda con EAS (D-45). La lista completa de pasos, en 
 
 ## Suscripción Pro (RevenueCat)
 
-El cobro de Pro usa RevenueCat (D-47): entitlement `pro`, offering por defecto con los paquetes mensual (`brota_pro_mensual`) y anual (`brota_pro_anual`), y la prueba de 14 días como oferta de la tienda. La app necesita un development build o un build de EAS (Expo Go no procesa compras). Sin `EXPO_PUBLIC_REVENUECAT_ANDROID_KEY` (o la de iOS), la app queda en modo simulado: en una versión publicada nadie es Pro y Plan avisa que el cobro no está disponible; en desarrollo el plan se elige a mano.
+El cobro de Pro usa RevenueCat (D-47): entitlement `pro`, offering por defecto con los paquetes mensual (`brota_pro_mensual`) y anual (`brota_pro_anual`), y la prueba de 14 días como oferta de la tienda. El orden completo para dejar las compras andando (RevenueCat, perfil de pagos, productos, cuenta de servicio y pruebas) está en [`docs/play/monetizacion.md`](docs/play/monetizacion.md). La clave secreta de RevenueCat es de la versión V1 (el servidor usa la API v1) y va con `gh secret set REVENUECAT_SECRET_KEY`. La app necesita un development build o un build de EAS (Expo Go no procesa compras). Sin `EXPO_PUBLIC_REVENUECAT_ANDROID_KEY` (o la de iOS), la app queda en modo simulado: en una versión publicada nadie es Pro y Plan avisa que el cobro no está disponible; en desarrollo el plan se elige a mano.
 
 **Probar una compra sin pagar:**
 1. En Play Console > Configuración > **Pruebas de licencias**, agregá los correos de Google de quienes prueban.

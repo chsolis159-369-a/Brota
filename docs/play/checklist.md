@@ -19,15 +19,11 @@ Lo que hacés vos, en este orden (D-45). El código, la configuración y los tex
 
 ## 2. EAS: proyecto, variables y primer build de producción
 
-```powershell
-npx eas-cli@latest login
-powershell -ExecutionPolicy Bypass -File tools\cargar-claves-eas.ps1
-npx eas-cli@latest build --platform android --profile production
-```
-
-- `cargar-claves-eas.ps1` vincula el proyecto con EAS la primera vez (agrega el ID del proyecto en `app.json`: avisale a Claude para que lo suba) y carga las variables. Cada dato es opcional: lo que todavía no tengas (RevenueCat, AdMob), lo salteás y volvés a correr el script después.
+- **Hecho (7 de diciembre de 2026):** sesión de Expo en la PC (`cristian369`) y proyecto `@cristian369/brota` vinculado en `app.json` (D-55). En PowerShell, `npx.cmd` en lugar de `npx` (la política de ejecución bloquea `npx.ps1`).
+- **Variables:** `powershell -ExecutionPolicy Bypass -File tools\cargar-claves-eas.ps1`. Carga todo al final, después del paso 5. Cada dato es opcional: lo que todavía no tengas (AdMob), lo salteás con Enter y volvés a correr el script después, sin perder lo ya cargado.
+- **Primer build** (solo con tu OK, porque usa la cuota de EAS): `npx.cmd eas-cli@latest build --platform android --profile production`. Conviene hacerlo con la clave de RevenueCat ya cargada: es el build con el que se prueban las compras ([`monetizacion.md`](monetizacion.md), fase C).
 - En el primer build, EAS pregunta si genera la **clave de subida** (*upload keystore*): respondé que sí. La guarda EAS.
-- **Copia de la clave, fuera del repositorio:** `npx eas-cli@latest credentials --platform android` → perfil **production** → *Keystore* → *Download existing keystore*. Guardá el archivo y las contraseñas que muestra en un lugar seguro (un gestor de contraseñas o un pendrive), **nunca** dentro de la carpeta del proyecto. Si se pierde, Google permite pedir un cambio de clave de subida, pero lleva días.
+- **Copia de la clave, fuera del repositorio:** `npx.cmd eas-cli@latest credentials --platform android` → perfil **production** → *Keystore* → *Download existing keystore*. Guardá el archivo y las contraseñas que muestra en un lugar seguro (un gestor de contraseñas o un pendrive), **nunca** dentro de la carpeta del proyecto. Si se pierde, Google permite pedir un cambio de clave de subida, pero lleva días.
 - El build termina en expo.dev con un archivo **.aab** para descargar.
 
 ## 3. Sitio web y formularios de la tienda
@@ -49,19 +45,11 @@ npx eas-cli@latest build --platform android --profile production
 
 ## 5. Productos de la suscripción
 
-- En Play Console > Monetizar > Productos > **Suscripciones** (aparece cuando ya subiste un build con facturación; este ya la tiene):
-  - `brota_pro_mensual`: plan base mensual con renovación automática.
-  - `brota_pro_anual`: plan base anual con renovación automática.
-  - En cada uno, una **oferta de prueba gratis de 14 días** para usuarios nuevos.
-  - Precios en **pesos para la Argentina** (y los demás países que quieras, en su moneda).
+- Ver [`monetizacion.md`](monetizacion.md), fases B y D: el perfil de pagos (se vincula una sola vez) y las suscripciones `brota_pro_mensual` y `brota_pro_anual` con planes básicos `mensual` y `anual` y la oferta `prueba-14-dias`. Google habilita los productos recién con una versión publicada en alguna pista (la prueba interna del paso 4 alcanza).
 
 ## 6. RevenueCat
 
-- Crear el proyecto en [RevenueCat](https://app.revenuecat.com) y la app de **Google Play** con el paquete `com.ceibolabs.brota`.
-- Conectarla con una **cuenta de servicio de Google Play** (RevenueCat explica el paso a paso; hay que darle permisos de finanzas en Play Console).
-- Entitlement **`pro`**, con los dos productos. **Offering por defecto** con los paquetes mensual y anual.
-- Claves: la **pública** de Android (empieza con `goog_`) va a EAS con `tools\cargar-claves-eas.ps1`; la **secreta** va a GitHub con `gh secret set REVENUECAT_SECRET_KEY --repo chsolis159-369-a/Brota` (el servidor la usa para confirmar quién es Pro) y después se vuelve a publicar con `gh workflow run supabase.yml --repo chsolis159-369-a/Brota`.
-- En RevenueCat > Project settings, dejá la **restauración** en el comportamiento por defecto (transferir las compras al usuario nuevo): así «Restaurar compras» funciona después de reinstalar la app.
+- Ver [`monetizacion.md`](monetizacion.md), fases A, E y F: proyecto y app de Google Play (`com.ceibolabs.brota`), clave pública `goog_` a EAS con `tools\cargar-claves-eas.ps1`, cuenta de servicio de Google Cloud con sus permisos en Play Console (hasta 36 horas en activarse), notificaciones en tiempo real, entitlement **`pro`**, offering por defecto y la clave secreta **V1** a GitHub con `gh secret set REVENUECAT_SECRET_KEY --repo chsolis159-369-a/Brota` (`tools\cargar-claves.ps1` no la carga).
 
 ## 7. AdMob
 
@@ -79,8 +67,7 @@ npx eas-cli@latest build --platform android --profile production
 
 ## 8. Probar compras sin pagar
 
-- En Play Console > Configuración > **Pruebas de licencias**, agregá los correos de Google de quienes prueban: las compras con esas cuentas no se cobran y las suscripciones duran minutos en lugar de meses.
-- Instalá la app desde el enlace de la prueba interna (no el APK de GitHub) para que la compra funcione.
+- Ver [`monetizacion.md`](monetizacion.md), fases C3 y G: testers de licencia (Manage account > Play apps settings > Monetization settings > License testing) y la app instalada desde el enlace de la prueba interna (no el APK de GitHub). En las pruebas, la prueba gratis dura 3 minutos y un mes, 5.
 
 ## 9. Antes de instalar la versión de Play
 
