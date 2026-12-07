@@ -29,17 +29,18 @@ try {
   Write-Host ''
   Write-Host 'Configurando el servidor "stitch" (la primera vez descarga Claude Code, puede tardar)...'
   $cli = @('-y', '@anthropic-ai/claude-code')
-  # Los comandos de npx escriben avisos en stderr: no se cortan por eso, se mira el código de salida.
+  # npx.cmd y no npx (npx.ps1): npx.ps1 arma el comando con el texto literal de la línea, sin expandir @cli ni
+  # las variables (D-57). Los comandos de npx escriben avisos en stderr: no se cortan por eso, se mira el código de salida.
   $ErrorActionPreference = 'Continue'
   # Si ya existia, se reemplaza (si no existia, el aviso se ignora).
-  & npx @cli mcp remove stitch --scope user 2>&1 | Out-Null
-  $salida = & npx @cli mcp add --transport http --scope user stitch 'https://stitch.googleapis.com/mcp' --header "X-Goog-Api-Key: $clave" 2>&1 | Out-String
+  & npx.cmd @cli mcp remove stitch --scope user 2>&1 | Out-Null
+  $salida = & npx.cmd @cli mcp add --transport http --scope user stitch 'https://stitch.googleapis.com/mcp' --header "X-Goog-Api-Key: $clave" 2>&1 | Out-String
   $codigo = $LASTEXITCODE
   Escribir ('ADD codigo ' + $codigo + ' ' + $salida.Replace($clave, '***').Trim())
   if ($codigo -ne 0) { throw ('No se pudo agregar el servidor: ' + $salida.Replace($clave, '***').Trim()) }
 
   Write-Host 'Verificando la conexion...'
-  $lista = & npx @cli mcp list 2>&1 | Out-String
+  $lista = & npx.cmd @cli mcp list 2>&1 | Out-String
   $linea = ($lista -split "`r?`n" | Where-Object { $_ -match 'stitch' }) -join ' | '
   Escribir ('LISTA ' + $linea.Replace($clave, '***'))
   Write-Host $linea.Replace($clave, '***')

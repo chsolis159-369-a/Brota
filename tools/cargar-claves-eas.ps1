@@ -16,8 +16,17 @@ Set-Content -Path $log -Value 'inicio' -Encoding ascii
 function Avance([string]$texto) { Add-Content -Path $log -Value $texto -Encoding ascii }
 
 function Eas {
-  # La CLI de EAS por npx, sin preguntar si se instala.
-  & npx --yes eas-cli@latest @args
+  # La CLI de EAS por npx.cmd, sin preguntar si se instala. No por npx (npx.ps1): arma el comando con el texto
+  # literal de esta linea, donde @args no se expande, y la CLI recibe solo "--yes eas-cli@latest": muestra la ayuda
+  # y termina con codigo 0. Asi el 2026-12-07 "init" y los "env:set" dieron OK sin hacer nada (D-57).
+  & npx.cmd --yes eas-cli@latest @args
+}
+
+# Por si un comando sale bien sin hacer nada: lo que importa se comprueba despues (sesion, proyecto y variables).
+function Sesion {
+  $quien = (Eas whoami 2>$null | Out-String).Trim()
+  if ($LASTEXITCODE -ne 0 -or $quien -eq '' -or $quien -match 'Not logged in|EAS command line tool') { return '' }
+  return ($quien -split "`r?`n")[0].Trim()
 }
 
 function Paso([string]$titulo, [string[]]$lineas, [string]$pagina) {
@@ -41,15 +50,18 @@ function Pedir([string]$patron, [string]$ayuda) {
 
 $errores = 0
 $cargadas = 0
-# Carga una variable en EAS. Sensible: se usa en los builds y no se muestra en los registros de EAS.
+$cargadasNombres = @()
+# Carga una variable en EAS. Sensible: se usa en los builds y no se muestra en los registros de EAS. Salteada (Enter
+# vacio), no toca la que ya este cargada. Al final se comprueba en EAS que cada una figure.
 function Cargar([string]$nombre, [string]$valor, [string[]]$entornos) {
-  if ($valor -eq '') { Write-Host "  (salteado: $nombre)"; Avance "salteado $nombre"; return }
+  if ($valor -eq '') { Write-Host "  (salteado: $nombre; si ya estaba cargada, queda como estaba)"; Avance "salteado $nombre"; return }
   $argumentos = @('env:set', '--name', $nombre, '--value', $valor, '--visibility', 'sensitive', '--scope', 'project', '--non-interactive')
   foreach ($e in $entornos) { $argumentos += @('--environment', $e) }
   Eas @argumentos *> $null
   if ($LASTEXITCODE -eq 0) {
     $script:cargadas++
-    Write-Host "  OK: $nombre ($($entornos -join ', '))" -ForegroundColor Green
+    $script:cargadasNombres += [pscustomobject]@{ Nombre = $nombre; Entornos = $entornos }
+    Write-Host "  Enviada: $nombre ($($entornos -join ', '))" -ForegroundColor Green
     Avance "ok $nombre"
   } else {
     $script:errores++
@@ -66,20 +78,25 @@ Write-Host 'Para pegar en esta ventana: clic derecho. Despues, Enter.'
 # 0. Sesion de Expo y proyecto vinculado.
 Write-Host ''
 Write-Host 'Revisando tu sesion de Expo...' -ForegroundColor Cyan
-Eas whoami *> $null
-if ($LASTEXITCODE -ne 0) {
+$usuario = Sesion
+if ($usuario -eq '') {
   Write-Host '  Inicia sesion con tu usuario de Expo (expo.dev):'
   Eas login
-  if ($LASTEXITCODE -ne 0) { Write-Host 'No se pudo iniciar sesion. Cerra la ventana y proba de nuevo.' -ForegroundColor Red; Avance 'fallo login'; Read-Host 'Presiona Enter para cerrar'; exit 1 }
+  $usuario = Sesion
+  if ($usuario -eq '') { Write-Host 'No se pudo iniciar sesion. Cerra la ventana y proba de nuevo.' -ForegroundColor Red; Avance 'fallo login'; Read-Host 'Presiona Enter para cerrar'; exit 1 }
 }
+Write-Host "  Sesion de Expo: $usuario" -ForegroundColor Green
 Avance 'login ok'
-$config = Get-Content (Join-Path $raiz 'app.json') -Raw | ConvertFrom-Json
-$vinculado = $config.expo.extra -and $config.expo.extra.eas -and $config.expo.extra.eas.projectId
-if (-not $vinculado) {
+function ProyectoVinculado {
+  $config = Get-Content (Join-Path $raiz 'app.json') -Raw | ConvertFrom-Json
+  return [bool]($config.expo.extra -and $config.expo.extra.eas -and $config.expo.extra.eas.projectId)
+}
+if (-not (ProyectoVinculado)) {
   Write-Host ''
   Write-Host 'El proyecto todavia no esta vinculado a EAS. Se va a crear en expo.dev (responde que si).' -ForegroundColor Cyan
   Eas init
-  if ($LASTEXITCODE -ne 0) { Write-Host 'No se pudo vincular el proyecto. Avisale a Claude.' -ForegroundColor Red; Avance 'fallo init'; Read-Host 'Presiona Enter para cerrar'; exit 1 }
+  # Se mira app.json, no el codigo de salida (D-57).
+  if (-not (ProyectoVinculado)) { Write-Host 'No se pudo vincular el proyecto (app.json sigue sin el ID). Avisale a Claude.' -ForegroundColor Red; Avance 'fallo init'; Read-Host 'Presiona Enter para cerrar'; exit 1 }
   Write-Host '  Se agrego el ID del proyecto en app.json: avisale a Claude para que lo suba al repositorio.' -ForegroundColor Yellow
   Avance 'init ok'
 }
@@ -161,6 +178,20 @@ Cargar 'EXPO_PUBLIC_ADMOB_NATIVO_ANDROID' $bloqueNativo @('production')
 Cargar 'EXPO_PUBLIC_ADMOB_DISPOSITIVOS_PRUEBA' $dispositivos @('production')
 $url = $null; $anon = $null; $revenuecat = $null
 
+# Comprobacion: cada variable cargada tiene que figurar en EAS (los nombres; los valores no se muestran).
+if ($script:cargadasNombres.Count -gt 0) {
+  Write-Host ''
+  Write-Host 'Comprobando en EAS...' -ForegroundColor Cyan
+  foreach ($entorno in @('production', 'preview')) {
+    $lista = (Eas env:list --environment $entorno 2>$null | Out-String)
+    foreach ($par in $script:cargadasNombres) {
+      if ($par.Entornos -notcontains $entorno) { continue }
+      if ($lista -match "(?m)^$($par.Nombre)=") { Write-Host "  En EAS ($entorno): $($par.Nombre)" -ForegroundColor Green }
+      else { $script:errores++; Write-Host "  NO esta en EAS ($entorno): $($par.Nombre)" -ForegroundColor Red; Avance "falta $($par.Nombre) en $entorno" }
+    }
+  }
+}
+
 Write-Host ''
 if ($errores -gt 0) {
   Write-Host "Algo fallo ($errores). No cierres esta ventana y avisale a Claude." -ForegroundColor Red
@@ -169,6 +200,6 @@ if ($errores -gt 0) {
   exit 1
 }
 Write-Host "LISTO: $cargadas variables cargadas en EAS. Ya podes cerrar esta ventana." -ForegroundColor Green
-Write-Host 'Para verlas: npx eas-cli@latest env:list --environment production'
+Write-Host 'Para verlas: npx.cmd eas-cli@latest env:list --environment production'
 Avance 'fin'
 Read-Host 'Presiona Enter para cerrar'
