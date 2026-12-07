@@ -26,6 +26,15 @@ describe('publicación en Google Play (D-45)', () => {
     expect(app.ios.bundleIdentifier).toBe(ID_APP);
   });
 
+  it('app.json solo tiene lo propio: el proyecto de EAS y nada de lo que generan los complementos (D-55)', () => {
+    expect(app.owner).toBe('cristian369');
+    expect(app.extra).toEqual({ eas: { projectId: expect.stringMatching(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/) } });
+    // Un permiso bloqueado nunca puede estar también pedido (eas init llegó a escribir ACCESS_FINE_LOCATION).
+    const pedidos: string[] = app.android.permissions;
+    expect(pedidos.filter((p) => (app.android.blockedPermissions as string[]).includes(p))).toEqual([]);
+    expect(pedidos).toEqual(['com.android.vending.BILLING']);
+  });
+
   it('bloquea la ubicación precisa y la ventana flotante, y declara la facturación de Google Play', () => {
     expect(app.android.blockedPermissions).toEqual(expect.arrayContaining(['android.permission.ACCESS_FINE_LOCATION', 'android.permission.SYSTEM_ALERT_WINDOW']));
     expect(app.android.permissions).toContain('com.android.vending.BILLING');

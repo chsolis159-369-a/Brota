@@ -66,6 +66,12 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
-    }
+    },
+    "extra": {
+      "eas": {
+        "projectId": "b847d21a-8646-4b4b-a579-ffb288f0f544"
+      }
+    },
+    "owner": "cristian369"
   }
 }

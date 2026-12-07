@@ -104,7 +104,9 @@ Avance 'paso 1 ok'
 # 2. RevenueCat (cobro de la suscripcion).
 Paso 'PASO 2 de 5: la clave publica de RevenueCat para Android' @(
   'Se abrio RevenueCat: Project settings > API keys > la clave publica de la app de Google Play.',
-  'Empieza con goog_. Es publica (va dentro de la app); la secreta va aparte, con tools\cargar-claves.ps1.'
+  'Empieza con goog_ (no la test_ del Test Store). Es publica: va dentro de la app.',
+  'La secreta (sk_, version V1) va aparte: gh secret set REVENUECAT_SECRET_KEY --repo chsolis159-369-a/Brota',
+  '(ver docs\play\monetizacion.md).'
 ) 'https://app.revenuecat.com/'
 $revenuecat = Pedir '^goog_[A-Za-z0-9]+$' 'empieza con goog_.'
 Avance 'paso 2 ok'
