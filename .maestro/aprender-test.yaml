@@ -9,6 +9,7 @@ appId: com.ceibolabs.brota
 - scrollUntilVisible:
     element:
       id: "modulo-suelo"
+    centerElement: true
 - tapOn:
     id: "modulo-suelo"
 - assertVisible: "Lección 1 de 3"
@@ -37,6 +38,7 @@ appId: com.ceibolabs.brota
 - scrollUntilVisible:
     element:
       id: "volver-modulos"
+    centerElement: true
 - tapOn:
     id: "volver-modulos"
 # Al volver, la lista conserva dónde había quedado: se sube hasta el nivel.
@@ -49,6 +51,7 @@ appId: com.ceibolabs.brota
     element:
       id: "glosario"
     timeout: 60000
+    centerElement: true
 - tapOn:
     id: "glosario"
 - assertVisible: "PPFD"

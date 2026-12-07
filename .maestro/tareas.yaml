@@ -6,6 +6,7 @@ appId: com.ceibolabs.brota
 - scrollUntilVisible:
     element:
       id: "tarea-riego-ejemplo-1"
+    centerElement: true
 - tapOn:
     id: "tarea-riego-ejemplo-1"
 - scrollUntilVisible:
@@ -15,6 +16,7 @@ appId: com.ceibolabs.brota
     element:
       id: "tarea-med-ejemplo-1"
     direction: UP
+    centerElement: true
 - tapOn:
     id: "tarea-med-ejemplo-1"
 - scrollUntilVisible:
@@ -24,6 +26,7 @@ appId: com.ceibolabs.brota
     element:
       id: "tarea-med-ejemplo-1"
     direction: UP
+    centerElement: true
 - tapOn:
     id: "tarea-med-ejemplo-1"
 - scrollUntilVisible:

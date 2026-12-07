@@ -26,9 +26,12 @@ appId: com.ceibolabs.brota
     id: "letra-normal"
 - tapOn:
     id: "tema-sistema"
+# Centrado antes de tocarlo: el 2026-12-03 el desplazamiento se detuvo con el botón asomando 42 px sobre la barra de
+# gestos del sistema; Maestro lo tomó como visible, tocó ahí y el toque se lo llevó el sistema.
 - scrollUntilVisible:
     element:
       id: "ver-terminos"
+    centerElement: true
 - tapOn:
     id: "ver-terminos"
 - scrollUntilVisible:
@@ -39,6 +42,7 @@ appId: com.ceibolabs.brota
     element:
       id: "volver-configuracion"
     direction: UP
+    centerElement: true
 - tapOn:
     id: "volver-configuracion"
 - assertVisible: "Hoy"

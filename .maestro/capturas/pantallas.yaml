@@ -13,6 +13,7 @@ appId: com.ceibolabs.brota
 - scrollUntilVisible:
     element:
       id: "cultivo-Albahaca 1"
+    centerElement: true
 - tapOn:
     id: "cultivo-Albahaca 1"
 - takeScreenshot: capturas/${MODO}-4-cultivo
@@ -37,6 +38,7 @@ appId: com.ceibolabs.brota
 - scrollUntilVisible:
     element:
       id: "modulo-suelo"
+    centerElement: true
 - tapOn:
     id: "modulo-suelo"
 - takeScreenshot: capturas/${MODO}-12-leccion
@@ -51,6 +53,7 @@ appId: com.ceibolabs.brota
 - scrollUntilVisible:
     element:
       id: "opcion-0"
+    centerElement: true
 - tapOn:
     id: "opcion-0"
 - takeScreenshot: capturas/${MODO}-13-test
@@ -70,24 +73,28 @@ appId: com.ceibolabs.brota
 - scrollUntilVisible:
     element:
       id: "test-siguiente"
+    centerElement: true
 - tapOn:
     id: "test-siguiente"
 - takeScreenshot: capturas/${MODO}-14-resultado
 - scrollUntilVisible:
     element:
       id: "volver-modulos"
+    centerElement: true
 - tapOn:
     id: "volver-modulos"
 - scrollUntilVisible:
     element:
       id: "sec-examenes"
     direction: UP
+    centerElement: true
 - tapOn:
     id: "sec-examenes"
 - takeScreenshot: capturas/${MODO}-15-examenes
 - scrollUntilVisible:
     element:
       id: "examen-suelo"
+    centerElement: true
 - tapOn:
     id: "examen-suelo"
 - takeScreenshot: capturas/${MODO}-16-examen-ficha

@@ -7,6 +7,7 @@ appId: com.ceibolabs.brota
     element:
       id: "nuevo-cultivo"
     direction: UP
+    centerElement: true
 - tapOn:
     id: "nuevo-cultivo"
 - scrollUntilVisible:

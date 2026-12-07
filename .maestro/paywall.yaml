@@ -23,6 +23,7 @@ appId: com.ceibolabs.brota
       id: "sec-examenes"
     direction: UP
     timeout: 60000
+    centerElement: true
 - tapOn:
     id: "sec-examenes"
 - scrollUntilVisible:
@@ -35,6 +36,7 @@ appId: com.ceibolabs.brota
 - scrollUntilVisible:
     element:
       id: "examen-ver-planes"
+    centerElement: true
 - tapOn:
     id: "examen-ver-planes"
 - assertVisible: "Planes"

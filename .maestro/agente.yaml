@@ -8,6 +8,7 @@ appId: com.ceibolabs.brota
 - scrollUntilVisible:
     element:
       id: "pregunta-0"
+    centerElement: true
 - tapOn:
     id: "pregunta-0"
 - extendedWaitUntil:

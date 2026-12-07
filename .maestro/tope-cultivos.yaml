@@ -26,6 +26,7 @@ appId: com.ceibolabs.brota
 - scrollUntilVisible:
     element:
       id: "ver-planes-limite"
+    centerElement: true
 - tapOn:
     id: "ver-planes-limite"
 - assertVisible: "Planes"

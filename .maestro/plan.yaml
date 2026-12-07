@@ -15,6 +15,7 @@ appId: com.ceibolabs.brota
     element:
       id: "abrir-configuracion"
     direction: UP
+    centerElement: true
 - tapOn:
     id: "abrir-configuracion"
 - assertVisible: "Configuración"
@@ -24,6 +25,7 @@ appId: com.ceibolabs.brota
 - scrollUntilVisible:
     element:
       id: "borrar-cuenta"
+    centerElement: true
 - tapOn:
     id: "borrar-cuenta"
 - scrollUntilVisible:
@@ -32,6 +34,7 @@ appId: com.ceibolabs.brota
 - scrollUntilVisible:
     element:
       id: "confirmar-borrado"
+    centerElement: true
 - tapOn:
     id: "confirmar-borrado"
 # Después de borrar vuelve a las pestañas.

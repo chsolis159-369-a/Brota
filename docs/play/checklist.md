@@ -2,17 +2,15 @@
 
 Lo que hacés vos, en este orden (D-45). El código, la configuración y los textos ya están en el repositorio; acá van las cuentas, las claves y los formularios que solo puede completar la persona dueña de la app.
 
-## 0. Antes de empezar: que el servidor se publique
+## 0. Servidor de Supabase (hecho el 2 de diciembre de 2026)
 
-- El token de Supabase que usa GitHub ya no vale: desde el 29 de noviembre de 2026 la publicación falla con «Invalid access token» (el chequeo de las funciones pasa). Por eso el servidor todavía no tiene lo nuevo, y dos cosas son requisitos de Google Play: **reportar respuestas del guía** y **borrar la cuenta también en el servidor**. Tampoco tiene el uso del día para el anuncio por foto ni el clima comercial.
-- Generá un token nuevo en [supabase.com/dashboard/account/tokens](https://supabase.com/dashboard/account/tokens) («Generate new token», nombre `github`). Desde octubre de 2026 los tokens llevan permisos acotados (D-53): limitalo al proyecto de BROTA y dale estos, con los nombres de la guía de Supabase:
+- **Hecho:** el servidor quedó publicado con un token de permisos acotados (D-53): reportar respuestas del guía y borrar la cuenta también en el servidor (requisitos de Google Play), el uso del día para el anuncio por foto y la función del clima. Las migraciones van por el pooler, porque GitHub no tiene IPv6.
+- **Cuando venza el token** (le pusiste un año), generá uno nuevo en [supabase.com/dashboard/account/tokens](https://supabase.com/dashboard/account/tokens) («Generate new token», nombre `github`), limitado al proyecto de BROTA y con estos permisos, con los nombres de la guía de Supabase:
   - **Project settings**, **API keys** y **API key secrets**: *Read only* (vincular el proyecto).
-  - **Connection pooling**: *Read only* (las migraciones van por el pooler, porque GitHub no tiene IPv6).
+  - **Connection pooling**: *Read only* (las migraciones van por el pooler).
   - **Auth config**: *Read only* (comprobar que las sesiones anónimas estén activadas).
   - **Edge Functions** y **Edge function secrets**: *Read and write* (publicar las funciones y cargar sus claves).
-  - Vencimiento: un año, y anotá la fecha para renovarlo. Las migraciones usan la contraseña de la base (`SUPABASE_DB_PASSWORD`), que no cambia.
-- Cargalo con `gh secret set SUPABASE_ACCESS_TOKEN --repo chsolis159-369-a/Brota` (lo pide sin mostrarlo).
-- Volvé a publicar con `gh workflow run supabase.yml --repo chsolis159-369-a/Brota` y fijate que termine en verde (`gh run list --workflow supabase.yml --limit 1`). Si falla, avisale a Claude.
+- Cargalo con `gh secret set SUPABASE_ACCESS_TOKEN --repo chsolis159-369-a/Brota` (lo pide sin mostrarlo) y volvé a publicar con `gh workflow run supabase.yml --repo chsolis159-369-a/Brota`; fijate que termine en verde (`gh run list --workflow supabase.yml --limit 1`). Las migraciones usan la contraseña de la base (`SUPABASE_DB_PASSWORD`), que no cambia.
 
 ## 1. Cuenta de Play Console y la app
 
