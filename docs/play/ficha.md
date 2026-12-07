@@ -57,6 +57,11 @@ BROTA es una app educativa: el contenido es general y no reemplaza el consejo de
 
 - **Categoría sugerida:** Casa y hogar (alternativa: Educación).
 - **Etiquetas:** jardinería, huerta, plantas.
-- **Correo de contacto:** el mismo de la política de privacidad (lo elegís vos; ver `checklist.md`).
+- **Correo de contacto:** `ceibolabs.soporte1@gmail.com` (el mismo del sitio y de la política de privacidad).
 - **Sitio web:** `https://chsolis159-369-a.github.io`.
-- **Gráficos:** ícono de 512 × 512 (`assets/images/icon.png`), imagen destacada de 1024 × 500 y al menos 2 capturas de teléfono. Las capturas del artefacto `capturas` de GitHub Actions (modo claro y oscuro) sirven de base.
+- **Política de privacidad:** `https://chsolis159-369-a.github.io/privacidad.html`.
+- **Gráficos** (listos en `docs/play/imagenes/`, D-59; se regeneran con `node tools/marca/generar-ficha.js <carpeta del artefacto capturas>`):
+  - Ícono: `icono-512.png` (512 × 512, PNG de 32 bits, menos de 1 MB).
+  - Gráfico destacado: `grafico-destacado.png` (1024 × 500, sin transparencia).
+  - Capturas de teléfono, en este orden: `capturas/01-hoy.png` a `capturas/08-hoy-oscuro.png` (1080 × 2400, sin transparencia; Play acepta hasta 2,3:1 y pide al menos 4 de 1080 px o más para las recomendaciones). Salen de los flujos de Maestro: muestran «Plan gratis · Prueba» en la cabecera, que conviene sacar antes de producción (`VERSION_PRUEBA`, checklist paso 10) y volver a generarlas.
+  - Tablet y Chromebook: opcionales; no hacen falta para una app de teléfono.

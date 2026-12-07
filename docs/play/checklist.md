@@ -28,14 +28,14 @@ Lo que hacés vos, en este orden (D-45). El código, la configuración y los tex
 
 ## 3. Sitio web y formularios de la tienda
 
-- **Correo de contacto:** elegí uno para la app (conviene uno nuevo, no el personal) y reemplazá `CORREO-DE-CONTACTO` en los archivos de `web/`. Es el que figura en la privacidad, los términos y la ficha.
-- **GitHub Pages:** creá un repositorio **público** llamado `chsolis159-369-a.github.io` y subí ahí el contenido de la carpeta `web/` (los archivos sueltos en la raíz, con `.nojekyll`). En unos minutos queda en `https://chsolis159-369-a.github.io`. `app-ads.txt` ya tiene tu ID de editor (paso 7).
+- **Hecho (7 de diciembre de 2026): correo de contacto** `ceibolabs.soporte1@gmail.com`, en el sitio (privacidad, términos y borrado de datos) y en la ficha (D-59).
+- **Hecho (7 de diciembre de 2026): sitio publicado** en [chsolis159-369-a.github.io](https://chsolis159-369-a.github.io), desde el repositorio público `chsolis159-369-a.github.io` (GitHub Pages, rama `main`): inicio, [privacidad](https://chsolis159-369-a.github.io/privacidad.html), términos, cómo borrar los datos y `app-ads.txt` con tu ID de editor. Si cambia algo de `web/`, Claude lo vuelve a subir.
 - En Play Console > Contenido de la app, completá con los textos de esta carpeta:
   - Política de privacidad: `https://chsolis159-369-a.github.io/privacidad.html`.
   - Anuncios: **Sí**. ID de publicidad: **Sí** (publicidad, estadísticas y prevención de fraudes).
   - Seguridad de los datos: [`seguridad-de-datos.md`](seguridad-de-datos.md).
   - Clasificación del contenido y público objetivo (**18 o más**): [`clasificacion.md`](clasificacion.md).
-- Ficha de la tienda: [`ficha.md`](ficha.md), con el ícono, la imagen destacada y las capturas.
+- Ficha de la tienda: textos en [`ficha.md`](ficha.md) e imágenes listas en `docs/play/imagenes/` (ícono, gráfico destacado y 8 capturas).
 - **Abogado:** antes de producción, que revise los términos, la privacidad (incluidas las dos leyendas de la Ley 25.326, que no se pudieron cotejar con el texto oficial porque las páginas del Estado no respondían) y lo de defensa del consumidor (botón de baja y de arrepentimiento).
 
 ## 4. Prueba interna y prueba cerrada

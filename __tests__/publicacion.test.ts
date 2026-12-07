@@ -35,6 +35,14 @@ describe('publicación en Google Play (D-45)', () => {
     expect(pedidos).toEqual(['com.android.vending.BILLING']);
   });
 
+  it('el sitio no tiene marcadores pendientes y da el correo de contacto (D-59)', () => {
+    for (const pagina of ['index.html', 'privacidad.html', 'terminos.html', 'borrar-datos.html']) {
+      const html = leer('web/' + pagina);
+      expect(html).not.toMatch(/CORREO-DE-CONTACTO|pub-0{16}/);
+      expect(html).toContain('mailto:ceibolabs.soporte1@gmail.com');
+    }
+  });
+
   it('app-ads.txt autoriza a AdMob con el ID de editor de la cuenta (D-58)', () => {
     const lineas = leer('web/app-ads.txt').split(/\r?\n/).filter((l) => l.trim() && !l.startsWith('#'));
     expect(lineas).toEqual(['google.com, pub-2686045828442323, DIRECT, f08c47fec0942fa0']);
