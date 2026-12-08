@@ -12,7 +12,7 @@ Respuestas sugeridas para **Contenido de la app > Clasificación del contenido**
 | Sexualidad o desnudez | No | |
 | Lenguaje soez | No | |
 | Humor vulgar | No | |
-| **Sustancias controladas (drogas)** | **Sí: referencias a drogas** | El logo es una plántula de cannabis (D-28, pedido del usuario). La app no muestra consumo, no da información de dosis ni de venta y el contenido de cannabis está apagado (`CANNABIS_HABILITADO = false`). Declararlo puede subir la clasificación (por ejemplo, a 16 o 18 años) |
+| **Sustancias controladas (drogas)** | **Sí: solo referencias a drogas** (decidido por el usuario, D-61). No: uso, consumo, incentivo ni venta | El logo es una plántula de cannabis (D-28, pedido del usuario). La app no muestra consumo, no da información de dosis ni de venta y el contenido de cannabis está apagado (`CANNABIS_HABILITADO = false`). Declararlo puede subir la clasificación (por ejemplo, a 16 o 18 años) |
 | Alcohol o tabaco | No | |
 | Juegos de azar (apuestas o simulación) | No | Los puntos y logros no se pueden canjear ni comprar |
 | Discriminación | No | |

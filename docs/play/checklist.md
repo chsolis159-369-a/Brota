@@ -41,8 +41,9 @@ Lo que hacés vos, en este orden (D-45). El código, la configuración y los tex
 
 ## 4. Prueba interna y prueba cerrada
 
-- Subí el primer **.aab** a mano en Play Console > Probar y publicar > **Prueba interna** > Crear versión. (Después se puede subir con `npx eas-cli@latest submit --platform android --profile production`, que manda a prueba interna como borrador, pero el primer envío lo pide Google a mano.)
-- Pasalo a **Prueba cerrada** y sumá **12 testers** (sus correos de Google). Tienen que quedar anotados y con la app instalada **14 días seguidos**. Recién después se puede pedir el acceso a producción.
+- **Hecho (8 de diciembre de 2026):** la versión **3 (1.0.0)** en Prueba interna, subida a mano (la primera la pide Google así; después se puede usar `npx.cmd eas-cli@latest submit --platform android --profile production`, que manda a prueba interna como borrador). Instalada en el teléfono del usuario desde el enlace de prueba, con el código de acceso probado (D-61).
+- **Prueba cerrada:** Probar y publicar > Pruebas > **Prueba cerrada** > la pista por defecto > Administrar pista. **Testers:** una lista de correo con los **12 testers** y, como URL o correo para comentarios, `ceibolabs.soporte1@gmail.com`. **Países o regiones:** la Argentina (y los de los testers). **Versiones:** crear versión > Agregar desde la biblioteca > 3 (1.0.0), o promocionarla desde Prueba interna. Después, en **Descripción general de la publicación**, «Enviar cambios a revisión». Antes tienen que estar completas la ficha (con las imágenes de `docs/play/imagenes/`) y todo Contenido de la app.
+- Cuando Google la aprueba (para una app nueva puede tardar unos días): Testers > «Cómo se unen los testers» > copiar el vínculo y mandárselo a los 12. Cada uno lo abre con la cuenta de Google de la lista, toca «Convertirte en tester» e instala desde Play. Tienen que quedar anotados **14 días seguidos** (si alguien se da de baja, sus días se cuentan de nuevo). Recién después se puede pedir el acceso a producción.
 
 ## 5. Productos de la suscripción
 

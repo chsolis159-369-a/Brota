@@ -78,9 +78,7 @@ Google habilita la configuración de productos recién cuando hay una versión p
 ### Antes de mandar la prueba cerrada a revisión (D-60)
 
 Google revisa Pro con el código de acceso ([`acceso-revision.md`](acceso-revision.md)), que necesita dos cosas de RevenueCat que no dependen de los productos. Se adelantan de la fase F:
-- **[Vos]** Product catalog > **Entitlements** > + New entitlement: identificador **`pro`** (los productos se le agregan después, en F2).
-- **[Vos]** La clave secreta **V1** (F5) en GitHub y el servidor publicado de nuevo.
-- **[Claude, con tu OK]** Un build nuevo con la pantalla del código (el 1.0.0 (2) no la tiene).
+- **Hecho (8 de diciembre de 2026, D-61):** el entitlement **`pro`** en RevenueCat (sin productos todavía; se le agregan en F2), la clave secreta **V1** en GitHub (`REVENUECAT_SECRET_KEY`) con el servidor publicado y el build **1.0.0 (3)** con la pantalla del código. Probado de punta a punta con una cuenta temporal: el código da Pro por 30 días y el servidor lo reconoce.
 
 ### F. Catálogo en RevenueCat
 
