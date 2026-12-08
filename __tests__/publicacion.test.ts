@@ -48,6 +48,31 @@ describe('publicación en Google Play (D-45)', () => {
     expect(lineas).toEqual(['google.com, pub-2686045828442323, DIRECT, f08c47fec0942fa0']);
   });
 
+  it('iOS: sin cifrado propio, manifiesto de privacidad y solo los permisos que usa la app (D-62)', () => {
+    expect(app.ios.supportsTablet).toBe(false);
+    expect(app.ios.config.usesNonExemptEncryption).toBe(false);
+    const manifiesto = app.ios.privacyManifests;
+    expect(manifiesto.NSPrivacyTracking).toBe(false);
+    expect(manifiesto.NSPrivacyAccessedAPITypes.map((x: { NSPrivacyAccessedAPIType: string }) => x.NSPrivacyAccessedAPIType)).toEqual(
+      expect.arrayContaining(['NSPrivacyAccessedAPICategoryUserDefaults', 'NSPrivacyAccessedAPICategoryFileTimestamp', 'NSPrivacyAccessedAPICategorySystemBootTime', 'NSPrivacyAccessedAPICategoryDiskSpace']),
+    );
+    for (const d of manifiesto.NSPrivacyCollectedDataTypes) expect(d.NSPrivacyCollectedDataTypeTracking).toBe(false);
+    const [, ubicacion] = app.plugins.find((x: unknown) => Array.isArray(x) && x[0] === 'expo-location');
+    // Solo «mientras se usa», aproximada por defecto: nada de «siempre», movimiento ni precisión completa.
+    expect(ubicacion).toMatchObject({ locationAlwaysAndWhenInUsePermission: false, locationAlwaysPermission: false, locationFullAccuracyPermission: false, motionUsagePermission: false, isIosReducedAccuracyByDefault: true });
+    const [, fotos] = app.plugins.find((x: unknown) => Array.isArray(x) && x[0] === 'expo-image-picker');
+    expect(fotos.microphonePermission).toBe(false);
+  });
+
+  it('iOS: los identificadores de SKAdNetwork de Google para AdMob y un build para el simulador (D-62)', () => {
+    const { identificadores } = JSON.parse(leer('plugins/skadnetwork.json'));
+    expect(identificadores[0]).toBe('cstr6suwn9.skadnetwork');
+    expect(new Set(identificadores).size).toBe(identificadores.length);
+    for (const id of identificadores) expect(id).toMatch(/^[a-z0-9]+\.skadnetwork$/);
+    expect(leer('plugins/admob.js')).toContain('skAdNetworkItems: SKADNETWORK');
+    expect(eas.build['ios-simulador']).toMatchObject({ ios: { simulator: true } });
+  });
+
   it('bloquea la ubicación precisa y la ventana flotante, y declara la facturación de Google Play', () => {
     expect(app.android.blockedPermissions).toEqual(expect.arrayContaining(['android.permission.ACCESS_FINE_LOCATION', 'android.permission.SYSTEM_ALERT_WINDOW']));
     expect(app.android.permissions).toContain('com.android.vending.BILLING');

@@ -16,6 +16,9 @@ const PRUEBA = {
   ios: 'ca-app-pub-3940256099942544~1458002511',
 };
 
+/** Identificadores de SKAdNetwork que pide Google para iOS (D-62): sin ellos los anuncios andan, pero rinden menos. */
+const { identificadores: SKADNETWORK } = require('./skadnetwork.json');
+
 const valido = (id) => typeof id === 'string' && /^ca-app-pub-\d{16}~\d{10}$/.test(id.trim());
 
 module.exports = function conAdmob(config) {
@@ -25,7 +28,9 @@ module.exports = function conAdmob(config) {
     androidAppId: valido(android) ? android.trim() : PRUEBA.android,
     iosAppId: valido(ios) ? ios.trim() : PRUEBA.ios,
     delayAppMeasurementInit: true,
+    skAdNetworkItems: SKADNETWORK,
   });
 };
 
 module.exports.PRUEBA = PRUEBA;
+module.exports.SKADNETWORK = SKADNETWORK;

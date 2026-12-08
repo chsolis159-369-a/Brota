@@ -84,6 +84,8 @@ describe('ID de la app de AdMob al compilar (plugins/admob.js)', () => {
       androidAppId: 'ca-app-pub-3940256099942544~3347511713',
       iosAppId: 'ca-app-pub-3940256099942544~1458002511',
       delayAppMeasurementInit: true,
+      // iOS: los identificadores de SKAdNetwork que pide Google (D-62).
+      skAdNetworkItems: expect.arrayContaining(['cstr6suwn9.skadnetwork']),
     });
     process.env.ADMOB_ANDROID_APP_ID = ' ca-app-pub-1234567890123456~1234567890 ';
     process.env.ADMOB_IOS_APP_ID = 'no-es-un-id';
