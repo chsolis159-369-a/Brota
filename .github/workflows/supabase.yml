@@ -33,6 +33,7 @@ jobs:
           deno check --config supabase/functions/examenes/deno.json supabase/functions/examenes/index.ts
           deno check --config supabase/functions/borrar-cuenta/deno.json supabase/functions/borrar-cuenta/index.ts
           deno check --config supabase/functions/clima/deno.json supabase/functions/clima/index.ts
+          deno check --config supabase/functions/codigo-revision/deno.json supabase/functions/codigo-revision/index.ts
 
   desplegar:
     name: Migraciones, secretos y publicación
@@ -103,6 +104,8 @@ jobs:
           KINDWISE_API_KEY: ${{ secrets.KINDWISE_API_KEY }}
           # Plan comercial de Open-Meteo para el clima (D-51). Sin ella, la app usa el plan gratis (no comercial).
           OPEN_METEO_API_KEY: ${{ secrets.OPEN_METEO_API_KEY }}
+          # Código de acceso para la revisión de las tiendas (D-60): activa Pro sin pagar en la cuenta que lo usa.
+          CODIGO_REVISION: ${{ secrets.CODIGO_REVISION }}
         run: |
           archivo="$RUNNER_TEMP/funciones.env"
           : > "$archivo"
@@ -111,6 +114,7 @@ jobs:
           [ -n "$REVENUECAT_SECRET_KEY" ] && printf 'REVENUECAT_SECRET_KEY=%s\n' "$REVENUECAT_SECRET_KEY" >> "$archivo"
           [ -n "$KINDWISE_API_KEY" ] && printf 'KINDWISE_API_KEY=%s\n' "$KINDWISE_API_KEY" >> "$archivo"
           [ -n "$OPEN_METEO_API_KEY" ] && printf 'OPEN_METEO_API_KEY=%s\n' "$OPEN_METEO_API_KEY" >> "$archivo"
+          [ -n "$CODIGO_REVISION" ] && printf 'CODIGO_REVISION=%s\n' "$CODIGO_REVISION" >> "$archivo"
           if [ -s "$archivo" ]; then supabase secrets set --env-file "$archivo" --yes; fi
           rm -f "$archivo"
       - name: Publicar las funciones
@@ -120,3 +124,4 @@ jobs:
           supabase functions deploy borrar-cuenta --use-api --yes
           # Sin sesión (D-51): lo dice config.toml y el flag lo asegura.
           supabase functions deploy clima --use-api --no-verify-jwt --yes
+          supabase functions deploy codigo-revision --use-api --yes

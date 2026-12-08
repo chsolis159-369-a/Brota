@@ -138,6 +138,7 @@ Solo en el servidor (secretos de las Edge Functions de Supabase, nunca en la app
 | `ANTHROPIC_MODEL` | Modelo del Agente; por defecto `claude-sonnet-5-5` |
 | `REVENUECAT_SECRET_KEY` | Validar el entitlement `pro` antes del Examen final y del historial del Agente |
 | `OPEN_METEO_API_KEY` | Plan comercial de Open-Meteo para el clima (D-51): el plan gratis no permite apps con suscripción o anuncios. Va como secreto de GitHub (`gh secret set OPEN_METEO_API_KEY`) y el workflow de Supabase lo pasa a la función `clima`. Mientras falte, la función responde «sin clave» y la app pide el pronóstico directo al plan gratis: sirve para probar, no para publicar |
+| `CODIGO_REVISION` | Código de acceso para la revisión de las tiendas (D-60): con él, la función `codigo-revision` le da Pro por 30 días a la cuenta que lo usa (en la pestaña Plan). Necesita `REVENUECAT_SECRET_KEY` (V1) y el entitlement `pro` en RevenueCat. Se carga como secreto de GitHub; el texto para Google está en `docs/play/acceso-revision.md` |
 | `KINDWISE_API_KEY` | Opcional: reconocimiento de especies y problemas con plant.id antes de Claude (D-31), solo en Pro (D-48). Consume créditos por foto. Se carga como secreto de GitHub y el workflow de Supabase lo pasa a la función |
 
 Sin estas variables la app funciona en modo local: exámenes y Agente avisan que requieren conexión y el plan queda en Gratis (D-09).

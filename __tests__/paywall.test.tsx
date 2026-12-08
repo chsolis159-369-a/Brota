@@ -36,12 +36,14 @@ const mockCompras = {
   obtenerOfertas: jest.fn(async () => OFERTAS),
   comprar: jest.fn(),
   restaurarCompras: jest.fn(),
+  canjearCodigo: jest.fn(),
 };
 jest.mock('@/servicios/compras', () => ({
   hayCompras: () => mockCompras.hayCompras(),
   obtenerOfertas: () => mockCompras.obtenerOfertas(),
   comprar: (o: unknown) => mockCompras.comprar(o),
   restaurarCompras: () => mockCompras.restaurarCompras(),
+  canjearCodigo: (c: string) => mockCompras.canjearCodigo(c),
   cerrarSesionCompras: async () => {},
   URL_SUSCRIPCIONES_TIENDA: 'https://tienda/suscripciones',
 }));
@@ -110,6 +112,27 @@ describe('paywall (D-47)', () => {
     await fireEvent.press(await screen.findByTestId('restaurar-compras'));
     expect(screen.getByText('Listo: recuperamos tu suscripción Pro.')).toBeTruthy();
     expect(useApp.getState().plan).toBe('pro');
+  });
+
+  it('el código de acceso para la revisión activa Pro (D-60)', async () => {
+    mockCompras.canjearCodigo.mockResolvedValueOnce({ resultado: 'invalido' });
+    mockCompras.canjearCodigo.mockResolvedValueOnce({ resultado: 'pro', estado: { pro: true, gestion: null }, dias: 30 });
+    await render(<PantallaPlan />);
+    await fireEvent.press(await screen.findByText('¿Tenés un código de acceso?'));
+    // Sin escribir nada, el botón no hace nada.
+    await fireEvent.press(screen.getByTestId('activar-codigo'));
+    expect(mockCompras.canjearCodigo).not.toHaveBeenCalled();
+    await fireEvent.changeText(screen.getByTestId('campo-codigo'), 'brota-0000');
+    await fireEvent.press(screen.getByTestId('activar-codigo'));
+    expect(await screen.findByText('Ese código no es válido. Revisalo y probá de nuevo.')).toBeTruthy();
+    expect(useApp.getState().plan).toBe('gratis');
+    await fireEvent.changeText(screen.getByTestId('campo-codigo'), 'BROTA-7K4Q-9XPM');
+    await fireEvent.press(screen.getByTestId('activar-codigo'));
+    expect(await screen.findByText('Listo: Pro quedó activado por 30 días.')).toBeTruthy();
+    expect(mockCompras.canjearCodigo).toHaveBeenLastCalledWith('BROTA-7K4Q-9XPM');
+    expect(useApp.getState().plan).toBe('pro');
+    // Con Pro ya no se ofrece el código.
+    expect(screen.queryByText('¿Tenés un código de acceso?')).toBeNull();
   });
 
   it('sin precios (sin conexión) deja reintentar', async () => {

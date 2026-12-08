@@ -30,6 +30,7 @@ Lo que hacés vos, en este orden (D-45). El código, la configuración y los tex
 
 - **Hecho (7 de diciembre de 2026): correo de contacto** `ceibolabs.soporte1@gmail.com`, en el sitio (privacidad, términos y borrado de datos) y en la ficha (D-59).
 - **Hecho (7 de diciembre de 2026): sitio publicado** en [chsolis159-369-a.github.io](https://chsolis159-369-a.github.io), desde el repositorio público `chsolis159-369-a.github.io` (GitHub Pages, rama `main`): inicio, [privacidad](https://chsolis159-369-a.github.io/privacidad.html), términos, cómo borrar los datos y `app-ads.txt` con tu ID de editor. Si cambia algo de `web/`, Claude lo vuelve a subir.
+- **Avance (7 de diciembre de 2026, en borrador, sin enviar):** configuración de la tienda (categoría «Vivienda y hogar», correo y sitio), ficha principal con los textos, precio Gratis y en Contenido de la app: privacidad, anuncios, ID de publicidad, apps gubernamentales, funciones financieras, salud, estado de comerciante y seguridad de los datos. Faltan: las imágenes de la ficha, **Detalles de acceso** ([`acceso-revision.md`](acceso-revision.md), D-60), **Público objetivo** (depende de Detalles de acceso) y **Clasificación del contenido**.
 - En Play Console > Contenido de la app, completá con los textos de esta carpeta:
   - Política de privacidad: `https://chsolis159-369-a.github.io/privacidad.html`.
   - Anuncios: **Sí**. ID de publicidad: **Sí** (publicidad, estadísticas y prevención de fraudes).

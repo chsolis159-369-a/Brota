@@ -79,6 +79,8 @@ const NUEVOS = new Set([
   'planes.itemsPro.5',
   // Crédito de los datos del clima, que pide su licencia CC BY 4.0 (D-51).
   'clima.fuente',
+  // Código de acceso para la revisión de las tiendas (D-60).
+  ...Object.keys(esAR.planes.codigo).map((k) => `planes.codigo.${k}`),
 ]);
 
 /** Hojas de un objeto de textos, con su clave completa. */

@@ -60,7 +60,18 @@
       "sin_conexion": "没有网络连接，请稍后再试。",
       "error": "无法恢复，请稍后再试。"
     },
-    "borrarConPro": "删除账户不会取消你的 Pro 订阅：请在商店中取消，以免自动续订。"
+    "borrarConPro": "删除账户不会取消你的 Pro 订阅：请在商店中取消，以免自动续订。",
+    "codigo": {
+      "enlace": "有访问码吗？",
+      "campo": "访问码",
+      "activar": "激活访问码",
+      "pro": "完成：Pro 已激活 {{dias}} 天。",
+      "invalido": "该访问码无效。请检查后重试。",
+      "intentos": "尝试次数过多。请等一小时后再试。",
+      "sin_conexion": "没有网络连接。请稍后再试。",
+      "no_disponible": "目前无法使用访问码。",
+      "error": "无法激活访问码。请稍后再试。"
+    }
   },
   "opinion": {
     "titulo": "你对测试版的意见",

@@ -60,7 +60,18 @@
       "sin_conexion": "No connection. Try again in a while.",
       "error": "Couldn't restore. Try again in a while."
     },
-    "borrarConPro": "Deleting the account doesn’t cancel your Pro subscription: cancel it in the store so it doesn’t renew."
+    "borrarConPro": "Deleting the account doesn’t cancel your Pro subscription: cancel it in the store so it doesn’t renew.",
+    "codigo": {
+      "enlace": "Do you have an access code?",
+      "campo": "Access code",
+      "activar": "Activate code",
+      "pro": "Done: Pro is active for {{dias}} days.",
+      "invalido": "That code isn't valid. Check it and try again.",
+      "intentos": "Too many attempts. Wait an hour and try again.",
+      "sin_conexion": "No connection. Try again in a while.",
+      "no_disponible": "Access codes aren't available right now.",
+      "error": "The code couldn't be activated. Try again in a while."
+    }
   },
   "opinion": {
     "titulo": "Your feedback on the beta",

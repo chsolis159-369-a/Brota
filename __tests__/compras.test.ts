@@ -17,6 +17,7 @@ const mockSdk = {
   purchasePackage: jest.fn(),
   restorePurchases: jest.fn(),
   checkTrialOrIntroductoryPriceEligibility: jest.fn(),
+  invalidateCustomerInfoCache: jest.fn(async () => {}),
 };
 jest.mock(
   'react-native-purchases',
@@ -114,6 +115,46 @@ describe('compras con RevenueCat (D-47)', () => {
     expect((await Compras.restaurarCompras()).resultado).toBe('sin_compras');
     mockSdk.restorePurchases.mockRejectedValueOnce({ code: '10' });
     expect((await Compras.restaurarCompras()).resultado).toBe('sin_conexion');
+  });
+
+  it('código de revisión: el servidor da Pro y la app lo ve sin esperar la caché (D-60)', async () => {
+    const invoke = jest.fn();
+    const conFunciones = {
+      auth: { getSession: jest.fn(async () => ({ data: { session: { user: { id: 'revisor-1' } } } })) },
+      functions: { invoke },
+    } as unknown as SupabaseClient;
+    invoke.mockResolvedValueOnce({ data: { ok: true, dias: 30 }, error: null });
+    mockSdk.getCustomerInfo.mockResolvedValueOnce(info(true));
+    const r = await Compras.canjearCodigo('BROTA-7K4Q-9XPM', conFunciones);
+    expect(invoke).toHaveBeenCalledWith('codigo-revision', { body: { codigo: 'BROTA-7K4Q-9XPM' } });
+    expect(mockSdk.logIn).toHaveBeenCalledWith('revisor-1');
+    expect(mockSdk.invalidateCustomerInfoCache).toHaveBeenCalled();
+    expect(r).toEqual({ resultado: 'pro', estado: { pro: true, gestion: null }, dias: 30 });
+  });
+
+  it('código de revisión: inválido, demasiados intentos, sin configurar, sin conexión o error', async () => {
+    const invoke = jest.fn();
+    const conFunciones = {
+      auth: { getSession: jest.fn(async () => ({ data: { session: { user: { id: 'revisor-2' } } } })) },
+      functions: { invoke },
+    } as unknown as SupabaseClient;
+    const http = (status: number) => ({ data: null, error: { context: { status } } });
+    for (const [respuesta, esperado] of [
+      [http(403), 'invalido'],
+      [http(429), 'intentos'],
+      [http(503), 'no_disponible'],
+      [http(502), 'error'],
+      [{ data: null, error: { name: 'FunctionsFetchError' } }, 'sin_conexion'],
+    ] as const) {
+      invoke.mockResolvedValueOnce(respuesta);
+      expect((await Compras.canjearCodigo('X', conFunciones)).resultado).toBe(esperado);
+    }
+    // El servidor dijo que sí pero RevenueCat todavía no lo muestra: no se pasa a Pro.
+    invoke.mockResolvedValueOnce({ data: { ok: true, dias: 30 }, error: null });
+    mockSdk.getCustomerInfo.mockResolvedValueOnce(info(false));
+    expect((await Compras.canjearCodigo('X', conFunciones)).resultado).toBe('error');
+    // Sin servidor no hay códigos.
+    expect((await Compras.canjearCodigo('X', null)).resultado).toBe('no_disponible');
   });
 
   it('al borrar la cuenta cierra la sesión de compras (si no es anónima)', async () => {

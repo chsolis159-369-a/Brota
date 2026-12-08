@@ -19,7 +19,7 @@ import { EXAMENES, moduloAprobado, modulosDelPlan } from '@/reglas/aprendizaje';
 import { LIMITE_GRATIS, PREGUNTAS_AGENTE_GRATIS, type Plan } from '@/reglas/dominio';
 import { hoyStr } from '@/reglas/fechas';
 import { registrarEvento } from '@/servicios/analytics';
-import { comprar, hayCompras, obtenerOfertas, restaurarCompras, URL_SUSCRIPCIONES_TIENDA, type Ciclo, type OfertaPro } from '@/servicios/compras';
+import { canjearCodigo, comprar, hayCompras, obtenerOfertas, restaurarCompras, URL_SUSCRIPCIONES_TIENDA, type Ciclo, type OfertaPro } from '@/servicios/compras';
 import { abrirEnlace } from '@/servicios/enlaces';
 import { erroresRecientes } from '@/servicios/errores';
 import { useApp } from '@/store/app';
@@ -47,6 +47,8 @@ export default function PantallaPlan() {
   const [intento, setIntento] = useState(0);
   const [ocupado, setOcupado] = useState(false);
   const [aviso, setAviso] = useState<Aviso>(null);
+  const [codigoAbierto, setCodigoAbierto] = useState(false);
+  const [codigo, setCodigo] = useState('');
 
   useFocusEffect(
     useCallback(() => {
@@ -104,6 +106,22 @@ export default function PantallaPlan() {
       await useDatos.getState().aplicarPlanDeTienda('pro');
     }
     setAviso({ tipo: r.resultado === 'pro' ? 'ok' : 'alerta', texto: t(`planes.restaurado.${r.resultado}`) });
+  };
+
+  // Código de acceso para la revisión de las tiendas (D-60).
+  const alCanjear = async () => {
+    if (ocupado || codigo.trim() === '') return;
+    setOcupado(true);
+    setAviso(null);
+    const r = await canjearCodigo(codigo);
+    setOcupado(false);
+    if (r.resultado === 'pro') {
+      useApp.getState().setGestion(r.estado?.gestion ?? null);
+      await useDatos.getState().aplicarPlanDeTienda('pro');
+      setCodigo('');
+      setCodigoAbierto(false);
+    }
+    setAviso({ tipo: r.resultado === 'pro' ? 'ok' : 'alerta', texto: t(`planes.codigo.${r.resultado}`, { dias: r.dias ?? 30 }) });
   };
 
   const itemsGratis = [
@@ -198,6 +216,30 @@ export default function PantallaPlan() {
         {cobro && plan !== 'pro' ? (
           <Boton texto={t('planes.restaurar')} variante="secundario" onPress={() => void alRestaurar()} disabled={ocupado} style={estilos.arriba} testID="restaurar-compras" />
         ) : null}
+        {cobro && plan !== 'pro' ? (
+          codigoAbierto ? (
+            <View style={estilos.arriba}>
+              <Campo
+                etiqueta={t('planes.codigo.campo')}
+                value={codigo}
+                onChangeText={setCodigo}
+                autoCapitalize="characters"
+                autoCorrect={false}
+                onSubmitEditing={() => void alCanjear()}
+                testID="campo-codigo"
+              />
+              <Boton
+                texto={t('planes.codigo.activar')}
+                variante="secundario"
+                onPress={() => void alCanjear()}
+                disabled={ocupado || codigo.trim() === ''}
+                testID="activar-codigo"
+              />
+            </View>
+          ) : (
+            <Enlace texto={t('planes.codigo.enlace')} onPress={() => setCodigoAbierto(true)} testID="abrir-codigo" />
+          )
+        ) : null}
         <View style={estilos.enlaces}>
           <Enlace texto={t('terminos.titulo')} onPress={() => void abrirEnlace(URL_TERMINOS)} />
           <Enlace texto={t('privacidad.titulo')} onPress={() => void abrirEnlace(URL_PRIVACIDAD)} />
@@ -214,7 +256,6 @@ export default function PantallaPlan() {
   );
 }
 
-/** Enlace de texto a términos o privacidad (área táctil de 48 px). */
 /**
  * Caja de un plan. Gratis y Pro con la misma tarjeta (D-32): precios claros, sin bloque destacado ni
  * colores de urgencia. D-42, como "Planes" de Stitch: Pro con su cuadro de ícono y la etiqueta a la derecha,

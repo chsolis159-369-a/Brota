@@ -31,7 +31,7 @@ Respuestas sugeridas para **Contenido de la app > Clasificación del contenido**
 
 ## Otras secciones de «Contenido de la app»
 
-- **Acceso a la app:** todas las funciones están disponibles sin iniciar sesión (la cuenta es anónima). Para revisar Pro, Google usa testers de licencia o el estado de la suscripción; no hace falta dar credenciales.
+- **Detalles de acceso:** «Sí, hay funciones restringidas» (Pro está detrás de una suscripción): el texto para el formulario, con el código de acceso para la revisión, está en [`acceso-revision.md`](acceso-revision.md) (D-60).
 - **Anuncios:** Sí.
 - **ID de publicidad:** Sí (ver `seguridad-de-datos.md`).
 - **App gubernamental:** No.

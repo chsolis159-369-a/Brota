@@ -3,7 +3,7 @@
  * - icono-512.png: la foto de la marca (D-37), 512 × 512 (PNG de 32 bits, menos de 1 MB).
  * - grafico-destacado.png: 1024 × 500, sin transparencia (PNG de 24 bits), con el logo, «BROTA» en Literata y
  *   «Tu bitácora de cultivo» en Nunito Sans sobre el degradé del bloque destacado (colores de src/tema/colores.ts).
- * - capturas/: las capturas de pantalla elegidas, copiadas de las que saca Maestro en GitHub Actions (artefacto
+ * - capturas/: las capturas de pantalla elegidas, de las que saca Maestro en GitHub Actions (artefacto
  *   «capturas», 1080 × 2400, sin transparencia). Play acepta hasta 2,3 veces más alto que ancho.
  *
  * Uso: node tools/marca/generar-ficha.js [carpeta del artefacto «capturas»]
@@ -120,21 +120,46 @@ const destacado = `<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="
 const imagen = render(destacado, 1024);
 fs.writeFileSync(path.join(SALIDA, 'grafico-destacado.png'), pngSinAlfa(imagen.pixels, imagen.width, imagen.height));
 
-// Capturas: se copian tal cual si cumplen (sin transparencia, al menos 1080 de ancho, hasta 2,3:1).
+// Capturas en 9:16 (1080 × 1920, D-60): Play Console pide 16:9 o 9:16 y las de Maestro son de 1080 × 2400. Se
+// saca la barra de estado y la de gestos del sistema, y la pantalla entra entera, sin recortar ni deformar, sobre el
+// degradé del bloque destacado, con las esquinas redondeadas y una sombra suave. Sin textos agregados.
+const CAPTURA = { ancho: 1080, alto: 1920, barraEstado: 128, barraGestos: 70, margen: 90, radio: 40 };
+function enMarco(buf) {
+  const { ancho: anchoFuente, alto: altoFuente } = datosPng(buf);
+  if (anchoFuente !== 1080 || altoFuente !== 2400) throw new Error(`se esperaba 1080 × 2400 y es ${anchoFuente} × ${altoFuente}`);
+  const visible = altoFuente - CAPTURA.barraEstado - CAPTURA.barraGestos;
+  const alto = CAPTURA.alto - 2 * CAPTURA.margen;
+  const ancho = Math.round((anchoFuente * alto) / visible);
+  const x = Math.round((CAPTURA.ancho - ancho) / 2);
+  const y = CAPTURA.margen;
+  const href = `data:image/png;base64,${buf.toString('base64')}`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${CAPTURA.ancho}" height="${CAPTURA.alto}" viewBox="0 0 ${CAPTURA.ancho} ${CAPTURA.alto}">
+  <defs>
+    <linearGradient id="fondo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="${color('heroDesde')}"/>
+      <stop offset="0.55" stop-color="${color('heroMedio')}"/>
+      <stop offset="1" stop-color="${color('heroHasta')}"/>
+    </linearGradient>
+    <filter id="sombra" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="22"/></filter>
+    <clipPath id="pantalla"><rect x="${x}" y="${y}" width="${ancho}" height="${alto}" rx="${CAPTURA.radio}"/></clipPath>
+  </defs>
+  <rect width="${CAPTURA.ancho}" height="${CAPTURA.alto}" fill="url(#fondo)"/>
+  <rect x="${x}" y="${y + 14}" width="${ancho}" height="${alto}" rx="${CAPTURA.radio}" fill="#000" opacity="0.35" filter="url(#sombra)"/>
+  <g clip-path="url(#pantalla)">
+    <svg x="${x}" y="${y}" width="${ancho}" height="${alto}" viewBox="0 ${CAPTURA.barraEstado} ${anchoFuente} ${visible}" preserveAspectRatio="none">
+      <image width="${anchoFuente}" height="${altoFuente}" href="${href}"/>
+    </svg>
+  </g>
+</svg>`;
+}
+
 const origen = process.argv[2];
 if (origen) {
   const destino = path.join(SALIDA, 'capturas');
   fs.mkdirSync(destino, { recursive: true });
   for (const [archivo, nombre] of CAPTURAS) {
-    const buf = fs.readFileSync(path.join(origen, archivo));
-    const { ancho, alto, tipo } = datosPng(buf);
-    const problemas = [
-      tipo !== 2 && 'tiene transparencia',
-      Math.min(ancho, alto) < 1080 && 'mide menos de 1080',
-      Math.max(ancho, alto) / Math.min(ancho, alto) > 2.3 && 'es más alargada que 2,3:1',
-    ].filter(Boolean);
-    if (problemas.length) throw new Error(`${archivo}: ${problemas.join(', ')}`);
-    fs.writeFileSync(path.join(destino, nombre), buf);
+    const imagen = render(enMarco(fs.readFileSync(path.join(origen, archivo))), CAPTURA.ancho);
+    fs.writeFileSync(path.join(destino, nombre), pngSinAlfa(imagen.pixels, imagen.width, imagen.height));
   }
 }
 

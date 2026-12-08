@@ -60,7 +60,18 @@
       "sin_conexion": "No hay conexión. Probá de nuevo en un rato.",
       "error": "No se pudo restaurar. Probá de nuevo en un rato."
     },
-    "borrarConPro": "Borrar la cuenta no cancela tu suscripción Pro: cancelala en la tienda para que no se renueve."
+    "borrarConPro": "Borrar la cuenta no cancela tu suscripción Pro: cancelala en la tienda para que no se renueve.",
+    "codigo": {
+      "enlace": "¿Tenés un código de acceso?",
+      "campo": "Código de acceso",
+      "activar": "Activar código",
+      "pro": "Listo: Pro quedó activado por {{dias}} días.",
+      "invalido": "Ese código no es válido. Revisalo y probá de nuevo.",
+      "intentos": "Probaste demasiados códigos. Esperá una hora y volvé a probar.",
+      "sin_conexion": "No hay conexión. Probá de nuevo en un rato.",
+      "no_disponible": "Los códigos de acceso no están disponibles en este momento.",
+      "error": "No se pudo activar el código. Probá de nuevo en un rato."
+    }
   },
   "opinion": {
     "titulo": "Tu opinión de la prueba",

@@ -75,6 +75,13 @@ Google habilita la configuración de productos recién cuando hay una versión p
 3. **[Vos]** RevenueCat > Apps > la app de Google Play > **Service Account Credentials JSON**: subir el archivo. Después borrá la copia local. Las credenciales nuevas pueden tardar **hasta 36 horas** en funcionar («Invalid Play Store credentials» mientras tanto).
 4. **[Vos]** Notificaciones en tiempo real (muy recomendadas): en la app de Google Play de RevenueCat, dejar que cree el tema de Pub/Sub y tocar «**Connect to Google**»; copiar el Topic ID. En Play Console > Monetize with Play > **Monetization setup** > Real-time developer notifications: pegarlo en *Topic name*, elegir «Subscriptions, voided purchases, and all one-time products», «Send test notification» y guardar.
 
+### Antes de mandar la prueba cerrada a revisión (D-60)
+
+Google revisa Pro con el código de acceso ([`acceso-revision.md`](acceso-revision.md)), que necesita dos cosas de RevenueCat que no dependen de los productos. Se adelantan de la fase F:
+- **[Vos]** Product catalog > **Entitlements** > + New entitlement: identificador **`pro`** (los productos se le agregan después, en F2).
+- **[Vos]** La clave secreta **V1** (F5) en GitHub y el servidor publicado de nuevo.
+- **[Claude, con tu OK]** Un build nuevo con la pantalla del código (el 1.0.0 (2) no la tiene).
+
 ### F. Catálogo en RevenueCat
 
 1. **[Vos]** Product catalog > **Products** > + New > **Import Products**: tienen que aparecer `brota_pro_mensual:mensual` y `brota_pro_anual:anual`.

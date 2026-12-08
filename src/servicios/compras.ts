@@ -196,6 +196,43 @@ export async function restaurarCompras(): Promise<{ resultado: ResultadoRestaura
   }
 }
 
+export type ResultadoCodigo = 'pro' | 'invalido' | 'intentos' | 'sin_conexion' | 'no_disponible' | 'error';
+
+/**
+ * Código de acceso para la revisión de las tiendas (D-60): el servidor (`codigo-revision`) le da a esta cuenta el
+ * entitlement `pro` en RevenueCat por unos días, sin compra. Después se pide a RevenueCat el estado nuevo (sin la
+ * caché del SDK, que puede tener hasta 5 minutos), así la app pasa a Pro enseguida.
+ */
+export async function canjearCodigo(
+  codigo: string,
+  cliente: SupabaseClient | null = supabase,
+): Promise<{ resultado: ResultadoCodigo; estado?: EstadoSuscripcion; dias?: number }> {
+  const P = sdk();
+  if (!configurado || !P || !cliente) return { resultado: 'no_disponible' };
+  try {
+    // Sesión anónima y compras vinculadas a ella: el servidor le da Pro a ese mismo ID.
+    await identificarCompras(true, cliente);
+  } catch {
+    return { resultado: 'sin_conexion' };
+  }
+  const { data, error } = await cliente.functions.invoke<{ ok?: boolean; dias?: number }>('codigo-revision', { body: { codigo } });
+  if (error) {
+    const estadoHttp = (error as { context?: { status?: number } }).context?.status;
+    if (estadoHttp === 403) return { resultado: 'invalido' };
+    if (estadoHttp === 429) return { resultado: 'intentos' };
+    if (estadoHttp === 503) return { resultado: 'no_disponible' };
+    return { resultado: estadoHttp ? 'error' : 'sin_conexion' };
+  }
+  if (!data?.ok) return { resultado: 'error' };
+  try {
+    await P.default.invalidateCustomerInfoCache();
+    const estado = estadoDe(await P.default.getCustomerInfo());
+    return { resultado: estado.pro ? 'pro' : 'error', estado, dias: data.dias };
+  } catch {
+    return { resultado: 'sin_conexion' };
+  }
+}
+
 /** Página de la tienda para gestionar o cancelar la suscripción, si RevenueCat no da una propia. */
 export const URL_SUSCRIPCIONES_TIENDA =
   Platform.OS === 'ios' ? 'https://apps.apple.com/account/subscriptions' : `https://play.google.com/store/account/subscriptions?package=${ID_APP}`;

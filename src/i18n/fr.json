@@ -60,7 +60,18 @@
       "sin_conexion": "Pas de connexion. Réessaie dans un moment.",
       "error": "Impossible de restaurer. Réessaie dans un moment."
     },
-    "borrarConPro": "Supprimer le compte n'annule pas ton abonnement Pro : annule-le dans la boutique pour qu'il ne se renouvelle pas."
+    "borrarConPro": "Supprimer le compte n'annule pas ton abonnement Pro : annule-le dans la boutique pour qu'il ne se renouvelle pas.",
+    "codigo": {
+      "enlace": "Tu as un code d'accès ?",
+      "campo": "Code d'accès",
+      "activar": "Activer le code",
+      "pro": "C’est fait : Pro est actif pendant {{dias}} jours.",
+      "invalido": "Ce code n'est pas valide. Vérifie-le et réessaie.",
+      "intentos": "Trop de tentatives. Attends une heure et réessaie.",
+      "sin_conexion": "Pas de connexion. Réessaie dans un moment.",
+      "no_disponible": "Les codes d'accès ne sont pas disponibles pour le moment.",
+      "error": "Impossible d'activer le code. Réessaie dans un moment."
+    }
   },
   "opinion": {
     "titulo": "Ton avis sur la bêta",

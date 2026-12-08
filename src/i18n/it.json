@@ -60,7 +60,18 @@
       "sin_conexion": "Nessuna connessione. Riprova tra poco.",
       "error": "Non è stato possibile ripristinare. Riprova tra poco."
     },
-    "borrarConPro": "Eliminare l'account non annulla l'abbonamento Pro: annullalo nello store perché non si rinnovi."
+    "borrarConPro": "Eliminare l'account non annulla l'abbonamento Pro: annullalo nello store perché non si rinnovi.",
+    "codigo": {
+      "enlace": "Hai un codice di accesso?",
+      "campo": "Codice di accesso",
+      "activar": "Attiva codice",
+      "pro": "Fatto: Pro è attivo per {{dias}} giorni.",
+      "invalido": "Questo codice non è valido. Controllalo e riprova.",
+      "intentos": "Troppi tentativi. Aspetta un'ora e riprova.",
+      "sin_conexion": "Nessuna connessione. Riprova tra poco.",
+      "no_disponible": "I codici di accesso non sono disponibili in questo momento.",
+      "error": "Non è stato possibile attivare il codice. Riprova tra poco."
+    }
   },
   "opinion": {
     "titulo": "La tua opinione sulla beta",

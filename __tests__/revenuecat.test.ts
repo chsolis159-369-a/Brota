@@ -1,5 +1,5 @@
 /** El servidor confirma Pro con RevenueCat (entitlement `pro`) y guarda el resultado unos minutos (D-47). */
-import { CACHE_PRO_MS, tieneProActivo } from '../supabase/functions/_shared/pro';
+import { CACHE_NO_PRO_MS, CACHE_PRO_MS, duracionCachePro, tieneProActivo } from '../supabase/functions/_shared/pro';
 
 const AHORA = Date.parse('2026-12-01T12:00:00Z');
 const respuesta = (expira: string | null | undefined) => ({ subscriber: { entitlements: expira === undefined ? {} : { pro: { expires_date: expira } } } });
@@ -19,5 +19,11 @@ describe('entitlement pro en el servidor (D-47)', () => {
   it('la caché dura unos minutos (no una sesión entera)', () => {
     expect(CACHE_PRO_MS).toBeGreaterThanOrEqual(60_000);
     expect(CACHE_PRO_MS).toBeLessThanOrEqual(10 * 60_000);
+  });
+
+  it('«no es Pro» se guarda menos, para que una compra o el código de revisión se noten enseguida (D-60)', () => {
+    expect(CACHE_NO_PRO_MS).toBeLessThanOrEqual(60_000);
+    expect(duracionCachePro(true)).toBe(CACHE_PRO_MS);
+    expect(duracionCachePro(false)).toBe(CACHE_NO_PRO_MS);
   });
 });
