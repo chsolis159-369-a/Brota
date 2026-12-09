@@ -125,4 +125,9 @@ describe('código nativo vinculado (D-22, D-63)', () => {
     const paquete = JSON.parse(leer('package.json'));
     expect(paquete.dependencies['react-native-worklets']).toBeDefined();
   });
+
+  it('RevenueCat queda fijo en la 11: la 12 no se instala con CocoaPods en iOS (D-64)', () => {
+    const paquete = JSON.parse(leer('package.json'));
+    expect(paquete.dependencies['react-native-purchases']).toMatch(/^11\.\d+\.\d+$/);
+  });
 });
