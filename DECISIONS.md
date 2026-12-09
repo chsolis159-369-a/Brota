@@ -480,3 +480,8 @@ El usuario pidió que BROTA también funcione en iOS. Sin Mac, los builds de iOS
 - **Cambio** (con la recomendación de Claude): `npx expo install react-native-purchases@11.1.1`, fija y sin `^`, para que no suba sola a la 12. La 11.1.1 usa `PurchasesHybridCommon` 20.16.0, que sí está en CocoaPods. El código de la app no cambia: todo lo que usa `src/servicios/compras.ts` existe en la 11. La única diferencia de la 12 era dejar CocoaPods.
 - **Android**: pasa de Billing Library 9.1 a 8.3. Google acepta la 8 en apps nuevas y actualizaciones hasta el 31 de agosto de 2027 (con prórroga hasta el 1 de noviembre de 2027). El build 1.0.0 (3), que está en prueba, tiene la 12; el próximo build de Android lleva la 11.
 - **Volver a la 12**: cuando Expo tenga Swift Package Manager estable y todas las librerías nativas de la app lo soporten, y antes de agosto de 2027. Una prueba de `publicacion.test.ts` frena una subida a la 12 por descuido.
+
+## D-65 · iOS con el mismo ícono (decisión del usuario, 2026-12-09)
+- **Decisión**: en el App Store se usa el mismo ícono que en Android, la plántula de cannabis (D-28, D-37), y se cambia solo si Apple lo rechaza.
+- **Riesgo conocido**: la pauta 2.3.8 pide que el ícono y las capturas sean aptos para 4+ aunque la app tenga una clasificación más alta, y la 1.4.3 permite pedir documentación a apps de cannabis. BROTA no incentiva el consumo, no habla de dosis ni de venta, y no tiene contenido de cannabis (`CANNABIS_HABILITADO = false`).
+- **Si App Review lo objeta**: un ícono solo para iOS con otra plántula (el usuario elige el diseño; `tools/marca/` genera los tamaños), las capturas que lo muestren rehechas y un envío nuevo. Android no cambia.

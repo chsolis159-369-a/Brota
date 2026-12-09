@@ -17,7 +17,7 @@ Reglas de siempre: las claves secretas (la clave de compras `.p8`, la de la API 
 
 ## Decisión antes de empezar: el ícono
 
-La pauta **2.3.8** de Apple dice que el ícono, las capturas y los videos tienen que ser aptos para **4+** aunque la app tenga una clasificación más alta. El ícono es una plántula de cannabis (D-28): es posible que App Review lo objete. La pauta **1.4.3** no permite incentivar el consumo de drogas (BROTA no lo hace) y, para apps de cannabis, la revisión puede pedir documentación. Opciones: probar con el mismo ícono y cambiarlo solo si Apple lo rechaza, o tener desde el principio un ícono solo para iOS con otra plántula. Decide el usuario.
+La pauta **2.3.8** de Apple dice que el ícono, las capturas y los videos tienen que ser aptos para **4+** aunque la app tenga una clasificación más alta. El ícono es una plántula de cannabis (D-28): es posible que App Review lo objete. La pauta **1.4.3** no permite incentivar el consumo de drogas (BROTA no lo hace) y, para apps de cannabis, la revisión puede pedir documentación. **Decidido (D-65): se prueba con el mismo ícono y se cambia solo si Apple lo rechaza.** Si App Review lo objeta, se hace un ícono solo para iOS con otra plántula (el usuario elige el diseño), se cambian las capturas que lo muestren y se manda de nuevo.
 
 ## Orden
 
