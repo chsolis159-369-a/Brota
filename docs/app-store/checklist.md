@@ -13,6 +13,7 @@ Reglas de siempre: las claves secretas (la clave de compras `.p8`, la de la API 
 - Manifiesto de privacidad (`ios.privacyManifests`): sin seguimiento, las API de motivo obligatorio que usa React Native y los datos que la app junta (ID de la cuenta anónima, uso del guía y reportes), todo para el funcionamiento de la app.
 - El código de acceso para la revisión (D-60) sirve igual en iPhone: Pro queda en la misma cuenta de RevenueCat.
 - Perfil de EAS `ios-simulador`, para comprobar que compila para iOS sin cuenta de Apple.
+- Dependencias que compilan en iOS: `react-native-worklets` vinculado solo en iOS (D-63) y RevenueCat en la versión 11, la última que se instala con CocoaPods (D-64).
 
 ## Decisión antes de empezar: el ícono
 
@@ -29,7 +30,7 @@ La pauta **2.3.8** de Apple dice que el ícono, las capturas y los videos tienen
 2. **[Claude]** Textos de la ficha (descripción, palabras clave de hasta 100 caracteres, texto promocional) a partir de `docs/play/ficha.md`, con la información de la suscripción y los enlaces a los términos y la privacidad, que Apple pide en la ficha y en la app.
 
 ### 3. Primer build para iOS
-1. **[Claude, con tu OK]** Build para el simulador (`npx.cmd eas-cli@latest build -p ios --profile ios-simulador`): comprueba que compila para iOS, sin cuenta de Apple.
+1. ~~**[Claude, con tu OK]** Build para el simulador (`npx.cmd eas-cli@latest build -p ios --profile ios-simulador`)~~ **Hecho el 9 de diciembre de 2026** (build `10863753`, después de D-63 y D-64). Revisado el `.app`: identificador `com.ceibolabs.brota`, versión 1.0.0, sin cifrado propio, 50 SKAdNetwork, solo los permisos de cámara, fotos y ubicación «mientras se usa» (con el texto de la app), sin pedir seguimiento, manifiesto de privacidad con las cuatro API y los tres tipos de datos, solo iPhone, iOS 16.4 o más. Usa el ID de prueba de AdMob y no tiene la clave `appl_`: el perfil del simulador toma las variables de preview.
 2. **[Vos, con la cuenta de Apple]** Build de producción: `npx.cmd eas-cli@latest build -p ios --profile production`. La primera vez pide entrar con tu cuenta de Apple, y EAS crea y guarda el certificado de distribución y el perfil de aprovisionamiento.
 3. **[Vos]** Subirlo: `npx.cmd eas-cli@latest submit -p ios` (la primera vez pide la cuenta de Apple; después se puede usar una clave de la API de App Store Connect).
 
