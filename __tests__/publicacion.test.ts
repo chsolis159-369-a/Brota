@@ -111,3 +111,18 @@ describe('clima con uso comercial (D-51)', () => {
     for (const f of archivos('src')) expect(leer(f)).not.toContain('OPEN_METEO_API_KEY');
   });
 });
+
+describe('código nativo vinculado (D-22, D-63)', () => {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const config = require('../react-native.config.js') as { dependencies: Record<string, { platforms: Record<string, null> }> };
+
+  it('reanimated no se compila en ninguna plataforma', () => {
+    expect(config.dependencies['react-native-reanimated']?.platforms).toEqual({ android: null, ios: null });
+  });
+
+  it('worklets se vincula solo en iOS, donde gesture-handler pide su pod', () => {
+    expect(config.dependencies['react-native-worklets']?.platforms).toEqual({ android: null });
+    const paquete = JSON.parse(leer('package.json'));
+    expect(paquete.dependencies['react-native-worklets']).toBeDefined();
+  });
+});
