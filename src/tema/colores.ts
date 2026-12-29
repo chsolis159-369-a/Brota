@@ -1,5 +1,5 @@
 /**
- * Paleta de BROTA: seguridad y confort (D-41, sobre D-32 y D-29).
+ * Paleta de Brotivo: seguridad y confort (D-41, sobre D-32 y D-29).
  * - Oscuro: "verde noche" de la referencia de diseño. La profundidad sale del contraste de tonos entre
  *   superficies (fondo, tarjeta, tarjeta elevada y chip suave) más una sombra suave, no de bordes duros.
  *   Alerta e información van como chips claros sobre el fondo oscuro.

@@ -7,11 +7,11 @@ import { ESPACIO, MEDIDAS, TRAZO, useTema } from '@/tema/useTema';
 import { BotonAjustes, Encabezado } from './Encabezado';
 import { Texto } from './Texto';
 
-/** `cabecera`: reemplaza el encabezado de BROTA (por ejemplo, la píldora para volver de Configuración). */
+/** `cabecera`: reemplaza el encabezado de Brotivo (por ejemplo, la píldora para volver de Configuración). */
 type Props = { titulo?: string; cabecera?: ReactNode; children?: ReactNode };
 
 /**
- * Pantalla (D-41): cabecera fija de 64 px arriba (logo, "BROTA" y el plan), con un borde sutil, y debajo la
+ * Pantalla (D-41): cabecera fija de 64 px arriba (logo, "BROTIVO" y el plan), con un borde sutil, y debajo la
  * columna centrada de hasta 640 px que se desplaza, con el título grande y el botón de Configuración.
  */
 export function Pantalla({ titulo, cabecera, children }: Props) {

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Marca de BROTA: una plántula de cannabis de costado saliendo de la tierra.
+ * Marca de Brotivo: una plántula de cannabis de costado saliendo de la tierra.
  * - D-28: el diseño se dibuja con código (geometria.js y dibujo.js).
  * - D-37: la versión más realista que eligió el usuario, hecha en Google Stitch a partir de ese dibujo,
  *   es una foto (assets/marca/brota-foto.jpg) y es la fuente del logo, los íconos y la pantalla de carga.

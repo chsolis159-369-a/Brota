@@ -63,15 +63,15 @@ Google habilita la configuración de productos recién cuando hay una versión p
 ### D. Suscripciones en Play Console (después de C2)
 
 1. **[Vos]** **Monetize with Play** (Monetizar con Play) > Products > **Subscriptions** > crear:
-   - ID de producto `brota_pro_mensual`, nombre «BROTA Pro mensual». Plan básico `mensual`, **Auto-renewing**, período mensual, precio US$ 5.99 (Play lo convierte a cada país: revisá el de la Argentina en la lista de países).
-   - ID de producto `brota_pro_anual`, nombre «BROTA Pro anual». Plan básico `anual`, Auto-renewing, período anual, precio US$ 49.99.
+   - ID de producto `brota_pro_mensual`, nombre «Brotivo Pro mensual». Plan básico `mensual`, **Auto-renewing**, período mensual, precio US$ 5.99 (Play lo convierte a cada país: revisá el de la Argentina en la lista de países).
+   - ID de producto `brota_pro_anual`, nombre «Brotivo Pro anual». Plan básico `anual`, Auto-renewing, período anual, precio US$ 49.99.
    - Los IDs no se pueden cambiar ni reusar: en minúsculas, como están acá.
 2. **[Vos]** En cada plan básico, **Add offer**: ID `prueba-14-dias`, elegibilidad **New customer acquisition** > «**Never had any subscription**» (así nadie encadena la prueba del mensual con la del anual), una fase **Free trial** de 14 días. Activar el plan básico y la oferta.
 
 ### E. Conectar RevenueCat con Google Play
 
 1. **[Vos]** En [Google Cloud Console](https://console.cloud.google.com): un proyecto, habilitar **Google Play Android Developer API** y **Google Play Developer Reporting API**. Crear una cuenta de servicio (IAM & Admin > Service Accounts > Create Service Account) con los roles **Pub/Sub Editor** y **Monitoring Viewer**, y una clave **JSON** (Manage Keys > Add Key > Create new key). El JSON no se manda por el chat ni se guarda en el repositorio.
-2. **[Vos]** Play Console > **Users and permissions** > invitar al correo de la cuenta de servicio (`client_email` del JSON), con la app BROTA y estos permisos de cuenta: *View app information and download bulk reports (read-only)*, *View financial data, orders, and cancellation survey responses*, *Manage orders and subscriptions* y *Manage store presence*.
+2. **[Vos]** Play Console > **Users and permissions** > invitar al correo de la cuenta de servicio (`client_email` del JSON), con la app Brotivo y estos permisos de cuenta: *View app information and download bulk reports (read-only)*, *View financial data, orders, and cancellation survey responses*, *Manage orders and subscriptions* y *Manage store presence*.
 3. **[Vos]** RevenueCat > Apps > la app de Google Play > **Service Account Credentials JSON**: subir el archivo. Después borrá la copia local. Las credenciales nuevas pueden tardar **hasta 36 horas** en funcionar («Invalid Play Store credentials» mientras tanto).
 4. **[Vos]** Notificaciones en tiempo real (muy recomendadas): en la app de Google Play de RevenueCat, dejar que cree el tema de Pub/Sub y tocar «**Connect to Google**»; copiar el Topic ID. En Play Console > Monetize with Play > **Monetization setup** > Real-time developer notifications: pegarlo en *Topic name*, elegir «Subscriptions, voided purchases, and all one-time products», «Send test notification» y guardar.
 
@@ -91,7 +91,7 @@ Google revisa Pro con el código de acceso ([`acceso-revision.md`](acceso-revisi
 
 ### G. Probar una compra sin pagar
 
-1. **[Vos]** Desinstalar las APK de prueba de GitHub (otra firma) e instalar BROTA desde el enlace de la prueba interna, con una cuenta de tester de licencia como única cuenta de Play en el teléfono.
+1. **[Vos]** Desinstalar las APK de prueba de GitHub (otra firma) e instalar Brotivo desde el enlace de la prueba interna, con una cuenta de tester de licencia como única cuenta de Play en el teléfono.
 2. **[Vos]** Plan > Pro: tienen que aparecer los precios de la tienda y «Probá 14 días gratis». Comprar con el medio de prueba que ofrece Google. En pruebas, los períodos se aceleran: la prueba gratis dura 3 minutos y un mes, 5 minutos (hasta 6 renovaciones).
 3. **[Claude]** Revisar con vos que la app pase a Pro, que «Restaurar compras» funcione y que el servidor la reconozca (Examen final e historial del guía; hasta 5 minutos de demora por la caché). En RevenueCat, la compra aparece con «View Sandbox Data».
 

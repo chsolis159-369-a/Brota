@@ -1,6 +1,6 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <meta name="claude:viewport-fit-sides" content="cover">
-<title>BROTA</title>
+<title>Brotivo</title>
 <style>
 /* Composición: columna de teléfono centrada, pestañas abajo, datos de ejemplo marcados. */
 :root {
@@ -2304,7 +2304,7 @@ const EXAMENES = [
   { id: 'huerta', t: 'Examen de Huerta', d: 'Suelo, compost, germinación, rotación y calendario.', cats: ['huerta'], n: 12, pts: 40 },
   { id: 'hidro', t: 'Examen de Hidroponía y nutrición', d: 'Nutrientes, sistemas, solución nutritiva, sustratos y riego.', cats: ['nutricion', 'hidro', 'inerte'], n: 15, pts: 40 },
   { id: 'luzplagas', t: 'Examen de Luz, ambiente y plagas', d: 'PPFD, DLI, VPD, plagas, MIP y diagnóstico.', cats: ['luz', 'plagas'], n: 15, pts: 40 },
-  { id: 'final', t: 'Examen final BROTA', d: 'Todo el temario, con casos y trampas. Habilita el nivel Maestro de cultivo y la constancia.', cats: null, n: 30, pts: 0, pro: true, pre: ['huerta', 'hidro', 'luzplagas'] }
+  { id: 'final', t: 'Examen final Brotivo', d: 'Todo el temario, con casos y trampas. Habilita el nivel Maestro de cultivo y la constancia.', cats: null, n: 30, pts: 0, pro: true, pre: ['huerta', 'hidro', 'luzplagas'] }
 ];
 const LIMITE_GRATIS = 2;
 const N_GRATIS = MODULOS.filter(m => m.cat !== 'cannabis' && !m.pro).length; // módulos con test disponibles sin pagar
@@ -3147,10 +3147,10 @@ function exResultadoHTML() {
 
 function constanciaTexto() {
   const reg = examenes.final; const nom = (S.f.nombreConst || '').trim();
-  return ['BROTA · Constancia del Examen final', 'Nombre: ' + (nom || '(sin nombre)'),
+  return ['Brotivo · Constancia del Examen final', 'Nombre: ' + (nom || '(sin nombre)'),
     'Resultado: ' + Math.round(reg.mejor * 100) + ' % (mínimo ' + Math.round(APROBAR_EXAMEN * 100) + ' %)',
     'Fecha de aprobación: ' + reg.fecha, 'Nivel actual: ' + nivelActual(puntosTotales()).t, '',
-    'Aviso: es un reconocimiento interno de la app BROTA. No es un título oficial ni tiene validez académica o legal.'].join('\n');
+    'Aviso: es un reconocimiento interno de la app Brotivo. No es un título oficial ni tiene validez académica o legal.'].join('\n');
 }
 function constanciaHTML() {
   if (!examenFinalAprobado()) { S.apr.vista = 'lista'; return aprenderHTML(); }
@@ -3160,13 +3160,13 @@ function constanciaHTML() {
       <input class="input" placeholder="Tu nombre (opcional)" data-bind="nombreConst" value="${esc(S.f.nombreConst || '')}" style="margin-top:8px">
       <textarea id="cons" class="input num" rows="9" readonly style="font-size:13px">${esc(constanciaTexto())}</textarea>
       <button class="btn" data-act="copiarConst">Copiar constancia</button>
-      <div class="muted">Es un reconocimiento interno de BROTA: no tiene validez oficial.</div></div>`;
+      <div class="muted">Es un reconocimiento interno de Brotivo: no tiene validez oficial.</div></div>`;
 }
 
 function textoOpinion() {
   const est = S.f.estrellas ? S.f.estrellas + '/5' : 'sin calificar';
   const plan = S.plan === 'gratis' ? 'Gratis' : PLANES[S.plan].nombre + (S.ciclo === 'anual' ? ' anual' : ' mensual');
-  return ['BROTA ' + VERSION_APP + ' · ' + hoyStr(), 'Plan: ' + plan, 'Calificación: ' + est,
+  return ['Brotivo ' + VERSION_APP + ' · ' + hoyStr(), 'Plan: ' + plan, 'Calificación: ' + est,
     'Cultivos propios: ' + cultivosPropios(), 'Módulos aprobados: ' + modulosPlan().filter(moduloAprobado).length + ' de ' + modulosPlan().length, 'Exámenes aprobados: ' + EXAMENES.filter(x => examenes[x.id] && examenes[x.id].aprobado).length + ' de ' + EXAMENES.length, 'Errores capturados: ' + (ERRORES.length ? ERRORES.join(' | ') : 'ninguno'),
     '', 'Comentario:', (S.f.opinion || '').trim() || '(sin comentario)'].join('\n');
 }
@@ -3174,7 +3174,7 @@ function opinionHTML() {
   const est = S.f.estrellas || 0;
   return `<h3>Tu opinión de la prueba</h3>
     <div class="card">
-      <div class="muted">¿Qué tan útil te resulta BROTA hasta ahora?</div>
+      <div class="muted">¿Qué tan útil te resulta Brotivo hasta ahora?</div>
       <div class="row">${[1, 2, 3, 4, 5].map(n => `<button class="chip" aria-pressed="${est === n}" data-act="estrella" data-v="${n}">${n}</button>`).join('')}</div>
       <textarea class="input" rows="3" placeholder="¿Qué te gustó? ¿Qué falló o te confundió?" data-bind="opinion">${esc(S.f.opinion || '')}</textarea>
       <button class="btn" data-act="copiarOp">Copiar mi opinión</button>
@@ -3212,7 +3212,7 @@ function draw() {
   const tabs = [['hoy', 'Hoy'], ['cultivos', 'Cultivos'], ['agente', 'Agente'], ['aprender', 'Aprender'], ['plan', 'Plan']];
   const vistas = { hoy: hoyHTML, cultivos: cultivosHTML, agente: agenteHTML, aprender: aprenderHTML, plan: planHTML };
   const etiqueta = S.plan === 'gratis' ? 'Plan gratis' : PLANES[S.plan].nombre;
-  app.innerHTML = `<header class="top"><div class="brand">BROTA</div><span class="muted">${etiqueta}${VERSION_PRUEBA ? ' · <span class="tag">Prueba</span>' : ''}</span></header>
+  app.innerHTML = `<header class="top"><div class="brand">BROTIVO</div><span class="muted">${etiqueta}${VERSION_PRUEBA ? ' · <span class="tag">Prueba</span>' : ''}</span></header>
     <div class="main">${vistas[S.tab]()}</div>
     <nav class="tabs">${tabs.map(([k, n]) => `<button data-act="tab" data-v="${k}" ${S.tab === k ? 'aria-current="page"' : ''} ${enExamen && S.tab !== k ? 'disabled' : ''}>${n}</button>`).join('')}</nav>`;
 }
@@ -3223,7 +3223,7 @@ const CAT_PERFIL = { huerta: 'huerta', hidro: 'hidro', interior: 'luz', exterior
 
 function onboardingHTML() {
   const pasos = [
-    ['Bienvenido a BROTA', 'Es tu cuaderno de cultivo: registrás lo que hacés con tus plantas y entendés por qué pasa lo que pasa.'],
+    ['Bienvenido a Brotivo', 'Es tu cuaderno de cultivo: registrás lo que hacés con tus plantas y entendés por qué pasa lo que pasa.'],
     ['Tareas, registros y logros', 'Cada día tenés tareas sencillas para tus cultivos. Registrar, medir y completar tareas suma puntos y mantiene tu racha.'],
     ['Aprendizaje y un guía', 'Módulos cortos con tests que suman puntos y, al terminar un bloque, exámenes con nota para comprobar lo que aprendiste. Un guía te da consejos para tus cultivos.'],
     ['¿Qué cultivás?', 'Elegimos los primeros módulos según tu forma de cultivar. Podés cambiarlo cuando quieras.']
@@ -3233,7 +3233,7 @@ function onboardingHTML() {
     ? `<div class="row">${PERFILES.map(([k, n]) => `<button class="chip" aria-pressed="${S.perfil === k}" data-act="perfil" data-v="${k}">${n}</button>`).join('')}</div>`
     : '';
   return `<div class="step" style="padding:16px">
-    <div class="brand">BROTA</div>
+    <div class="brand">BROTIVO</div>
     <h2 style="margin-top:28px">${pasos[i][0]}</h2>
     <p>${pasos[i][1]}</p>
     ${chips}
@@ -3292,7 +3292,7 @@ function fotosCultivoHTML(c) {
 
 function textoExport(c) {
   const lineas = [
-    'BROTA · ' + c.nombre + ' (' + c.tipo + ', ' + c.ubicacion + ')',
+    'Brotivo · ' + c.nombre + ' (' + c.tipo + ', ' + c.ubicacion + ')',
     'Etapa actual: ' + c.etapa + ' · Desde: ' + c.fecha,
     '',
     'BITÁCORA',

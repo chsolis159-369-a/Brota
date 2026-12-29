@@ -8,7 +8,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { withDangerousMod } = require('expo/config-plugins');
 
-const MARCA = '# BROTA: reglas de R8 (plugins/reglas-proguard.js)';
+const MARCA = '# Brotivo: reglas de R8 (plugins/reglas-proguard.js)';
 const REGLAS = `
 ${MARCA}
 -keep class * extends androidx.room.RoomDatabase { <init>(); }

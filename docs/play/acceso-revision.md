@@ -1,6 +1,6 @@
 # Acceso para la revisión de Google Play (Contenido de la app > Detalles de acceso)
 
-BROTA no tiene inicio de sesión (la cuenta es anónima), pero Pro está detrás de una suscripción. Google pide que quien revisa la app pueda ver todo lo que hay detrás del pago «sin pagar», con datos reutilizables, válidos en cualquier país y escritos **en inglés** (D-60).
+Brotivo no tiene inicio de sesión (la cuenta es anónima), pero Pro está detrás de una suscripción. Google pide que quien revisa la app pueda ver todo lo que hay detrás del pago «sin pagar», con datos reutilizables, válidos en cualquier país y escritos **en inglés** (D-60).
 
 **Cómo**: un código de acceso. En la pestaña Plan, «¿Tenés un código de acceso?» abre un campo y el botón «Activar código». El servidor (función `codigo-revision`) compara el código con el secreto `CODIGO_REVISION` y le da a esa cuenta el entitlement `pro` de RevenueCat por 30 días, como una suscripción promocional: la app y el servidor la ven igual que una compra. Sirve en cualquier teléfono y las veces que haga falta.
 
@@ -16,12 +16,12 @@ BROTA no tiene inicio de sesión (la cuenta es anónima), pero Pro está detrás
 
 En **Detalles de acceso**: «Sí, hay funciones restringidas». **Agregar instrucciones**:
 
-- **Nombre de las instrucciones:** `BROTA Pro (access code)`
+- **Nombre de las instrucciones:** `Brotivo Pro (access code)`
 - **Nombre de usuario / contraseña:** vacíos (no hay inicio de sesión). Si el formulario los exige, en usuario poné `not required` y en contraseña el código.
 - **Otras instrucciones** (reemplazá `<CÓDIGO>` por el código):
 
 ```text
-BROTA has no sign-in: it creates an anonymous account automatically, so all free features work without credentials.
+Brotivo has no sign-in: it creates an anonymous account automatically, so all free features work without credentials.
 
 Pro subscription features can be reviewed without paying with this reusable access code. It works on any device, in any country, as many times as needed (an internet connection is required):
 

@@ -205,7 +205,7 @@ describe('Agente con IA', () => {
     await render(<Agente />);
     await fireEvent.press(screen.getByText('Sacar foto'));
     expect(mockPreguntar).not.toHaveBeenCalled();
-    expect(screen.getByText(/^Para sacar fotos, BROTA necesita permiso para usar la cámara/)).toBeTruthy();
+    expect(screen.getByText(/^Para sacar fotos, Brotivo necesita permiso para usar la cámara/)).toBeTruthy();
   });
 
   it('avisa cuando se llega al límite de fotos del día (Pro: sin anuncio)', async () => {

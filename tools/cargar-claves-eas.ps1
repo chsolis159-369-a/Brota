@@ -1,4 +1,4 @@
-# Asistente para cargar las variables de produccion de BROTA en EAS (Expo), sin escribirlas en archivos ni en el
+# Asistente para cargar las variables de produccion de Brotivo en EAS (Expo), sin escribirlas en archivos ni en el
 # chat (D-45). Pide cada dato en esta ventana, abre la pagina de donde sacarlo y lo carga con la CLI de EAS como
 # variable del entorno "production" (y "preview" las que sirven para el APK de prueba). Todo es opcional: Enter
 # vacio saltea el dato y se puede volver a correr cuando tengas mas cuentas creadas (pisa los valores anteriores).
@@ -71,7 +71,7 @@ function Cargar([string]$nombre, [string]$valor, [string[]]$entornos) {
 }
 
 Write-Host ''
-Write-Host '=== BROTA: cargar las variables de produccion en EAS ===' -ForegroundColor Green
+Write-Host '=== Brotivo: cargar las variables de produccion en EAS ===' -ForegroundColor Green
 Write-Host 'Cada dato es opcional: si todavia no creaste esa cuenta, Enter vacio y segui.'
 Write-Host 'Para pegar en esta ventana: clic derecho. Despues, Enter.'
 
@@ -156,7 +156,7 @@ Avance 'paso 4 ok'
 
 # 5. Telefonos de prueba (para probar el build de produccion sin generar trafico invalido).
 Paso 'PASO 5 de 5: tus telefonos de prueba de anuncios' @(
-  'Abri BROTA (build de produccion) en tu telefono y busca en el registro de Android la linea',
+  'Abri Brotivo (build de produccion) en tu telefono y busca en el registro de Android la linea',
   '"Use RequestConfiguration.Builder().setTestDeviceIds(...)": ahi esta el ID del dispositivo.',
   'Tambien sirve agregarlo en AdMob > Settings > Test devices. Si son varios, separalos con comas.'
 ) $null

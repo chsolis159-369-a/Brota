@@ -1,5 +1,5 @@
 /**
- * Dibujo de la marca de BROTA (D-28) en SVG, con acabado realista: la plántula de costado saliendo de la
+ * Dibujo de la marca de Brotivo (D-28) en SVG, con acabado realista: la plántula de costado saliendo de la
  * tierra, como en la foto de referencia del usuario. Luz desde arriba a la izquierda; las hojas plegadas
  * en su nervio (una mitad más iluminada), nervaduras, sombra interior en los bordes y pelusa; fondo verde
  * desenfocado como en la foto; tierra con grano, terrones y perlita que tapa la base del tallo.

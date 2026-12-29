@@ -1,5 +1,5 @@
 /**
- * Edge Function `agente`: el guía de cultivo de BROTA con Claude.
+ * Edge Function `agente`: el guía de cultivo de Brotivo con Claude.
  * - Exige una sesión de Supabase (anónima o con cuenta).
  * - Rechaza sin llamar al modelo las consultas de dosis, consumo o venta.
  * - Limita las preguntas y las fotos por usuario y por día (tabla agente_uso, D-27 y D-30).

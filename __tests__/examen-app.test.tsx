@@ -396,17 +396,17 @@ describe('pantallas', () => {
     expect(texto()).toContain('Nombre: (sin nombre)');
     await fireEvent.changeText(screen.getByTestId('constancia-nombre'), 'Ana');
     expect(texto().split('\n')).toEqual([
-      'BROTA · Constancia del Examen final',
+      'Brotivo · Constancia del Examen final',
       'Nombre: Ana',
       'Resultado: 87 % (mínimo 80 %)',
       'Fecha de aprobación: 2026-11-29',
       'Nivel actual: Inexperto',
       '',
-      'Aviso: es un reconocimiento interno de la app BROTA. No es un título oficial ni tiene validez académica o legal.',
+      'Aviso: es un reconocimiento interno de la app Brotivo. No es un título oficial ni tiene validez académica o legal.',
     ]);
     await fireEvent.press(screen.getByText('Copiar constancia'));
     expect(Clipboard.setStringAsync).toHaveBeenCalledWith(texto());
-    expect(screen.getByText('Es un reconocimiento interno de BROTA: no tiene validez oficial.')).toBeTruthy();
+    expect(screen.getByText('Es un reconocimiento interno de Brotivo: no tiene validez oficial.')).toBeTruthy();
   });
 
   it('sin el final aprobado no hay constancia', async () => {

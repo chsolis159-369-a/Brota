@@ -1,7 +1,7 @@
 /**
  * Imágenes de la ficha de Google Play (D-59), en docs/play/imagenes/:
  * - icono-512.png: la foto de la marca (D-37), 512 × 512 (PNG de 32 bits, menos de 1 MB).
- * - grafico-destacado.png: 1024 × 500, sin transparencia (PNG de 24 bits), con el logo, «BROTA» en Literata y
+ * - grafico-destacado.png: 1024 × 500, sin transparencia (PNG de 24 bits), con el logo, «BROTIVO» en Literata y
  *   «Tu bitácora de cultivo» en Nunito Sans sobre el degradé del bloque destacado (colores de src/tema/colores.ts).
  * - capturas/: las capturas de pantalla elegidas, de las que saca Maestro en GitHub Actions (artefacto
  *   «capturas», 1080 × 2400, sin transparencia). Play acepta hasta 2,3 veces más alto que ancho.
@@ -102,6 +102,9 @@ fs.writeFileSync(path.join(SALIDA, 'icono-512.png'), icono);
 // Gráfico destacado: el logo con las esquinas de siempre (radio 230/1024) y el nombre, centrados en el alto.
 const LADO_LOGO = 280;
 const Y_LOGO = (500 - LADO_LOGO) / 2;
+// «BROTIVO» a 104 px mide 511: el bloque entero (logo, 52 de aire y nombre) queda centrado en los 1024.
+const X_LOGO = 90;
+const X_TEXTO = X_LOGO + LADO_LOGO + 52;
 const destacado = `<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="500" viewBox="0 0 1024 500">
   <defs>
     <linearGradient id="fondo" x1="0" y1="0" x2="1" y2="1">
@@ -109,13 +112,13 @@ const destacado = `<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="
       <stop offset="0.55" stop-color="${color('heroMedio')}"/>
       <stop offset="1" stop-color="${color('heroHasta')}"/>
     </linearGradient>
-    <clipPath id="esquinas"><rect x="112" y="${Y_LOGO}" width="${LADO_LOGO}" height="${LADO_LOGO}" rx="${Math.round((LADO_LOGO * 230) / 1024)}"/></clipPath>
+    <clipPath id="esquinas"><rect x="${X_LOGO}" y="${Y_LOGO}" width="${LADO_LOGO}" height="${LADO_LOGO}" rx="${Math.round((LADO_LOGO * 230) / 1024)}"/></clipPath>
   </defs>
   <rect width="1024" height="500" fill="url(#fondo)"/>
-  <image x="112" y="${Y_LOGO}" width="${LADO_LOGO}" height="${LADO_LOGO}" preserveAspectRatio="xMidYMid slice" href="${FOTO}" clip-path="url(#esquinas)"/>
-  <text x="448" y="246" font-family="Literata" font-weight="700" font-size="112" fill="${color('sobreHero')}">BROTA</text>
-  <rect x="452" y="272" width="72" height="6" rx="3" fill="${color('lima')}"/>
-  <text x="452" y="334" font-family="Nunito Sans" font-weight="600" font-size="40" fill="${color('sobreHeroSuave')}">Tu bitácora de cultivo</text>
+  <image x="${X_LOGO}" y="${Y_LOGO}" width="${LADO_LOGO}" height="${LADO_LOGO}" preserveAspectRatio="xMidYMid slice" href="${FOTO}" clip-path="url(#esquinas)"/>
+  <text x="${X_TEXTO}" y="244" font-family="Literata" font-weight="700" font-size="104" fill="${color('sobreHero')}">BROTIVO</text>
+  <rect x="${X_TEXTO + 4}" y="272" width="72" height="6" rx="3" fill="${color('lima')}"/>
+  <text x="${X_TEXTO + 4}" y="334" font-family="Nunito Sans" font-weight="600" font-size="40" fill="${color('sobreHeroSuave')}">Tu bitácora de cultivo</text>
 </svg>`;
 const imagen = render(destacado, 1024);
 fs.writeFileSync(path.join(SALIDA, 'grafico-destacado.png'), pngSinAlfa(imagen.pixels, imagen.width, imagen.height));

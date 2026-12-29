@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "BROTA",
+    "name": "Brotivo",
     "slug": "brota",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -107,7 +107,7 @@
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "BROTA usa tu ubicación aproximada para mostrar el pronóstico del clima de tu zona.",
+          "locationWhenInUsePermission": "Brotivo usa tu ubicación aproximada para mostrar el pronóstico del clima de tu zona.",
           "locationAlwaysAndWhenInUsePermission": false,
           "locationAlwaysPermission": false,
           "locationFullAccuracyPermission": false,
@@ -118,8 +118,8 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "BROTA usa tus fotos para que sigas la evolución de tus cultivos.",
-          "cameraPermission": "BROTA usa la cámara para que saques fotos de tus plantas, hojas, plagas o insectos y el guía las analice.",
+          "photosPermission": "Brotivo usa tus fotos para que sigas la evolución de tus cultivos.",
+          "cameraPermission": "Brotivo usa la cámara para que saques fotos de tus plantas, hojas, plagas o insectos y el guía las analice.",
           "microphonePermission": false
         }
       ],

@@ -1,4 +1,4 @@
-# BROTA
+# Brotivo
 
 Bitácora de cultivo con aprendizaje, exámenes y suscripción Pro, para iOS y Android.
 

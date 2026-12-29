@@ -13,7 +13,7 @@ import { ESPACIO, MEDIDAS, RADIO, useTema } from '@/tema/useTema';
 
 /**
  * Onboarding de 4 pasos; el último elige la forma de cultivar (onboardingHTML del prototipo). D-42, como el paso 4
- * de Stitch: el logo grande y "BROTA" arriba, el título en Literata, los puntos de avance y el botón con flecha.
+ * de Stitch: el logo grande y "BROTIVO" arriba, el título en Literata, los puntos de avance y el botón con flecha.
  */
 export default function Onboarding() {
   const { t } = useTranslation();

@@ -1,5 +1,5 @@
 /**
- * Geometría de la marca de BROTA (D-28): una plántula de cannabis de costado, saliendo de la tierra,
+ * Geometría de la marca de Brotivo (D-28): una plántula de cannabis de costado, saliendo de la tierra,
  * como en la foto de referencia del usuario: tallo fino, dos cotiledones redondeados abiertos a los
  * costados, el primer par de hojas verdaderas (una sola hoja dentada cada una, larga, abierta en V) y el
  * brote nuevo en el centro. Para un acabado realista, cada hoja trae sus dos mitades (el pliegue del

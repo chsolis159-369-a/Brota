@@ -46,7 +46,7 @@ beforeEach(async () => {
 describe('Onboarding', () => {
   it('recorre los 4 pasos, elige perfil y termina', async () => {
     await render(<Onboarding />);
-    expect(screen.getByText('Bienvenido a BROTA')).toBeTruthy();
+    expect(screen.getByText('Bienvenido a Brotivo')).toBeTruthy();
     for (let i = 0; i < 3; i++) await fireEvent.press(screen.getByText('Siguiente'));
     expect(screen.getByText('¿Qué cultivás?')).toBeTruthy();
     await fireEvent.press(screen.getByText('Interior con LED'));
@@ -206,11 +206,11 @@ describe('Detalle de cultivo', () => {
     expect(mockRouter.navigate).toHaveBeenCalledWith({ pathname: '/plan', params: { origen: 'exportar' } });
     await act(async () => useApp.setState({ plan: 'pro' }));
     await fireEvent.press(screen.getByTestId('exportar-bitacora'));
-    expect(screen.getByText(/^BROTA · Albahaca 1 \(Albahaca, interior\)/)).toBeTruthy();
+    expect(screen.getByText(/^Brotivo · Albahaca 1 \(Albahaca, interior\)/)).toBeTruthy();
     expect(screen.getByText('Ocultar texto')).toBeTruthy();
     await fireEvent.press(screen.getByTestId('copiar-bitacora'));
     const copiado = (Clipboard.setStringAsync as jest.Mock).mock.calls[0][0] as string;
-    expect(copiado).toMatch(/^BROTA · Albahaca 1 \(Albahaca, interior\)\nEtapa actual: Crecimiento · Desde: \d{4}-\d{2}-\d{2}\n\nBITÁCORA\n/);
+    expect(copiado).toMatch(/^Brotivo · Albahaca 1 \(Albahaca, interior\)\nEtapa actual: Crecimiento · Desde: \d{4}-\d{2}-\d{2}\n\nBITÁCORA\n/);
     expect(copiado).toContain('| Riego | Riego ligero; tierra seca a 3 cm');
     expect(copiado).toMatch(/\nMEDICIONES\n.* \| PPFD 420 \| Altura 35 cm \| Temp 24 °C \| HR 60 %/);
   });

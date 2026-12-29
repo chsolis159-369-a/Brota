@@ -1,6 +1,6 @@
-# Checklist para publicar BROTA en el App Store (iOS)
+# Checklist para publicar Brotivo en el App Store (iOS)
 
-Lo que falta para que BROTA funcione y se publique en iPhone (D-62), en orden. **[Vos]** son las cuentas, los pagos y los formularios de Apple; **[Claude]**, el repositorio y las verificaciones. Lo de Apple se verificó el 8 de diciembre de 2026 en developer.apple.com (fuentes al final). Sin Mac: los builds se hacen en EAS.
+Lo que falta para que Brotivo funcione y se publique en iPhone (D-62), en orden. **[Vos]** son las cuentas, los pagos y los formularios de Apple; **[Claude]**, el repositorio y las verificaciones. Lo de Apple se verificó el 8 de diciembre de 2026 en developer.apple.com (fuentes al final). Sin Mac: los builds se hacen en EAS.
 
 Reglas de siempre: las claves secretas (la clave de compras `.p8`, la de la API de App Store Connect) no pasan por el chat ni por el repositorio; los builds de EAS, los pagos y los envíos a revisión, solo con tu OK.
 
@@ -17,7 +17,7 @@ Reglas de siempre: las claves secretas (la clave de compras `.p8`, la de la API 
 
 ## Decisión antes de empezar: el ícono
 
-La pauta **2.3.8** de Apple dice que el ícono, las capturas y los videos tienen que ser aptos para **4+** aunque la app tenga una clasificación más alta. El ícono es una plántula de cannabis (D-28): es posible que App Review lo objete. La pauta **1.4.3** no permite incentivar el consumo de drogas (BROTA no lo hace) y, para apps de cannabis, la revisión puede pedir documentación. **Decidido (D-65): se prueba con el mismo ícono y se cambia solo si Apple lo rechaza.** Si App Review lo objeta, se hace un ícono solo para iOS con otra plántula (el usuario elige el diseño), se cambian las capturas que lo muestren y se manda de nuevo.
+La pauta **2.3.8** de Apple dice que el ícono, las capturas y los videos tienen que ser aptos para **4+** aunque la app tenga una clasificación más alta. El ícono es una plántula de cannabis (D-28): es posible que App Review lo objete. La pauta **1.4.3** no permite incentivar el consumo de drogas (Brotivo no lo hace) y, para apps de cannabis, la revisión puede pedir documentación. **Decidido (D-65): se prueba con el mismo ícono y se cambia solo si Apple lo rechaza.** Si App Review lo objeta, se hace un ícono solo para iOS con otra plántula (el usuario elige el diseño), se cambian las capturas que lo muestren y se manda de nuevo.
 
 ## Orden
 
@@ -26,7 +26,7 @@ La pauta **2.3.8** de Apple dice que el ícono, las capturas y los videos tienen
 2. **[Vos]** En App Store Connect > Negocios: firmar el **Acuerdo de apps pagas** (sin él no se pueden vender suscripciones) y cargar los datos bancarios y fiscales que pida.
 
 ### 2. La app en App Store Connect
-1. **[Vos]** Apps > «+» > Nueva app: iOS, nombre «BROTA: bitácora de cultivo», idioma principal español, identificador de paquete `com.ceibolabs.brota` (si no aparece, lo registra EAS en el primer build) y un SKU (por ejemplo, `brota`).
+1. **[Vos]** Apps > «+» > Nueva app: iOS, nombre «Brotivo: bitácora de cultivo», idioma principal español, identificador de paquete `com.ceibolabs.brota` (si no aparece, lo registra EAS en el primer build) y un SKU (por ejemplo, `brota`).
 2. **[Claude]** Textos de la ficha (descripción, palabras clave de hasta 100 caracteres, texto promocional) a partir de `docs/play/ficha.md`, con la información de la suscripción y los enlaces a los términos y la privacidad, que Apple pide en la ficha y en la app.
 
 ### 3. Primer build para iOS
@@ -35,7 +35,7 @@ La pauta **2.3.8** de Apple dice que el ícono, las capturas y los videos tienen
 3. **[Vos]** Subirlo: `npx.cmd eas-cli@latest submit -p ios` (la primera vez pide la cuenta de Apple; después se puede usar una clave de la API de App Store Connect).
 
 ### 4. Suscripciones en App Store Connect
-1. **[Vos]** En la app > Suscripciones: un grupo (por ejemplo, «BROTA Pro») con `brota_pro_mensual` (1 mes) y `brota_pro_anual` (1 año), con sus precios (US$ 5.99 y US$ 49.99 como en Android). Las primeras suscripciones se mandan a revisión junto con una versión de la app.
+1. **[Vos]** En la app > Suscripciones: un grupo (por ejemplo, «Brotivo Pro») con `brota_pro_mensual` (1 mes) y `brota_pro_anual` (1 año), con sus precios (US$ 5.99 y US$ 49.99 como en Android). Las primeras suscripciones se mandan a revisión junto con una versión de la app.
 2. **[Vos]** En cada una, una oferta introductoria **gratis de 2 semanas** para clientes nuevos (Apple permite 3 días, 1 o 2 semanas, 1, 2, 3 o 6 meses y 1 año; cada persona usa una sola oferta introductoria por grupo).
 
 ### 5. RevenueCat para iOS

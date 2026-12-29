@@ -1,4 +1,4 @@
-# Asistente para cargar las claves de BROTA en GitHub (Actions) sin escribirlas en el codigo ni en el chat.
+# Asistente para cargar las claves de Brotivo en GitHub (Actions) sin escribirlas en el codigo ni en el chat.
 # Pide cada dato en esta ventana (las claves secretas no se muestran al pegarlas) y en cada paso abre en el
 # navegador la pagina de donde sacarlo. Las guarda como variables y secretos del repositorio con la CLI de
 # GitHub y publica la funcion del Agente con IA. Deja en %TEMP%\brota-claves.log solo el avance (sin datos).
@@ -29,7 +29,7 @@ function Paso([string]$titulo, [string[]]$lineas, [string]$pagina) {
 function Mal([string]$texto) { Write-Host "  No parece correcto: $texto Proba de nuevo." -ForegroundColor Yellow }
 
 Write-Host ''
-Write-Host '=== BROTA: cargar las claves en GitHub ===' -ForegroundColor Green
+Write-Host '=== Brotivo: cargar las claves en GitHub ===' -ForegroundColor Green
 Write-Host 'Son 5 datos. En cada paso se abre sola la pagina de donde sacarlo.'
 Write-Host 'Para pegar en esta ventana: clic derecho. Despues, Enter.'
 

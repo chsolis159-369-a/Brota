@@ -1,5 +1,5 @@
 /**
- * Medidas de BROTA (D-41, sobre D-32): espaciado, radios, trazos y alturas. Las pantallas no escriben
+ * Medidas de Brotivo (D-41, sobre D-32): espaciado, radios, trazos y alturas. Las pantallas no escriben
  * números de margen, relleno, radio ni tamaño: los toman de acá.
  */
 

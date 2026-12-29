@@ -312,7 +312,7 @@ function Opinion() {
   const delPlan = modulosDelPlan(MODULOS, plan);
   const errores = erroresRecientes();
   const texto = [
-    `BROTA ${VERSION_APP} · ${hoyStr()}`,
+    `Brotivo ${VERSION_APP} · ${hoyStr()}`,
     t('opinion.plan', { plan: plan === 'gratis' ? t('planes.gratis') : t('planes.pro') + t(`opinion.${ciclo}`) }),
     t('opinion.calificacion', { c: estrellas ? `${estrellas}/5` : t('opinion.sinCalificar') }),
     t('opinion.cultivos', { n: cultivos.filter((c) => !c.ejemplo).length }),
