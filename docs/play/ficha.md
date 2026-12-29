@@ -5,7 +5,7 @@ Textos para **Play Console > Crecer > Presencia en la tienda > Ficha principal d
 ## Nombre de la app (hasta 30 caracteres)
 
 ```
-BROTA: bitácora de cultivo
+Brotivo: bitácora de cultivo
 ```
 
 ## Descripción breve (hasta 80 caracteres)
@@ -17,7 +17,7 @@ Tu huerta al día: bitácora, tareas diarias, cursos y un guía con IA.
 ## Descripción completa (hasta 4000 caracteres)
 
 ```
-BROTA es la bitácora de tus cultivos: anotás lo que hacés, recibís tareas para cada día, aprendés con módulos cortos y le consultás tus dudas a un guía con inteligencia artificial. Sirve para la huerta, las aromáticas, la hidroponía, los sustratos inertes y el cultivo de interior con luz LED.
+Brotivo es la bitácora de tus cultivos: anotás lo que hacés, recibís tareas para cada día, aprendés con módulos cortos y le consultás tus dudas a un guía con inteligencia artificial. Sirve para la huerta, las aromáticas, la hidroponía, los sustratos inertes y el cultivo de interior con luz LED.
 
 TU BITÁCORA
 • Registro rápido de riego, fertilizante, poda, plagas y observaciones, con fotos para ver cómo crece cada planta.
@@ -50,7 +50,7 @@ TU PRIVACIDAD
 • Podés borrar tu cuenta y todos tus datos desde la configuración de la app.
 • Política de privacidad: https://chsolis159-369-a.github.io/privacidad.html
 
-BROTA es una app educativa: el contenido es general y no reemplaza el consejo de un ingeniero agrónomo.
+Brotivo es una app educativa: el contenido es general y no reemplaza el consejo de un ingeniero agrónomo.
 ```
 
 ## Otros datos de la ficha

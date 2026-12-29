@@ -13,7 +13,7 @@ import { Logo } from './Logo';
 import { Presionable } from './Presionable';
 import { Texto } from './Texto';
 
-/** Logo y "BROTA", y el plan actual con la etiqueta "Prueba" en la versión pública de prueba. */
+/** Logo y "BROTIVO", y el plan actual con la etiqueta "Prueba" en la versión pública de prueba. */
 export function Encabezado() {
   const { t } = useTranslation();
   const { c } = useTema();

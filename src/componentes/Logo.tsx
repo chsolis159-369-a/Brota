@@ -6,8 +6,8 @@ import { MEDIDAS } from '@/tema/medidas';
 const LOGO = require('../../assets/images/logo.png');
 
 /**
- * Logo de BROTA (D-28): la plántula de cannabis saliendo de la tierra, con acabado realista, igual que el
- * ícono de la app. Decorativo: el nombre "BROTA" lo acompaña como texto.
+ * Logo de Brotivo (D-28): la plántula de cannabis saliendo de la tierra, con acabado realista, igual que el
+ * ícono de la app. Decorativo: el nombre "BROTIVO" lo acompaña como texto.
  */
 /** Radio del logo respecto de su tamaño (las esquinas del ícono de la app). */
 export const PROPORCION_RADIO_LOGO = 0.225;

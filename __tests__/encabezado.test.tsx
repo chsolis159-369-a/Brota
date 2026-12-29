@@ -12,7 +12,7 @@ describe('Encabezado', () => {
 
   it('muestra la marca, el plan gratis y la etiqueta Prueba', async () => {
     await render(<Encabezado />);
-    expect(screen.getByText('BROTA')).toBeTruthy();
+    expect(screen.getByText('BROTIVO')).toBeTruthy();
     expect(screen.getByText('Plan gratis')).toBeTruthy();
     expect(screen.getByText('Prueba')).toBeTruthy();
   });
@@ -35,6 +35,6 @@ describe('Encabezado', () => {
 
   it('la marca se anuncia como encabezado', async () => {
     await render(<Encabezado />);
-    expect(screen.getByRole('header', { name: 'BROTA' })).toBeTruthy();
+    expect(screen.getByRole('header', { name: 'BROTIVO' })).toBeTruthy();
   });
 });

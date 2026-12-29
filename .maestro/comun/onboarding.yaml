@@ -5,10 +5,10 @@ appId: com.ceibolabs.brota
     clearState: true
     permissions:
       all: deny
-# A veces el emulador de CI muestra "System UI isn't responding" encima de la app (no es de BROTA): se
+# A veces el emulador de CI muestra "System UI isn't responding" encima de la app (no es de Brotivo): se
 # elige "Wait" y se sigue. Pasó en la corrida de 16fbd05, con la bienvenida ya en pantalla.
 - extendedWaitUntil:
-    visible: "Bienvenido a BROTA|.*isn.t responding.*"
+    visible: "Bienvenido a Brotivo|.*isn.t responding.*"
     timeout: 20000
 - runFlow:
     when:
@@ -17,7 +17,7 @@ appId: com.ceibolabs.brota
       - tapOn: "Wait"
       - waitForAnimationToEnd:
           timeout: 3000
-- assertVisible: "Bienvenido a BROTA"
+- assertVisible: "Bienvenido a Brotivo"
 - tapOn: "Siguiente"
 - assertVisible: "Tareas, registros y logros"
 - tapOn: "Siguiente"

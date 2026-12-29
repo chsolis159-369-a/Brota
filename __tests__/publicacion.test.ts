@@ -20,6 +20,16 @@ describe('publicación en Google Play (D-45)', () => {
     expect(app.android.versionCode).toBeUndefined();
   });
 
+  it('se llama Brotivo en todos los textos que se ven (D-66)', () => {
+    expect(app.name).toBe('Brotivo');
+    for (const idioma of ['es-AR', 'en', 'it', 'fr', 'zh-CN']) {
+      const textos = leer(`src/i18n/${idioma}.json`);
+      expect(JSON.parse(textos).marca).toBe('BROTIVO');
+      expect(textos).not.toMatch(/BROTA/i);
+    }
+    for (const texto of [JSON.stringify(app.plugins), leer('web/index.html'), leer('web/borrar-datos.html'), leer('docs/play/ficha.md')]) expect(texto).not.toMatch(/BROTA\b/);
+  });
+
   it('el identificador de la app es el de Play Console, igual en Android e iOS (D-54)', () => {
     expect(ID_APP).toBe('com.ceibolabs.brota');
     expect(app.android.package).toBe(ID_APP);

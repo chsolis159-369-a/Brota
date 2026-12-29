@@ -17,7 +17,7 @@ export const FUENTES = {
  */
 export const TEXTO = {
   marca: { fontFamily: FUENTES.titulo, fontSize: 21, lineHeight: 28, letterSpacing: 1.2 },
-  /** "BROTA" grande, debajo del logo del onboarding. */
+  /** "BROTIVO" grande, debajo del logo del onboarding. */
   marcaGrande: { fontFamily: FUENTES.titulo, fontSize: 26, lineHeight: 32, letterSpacing: 3 },
   tituloGrande: { fontFamily: FUENTES.titulo, fontSize: 30, lineHeight: 38 },
   titulo: { fontFamily: FUENTES.titulo, fontSize: 24, lineHeight: 31 },

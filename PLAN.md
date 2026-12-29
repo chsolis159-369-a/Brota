@@ -1,4 +1,4 @@
-# BROTA — plan por hitos
+# Brotivo — plan por hitos
 
 Cerrado el 2026-11-23 sobre el prototipo v9 (`prueba 0.9`). Reglas en `CLAUDE.md`, decisiones en `DECISIONS.md`.
 
@@ -51,7 +51,7 @@ Hasta que existan las claves, cada servicio externo tiene un modo simulado (D-09
 
 ### Pantallas
 - **Onboarding** (4 pasos; el último elige perfil: Huerta, Hidroponía, Interior con LED, Exterior o balcón).
-- **Encabezado**: "BROTA" y "Plan gratis · Prueba".
+- **Encabezado**: "BROTIVO" y "Plan gratis · Prueba".
 - **Hoy**: anillo "X de N tareas de hoy", recomendación (módulo de tu perfil, otro para sumar puntos, examen disponible), puntos / días seguidos / nivel, tareas con puntos y dificultad, tope diario, tus cultivos, 8 logros, clima y consejo del día.
 - **Cultivos**: resumen (cultivos, en cosecha, con alertas), "+ Nuevo cultivo" (nombre, tipo, interior/exterior, etapa, fecha), límite Gratis, filtros, plantillas para empezar, tarjeta con etapa y próximo paso.
 - **Detalle de cultivo**: próximo paso y guía de la etapa, registros / riegos / días desde el último, etapas, registro rápido (Riego, Fertilizante, Poda, Plaga, Observación), luz y ambiente (interior: W, cm, horas, PPFD, °C, % HR; evaluación de PPFD y altura, VPD con zona 0,8–1,2 kPa, evolución del PPFD), fotos con comparación primera/última, exportar (Pro), bitácora con filtros, eliminar.

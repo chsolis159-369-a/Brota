@@ -1,4 +1,4 @@
-# Configuración mínima de Supabase para BROTA. El proyecto real se vincula en GitHub Actions
+# Configuración mínima de Supabase para Brotivo. El proyecto real se vincula en GitHub Actions
 # con `supabase link --project-ref` (ver .github/workflows/supabase.yml).
 project_id = "brota"
 

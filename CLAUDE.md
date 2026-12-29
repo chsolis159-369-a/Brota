@@ -1,4 +1,4 @@
-# BROTA — reglas del repo
+# Brotivo — reglas del repo
 
 App móvil (iOS y Android) de bitácora de cultivo con aprendizaje, exámenes y suscripción Pro. Versión actual: prueba pública.
 
@@ -48,14 +48,14 @@ Constantes: `PREGS_TEST=3`, `APROBAR_MODULO=2`, `BONUS_PERFECTO=15`, `TOPE_TAREA
 | Sustrato inerte | 10 | 10 min | +40 | `inerte` |
 | Luz y ambiente | 12 | 12 min | +40 | `luz` |
 | Plagas | 10 | 10 min | +40 | `plagas` (en Pro, con `diagnostico`) |
-| Examen final BROTA (Pro) | 30 | 30 min | 0 | todo menos cannabis; exige los seis anteriores aprobados |
+| Examen final Brotivo (Pro) | 30 | 30 min | 0 | todo menos cannabis; exige los seis anteriores aprobados |
 
 - Habilitado solo si están aprobados todos los módulos de su bloque a los que el plan da acceso.
 - Sorteo estratificado: 20 % básicas, 40 % intermedias, 40 % trampa; parejo entre módulos; prioriza preguntas no vistas.
 - Puntaje: acierto +dificultad, error −dificultad/3, "No lo sé" o sin responder 0. Porcentaje = max(0, neto) / suma de dificultades. Aprueba con ≥ 80 %.
 - 1 minuto por pregunta. 3 intentos por día por examen (cuenta al empezar). Sin volver atrás. Si se cierra la app, se retoma. Al vencer, se corrige lo respondido. Mientras corre, las otras pestañas quedan bloqueadas.
 - Resultado: porcentaje, aciertos, errores, sin responder; módulos flojos (< 70 %) con botón para repasar; revisión de falladas con explicación (opción de ver todas).
-- Constancia (solo con el final aprobado): nombre opcional, porcentaje, fecha y "reconocimiento interno de BROTA, sin validez académica ni legal".
+- Constancia (solo con el final aprobado): nombre opcional, porcentaje, fecha y "reconocimiento interno de Brotivo, sin validez académica ni legal".
 - Aprobar el final habilita Maestro y la constancia.
 
 **Anti-trampa**: sorteo, hora de inicio, vencimiento, conteo de intentos, corrección y puntos de examen se resuelven en Edge Functions. El cliente nunca recibe las respuestas correctas antes de enviar las suyas. El servidor valida el entitlement `pro` con RevenueCat antes de iniciar el final y devuelve la corrección con explicaciones. Los exámenes requieren conexión. Los tests de módulo corren en el dispositivo y se sincronizan después.

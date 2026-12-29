@@ -8,7 +8,7 @@ export { URL_OPEN_METEO } from '../../supabase/functions/_shared/clima';
 
 /**
  * Clima. La app depende de la interfaz ProveedorClima; el proveedor es Open-Meteo (D-51). Su plan gratis es solo
- * para uso no comercial y BROTA tiene suscripción y anuncios, así que el pronóstico se pide por la Edge Function
+ * para uso no comercial y Brotivo tiene suscripción y anuncios, así que el pronóstico se pide por la Edge Function
  * `clima`, que usa la clave del plan comercial (nunca en la app). Los datos llevan el crédito «Open-Meteo.com»
  * junto a donde se muestran (licencia CC BY 4.0).
  */

@@ -1,5 +1,5 @@
 {
-  "marca": "BROTA",
+  "marca": "BROTIVO",
   "encabezado": {
     "planGratis": "Piano gratuito",
     "prueba": "Beta"
@@ -75,7 +75,7 @@
   },
   "opinion": {
     "titulo": "La tua opinione sulla beta",
-    "pregunta": "Quanto ti è utile BROTA finora?",
+    "pregunta": "Quanto ti è utile Brotivo finora?",
     "placeholder": "Cosa ti è piaciuto? Cosa non ha funzionato o ti ha confuso?",
     "copiar": "Copia la mia opinione",
     "aviso": "L'app non invia nulla da sola: incolla il testo nel modulo o nel messaggio che ti indichiamo.",
@@ -163,7 +163,7 @@
       "elegir": "Scegli dalla galleria",
       "analizando": "Sto analizzando la foto…",
       "alt": "Foto caricata dall'utente",
-      "sinPermiso": "Per scattare foto, BROTA ha bisogno del permesso di usare la fotocamera. Puoi darlo nelle impostazioni del telefono o scegliere una foto dalla galleria.",
+      "sinPermiso": "Per scattare foto, Brotivo ha bisogno del permesso di usare la fotocamera. Puoi darlo nelle impostazioni del telefono o scegliere una foto dalla galleria.",
       "error": "Non sono riuscito ad aprire la foto. Riprova o scegline un'altra.",
       "sinConexion": "Non sono riuscito ad analizzare la foto perché non c'è connessione con la guida. Riprova tra poco.",
       "limite": "Hai raggiunto il limite di {{n}} foto al giorno. Domani puoi inviarne altre.",
@@ -288,7 +288,7 @@
   "onboarding": {
     "pasos": [
       {
-        "t": "Benvenuto in BROTA",
+        "t": "Benvenuto in Brotivo",
         "x": "È il tuo quaderno di coltivazione: registri quello che fai con le tue piante e capisci perché succede quello che succede."
       },
       {
@@ -382,7 +382,7 @@
       "d": "Parassiti frequenti, gestione integrata e, in Pro, diagnosi."
     },
     "final": {
-      "t": "Esame finale BROTA",
+      "t": "Esame finale Brotivo",
       "d": "Tutto il programma, con casi e trabocchetti. Sblocca il livello Maestro coltivatore e l'attestato."
     },
     "titulo": "Esami",
@@ -450,14 +450,14 @@
       "ayuda": "Scrivi il tuo nome se vuoi che compaia.",
       "nombre": "Il tuo nome (facoltativo)",
       "copiar": "Copia attestato",
-      "aviso": "È un riconoscimento interno di BROTA: non ha valore ufficiale.",
-      "encabezado": "BROTA · Attestato dell'Esame finale",
+      "aviso": "È un riconoscimento interno di Brotivo: non ha valore ufficiale.",
+      "encabezado": "Brotivo · Attestato dell'Esame finale",
       "lineaNombre": "Nome: {{n}}",
       "sinNombre": "(senza nome)",
       "lineaResultado": "Risultato: {{pct}} % (minimo {{min}} %)",
       "lineaFecha": "Data di superamento: {{f}}",
       "lineaNivel": "Livello attuale: {{nivel}}",
-      "lineaAviso": "Avviso: è un riconoscimento interno dell'app BROTA. Non è un titolo ufficiale e non ha valore accademico o legale."
+      "lineaAviso": "Avviso: è un riconoscimento interno dell'app Brotivo. Non è un titolo ufficiale e non ha valore accademico o legale."
     }
   },
   "logros": {
@@ -637,7 +637,7 @@
       "ocultar": "Nascondi testo",
       "copiar": "Copia negli appunti",
       "ayuda": "Se il pulsante non copia, seleziona il testo e copialo a mano.",
-      "cabecera": "BROTA · {{nombre}} ({{tipo}}, {{ubicacion}})",
+      "cabecera": "Brotivo · {{nombre}} ({{tipo}}, {{ubicacion}})",
       "etapa": "Fase attuale: {{etapa}} · Dal: {{fecha}}",
       "bitacora": "DIARIO",
       "registro": "{{fecha}} | {{tipo}} | {{nota}}",
@@ -702,15 +702,15 @@
     "ver": "Vedi termini e condizioni",
     "version": "Ultimo aggiornamento: 1 dicembre 2026.",
     "items": [
-      "BROTA è un'app per tenere il diario delle tue colture e imparare a curarle. Usandola accetti questi termini.",
+      "Brotivo è un'app per tenere il diario delle tue colture e imparare a curarle. Usandola accetti questi termini.",
       "I contenuti sono educativi e generali. Non sostituiscono il consiglio di un agronomo o di un tecnico: per un problema serio, rivolgiti a un professionista.",
       "Le risposte della guida sono generate da un'intelligenza artificiale e possono contenere errori. Verificale prima di applicare qualsiasi trattamento. Se una ti sembra offensiva, pericolosa o errata, segnalala con «Segnala».",
-      "BROTA non fornisce informazioni su dosi, consumo o vendita di sostanze. Sei responsabile di rispettare le leggi del tuo paese su ciò che coltivi.",
+      "Brotivo non fornisce informazioni su dosi, consumo o vendita di sostanze. Sei responsabile di rispettare le leggi del tuo paese su ciò che coltivi.",
       "Il piano Gratis non ha costi e include annunci di Google AdMob. Il piano Pro è un abbonamento a pagamento, senza annunci.",
       "Pro si paga con Google Play o App Store, al mese o all’anno. Se lo store ti offre una prova gratuita, alla fine viene addebitato, salvo che tu lo annulli prima.",
       "L'abbonamento si rinnova automaticamente finché non lo annulli dal tuo account dello store, almeno 24 ore prima della fine del periodo. Addebiti e rimborsi sono gestiti dallo store. In Argentina puoi revocare l'acquisto entro 10 giorni (Legge 24.240).",
       "Eliminare l'account o disinstallare l'app non annulla l'abbonamento. Se cambi telefono, usa «Ripristina acquisti» in Piano.",
-      "I punti, i livelli e l'attestato dell'Esame finale sono un riconoscimento interno di BROTA, senza valore accademico né legale.",
+      "I punti, i livelli e l'attestato dell'Esame finale sono un riconoscimento interno di Brotivo, senza valore accademico né legale.",
       "Puoi eliminare il tuo account e tutti i tuoi dati quando vuoi, da Impostazioni > Profilo.",
       "Possiamo aggiornare questi termini; se la modifica è importante, te lo comunichiamo nell'app. Sono regolati dalle leggi della Repubblica Argentina."
     ],

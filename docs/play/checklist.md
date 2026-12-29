@@ -1,11 +1,11 @@
-# Checklist para publicar BROTA en Google Play
+# Checklist para publicar Brotivo en Google Play
 
 Lo que hacés vos, en este orden (D-45). El código, la configuración y los textos ya están en el repositorio; acá van las cuentas, las claves y los formularios que solo puede completar la persona dueña de la app.
 
 ## 0. Servidor de Supabase (hecho el 2 de diciembre de 2026)
 
 - **Hecho:** el servidor quedó publicado con un token de permisos acotados (D-53): reportar respuestas del guía y borrar la cuenta también en el servidor (requisitos de Google Play), el uso del día para el anuncio por foto y la función del clima. Las migraciones van por el pooler, porque GitHub no tiene IPv6.
-- **Cuando venza el token** (le pusiste un año), generá uno nuevo en [supabase.com/dashboard/account/tokens](https://supabase.com/dashboard/account/tokens) («Generate new token», nombre `github`), limitado al proyecto de BROTA y con estos permisos, con los nombres de la guía de Supabase:
+- **Cuando venza el token** (le pusiste un año), generá uno nuevo en [supabase.com/dashboard/account/tokens](https://supabase.com/dashboard/account/tokens) («Generate new token», nombre `github`), limitado al proyecto de Brotivo y con estos permisos, con los nombres de la guía de Supabase:
   - **Project settings**, **API keys** y **API key secrets**: *Read only* (vincular el proyecto).
   - **Connection pooling**: *Read only* (las migraciones van por el pooler).
   - **Auth config**: *Read only* (comprobar que las sesiones anónimas estén activadas).
@@ -60,7 +60,7 @@ Lo que hacés vos, en este orden (D-45). El código, la configuración y los tex
 - **Dispositivo de prueba**, antes de instalar el build de producción: AdMob > **Settings** > **Test devices** > **Add test device**: un nombre, plataforma Android y el ID de publicidad del teléfono (en el teléfono: Ajustes > Google > Anuncios). Empieza a valer en minutos y puede tardar hasta 24 horas. En ese teléfono los anuncios salen marcados «Test Ad» (en los nativos, al principio del título). Nunca toques anuncios reales de tu propia app: es tráfico inválido y AdMob puede limitar o suspender la cuenta. (El paso 5 del script, con el ID que aparece en el registro de Android, es la otra forma; con la de AdMob alcanza.)
 - **Mensaje de consentimiento:** AdMob > **Privacy & messaging** > tarjeta **European regulations** > Create > **Create message**: Select apps > BROTA > Confirm; idioma español (y los que quieras sumar); dejá activada la opción «Do not consent»; Targeting: **Countries subject to GDPR (EEA, UK, and Switzerland)**; la URL de privacidad `https://chsolis159-369-a.github.io/privacidad.html`; **Publish**. La app ya lo muestra con el SDK de consentimiento (D-49). El mensaje de *US state regulations* es opcional.
 - **Pagos:** AdMob > **Payments** > **Set up payments**: tipo de cuenta **Individual** (no se puede cambiar después), nombre igual al de tu cuenta bancaria, una dirección postal donde recibas correo y tu teléfono. Después, los datos fiscales: Payments > Settings > Manage settings > el lápiz junto al país > Manage tax info. La verificación de la cuenta (con los datos de pago) también es requisito para que la app sirva anuncios, y suele tardar hasta 24 horas. Al llegar a US$ 10 de ganancias Google verifica tu identidad y tu dirección (manda un PIN por correo postal, que tarda 2 o 3 semanas) y te pide el medio de cobro; paga una vez por mes, cuando el saldo supera los US$ 100.
-- **Cuando BROTA esté publicada en producción** (en prueba interna o cerrada no se puede vincular):
+- **Cuando Brotivo esté publicada en producción** (en prueba interna o cerrada no se puede vincular):
   1. Publicá el sitio de `web/` (paso 3) y, en Play Console > **Grow users** > **Store presence** > **Store settings** > Store listing contact details, poné como sitio web `https://chsolis159-369-a.github.io`. `app-ads.txt` tiene que estar en la raíz de ese sitio.
   2. AdMob > **Apps** > **View all apps** > BROTA > **Add store**: buscá `com.ceibolabs.brota` y agregala. Si la publicaste recién, puede tardar de 24 a 48 horas en aparecer.
   3. Pasadas 24 horas, AdMob > Apps > **app-ads.txt** > «Check for updates», y en la app, App settings > **Verify app**. Desde enero de 2025 las apps nuevas se verifican con `app-ads.txt`, y recién ahí empieza la revisión de AdMob (2 o 3 días). Hasta que la app quede «Ready», AdMob sirve anuncios de forma limitada.

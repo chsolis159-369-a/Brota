@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * Pruebas del prototipo BROTA v9 (reference/brota-v9-prototipo.html).
+ * Pruebas del prototipo Brotivo v9 (reference/brota-v9-prototipo.html).
  *
  * Reconstruidas a partir del prototipo: el archivo original de 147 comprobaciones no existe.
  * Cada prueba carga el prototipo REAL en un contexto aislado de Node (vm) con un DOM mínimo,
@@ -610,7 +610,7 @@ prueba('Luz, ambiente y plagas: 15 preguntas, +40', () => {
   const e = cargar().P.exDe('luzplagas'); eq([e.t, e.n, e.pts, e.cats], ['Examen de Luz, ambiente y plagas', 15, 40, ['luz', 'plagas']]);
 });
 prueba('Final: 30 preguntas, 0 pts, Pro, exige los tres', () => {
-  const e = cargar().P.exDe('final'); eq([e.t, e.n, e.pts, e.pro, e.cats, e.pre], ['Examen final BROTA', 30, 0, true, null, ['huerta', 'hidro', 'luzplagas']]);
+  const e = cargar().P.exDe('final'); eq([e.t, e.n, e.pts, e.pro, e.cats, e.pre], ['Examen final Brotivo', 30, 0, true, null, ['huerta', 'hidro', 'luzplagas']]);
 });
 prueba('Un minuto por pregunta', () => {
   const { P } = cargar(); P.S.plan = 'pro';
@@ -966,9 +966,9 @@ prueba('Sin el final aprobado no hay constancia', () => {
 });
 prueba('Texto de la constancia', () => {
   const { P } = cargar(); conFinal(P); sumarPuntos(P, 900);
-  eq(P.constanciaTexto(), ['BROTA · Constancia del Examen final', 'Nombre: (sin nombre)', 'Resultado: 87 % (mínimo 80 %)',
+  eq(P.constanciaTexto(), ['Brotivo · Constancia del Examen final', 'Nombre: (sin nombre)', 'Resultado: 87 % (mínimo 80 %)',
     'Fecha de aprobación: 2026-11-23', 'Nivel actual: Maestro de cultivo', '',
-    'Aviso: es un reconocimiento interno de la app BROTA. No es un título oficial ni tiene validez académica o legal.'].join('\n'));
+    'Aviso: es un reconocimiento interno de la app Brotivo. No es un título oficial ni tiene validez académica o legal.'].join('\n'));
 });
 prueba('El nombre es opcional y se incluye si se escribe', () => {
   const { P } = cargar(); conFinal(P); P.S.f.nombreConst = '  Ana Pérez '; contiene(P.constanciaTexto(), 'Nombre: Ana Pérez\n');
@@ -976,7 +976,7 @@ prueba('El nombre es opcional y se incluye si se escribe', () => {
 prueba('Pantalla de constancia', () => {
   const { P } = cargar(); conFinal(P); P.act('constancia'); eq(P.S.apr.vista, 'constancia');
   const h = P.constanciaHTML(); contiene(h, 'Tu constancia'); contiene(h, 'Tu nombre (opcional)');
-  contiene(h, 'Es un reconocimiento interno de BROTA: no tiene validez oficial.');
+  contiene(h, 'Es un reconocimiento interno de Brotivo: no tiene validez oficial.');
 });
 
 /* =====================================================================
@@ -1001,7 +1001,7 @@ prueba('Exportar solo en Pro', () => {
 });
 prueba('Texto exportado de la bitácora', () => {
   const { P } = cargar(); const t = P.textoExport(P.S.cultivos[0]).split('\n');
-  eq(t.slice(0, 5), ['BROTA · Albahaca 1 (Albahaca, interior)', 'Etapa actual: Crecimiento · Desde: 2026-09-20', '', 'BITÁCORA', '2026-11-03 09:10 | Riego | Riego ligero; tierra seca a 3 cm']);
+  eq(t.slice(0, 5), ['Brotivo · Albahaca 1 (Albahaca, interior)', 'Etapa actual: Crecimiento · Desde: 2026-09-20', '', 'BITÁCORA', '2026-11-03 09:10 | Riego | Riego ligero; tierra seca a 3 cm']);
   eq(t[7], '2026-11-03 20:00 | PPFD 420 | Altura 35 cm | Temp 24 °C | HR 60 %');
 });
 prueba('Planes visibles: Gratis y Pro (Business oculto)', () => {
@@ -1112,7 +1112,7 @@ prueba('Borra un examen en curso', () => {
  * ===================================================================== */
 grupo('Onboarding y recomendación');
 prueba('Cuatro pasos; el último pide la forma de cultivar', () => {
-  const { P } = cargar(); contiene(P.onboardingHTML(), 'Bienvenido a BROTA');
+  const { P } = cargar(); contiene(P.onboardingHTML(), 'Bienvenido a Brotivo');
   P.act('next'); P.act('next'); P.act('next'); contiene(P.onboardingHTML(), '¿Qué cultivás?'); contiene(P.onboardingHTML(), 'Interior con LED');
   contiene(P.onboardingHTML(), '>Empezar<');
 });

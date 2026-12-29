@@ -1,4 +1,4 @@
-# BROTA · Sistema de diseño
+# Brotivo · Sistema de diseño
 
 Fuente de verdad: el código de `src/tema` y `src/componentes`. Este documento los describe y se actualiza junto con ellos; `__tests__/disenoDoc.test.ts` falla si los colores y las sombras de acá no coinciden con `src/tema/colores.ts`. Decisiones de origen: D-28 (logo), D-29 (rediseño), D-32 (confianza y confort), D-33 (íconos), D-41 (rediseño a partir de la referencia gráfica) y D-42 (Stitch como referencia), en `DECISIONS.md`.
 
@@ -72,8 +72,8 @@ Literata (títulos y números destacados) y Nunito Sans (todo lo demás). Mayús
 
 | Variante | Fuente | Tamaño / alto de línea | Uso |
 |---|---|---|---|
-| `marca` | Literata SemiBold | 21/28, espaciado 1,2 | "BROTA" en la cabecera |
-| `marcaGrande` | Literata SemiBold | 26/32, espaciado 3 | "BROTA" debajo del logo del onboarding |
+| `marca` | Literata SemiBold | 21/28, espaciado 1,2 | "BROTIVO" en la cabecera |
+| `marcaGrande` | Literata SemiBold | 26/32, espaciado 3 | "BROTIVO" debajo del logo del onboarding |
 | `tituloGrande` | Literata SemiBold | 30/38 | Título de cada pantalla |
 | `titulo` | Literata SemiBold | 24/31 | Títulos de bloques y tarjetas grandes |
 | `seccion` | Literata SemiBold | 21/28 | Títulos de sección |
@@ -110,7 +110,7 @@ El canon visual es el sistema "Verde Noche" del proyecto "BROTA" de Stitch y su 
 
 De `src/componentes`:
 
-- **Pantalla**: cabecera fija de 64 px arriba (`cabecera`, con un borde sutil abajo) con el logo, "BROTA" y la píldora del plan sobre `accentSoft` con la etiqueta "Prueba"; debajo, la columna de hasta 640 px que se desplaza, con el título grande y, a su derecha, el botón redondo de Configuración (48 px, sobre `accentSoft`, ícono de engranaje). En las pantallas internas, la cabecera lleva la píldora para volver.
+- **Pantalla**: cabecera fija de 64 px arriba (`cabecera`, con un borde sutil abajo) con el logo, "BROTIVO" y la píldora del plan sobre `accentSoft` con la etiqueta "Prueba"; debajo, la columna de hasta 640 px que se desplaza, con el título grande y, a su derecha, el botón redondo de Configuración (48 px, sobre `accentSoft`, ícono de engranaje). En las pantallas internas, la cabecera lleva la píldora para volver.
 - **Presionable**: base de todo lo que se toca. Al presionar se achica (0,97 los botones y chips, 0,99 las tarjetas) en 150 ms, sin rebote; con "reducir movimiento" no se mueve y se aclara (opacidad 0,82). Deshabilitado, a media opacidad (salvo las opciones de una pregunta, que tienen sus propios estados).
 - **Tarjeta**: `surface` (elevada), radio 12, relleno 16, `sombra` suave en los dos modos y borde sutil de 1 px en `border` (D-42, sistema "Verde Noche" de Stitch). Toda superficie (`superficie()`) lleva ese borde. Tonos: `base` (`surfaceAlt`) y `alta` (`accentSoft`); la grande lleva radio 16. **TarjetaToque**: la misma tarjeta, presionable (módulos, exámenes, cultivos).
 - **Hero (bloque destacado)**: uno por pantalla como máximo; degradé diagonal (135°) de `heroDesde` a `heroMedio` y `heroHasta`, radio 16, `sombraHero`; texto `sobreHero`, píldoras y avisos sobre `heroVelo`. Hoy (tareas del día), Aprender (nivel), la lección (módulo y avance) y la ficha de un examen.
@@ -151,7 +151,7 @@ De `src/componentes`:
 - **Tareas del día** (D-44): todas en una tarjeta, una por fila de al menos 52 px separadas por una línea sutil, con una casilla redonda de 28 (borde 2 en `accent`; hecha, llena con tilde), el texto (tachado y en `muted` si está hecha) y una píldora con los puntos y la dificultad en `etiqueta` `accent`.
 - **Logros**: dos por fila; los obtenidos sobre `goldSoft` con el trofeo relleno en `gold`, los que faltan en el tono base con candado.
 - **Recomendación** (Hoy): una sola tarjeta con la etiqueta en `accent`, el módulo en `subtitulo`, su descripción y el botón con flecha. Si el recomendado para tu forma de cultivar está bloqueado y hay otro módulo libre, el libre va arriba y el recomendado en una línea con candado debajo, separada por una línea sutil (D-44); si no hay otro, un panel interno `surfaceAlt` con candado y el motivo.
-- **Tarjeta de anuncio** (D-50, solo en Gratis): se distingue del contenido de BROTA. Fondo `surfaceAlt`, borde punteado de 1,5 en `bordeCampo`, radio 12, relleno 16 y 20 de aire arriba y abajo para no tocarla sin querer junto a un botón. Arriba, la **Etiqueta** «Anuncio» (la lee el lector de pantalla); después el ícono del anunciante (40 px, radio 8), el título (`cuerpoFuerte`), el anunciante y el texto (`secundario`), la imagen o video (160 de alto, radio 8) y el botón del anuncio (texto `boton` en `accent` sobre `accentSoft`, al menos 48 de alto). Los textos crecen con el tamaño de letra elegido. Si no hay anuncio, no ocupa lugar. Una por pantalla: al final de Hoy, después del tercer módulo de la lista, al final de cada lección y después del décimo término del glosario.
+- **Tarjeta de anuncio** (D-50, solo en Gratis): se distingue del contenido de Brotivo. Fondo `surfaceAlt`, borde punteado de 1,5 en `bordeCampo`, radio 12, relleno 16 y 20 de aire arriba y abajo para no tocarla sin querer junto a un botón. Arriba, la **Etiqueta** «Anuncio» (la lee el lector de pantalla); después el ícono del anunciante (40 px, radio 8), el título (`cuerpoFuerte`), el anunciante y el texto (`secundario`), la imagen o video (160 de alto, radio 8) y el botón del anuncio (texto `boton` en `accent` sobre `accentSoft`, al menos 48 de alto). Los textos crecen con el tamaño de letra elegido. Si no hay anuncio, no ocupa lugar. Una por pantalla: al final de Hoy, después del tercer módulo de la lista, al final de cada lección y después del décimo término del glosario.
 - **Plan**: tarjeta de radio 16 por plan; Pro con su cuadro de ícono y "Recomendado" a la derecha; precio en `titulo`; beneficios con tilde de círculo; el plan actual con el anillo de 2 px en `accent`. La opinión de la prueba va en un panel interno `surfaceAlt` con letra `codigo`.
 
 ## Íconos

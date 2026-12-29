@@ -1,5 +1,5 @@
 {
-  "marca": "BROTA",
+  "marca": "BROTIVO",
   "encabezado": {
     "planGratis": "Offre gratuite",
     "prueba": "Bêta"
@@ -75,7 +75,7 @@
   },
   "opinion": {
     "titulo": "Ton avis sur la bêta",
-    "pregunta": "À quel point BROTA t'est-il utile jusqu'ici ?",
+    "pregunta": "À quel point Brotivo t'est-il utile jusqu'ici ?",
     "placeholder": "Qu'est-ce qui t'a plu ? Qu'est-ce qui n'a pas marché ou t'a perturbé ?",
     "copiar": "Copier mon avis",
     "aviso": "L'app n'envoie rien toute seule : colle le texte dans le formulaire ou le message que nous t'indiquons.",
@@ -163,7 +163,7 @@
       "elegir": "Choisir dans la galerie",
       "analizando": "Analyse de la photo…",
       "alt": "Photo envoyée par l'utilisateur",
-      "sinPermiso": "Pour prendre des photos, BROTA a besoin d'accéder à l'appareil photo. Tu peux l'autoriser dans les réglages du téléphone ou choisir une photo dans la galerie.",
+      "sinPermiso": "Pour prendre des photos, Brotivo a besoin d'accéder à l'appareil photo. Tu peux l'autoriser dans les réglages du téléphone ou choisir une photo dans la galerie.",
       "error": "Je n'ai pas pu ouvrir la photo. Réessaie ou choisis-en une autre.",
       "sinConexion": "Je n'ai pas pu analyser la photo car il n'y a pas de connexion avec le guide. Réessaie dans un moment.",
       "limite": "Tu as atteint la limite de {{n}} photos par jour. Tu pourras en envoyer d'autres demain.",
@@ -288,7 +288,7 @@
   "onboarding": {
     "pasos": [
       {
-        "t": "Bienvenue sur BROTA",
+        "t": "Bienvenue sur Brotivo",
         "x": "C'est ton carnet de culture : tu notes ce que tu fais avec tes plantes et tu comprends pourquoi les choses arrivent."
       },
       {
@@ -382,7 +382,7 @@
       "d": "Ravageurs fréquents, lutte intégrée et, en Pro, diagnostic."
     },
     "final": {
-      "t": "Examen final BROTA",
+      "t": "Examen final Brotivo",
       "d": "Tout le programme, avec des cas et des pièges. Débloque le niveau Maître cultivateur et l'attestation."
     },
     "titulo": "Examens",
@@ -450,14 +450,14 @@
       "ayuda": "Écris ton nom si tu veux qu’il apparaisse.",
       "nombre": "Ton nom (facultatif)",
       "copiar": "Copier l'attestation",
-      "aviso": "C'est une reconnaissance interne de BROTA : elle n'a pas de valeur officielle.",
-      "encabezado": "BROTA · Attestation de l'Examen final",
+      "aviso": "C'est une reconnaissance interne de Brotivo : elle n'a pas de valeur officielle.",
+      "encabezado": "Brotivo · Attestation de l'Examen final",
       "lineaNombre": "Nom : {{n}}",
       "sinNombre": "(sans nom)",
       "lineaResultado": "Résultat : {{pct}} % (minimum {{min}} %)",
       "lineaFecha": "Date de réussite : {{f}}",
       "lineaNivel": "Niveau actuel : {{nivel}}",
-      "lineaAviso": "Avis : c'est une reconnaissance interne de l'app BROTA. Ce n'est pas un diplôme officiel et elle n'a aucune valeur académique ou légale."
+      "lineaAviso": "Avis : c'est une reconnaissance interne de l'app Brotivo. Ce n'est pas un diplôme officiel et elle n'a aucune valeur académique ou légale."
     }
   },
   "logros": {
@@ -637,7 +637,7 @@
       "ocultar": "Masquer le texte",
       "copiar": "Copier dans le presse-papiers",
       "ayuda": "Si le bouton ne copie pas, sélectionne le texte et copie-le à la main.",
-      "cabecera": "BROTA · {{nombre}} ({{tipo}}, {{ubicacion}})",
+      "cabecera": "Brotivo · {{nombre}} ({{tipo}}, {{ubicacion}})",
       "etapa": "Stade actuel : {{etapa}} · Depuis : {{fecha}}",
       "bitacora": "JOURNAL",
       "registro": "{{fecha}} | {{tipo}} | {{nota}}",
@@ -702,15 +702,15 @@
     "ver": "Voir les conditions générales",
     "version": "Dernière mise à jour : 1er décembre 2026.",
     "items": [
-      "BROTA est une app pour tenir le journal de tes cultures et apprendre à les soigner. En l'utilisant, tu acceptes ces conditions.",
+      "Brotivo est une app pour tenir le journal de tes cultures et apprendre à les soigner. En l'utilisant, tu acceptes ces conditions.",
       "Le contenu est éducatif et général. Il ne remplace pas l'avis d'un agronome ou d'un technicien : en cas de problème grave, consulte un professionnel.",
       "Les réponses du guide sont générées par une intelligence artificielle et peuvent contenir des erreurs. Vérifie-les avant d'appliquer un traitement. Si l'une d'elles te semble offensante, dangereuse ou incorrecte, signale-la avec « Signaler ».",
-      "BROTA ne donne aucune information sur les doses, la consommation ou la vente de substances. Tu es responsable de respecter les lois de ton pays sur ce que tu cultives.",
+      "Brotivo ne donne aucune information sur les doses, la consommation ou la vente de substances. Tu es responsable de respecter les lois de ton pays sur ce que tu cultives.",
       "L'offre Gratuite ne coûte rien et inclut des annonces Google AdMob. L'offre Pro est un abonnement payant, sans annonces.",
       "Pro se paie avec Google Play ou l'App Store, au mois ou à l'année. Si la boutique te propose un essai gratuit, il est facturé à la fin, sauf si tu l'annules avant.",
       "L'abonnement se renouvelle automatiquement jusqu'à ce que tu l'annules depuis ton compte de la boutique, au moins 24 heures avant la fin de la période. Les paiements et remboursements sont gérés par la boutique. En Argentine, tu peux révoquer l'achat dans un délai de 10 jours (loi 24.240).",
       "Supprimer ton compte ou désinstaller l'app n'annule pas l'abonnement. Si tu changes de téléphone, utilise « Restaurer les achats » dans Offre.",
-      "Les points, les niveaux et l'attestation de l'Examen final sont une reconnaissance interne de BROTA, sans valeur académique ni légale.",
+      "Les points, les niveaux et l'attestation de l'Examen final sont une reconnaissance interne de Brotivo, sans valeur académique ni légale.",
       "Tu peux supprimer ton compte et toutes tes données quand tu veux, depuis Réglages > Profil.",
       "Nous pouvons mettre à jour ces conditions ; si le changement est important, nous te prévenons dans l'app. Elles sont régies par les lois de la République argentine."
     ],

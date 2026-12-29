@@ -3,7 +3,7 @@
 Respuestas para **Play Console > Política y programas > Contenido de la app > Seguridad de los datos**. Salen del código de la app (D-45) y de lo que declaran los SDK que usa:
 
 - Google Mobile Ads (AdMob): [declaración de datos para Google Play](https://developers.google.com/admob/android/privacy/play-data-disclosure). Recopila y comparte, para publicidad, estadísticas y prevención de fraude: la dirección IP (con la que estima la ubicación aproximada), las interacciones con los anuncios, datos de diagnóstico y los identificadores del dispositivo (ID de publicidad y app set ID).
-- RevenueCat: su guía para este formulario no se pudo leer (la página dio error 404). Al completarlo, revisá en la documentación de RevenueCat qué declara su SDK; abajo figura lo que se sabe por cómo se usa en BROTA.
+- RevenueCat: su guía para este formulario no se pudo leer (la página dio error 404). Al completarlo, revisá en la documentación de RevenueCat qué declara su SDK; abajo figura lo que se sabe por cómo se usa en Brotivo.
 
 Si cambia algo de lo que hace la app (por ejemplo, el inicio de sesión de H6 o métricas con PostHog), hay que actualizar estas respuestas.
 
@@ -20,7 +20,7 @@ Si cambia algo de lo que hace la app (por ejemplo, el inicio de sesión de H6 o 
 
 ## Tipos de datos
 
-«Compartido» en Google Play significa que se transfiere a un tercero. Los proveedores que procesan datos por cuenta de BROTA (Supabase, Anthropic, Kindwise, RevenueCat y el servicio de clima) no cuentan como «compartido». AdMob sí, porque usa los datos para sus propios fines de publicidad.
+«Compartido» en Google Play significa que se transfiere a un tercero. Los proveedores que procesan datos por cuenta de Brotivo (Supabase, Anthropic, Kindwise, RevenueCat y el servicio de clima) no cuentan como «compartido». AdMob sí, porque usa los datos para sus propios fines de publicidad.
 
 | Categoría > tipo | Recopilado | Compartido | Efímero | Obligatorio u opcional | Finalidades | De dónde sale |
 |---|---|---|---|---|---|---|
@@ -32,7 +32,7 @@ Si cambia algo de lo que hace la app (por ejemplo, el inicio de sesión de H6 o 
 | Actividad en la app > Interacciones con la app | Sí | Sí (AdMob) | No | Obligatorio | Funcionalidad de la app; Publicidad o marketing; Estadísticas; Prevención de fraudes, seguridad y cumplimiento | Uso diario del guía (preguntas, fotos y anuncios vistos, para los límites). AdMob: interacciones con los anuncios |
 | Actividad en la app > Otro contenido generado por el usuario | Sí | No | No | Opcional | Funcionalidad de la app | Reportes de respuestas del guía (texto, motivo y comentario) y los datos de tus cultivos que acompañan cada pregunta (estos últimos, de forma efímera) |
 | Actividad en la app > Otras acciones | Sí | No | No | Opcional | Funcionalidad de la app | Exámenes: intentos, respuestas, resultado y constancia (sin el nombre) |
-| Información y rendimiento de la app > Registros de fallas y Otros datos de diagnóstico | Sí | Sí (AdMob) | No | Obligatorio en Gratis | Publicidad o marketing; Estadísticas; Prevención de fraudes, seguridad y cumplimiento | Lo recopila el SDK de AdMob. BROTA no usa servicios de errores ni métricas |
+| Información y rendimiento de la app > Registros de fallas y Otros datos de diagnóstico | Sí | Sí (AdMob) | No | Obligatorio en Gratis | Publicidad o marketing; Estadísticas; Prevención de fraudes, seguridad y cumplimiento | Lo recopila el SDK de AdMob. Brotivo no usa servicios de errores ni métricas |
 | Dispositivo u otros IDs | Sí | Sí (AdMob) | No | Obligatorio en Gratis (el usuario puede borrar o desactivar el ID de publicidad en el teléfono) | Publicidad o marketing; Estadísticas; Prevención de fraudes, seguridad y cumplimiento | ID de publicidad de Android y app set ID (AdMob) |
 
 **No se recopilan:** nombre, correo, dirección, teléfono, otros datos personales, ubicación precisa (bloqueada, D-45), datos de salud o fitness, contactos, calendario, mensajes SMS o correos, audio, videos, archivos, historial web ni apps instaladas.
