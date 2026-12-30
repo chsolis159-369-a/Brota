@@ -34,7 +34,7 @@ Imágenes realistas **generadas con IA**: no son fotos de cultivos reales ni sir
 | `assets/jardin/cultivos/` | 9 cultivos en 7 estados, brote y pudrición apical (372 × 372) | 66 | 2,15 MB |
 
 - **Descarga**: 3,7 MB más en la app. El código JS crece 14 KB (medido con `expo export` para Android, antes y después).
-- **Memoria**: solo se decodifica lo que se dibuja. Por cálculo (ancho × alto × 4), un fondo ocupa 7,9 MB, cada recipiente 0,7 y cada planta 0,5: unos 18 MB con 12 parcelas distintas. Falta medirlo en un teléfono.
+- **Memoria**: solo se decodifica lo que se dibuja. Por cálculo (ancho × alto × 4), un fondo ocupa 7,9 MB, cada recipiente 0,7 y cada planta 0,5: unos 18 MB con 12 parcelas distintas. En un emulador (Android 11, 720 × 1520, versión release) la app entera usó 198 MB con el jardín en nivel 1 y 245 MB en nivel 5 con 12 parcelas. A los 8 segundos de salir seguía en 245: las imágenes quedan en la memoria intermedia de `expo-image`. Falta medirlo en un teléfono.
 - **Arranque**: solo se lee lo que se dibuja: el fondo del nivel activo y las plantas de la tarjeta de Hoy o del jardín. Los otros cuatro fondos no se cargan.
 - **Paso del tiempo**: un `TICK` vuelve a dibujar solo las parcelas que cambiaron, no el fondo (hay una prueba).
 - **Contraste**: cada texto va sobre un cartel casi opaco o un velo; las pruebas exigen 4,5:1 con blanco o negro puros detrás.
@@ -106,7 +106,7 @@ El estado guarda la marca de cada contador: `rotationsAtLastUnlock`, `realLogsAt
 - [ ] **Accesibilidad**: TalkBack lee parcela, cultivo, estado y avance; con letra muy grande no se corta nada; con «reducir movimiento» nada se achica.
 - [ ] **Zonas seguras**: con muesca y con gestos, ni «Volver» ni «Cómo funciona» quedan tapados.
 - [ ] Android gama baja: 12 parcelas y desplazamiento fluido.
-- [ ] **Imágenes, Android**: en los 5 niveles el fondo llega a los bordes, sin franjas ni parpadeo al entrar. Con 12 parcelas, anotar cuánto sube la memoria (Android Studio, Profiler; lo calculado son 18 MB) y si baja al salir.
+- [ ] **Imágenes, Android**: en los 5 niveles el fondo llega a los bordes, sin franjas ni parpadeo al entrar. Con 12 parcelas, anotar cuánto sube la memoria (Android Studio, Profiler) y si entrar y salir varias veces la hace crecer sin parar.
 - [ ] **Imágenes, iOS**: lo mismo en un iPhone con muesca y en uno chico (Instruments, Allocations). Los bordes de las plantas no muestran halo claro.
 - [ ] **Estados**: tierra seca, empapada, hongo, sol, plaga, pudrición apical y «Pasada» se distinguen a brillo bajo y al sol.
 - [ ] **Subir de nivel** con el jardín abierto: cambian el fondo y los recipientes sin cerrar la pantalla.
