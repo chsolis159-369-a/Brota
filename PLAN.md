@@ -151,7 +151,7 @@ Scripts: `npm test`, `npm run lint:contenido`, `npm run contenido:check` (modulo
 - Sentry y PostHog; `eas.json` (development, preview, production); TestFlight y prueba interna de Play.
 - **Cierre**: criterio de terminado de `CLAUDE.md` en ambos builds.
 
-### Jardín interactivo (D-67)
+### Jardín interactivo (D-67 a D-69)
 - Motor, guardado, puentes con la bitácora y el guía, y pantalla: hechos. Falta probarlo en teléfonos y ajustar los números. Detalle en `docs/jardin.md`.
 
 ## 4. Riesgos abiertos

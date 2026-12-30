@@ -513,3 +513,13 @@ El usuario pidió que BROTA también funcione en iOS. Sin Mac, los builds de iOS
 - **Encargo**: resolver 2 problemas es la alternativa para quien no usa la bitácora.
 - **Foto del guía**: no existe una ventana después de la foto, así que el vínculo es un botón debajo de la respuesta en el chat. La persona elige el problema: la app no convierte la respuesta de la IA en un diagnóstico del jardín.
 - **Guardado**: versión 2, con copia del original antes de migrar.
+
+## D-69 · Jardín en perspectiva, cultivos nuevos e hitos por parcela (pedido del usuario, 2026-12-30)
+- **Pedido**: la pantalla del jardín según dos imágenes de referencia, combo de hasta 24 %, hitos distintos para las parcelas 4, 7 y 10, y una foto que también pueda dar una mejora.
+- **Escena**: dibujos vectoriales propios, sin imágenes pesadas. Las parcelas van en zigzag, así que las vecinas pasan a ser la anterior y la siguiente. Los colores del dibujo son los mismos en claro y en oscuro.
+- **Íconos de la app en lugar de emojis**, como en el resto de las pantallas (D-33).
+- **Cultivos**: rabanito, arveja, pepino y morrón. El hito de la parcela 10 pide 7 familias y había 4.
+- **Combo**: se cuentan familias, no cultivos. Con siete familias subía a 47 a 50 %, así que al llegar a cuatro (el tope de la fórmula) queda completo hasta que pasen las 12 horas: 39 a 45 %.
+- **Niveles**: 200, 600, 1200 y 2200 XP, y la barra muestra el total sobre lo que pide el nivel que sigue, como en la referencia.
+- **Pudrición apical**: la resuelve regar parejo; abonar alivia a medias. Los módulos la explican por falta de calcio, a menudo por riego irregular.
+- **La foto**: la persona elige un problema para practicar o un impulso de 12 horas. El jardín sigue sin leer la respuesta del guía.

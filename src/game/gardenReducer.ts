@@ -21,17 +21,18 @@ import {
   type HarvestRecord,
   type HarvestResult,
   type HealthState,
-  type MilestoneProgress,
+  type Milestone,
   type WaterState,
 } from './brotivoSimulation';
-import { areCompanions, CROP_IDS, CROPS, isCropId, seasonAt, seasonFit, type CropFamily, type CropId } from './crops';
-import { levelAt, MAX_PENALTY_HOURS, PHOTO_PROBLEM_IDS, planProblem, PROBLEM_IDS, PROBLEM_ONSET, PROBLEMS, resolveAction, type ProblemId, type RecommendedAction, type Resolution } from './levelProblems';
+import { areCompanions, CROP_FAMILIES, CROP_IDS, CROPS, isCropId, seasonAt, seasonFit, type CropFamily, type CropId } from './crops';
+import { levelAt, MAX_PENALTY_HOURS, PHOTO_PROBLEM_IDS, planProblem, PROBLEM_IDS, problemFits, PROBLEMS, resolveAction, type ProblemId, type RecommendedAction, type Resolution } from './levelProblems';
 import { hoyStr } from '@/reglas/fechas';
 
 export const CURRENT_SCHEMA_VERSION = 2;
-export const GRID_COLUMNS = 3;
 export const STARTING_BROTES = 30;
 export const COMPOST_COST = 10;
+/** Desde el nivel 2 hay compostera: el compost cuesta la mitad. */
+export const COMPOSTER_LEVEL = 2;
 export const WATER_OPTIMAL_MS = 8 * HOUR_MS;
 export const WATER_DRY_MS = DAY_MS;
 export const BOOST_MS = 12 * HOUR_MS;
@@ -41,11 +42,18 @@ const MAX_ENTRY_IDS = 500;
 
 export const CARES = ['water', 'prune', 'compost'] as const;
 export type Care = (typeof CARES)[number];
-/** Todo lo que se puede aplicar. Los tres últimos solo sirven con un problema a la vista. */
-export const CARE_ACTIONS = [...CARES, 'drainage', 'shade', 'rotate'] as const;
+/** Todo lo que se puede aplicar. Lo que no es un cuidado básico solo sirve con un problema a la vista. */
+export const CARE_ACTIONS = [...CARES, 'prune_compost', 'drainage', 'shade', 'rotate'] as const;
 export type CareAction = (typeof CARE_ACTIONS)[number];
-export const toRecommended = (care: CareAction): RecommendedAction => (care === 'water' ? 'water_schedule' : care);
+type SingleCare = Exclude<CareAction, 'prune_compost'>;
+const partsOf = (care: CareAction): SingleCare[] => (care === 'prune_compost' ? ['prune', 'compost'] : [care]);
 export const fromRecommended = (action: RecommendedAction): CareAction => (action === 'water_schedule' ? 'water' : action);
+
+/** Si lo aplicado resuelve el problema. «Podar y abonar» vale lo que la mejor de las dos. */
+export function resolveCare(id: ProblemId, care: CareAction): Resolution {
+  const results = partsOf(care).map((part) => resolveAction(id, part === 'water' ? 'water_schedule' : part));
+  return results.includes('solved') ? 'solved' : results.includes('partial') ? 'partial' : 'wrong';
+}
 const isBasicCare = (care: CareAction): care is Care => (CARES as readonly string[]).includes(care);
 
 const PROBLEM_SOURCES = ['level', 'journal', 'photo'] as const;
@@ -80,6 +88,8 @@ export type Plot = {
   rewarded: boolean;
 };
 
+export type FamilyCounts = Partial<Record<CropFamily, number>>;
+
 export type GardenState = {
   schemaVersion: typeof CURRENT_SCHEMA_VERSION;
   brotes: number;
@@ -91,15 +101,20 @@ export type GardenState = {
   realLogEntriesLinked: number;
   entryIds: string[];
   problemsSolved: number;
+  /** Cosechas de cada familia. */
+  familyHarvests: FamilyCounts;
   /** Los contadores cuando se abrió la última parcela: el hito siguiente cuenta desde acá. */
-  unlockSnapshot: MilestoneProgress;
+  rotationsAtLastUnlock: number;
+  realLogsAtLastUnlock: number;
+  resolutionsAtLastUnlock: number;
+  distinctFamiliesAtLastUnlock: FamilyCounts;
   /** Último día local con una cosecha: la primera de cada día no lleva combo. */
   lastHarvestDay: string | null;
   /** Último día local (AAAA-MM-DD) que dio un Sello de Huerta. */
   lastSealDay: string | null;
   sealUntil: number;
   lastTickAt: number;
-  lastHarvest: (HarvestResult & { cropId: CropId; at: number }) | null;
+  lastHarvest: (HarvestResult & { plotId: string; cropId: CropId; at: number }) | null;
   /** Cómo salió el último intento con un problema, para contarlo en la ficha. No se guarda. */
   lastResolution: { plotId: string; problemId: ProblemId; outcome: Resolution; action: CareAction; xp: number; growthMinutes: number } | null;
 };
@@ -116,11 +131,10 @@ export type GardenAction =
   | { type: 'HARVEST_PLOT'; now: number; plotId: string; roll: number }
   | { type: 'UNLOCK_NEXT_PARCEL'; now: number }
   | { type: 'SYNC_REAL_LOG'; now: number; entryId: string; kind: RealLogKind; localDay: string; linkedPlotId?: string }
-  /** Lo que la persona vio en una foto del guía, llevado a una parcela. Una vez por foto. */
-  | { type: 'LINK_PHOTO_PROBLEM'; now: number; entryId: string; plotId: string; problemId: ProblemId };
+  /** Una foto del guía llevada a una parcela, una vez por foto: con un problema para practicar, o (null) un impulso. */
+  | { type: 'LINK_PHOTO_PROBLEM'; now: number; entryId: string; plotId: string; problemId: ProblemId | null };
 
 const emptyPlot = (index: number): Plot => ({ id: `p${index + 1}`, cropId: null, growth: 0, wateredAt: 0, boostedUntil: 0, stressedUntil: 0, cares: [], readyAt: null, lastFamily: null, companion: false, problem: null, planned: null, hadProblem: false, rewarded: false });
-const NO_PROGRESS: MilestoneProgress = { rotations: 0, logEntries: 0, problemsSolved: 0 };
 
 export const createGarden = (now: number): GardenState => ({
   schemaVersion: CURRENT_SCHEMA_VERSION,
@@ -133,7 +147,11 @@ export const createGarden = (now: number): GardenState => ({
   realLogEntriesLinked: 0,
   entryIds: [],
   problemsSolved: 0,
-  unlockSnapshot: NO_PROGRESS,
+  familyHarvests: {},
+  rotationsAtLastUnlock: 0,
+  realLogsAtLastUnlock: 0,
+  resolutionsAtLastUnlock: 0,
+  distinctFamiliesAtLastUnlock: {},
   lastHarvestDay: null,
   lastSealDay: null,
   sealUntil: 0,
@@ -163,29 +181,33 @@ export function minutesLeft(p: Plot, now: number): number | null {
   return Math.ceil((CROPS[p.cropId].growthMinutes - p.growth) / growthRate(rateAt(p, p.cropId, now, now)));
 }
 
+export const hasComposter = (s: GardenState): boolean => levelAt(s.xp).level >= COMPOSTER_LEVEL;
+export const compostCostOf = (s: GardenState): number => (hasComposter(s) ? COMPOST_COST / 2 : COMPOST_COST);
+
 export type CareBlock = 'not_growing' | 'wet' | 'done' | 'brotes' | 'tried' | 'not_needed';
 
 function basicBlock(s: GardenState, p: Plot, care: Care, now: number): CareBlock | null {
   if (care === 'water') return waterStateAt(p, now) === 'optimal' ? 'wet' : null;
   if (p.cares.includes(care)) return 'done';
-  return care === 'compost' && s.brotes < COMPOST_COST ? 'brotes' : null;
+  return care === 'compost' && s.brotes < compostCostOf(s) ? 'brotes' : null;
 }
 
 /** Por qué no se puede aplicar algo, o null si se puede. Con un problema a la vista se puede probar todo una vez. */
 export function careBlock(s: GardenState, p: Plot, care: CareAction, now: number): CareBlock | null {
   if (!p.cropId || p.readyAt !== null) return 'not_growing';
   if (!p.problem) return isBasicCare(care) ? basicBlock(s, p, care, now) : 'not_needed';
-  if (resolveAction(p.problem.id, toRecommended(care)) === 'solved') return care === 'compost' && s.brotes < COMPOST_COST ? 'brotes' : null;
-  return p.problem.tried.includes(care) ? 'tried' : null;
+  if (p.problem.tried.includes(care)) return 'tried';
+  const paysCompost = (care === 'compost' && resolveCare(p.problem.id, care) === 'solved') || (care === 'prune_compost' && !p.cares.includes('compost'));
+  return paysCompost && s.brotes < compostCostOf(s) ? 'brotes' : null;
 }
 
-const counters = (s: GardenState): MilestoneProgress => ({ rotations: s.completedRotations, logEntries: s.realLogEntriesLinked, problemsSolved: s.problemsSolved });
-
-export const milestoneProgress = (s: GardenState): MilestoneProgress => {
-  const c = counters(s);
-  const from = s.unlockSnapshot;
-  return { rotations: c.rotations - from.rotations, logEntries: c.logEntries - from.logEntries, problemsSolved: c.problemsSolved - from.problemsSolved };
-};
+/** Lo hecho desde que se abrió la última parcela. */
+export const milestoneProgress = (s: GardenState): Milestone => ({
+  rotations: s.completedRotations - s.rotationsAtLastUnlock,
+  realLogs: s.realLogEntriesLinked - s.realLogsAtLastUnlock,
+  families: CROP_FAMILIES.filter((f) => (s.familyHarvests[f] ?? 0) > (s.distinctFamiliesAtLastUnlock[f] ?? 0)).length,
+  resolutions: s.problemsSolved - s.resolutionsAtLastUnlock,
+});
 
 export const nextParcel = (s: GardenState) => canUnlockNextParcel({ parcels: s.plots.length, brotes: s.brotes, sinceLastUnlock: milestoneProgress(s) });
 
@@ -194,10 +216,9 @@ export const findPlotFor = (s: GardenState, cropId: CropId | null): string | und
 
 /* ---------- Avance del tiempo ---------- */
 
-/** Vecinas de una parcela en la grilla de 3 columnas (arriba, abajo y a los costados). */
+/** Vecinas de una parcela: la anterior y la siguiente, que en la escena quedan en zigzag, una al lado de la otra. */
 export function neighborIndexes(i: number, total: number): number[] {
-  const col = i % GRID_COLUMNS;
-  return [col > 0 ? i - 1 : -1, col < GRID_COLUMNS - 1 ? i + 1 : -1, i - GRID_COLUMNS, i + GRID_COLUMNS].filter((n) => n >= 0 && n < total);
+  return [i - 1, i + 1].filter((n) => n >= 0 && n < total);
 }
 
 function withCompanions(plots: Plot[]): Plot[] {
@@ -207,14 +228,10 @@ function withCompanions(plots: Plot[]): Plot[] {
   });
 }
 
-/** Hacia dónde dibujar el lazo con una compañera: una sola vez por pareja (derecha y abajo). */
-export function companionLinks(plots: readonly Plot[], i: number): { right: boolean; down: boolean } {
-  const crop = plots[i]?.cropId;
-  const paired = (n: number) => {
-    const other = plots[n]?.cropId;
-    return !!crop && !!other && neighborIndexes(i, plots.length).includes(n) && areCompanions(crop, other);
-  };
-  return { right: paired(i + 1), down: paired(i + GRID_COLUMNS) };
+/** Si hay que dibujar el lazo entre una parcela y la siguiente. */
+export function linkedWithNext(plots: readonly Plot[], i: number): boolean {
+  const [a, b] = [plots[i]?.cropId, plots[i + 1]?.cropId];
+  return !!a && !!b && areCompanions(a, b);
 }
 
 function startProblem(p: Plot, id: ProblemId, since: number, source: ActiveProblem['source']): Plot {
@@ -232,7 +249,7 @@ function startProblem(p: Plot, id: ProblemId, since: number, source: ActiveProbl
 /** El problema que ya corresponde a esta hora, si todavía no hubo uno en la siembra. */
 function dueProblem(p: Plot, t: number): Plot {
   if (!p.cropId || p.readyAt !== null || p.hadProblem) return p;
-  if (p.planned && p.growth >= PROBLEM_ONSET * CROPS[p.cropId].growthMinutes) return startProblem(p, p.planned, t, 'level');
+  if (p.planned && p.growth >= PROBLEMS[p.planned].onset * CROPS[p.cropId].growthMinutes) return startProblem(p, p.planned, t, 'level');
   const dryAt = p.wateredAt + WATER_DRY_MS;
   return t >= dryAt ? startProblem(p, 'dry_pot', dryAt, 'level') : p;
 }
@@ -250,7 +267,7 @@ function growPlot(p: Plot, from: number, to: number, now: number): Plot {
     const start = t;
     const conditions = rateAt(cur, p.cropId, start, now);
     const end = Math.min(to, ...[cur.wateredAt + WATER_OPTIMAL_MS, cur.wateredAt + WATER_DRY_MS, cur.boostedUntil, cur.stressedUntil].filter((x) => x > start));
-    const goal = cur.planned ? PROBLEM_ONSET * target : target;
+    const goal = cur.planned ? PROBLEMS[cur.planned].onset * target : target;
     const reachedAt = start + ((goal - cur.growth) / growthRate(conditions)) * MINUTE_MS;
     if (reachedAt <= end) {
       if (!cur.planned) return { ...cur, growth: target, readyAt: Math.round(reachedAt), problem: null };
@@ -310,12 +327,12 @@ const applyCare = (p: Plot, care: Care, now: number): Plot => ({
  */
 function treat(s: GardenState, plot: Plot, care: CareAction, now: number, fromLog: boolean): GardenState {
   if (!plot.cropId || plot.readyAt !== null) return s;
-  const basic = isBasicCare(care) && (fromLog || basicBlock(s, plot, care, now) === null);
-  const outcome = plot.problem ? resolveAction(plot.problem.id, toRecommended(care)) : null;
-  const cared = basic ? applyCare(plot, care, now) : plot;
-  const cost = care === 'compost' && !fromLog && (basic || outcome === 'solved') ? COMPOST_COST : 0;
-  const base = { ...s, brotes: s.brotes - cost };
-  if (!plot.problem || outcome === null) return basic ? setPlot(base, plot.id, () => cared) : s;
+  const basics = partsOf(care).filter(isBasicCare).filter((part) => fromLog || basicBlock(s, plot, part, now) === null);
+  const outcome = plot.problem ? resolveCare(plot.problem.id, care) : null;
+  const cared = basics.reduce((p, part) => applyCare(p, part, now), plot);
+  const pays = !fromLog && (basics.includes('compost') || (care === 'compost' && outcome === 'solved'));
+  const base = { ...s, brotes: s.brotes - (pays ? compostCostOf(s) : 0) };
+  if (!plot.problem || outcome === null) return basics.length ? setPlot(base, plot.id, () => cared) : s;
 
   const problemId = plot.problem.id;
   if (outcome === 'solved') {
@@ -330,7 +347,7 @@ function treat(s: GardenState, plot: Plot, care: CareAction, now: number, fromLo
       lastResolution: { plotId: plot.id, problemId, outcome, action: care, xp, growthMinutes: Math.round(growth - cared.growth) },
     };
   }
-  if (fromLog) return basic ? setPlot(base, plot.id, () => cared) : s;
+  if (fromLog) return basics.length ? setPlot(base, plot.id, () => cared) : s;
   // A medias, el freno que queda dura la mitad.
   const stressedUntil = outcome === 'partial' && plot.stressedUntil > now ? now + (plot.stressedUntil - now) / 2 : plot.stressedUntil;
   return {
@@ -397,14 +414,15 @@ export function gardenReducer(previous: GardenState, action: GardenAction): Gard
         // Una rotación: en la misma parcela se cosecha una familia distinta de la anterior.
         completedRotations: s.completedRotations + (plot.lastFamily && plot.lastFamily !== crop.family ? 1 : 0),
         lastHarvestDay: today,
-        lastHarvest: { ...result, cropId: crop.id, at: now },
+        familyHarvests: { ...s.familyHarvests, [crop.family]: (s.familyHarvests[crop.family] ?? 0) + 1 },
+        lastHarvest: { ...result, plotId: plot.id, cropId: crop.id, at: now },
       };
     }
 
     case 'UNLOCK_NEXT_PARCEL': {
       const check = nextParcel(s);
       if (!check.ok) return previous;
-      return { ...s, brotes: s.brotes - check.cost, unlockSnapshot: counters(s), plots: [...s.plots, emptyPlot(s.plots.length)] };
+      return { ...s, brotes: s.brotes - check.cost, rotationsAtLastUnlock: s.completedRotations, realLogsAtLastUnlock: s.realLogEntriesLinked, resolutionsAtLastUnlock: s.problemsSolved, distinctFamiliesAtLastUnlock: s.familyHarvests, plots: [...s.plots, emptyPlot(s.plots.length)] };
     }
 
     case 'SYNC_REAL_LOG': {
@@ -424,10 +442,12 @@ export function gardenReducer(previous: GardenState, action: GardenAction): Gard
     }
 
     case 'LINK_PHOTO_PROBLEM': {
-      if (!action.entryId || s.entryIds.includes(action.entryId) || !PHOTO_PROBLEM_IDS.includes(action.problemId)) return previous;
+      if (!action.entryId || s.entryIds.includes(action.entryId)) return previous;
       const plot = s.plots.find((p) => p.id === action.plotId);
-      if (!plot || reportProblem(plot, action.problemId, now, 'photo') === plot) return previous;
-      return { ...setPlot(s, plot.id, (p) => reportProblem(p, action.problemId, now, 'photo')), entryIds: [...s.entryIds, action.entryId].slice(-MAX_ENTRY_IDS) };
+      const id = action.problemId;
+      if (!plot?.cropId || plot.readyAt !== null || (id && (!PHOTO_PROBLEM_IDS.includes(id) || !problemFits(id, CROPS[plot.cropId].family) || plot.problem))) return previous;
+      const changed = id ? reportProblem(plot, id, now, 'photo') : { ...plot, boostedUntil: now + BOOST_MS };
+      return { ...setPlot(s, plot.id, () => changed), entryIds: [...s.entryIds, action.entryId].slice(-MAX_ENTRY_IDS) };
     }
   }
 }
@@ -443,7 +463,8 @@ const num = (x: unknown, fallback = 0): number => (typeof x === 'number' && Numb
 const int = (x: unknown, fallback = 0): number => Math.floor(num(x, fallback));
 const list = (x: unknown): unknown[] => (Array.isArray(x) ? x : []);
 const isProblemId = (x: unknown): x is ProblemId => (PROBLEM_IDS as readonly unknown[]).includes(x);
-const FAMILIES = new Set<unknown>(CROP_IDS.map((id) => CROPS[id].family));
+const FAMILIES = new Set<unknown>(CROP_FAMILIES);
+const readCounts = (x: unknown): FamilyCounts => (isRecord(x) ? Object.fromEntries(CROP_FAMILIES.filter((f) => int(x[f]) > 0).map((f) => [f, int(x[f])])) : {});
 
 function readProblem(x: unknown): ActiveProblem | null {
   if (!isRecord(x) || !isProblemId(x.id)) return null;
@@ -480,7 +501,9 @@ function readCurrent(x: Raw, now: number): GardenState {
   const base = createGarden(now);
   const plots = list(x.plots).slice(0, MAX_PARCELS).map(readPlot);
   while (plots.length < STARTING_PARCELS) plots.push(emptyPlot(plots.length));
-  const from = isRecord(x.unlockSnapshot) ? x.unlockSnapshot : {};
+  const completedRotations = int(x.completedRotations);
+  const realLogEntriesLinked = int(x.realLogEntriesLinked);
+  const problemsSolved = int(x.problemsSolved);
   const rawSeeds = isRecord(x.seeds) ? x.seeds : {};
   return {
     ...base,
@@ -489,16 +512,16 @@ function readCurrent(x: Raw, now: number): GardenState {
     plots: withCompanions(plots),
     seeds: Object.fromEntries(CROP_IDS.filter((id) => int(rawSeeds[id]) > 0).map((id) => [id, int(rawSeeds[id])])),
     harvests: list(x.harvests).filter((h): h is HarvestRecord => isRecord(h) && isCropId(h.cropId) && num(h.at, -1) >= 0).map(({ cropId, at }) => ({ cropId, at })),
-    completedRotations: int(x.completedRotations),
-    realLogEntriesLinked: int(x.realLogEntriesLinked),
+    completedRotations,
+    realLogEntriesLinked,
     entryIds: list(x.entryIds).filter((e): e is string => typeof e === 'string').slice(-MAX_ENTRY_IDS),
-    problemsSolved: int(x.problemsSolved),
+    problemsSolved,
+    familyHarvests: readCounts(x.familyHarvests),
     // Nunca por encima del contador: si no, el hito pediría de más.
-    unlockSnapshot: {
-      rotations: Math.min(int(from.rotations), int(x.completedRotations)),
-      logEntries: Math.min(int(from.logEntries), int(x.realLogEntriesLinked)),
-      problemsSolved: Math.min(int(from.problemsSolved), int(x.problemsSolved)),
-    },
+    rotationsAtLastUnlock: Math.min(int(x.rotationsAtLastUnlock), completedRotations),
+    realLogsAtLastUnlock: Math.min(int(x.realLogsAtLastUnlock), realLogEntriesLinked),
+    resolutionsAtLastUnlock: Math.min(int(x.resolutionsAtLastUnlock), problemsSolved),
+    distinctFamiliesAtLastUnlock: readCounts(x.distinctFamiliesAtLastUnlock),
     lastHarvestDay: typeof x.lastHarvestDay === 'string' ? x.lastHarvestDay : null,
     lastSealDay: typeof x.lastSealDay === 'string' ? x.lastSealDay : null,
     sealUntil: num(x.sealUntil),
@@ -528,7 +551,7 @@ function v1ToV2(x: Raw): Raw {
   const counting = plots.length > STARTING_PARCELS + 1;
   return {
     ...x,
-    unlockSnapshot: counting ? { rotations: x.completedRotations, logEntries: x.realLogEntriesLinked, problemsSolved: 0 } : NO_PROGRESS,
+    ...(counting ? { rotationsAtLastUnlock: x.completedRotations, realLogsAtLastUnlock: x.realLogEntriesLinked } : {}),
     plots: plots.map((p) => {
       if (!isRecord(p) || !(num(p.stressedUntil) > num(x.lastTickAt))) return p;
       return { ...p, problem: { id: 'pests', since: num(p.stressedUntil) - PROBLEMS.pests.maxPenaltyHours * HOUR_MS, source: 'journal' } };

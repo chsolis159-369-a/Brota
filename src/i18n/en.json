@@ -728,34 +728,32 @@
     "etiqueta": "Ad"
   },
   "jardin": {
-    "titulo": "Your garden",
+    "titulo": "Interactive garden",
     "volver": "← Back",
     "entrada": "A garden game that grows with what you do in your journal.",
     "abrir": "Go to the garden",
-    "brotes": "Sprouts",
-    "xp": "Experience",
+    "brotes": "Sprouts: {{n}}",
     "recuperado": "We could not read your saved garden, so we started a new one. A copy was kept on this phone.",
     "sello": {
-      "activo": "Garden Seal active: 20% more experience for {{tiempo}}.",
-      "inactivo": "Log a care task in your journal or analyze a photo with the guide to earn the Garden Seal: 20% more experience for 24 hours."
+      "activo": "+20% XP, {{tiempo}} left",
+      "inactivo": "Log a care task in your journal or analyze a photo with the guide to earn the Garden Seal: 20% more XP for 24 hours.",
+      "titulo": "Garden Seal active"
     },
     "tiempo": {
       "horas": "{{n}} h",
       "minutos": "{{n}} min"
     },
     "parcela": "Plot {{n}}",
-    "estados": {
-      "empty": "Empty",
-      "growing": "Growing",
-      "ready": "Ready",
-      "overripe": "Overripe"
-    },
     "cultivos": {
       "lechuga": "Lettuce",
       "albahaca": "Basil",
       "calendula": "Calendula",
       "tomate": "Cherry tomato",
-      "limonero": "Potted lemon tree"
+      "limonero": "Potted lemon tree",
+      "rabanito": "Radish",
+      "arveja": "Pea",
+      "pepino": "Cucumber",
+      "morron": "Bell pepper"
     },
     "falta": "About {{tiempo}} left at this pace.",
     "riego": {
@@ -777,7 +775,7 @@
       "water": "Water",
       "prune": "Prune",
       "compost": "Compost ({{n}} Sprouts)",
-      "cosechar": "Harvest"
+      "prune_compost": "Prune and compost ({{n}} Sprouts)"
     },
     "bloqueos": {
       "wet": "The soil is already moist: overwatering drowns the roots.",
@@ -789,12 +787,10 @@
     "gratis": "Free",
     "costo": "{{n}} Sprouts",
     "semillas": "Saved seeds: {{n}}",
-    "lista": "It is ready. After 48 hours it goes overripe: fewer Sprouts, but a better chance of seeds.",
-    "pasada": "It is overripe but not lost: fewer Sprouts and a better chance of seeds.",
     "cosecha": {
       "resultado": "{{cultivo}}: +{{brotes}} Sprouts and +{{xp}} experience.",
       "semilla": "It left a seed.",
-      "combo": "Diversity: {{n}} different crops in 12 hours."
+      "combo": "Diversity: {{n}} different families in 12 hours."
     },
     "desbloqueo": {
       "titulo": "Plot {{n}}",
@@ -803,17 +799,19 @@
       "maximo": "You have opened every plot.",
       "hito": "Besides Sprouts, it needs one of these three, counted since you opened the last plot:",
       "rotaciones": "Rotate: harvest a different family from the previous one in the same plot ({{n}} of {{total}}).",
-      "encargo": "Errand: fix garden problems ({{n}} of {{total}}).",
-      "registros": "Log something about one of your crops in the journal, or analyze a photo with the guide ({{n}} of {{total}})."
+      "encargo": "Harvest different families ({{n}} of {{total}}).",
+      "registros": "Log something about one of your crops in the journal, or analyze a photo with the guide ({{n}} of {{total}}).",
+      "encargoProblemas": "Harvest different families ({{n}} of {{total}}) and solve problems ({{r}} of {{totalR}})."
     },
     "ayuda": {
       "titulo": "How it works",
       "ausencia": "Nothing dies if you stay away. While you are out, the garden adds up to 24 hours of growth.",
       "tiempos": "Times are for the game, not for a real plant. Seasons follow the Southern Hemisphere.",
       "problemas": "Each level brings a new problem. None of them kills the plant: they slow it for a few hours, 12 at most, and fixing them gives that growth back.",
-      "combo": "Harvesting different crops within 12 hours gives more Sprouts, up to 20%. The first harvest of the day and repeated crops earn no bonus.",
+      "combo": "Harvesting different families within 12 hours gives more Sprouts, up to 24% with the fourth. The first harvest of the day and repeated families get no bonus.",
       "bitacora": "What you log for your crops helps the plot with the same crop: watering, pruning and fertilizing count as care and can fix a problem. Sample crops do not count.",
-      "companeras": "Companions are tomato with basil, and lettuce with calendula. In a real garden, many pairings are tradition with little evidence."
+      "companeras": "Companions are tomato with basil, and lettuce with calendula. In a real garden, many pairings are tradition with little evidence.",
+      "compostera": "From level 2 you have a compost bin: compost costs half."
     },
     "remedios": {
       "water": "Water",
@@ -821,46 +819,50 @@
       "compost": "Add compost",
       "drainage": "Improve drainage",
       "shade": "Add shade cloth",
-      "rotate": "Plan a rotation"
+      "rotate": "Plan a rotation",
+      "prune_compost": "Prune and compost"
     },
     "nivel": {
       "titulo": "Level {{n}}: {{nombre}}",
-      "falta": "{{xp}} more experience to reach level {{n}}.",
       "nombres": {
         "balcon": "First balcony",
         "patio": "Patio pots",
         "cantero": "Raised bed",
         "tunel": "Shade cloth and tunnel",
         "invernadero": "Greenhouse"
-      }
+      },
+      "xp": "{{xp}} / {{total}} XP",
+      "compostera": "Compost bin"
     },
-    "notaCompaneras": "The green strip between two plots marks companions: they grow 10% faster. This is a game rule, not yet validated by a professional.",
+    "notaCompaneras": "The dotted line links companions: they grow 10% faster. It is a game rule, not yet validated by a professional.",
     "ficha": {
-      "titulo": "Plot {{n}}: {{problema}}",
-      "que": "What is happening",
-      "porque": "Why it happens",
+      "titulo": "Plot {{n}} diagnosis: {{cultivo}}",
+      "que": "Symptom",
+      "porque": "Why",
       "como": "How to fix it",
       "aplicar": "Apply to this plot",
       "otras": "Try something else",
-      "abrir": "See the problem",
       "cerrar": "Not now",
       "listo": "Done",
       "freno": "It grows slower for {{tiempo}} at most. You will not lose it.",
       "sinFreno": "It no longer slows it down, but you can still fix it.",
-      "resuelto": "Fixed: {{problema}}. The plant recovered {{tiempo}} of growth and you earned {{xp}} experience."
+      "resuelto": "Fixed: {{problema}}. The plant recovered {{tiempo}} of growth and you earned {{xp}} experience.",
+      "bitacoraSello": "Happening at home? Log it in your journal (+ Seal)",
+      "bitacora": "Happening at home? Log it in your journal"
     },
     "foto": {
       "llevar": "Practice it in the garden",
-      "titulo": "What did you see in the photo?",
-      "ayuda": "Choose the closest problem and a plot to practice fixing it. The choice is yours: the garden does not read the guide’s answer.",
-      "sinParcela": "To practice you need a growing plot with no problems. Plant something first."
+      "titulo": "Your photo, in the garden",
+      "ayuda": "Pick the closest problem to practice solving it, or give a plot a boost. You choose: the garden does not read the guide’s answer.",
+      "sinParcela": "You need a growing plot. Plant something first.",
+      "impulso": "Just a boost (12 h)"
     },
     "problemas": {
       "dry_pot": {
         "nombre": "Lack of water",
         "que": "The leaves are drooping and the soil is dry.",
         "porque": "A pot holds little soil, so the water runs out quickly.",
-        "como": "Water now and check the soil every day: water again when the surface is dry.",
+        "como": "Water now and cover the soil with mulch (straw or dry leaves) so it dries more slowly.",
         "parcial": "Shade slows water loss, but the soil is still dry: it needs watering.",
         "pista": "“{{accion}}” does not put water back in the soil. Look at the surface."
       },
@@ -902,7 +904,32 @@
         "como": "Prune the most affected leaves and check the undersides once a week.",
         "parcial": "Changing family helps the next planting, but the insects are still here: it needs pruning.",
         "pista": "“{{accion}}” does not remove the insects. Check the underside of the leaves."
+      },
+      "blossom_rot": {
+        "nombre": "Blossom-end rot",
+        "que": "The base of the fruit turns dark and sinks in.",
+        "porque": "The fruit lacks calcium, often because watering is irregular.",
+        "como": "Water now and keep watering even, without going from dry to soaked.",
+        "parcial": "Compost adds nutrients, but with irregular watering calcium does not reach the fruit: it still needs water.",
+        "pista": "“{{accion}}” does not get calcium to the fruit. Think about how it has been watered."
       }
+    },
+    "semillasTotal": "Seeds: {{n}}",
+    "cartel": {
+      "vacia": "Soil ready",
+      "plantar": "Tap to plant",
+      "creciendo": "Growing ({{n}}%)",
+      "cosechar": "Ready! Harvest",
+      "cosecharPasada": "Overripe: harvest",
+      "ganados": "+{{n}} Sprouts",
+      "companeras": "Companions +10%",
+      "abrir": "Ready to open",
+      "cerrada": "Locked",
+      "costoHito": "{{n}} Sprouts + goal"
+    },
+    "hoy": {
+      "listas": "Ready to harvest: {{n}}",
+      "problemas": "With a problem: {{n}}"
     }
   }
 }

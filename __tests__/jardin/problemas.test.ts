@@ -1,5 +1,5 @@
 import { DAY_MS, HOUR_MS } from '@/game/brotivoSimulation';
-import { careBlock, companionLinks, createGarden, gardenReducer, healthStateAt, migrateGardenSave, milestoneProgress, nextParcel, type CareAction, type GardenAction, type GardenState } from '@/game/gardenReducer';
+import { careBlock, compostCostOf, createGarden, gardenReducer, healthStateAt, linkedWithNext, migrateGardenSave, milestoneProgress, nextParcel, type CareAction, type GardenAction, type GardenState } from '@/game/gardenReducer';
 import { createGardenTelemetry, gardenEvents, postHogTelemetry } from '@/game/gardenTelemetry';
 import { levelAt, LEVELS, MAX_PENALTY_HOURS, planProblem, PROBLEM_IDS, PROBLEMS, resolveAction, type ProblemId } from '@/game/levelProblems';
 import textos from '@/i18n/es-AR.json';
@@ -10,17 +10,17 @@ const T0 = new Date(2027, 9, 10, 9).getTime(); // primavera
 const run = (s: GardenState, ...actions: GardenAction[]) => actions.reduce(gardenReducer, s);
 const garden = (extra: Partial<GardenState> = {}): GardenState => ({ ...createGarden(T0), brotes: 5000, ...extra });
 const tick = (now: number): GardenAction => ({ type: 'TICK', now });
-const plant = (cropId: 'tomate' | 'limonero' | 'albahaca', roll: number, now = T0, plotId = 'p1'): GardenAction => ({ type: 'PLANT_CROP', now, plotId, cropId, roll });
+const plant = (cropId: 'tomate' | 'limonero' | 'albahaca' | 'morron', roll: number, now = T0, plotId = 'p1'): GardenAction => ({ type: 'PLANT_CROP', now, plotId, cropId, roll });
 const care = (c: CareAction, now: number): GardenAction => ({ type: 'APPLY_CARE', now, plotId: 'p1', care: c });
-const photo = (problemId: ProblemId, entryId = 'f1', now = T0): GardenAction => ({ type: 'LINK_PHOTO_PROBLEM', now, entryId, plotId: 'p1', problemId });
+const photo = (problemId: ProblemId | null, entryId = 'f1', now = T0): GardenAction => ({ type: 'LINK_PHOTO_PROBLEM', now, entryId, plotId: 'p1', problemId });
 const p1 = (s: GardenState) => s.plots[0]!;
 
 describe('niveles y problemas', () => {
   it('cinco niveles, cada uno con su problema, y sigue subiendo después del 5', () => {
     expect(LEVELS.map((l) => l.level)).toEqual([1, 2, 3, 4, 5]);
     expect(new Set(LEVELS.map((l) => l.problem.problemId)).size).toBe(5);
-    expect([0, 79, 80, 300, 800, 1799, 1800, 3299, 3300].map((xp) => levelAt(xp).level)).toEqual([1, 1, 2, 3, 4, 4, 5, 5, 6]);
-    expect(levelAt(190)).toMatchObject({ nextXp: 300, progress: 0.5, name: 'patio', nextName: 'cantero' });
+    expect([0, 199, 200, 600, 1200, 2199, 2200, 3699, 3700].map((xp) => levelAt(xp).level)).toEqual([1, 1, 2, 3, 4, 4, 5, 5, 6]);
+    expect(levelAt(300)).toMatchObject({ nextXp: 600, progress: 0.5, name: 'patio', nextName: 'cantero' });
   });
   it.each(PROBLEM_IDS)('%s: textos completos, freno con tope y resolverlo devuelve lo que frenó', (id) => {
     const { maxPenaltyHours, recoveryBonus, recommendedActions } = PROBLEMS[id];
@@ -34,8 +34,9 @@ describe('niveles y problemas', () => {
   it('el sorteo respeta nivel, estación y familia', () => {
     const base = { level: 5, family: 'solanaceae', lastFamily: null, season: 'spring', roll: 0 } as const;
     expect(planProblem({ ...base, level: 1 })).toBeNull();
-    expect([0, 0.2, 0.45, 0.5].map((roll) => planProblem({ ...base, roll }))).toEqual(['waterlogged', 'sunscald', 'humid_fungus', null]);
-    expect([0, 0.2, 0.45].map((roll) => planProblem({ ...base, season: 'winter', roll }))).toEqual(['waterlogged', 'waterlogged', 'humid_fungus']);
+    expect([0, 0.2, 0.3, 0.45, 0.5].map((roll) => planProblem({ ...base, roll }))).toEqual(['waterlogged', 'blossom_rot', 'sunscald', 'humid_fungus', null]);
+    expect([0, 0.2, 0.45].map((roll) => planProblem({ ...base, season: 'winter', roll }))).toEqual(['waterlogged', 'blossom_rot', 'humid_fungus']);
+    expect([0, 0.2, 0.45].map((roll) => planProblem({ ...base, family: 'rutaceae', season: 'winter', roll }))).toEqual(['waterlogged', 'waterlogged', 'humid_fungus']);
     expect(planProblem({ ...base, lastFamily: 'solanaceae', roll: 0.9 })).toBe('tired_soil');
     expect(planProblem({ ...base, level: 2, lastFamily: 'solanaceae', roll: 0.9 })).toBeNull();
   });
@@ -52,7 +53,7 @@ describe('aparición en el TICK', () => {
   });
   it('un TICK largo da lo mismo que muchos cortos, también con problemas', () => {
     for (const roll of [0.1, 1]) {
-      const start = run(garden({ xp: 100 }), plant('limonero', roll));
+      const start = run(garden({ xp: 200 }), plant('limonero', roll));
       const long = run(start, tick(T0 + 23 * HOUR_MS));
       let short = start;
       for (let t = T0; t < T0 + 23 * HOUR_MS; t += 11 * 60_000) short = gardenReducer(short, tick(t));
@@ -106,6 +107,43 @@ describe('resolver', () => {
     expect(p1(s).problem).toBeNull();
     expect(s.problemsSolved).toBe(1);
   });
+  it('la pudrición apical es del fruto: aparece tarde, solo en tomate y morrón, y la resuelve regar', () => {
+    let s = run(garden({ xp: 600 }), plant('morron', 0.3));
+    for (let h = 6; h < 72; h += 6) {
+      s = run(s, tick(T0 + h * HOUR_MS));
+      if (p1(s).problem) break;
+      s = run(s, care('water', T0 + h * HOUR_MS));
+    }
+    expect(p1(s).problem?.id).toBe('blossom_rot');
+    expect(p1(s).growth).toBeGreaterThanOrEqual(0.6 * 2400);
+    const ahora = s.lastTickAt;
+    const abonada = run(s, care('prune_compost', ahora));
+    expect(abonada.lastResolution).toMatchObject({ outcome: 'partial' });
+    expect(p1(run(abonada, care('water', ahora))).problem).toBeNull();
+    const limon = run(garden(), plant('limonero', 1));
+    expect(gardenReducer(limon, photo('blossom_rot'))).toBe(limon);
+  });
+  it('«podar y abonar» cobra una vez, cuenta los dos cuidados y resuelve la plaga; con compostera cuesta la mitad', () => {
+    const s = run(con('pests'), care('prune_compost', T0));
+    expect(p1(s)).toMatchObject({ problem: null, cares: ['prune', 'compost'] });
+    expect(s.brotes).toBe(con('pests').brotes - 10);
+    expect([compostCostOf(garden({ xp: 199 })), compostCostOf(garden({ xp: 200 }))]).toEqual([10, 5]);
+    const pobre = { ...con('pests'), brotes: 3 };
+    expect(careBlock(pobre, p1(pobre), 'prune_compost', T0)).toBe('brotes');
+    expect(careBlock(pobre, p1(pobre), 'prune', T0)).toBeNull();
+  });
+  it('ningún problema frena más de 12 h', () => {
+    for (const id of PROBLEM_IDS.filter((x) => x !== 'tired_soil')) {
+      const s = run(garden(), plant('tomate', 1), photo(id));
+      expect(p1(s).problem?.id).toBe(id);
+      expect(healthStateAt(p1(s), T0 + 12 * HOUR_MS)).toBe('normal');
+    }
+  });
+  it('una foto también puede dar solo un impulso, una vez', () => {
+    const s = run(garden(), plant('limonero', 1), photo(null));
+    expect(p1(s)).toMatchObject({ problem: null, boostedUntil: T0 + 12 * HOUR_MS });
+    expect(gardenReducer(s, photo(null))).toBe(s);
+  });
   it('una foto se lleva una sola vez, y varias plagas en la misma siembra premian una', () => {
     const s = run(con('pests'), care('prune', T0));
     expect(gardenReducer(s, photo('pests'))).toBe(s);
@@ -123,19 +161,24 @@ describe('hitos desde la última parcela', () => {
     expect(seis.plots).toHaveLength(6);
     expect(nextParcel(seis)).toMatchObject({ parcelNumber: 7, reason: 'milestone' });
     expect(gardenReducer(seis, unlock)).toBe(seis);
-    expect(run(seis, log(3), unlock).plots).toHaveLength(7);
-    expect(run({ ...seis, problemsSolved: 2 }, unlock).plots).toHaveLength(7);
+    expect(run(seis, log(3), unlock).plots).toHaveLength(6);
+    expect(run(seis, log(3), log(4), unlock).plots).toHaveLength(7);
+    // Las familias también cuentan desde la última parcela abierta.
+    const viejas = { asteraceae: 9, lamiaceae: 9, solanaceae: 9, rutaceae: 9, fabaceae: 9 };
+    const encargo = { ...seis, problemsSolved: 1, familyHarvests: viejas, distinctFamiliesAtLastUnlock: viejas };
+    expect(gardenReducer(encargo, unlock)).toBe(encargo);
+    expect(run({ ...encargo, distinctFamiliesAtLastUnlock: {} }, unlock).distinctFamiliesAtLastUnlock).toEqual(viejas);
   });
   it('v1 → v2: conserva lo hecho para la 4, y con más parcelas empieza a contar', () => {
     const v1 = (parcels: number) => {
-      const { unlockSnapshot: _a, problemsSolved: _b, lastHarvestDay: _c, ...old } = garden({ completedRotations: 5, realLogEntriesLinked: 3 });
+      const { rotationsAtLastUnlock: _a, realLogsAtLastUnlock: _b, resolutionsAtLastUnlock: _c, distinctFamiliesAtLastUnlock: _d, familyHarvests: _e, problemsSolved: _f, lastHarvestDay: _g, ...old } = garden({ completedRotations: 5, realLogEntriesLinked: 3 });
       return JSON.stringify({ ...old, schemaVersion: 1, plots: Array.from({ length: parcels }, (_, i) => ({ id: `p${i + 1}`, cropId: i ? null : 'tomate', growth: 50, wateredAt: T0, stressedUntil: i ? 0 : T0 + HOUR_MS, readyAt: null, cares: ['prune'] })) });
     };
     const tres = migrateGardenSave(v1(3), T0);
     expect(tres.outcome).toBe('migrated');
-    expect(milestoneProgress(tres.state)).toEqual({ rotations: 5, logEntries: 3, problemsSolved: 0 });
+    expect(milestoneProgress(tres.state)).toEqual({ rotations: 5, realLogs: 3, families: 0, resolutions: 0 });
     expect(p1(tres.state)).toMatchObject({ growth: 50, cares: ['prune'], problem: { id: 'pests' } });
-    expect(milestoneProgress(migrateGardenSave(v1(6), T0).state)).toEqual({ rotations: 0, logEntries: 0, problemsSolved: 0 });
+    expect(milestoneProgress(migrateGardenSave(v1(6), T0).state)).toEqual({ rotations: 0, realLogs: 0, families: 0, resolutions: 0 });
   });
 });
 
@@ -149,10 +192,11 @@ describe('combo del día', () => {
     expect(run(s, cosecha('p2', noche)).lastHarvest?.combo).toBe(2);
     expect(run(s, cosecha('p2', noche + 2 * HOUR_MS)).lastHarvest?.combo).toBe(1);
   });
-  it('en la simulación, menos de la mitad de las cosechas lleva premio, y nadie queda trabado', () => {
+  it('en la simulación el combo queda entre 35 y 45 %, y nadie queda trabado', () => {
     for (const bitacora of [true, false]) {
       const r = simular({ cadaHoras: 24, bitacora, resuelve: bitacora, partidas: 8 });
-      expect(r.combo).toBeLessThan(0.5);
+      expect(r.combo).toBeGreaterThan(0.35);
+      expect(r.combo).toBeLessThan(0.45);
       expect(r.parcelas[4]).toBeLessThanOrEqual(8);
       expect(r.parcelas[10]).toBeLessThanOrEqual(35);
     }
@@ -160,9 +204,9 @@ describe('combo del día', () => {
 });
 
 describe('escena', () => {
-  it('un lazo por pareja, hacia la derecha o hacia abajo', () => {
-    const plots = ['tomate', 'albahaca', 'lechuga', 'albahaca'].map((cropId, i) => ({ ...p1(garden()), id: `p${i + 1}`, cropId: cropId as 'tomate' }));
-    expect(plots.map((_, i) => companionLinks(plots, i))).toEqual([{ right: true, down: true }, { right: false, down: false }, { right: false, down: false }, { right: false, down: false }]);
+  it('un lazo entre una parcela y la siguiente, si son compañeras', () => {
+    const plots = ['tomate', 'albahaca', 'lechuga', 'calendula'].map((cropId, i) => ({ ...p1(garden()), id: `p${i + 1}`, cropId: cropId as 'tomate' }));
+    expect(plots.map((_, i) => linkedWithNext(plots, i))).toEqual([true, false, true, false]);
   });
 });
 
@@ -170,7 +214,7 @@ describe('métricas', () => {
   it('cada cambio sale una vez, por el adaptador que se elija', () => {
     const capture = jest.fn();
     const enviar = createGardenTelemetry(postHogTelemetry({ capture }));
-    const plantada = run(garden({ xp: 78 }), plant('limonero', 1));
+    const plantada = run(garden({ xp: 198 }), plant('limonero', 1));
     const conFoto = gardenReducer(plantada, photo('waterlogged'));
     enviar(photo('waterlogged'), conFoto, plantada);
     const resuelta = gardenReducer(conFoto, care('drainage', T0));

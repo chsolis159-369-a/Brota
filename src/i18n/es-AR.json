@@ -728,34 +728,32 @@
     "etiqueta": "Anuncio"
   },
   "jardin": {
-    "titulo": "Tu jardín",
+    "titulo": "Jardín interactivo",
     "volver": "← Volver",
     "entrada": "Un jardín de juego que crece con lo que hacés en tu bitácora.",
     "abrir": "Ir al jardín",
-    "brotes": "Brotes",
-    "xp": "Experiencia",
+    "brotes": "Brotes: {{n}}",
     "recuperado": "No pudimos leer tu jardín guardado y empezamos uno nuevo. Quedó una copia en este teléfono.",
     "sello": {
-      "activo": "Sello de Huerta activo: 20 % más de experiencia por {{tiempo}}.",
-      "inactivo": "Anotá un cuidado en tu bitácora o analizá una foto con el guía y ganás el Sello de Huerta: 20 % más de experiencia por 24 horas."
+      "activo": "+20 % de XP, quedan {{tiempo}}",
+      "inactivo": "Anotá un cuidado en tu bitácora o analizá una foto con el guía y ganás el Sello de Huerta: 20 % más de XP por 24 horas.",
+      "titulo": "Sello de Huerta activo"
     },
     "tiempo": {
       "horas": "{{n}} h",
       "minutos": "{{n}} min"
     },
     "parcela": "Parcela {{n}}",
-    "estados": {
-      "empty": "Vacía",
-      "growing": "Creciendo",
-      "ready": "Lista",
-      "overripe": "Pasada"
-    },
     "cultivos": {
       "lechuga": "Lechuga",
       "albahaca": "Albahaca",
       "calendula": "Caléndula",
       "tomate": "Tomate cherry",
-      "limonero": "Limonero en maceta"
+      "limonero": "Limonero en maceta",
+      "rabanito": "Rabanito",
+      "arveja": "Arveja",
+      "pepino": "Pepino",
+      "morron": "Morrón"
     },
     "falta": "Faltan unas {{tiempo}} a este ritmo.",
     "riego": {
@@ -777,7 +775,7 @@
       "water": "Regar",
       "prune": "Podar",
       "compost": "Compost ({{n}} Brotes)",
-      "cosechar": "Cosechar"
+      "prune_compost": "Podar y abonar ({{n}} Brotes)"
     },
     "bloqueos": {
       "wet": "La tierra ya está húmeda: regar de más ahoga las raíces.",
@@ -789,12 +787,10 @@
     "gratis": "Gratis",
     "costo": "{{n}} Brotes",
     "semillas": "Semillas guardadas: {{n}}",
-    "lista": "Está lista. Si la dejás más de 48 horas se pasa: da menos Brotes, pero es más fácil que deje semilla.",
-    "pasada": "Se pasó, pero no se perdió: da menos Brotes y es más fácil que deje semilla.",
     "cosecha": {
       "resultado": "{{cultivo}}: +{{brotes}} Brotes y +{{xp}} de experiencia.",
       "semilla": "Dejó una semilla.",
-      "combo": "Diversidad: {{n}} cultivos distintos en 12 horas."
+      "combo": "Diversidad: {{n}} familias distintas en 12 horas."
     },
     "desbloqueo": {
       "titulo": "Parcela {{n}}",
@@ -803,17 +799,19 @@
       "maximo": "Ya tenés todas las parcelas abiertas.",
       "hito": "Además de los Brotes, pide una de estas tres cosas, contada desde que abriste la última parcela:",
       "rotaciones": "Rotar: cosechar en la misma parcela una familia distinta de la anterior ({{n}} de {{total}}).",
-      "encargo": "Encargo: resolver problemas del jardín ({{n}} de {{total}}).",
-      "registros": "Anotar algo de un cultivo tuyo en la bitácora, o analizar una foto con el guía ({{n}} de {{total}})."
+      "encargo": "Cosechar familias distintas ({{n}} de {{total}}).",
+      "registros": "Anotar algo de un cultivo tuyo en la bitácora, o analizar una foto con el guía ({{n}} de {{total}}).",
+      "encargoProblemas": "Cosechar familias distintas ({{n}} de {{total}}) y resolver problemas ({{r}} de {{totalR}})."
     },
     "ayuda": {
       "titulo": "Cómo funciona",
       "ausencia": "Nada se muere si no entrás. Mientras no estás, el jardín suma hasta 24 horas de crecimiento.",
       "tiempos": "Los tiempos son de juego, no los de una planta real. Las estaciones son las del hemisferio sur.",
       "problemas": "Cada nivel trae un problema nuevo. Ninguno mata la planta: la frena unas horas, 12 como mucho, y resolverlo le devuelve ese crecimiento.",
-      "combo": "Cosechar cultivos distintos dentro de 12 horas da más Brotes, hasta un 20 %. La primera cosecha del día y los cultivos repetidos no llevan premio.",
+      "combo": "Cosechar familias distintas dentro de 12 horas da más Brotes, hasta un 24 % con la cuarta. La primera cosecha del día y las familias repetidas no llevan premio.",
       "bitacora": "Lo que anotás de tus cultivos ayuda a la parcela del mismo cultivo: regar, podar y fertilizar cuentan como cuidados y pueden resolver un problema. Los cultivos de ejemplo no suman.",
-      "companeras": "Son compañeras el tomate con la albahaca y la lechuga con la caléndula. En una huerta real, muchas asociaciones son tradición con poca evidencia."
+      "companeras": "Son compañeras el tomate con la albahaca y la lechuga con la caléndula. En una huerta real, muchas asociaciones son tradición con poca evidencia.",
+      "compostera": "Desde el nivel 2 tenés compostera: el compost cuesta la mitad."
     },
     "remedios": {
       "water": "Regar",
@@ -821,46 +819,50 @@
       "compost": "Poner compost",
       "drainage": "Mejorar el drenaje",
       "shade": "Poner media sombra",
-      "rotate": "Anotar rotación"
+      "rotate": "Anotar rotación",
+      "prune_compost": "Podar y abonar"
     },
     "nivel": {
       "titulo": "Nivel {{n}}: {{nombre}}",
-      "falta": "Te faltan {{xp}} de experiencia para el nivel {{n}}.",
       "nombres": {
         "balcon": "Balcón inicial",
         "patio": "Macetas de patio",
         "cantero": "Cantero elevado",
         "tunel": "Media sombra y túnel",
         "invernadero": "Invernadero"
-      }
+      },
+      "xp": "{{xp}} / {{total}} XP",
+      "compostera": "Compostera"
     },
-    "notaCompaneras": "La franja verde entre dos parcelas marca compañeras: crecen un 10 % más rápido. Es una regla del juego, sin validar todavía por un profesional.",
+    "notaCompaneras": "El lazo punteado une compañeras: crecen un 10 % más rápido. Es una regla del juego, sin validar todavía por un profesional.",
     "ficha": {
-      "titulo": "Parcela {{n}}: {{problema}}",
-      "que": "Qué pasa",
-      "porque": "Por qué ocurre",
-      "como": "Cómo resolverlo",
+      "titulo": "Diagnóstico de la parcela {{n}}: {{cultivo}}",
+      "que": "Síntoma",
+      "porque": "Por qué",
+      "como": "Cómo resolver",
       "aplicar": "Aplicar en esta parcela",
       "otras": "Probar otra cosa",
-      "abrir": "Ver el problema",
       "cerrar": "Ahora no",
       "listo": "Listo",
       "freno": "Crece más lento por {{tiempo}} como mucho. No se pierde.",
       "sinFreno": "Ya no la frena, pero todavía podés resolverlo.",
-      "resuelto": "Resuelto: {{problema}}. La planta recuperó {{tiempo}} de crecimiento y sumaste {{xp}} de experiencia."
+      "resuelto": "Resuelto: {{problema}}. La planta recuperó {{tiempo}} de crecimiento y sumaste {{xp}} de experiencia.",
+      "bitacoraSello": "¿Te pasa en casa? Anotalo en tu bitácora (+ Sello)",
+      "bitacora": "¿Te pasa en casa? Anotalo en tu bitácora"
     },
     "foto": {
       "llevar": "Practicarlo en el jardín",
-      "titulo": "¿Qué viste en la foto?",
-      "ayuda": "Elegí el problema más parecido y una parcela para practicar cómo resolverlo. Lo elegís vos: el jardín no lee la respuesta del guía.",
-      "sinParcela": "Para practicar hace falta una parcela creciendo y sin problemas. Plantá algo primero."
+      "titulo": "Tu foto, en el jardín",
+      "ayuda": "Elegí el problema más parecido para practicar cómo resolverlo, o dale un impulso a una parcela. Lo elegís vos: el jardín no lee la respuesta del guía.",
+      "sinParcela": "Hace falta una parcela creciendo. Plantá algo primero.",
+      "impulso": "Solo un impulso (12 h)"
     },
     "problemas": {
       "dry_pot": {
         "nombre": "Falta de agua",
         "que": "Las hojas están caídas y la tierra está seca.",
         "porque": "En una maceta entra poca tierra, así que el agua se termina rápido.",
-        "como": "Regá ahora y mirá la tierra todos los días: volvé a regar cuando la superficie esté seca.",
+        "como": "Regá ahora y cubrí la tierra con acolchado (paja u hojas secas), así se seca más despacio.",
         "parcial": "La sombra frena la pérdida de agua, pero la tierra sigue seca: falta regar.",
         "pista": "«{{accion}}» no le devuelve agua a la tierra. Fijate cómo está la superficie."
       },
@@ -902,7 +904,32 @@
         "como": "Podá las hojas más afectadas y revisá el envés una vez por semana.",
         "parcial": "Cambiar de familia ayuda en la próxima siembra, pero los insectos siguen acá: falta podar.",
         "pista": "«{{accion}}» no saca los insectos. Fijate en el envés de las hojas."
+      },
+      "blossom_rot": {
+        "nombre": "Pudrición apical",
+        "que": "La base del fruto se pone oscura y se hunde.",
+        "porque": "Al fruto le falta calcio, a menudo porque el riego es irregular.",
+        "como": "Regá ahora y mantené un riego parejo, sin pasar de seco a empapado.",
+        "parcial": "El compost suma nutrientes, pero con riego irregular el calcio no llega al fruto: falta regar.",
+        "pista": "«{{accion}}» no hace llegar calcio al fruto. Pensá cómo viene el riego."
       }
+    },
+    "semillasTotal": "Semillas: {{n}}",
+    "cartel": {
+      "vacia": "Tierra preparada",
+      "plantar": "Tocá para plantar",
+      "creciendo": "Creciendo ({{n}} %)",
+      "cosechar": "¡Lista! Cosechar",
+      "cosecharPasada": "Pasada: cosechar",
+      "ganados": "+{{n}} Brotes",
+      "companeras": "Compañeras +10 %",
+      "abrir": "Lista para abrir",
+      "cerrada": "Cerrada",
+      "costoHito": "{{n}} Brotes + hito"
+    },
+    "hoy": {
+      "listas": "Para cosechar: {{n}}",
+      "problemas": "Con un problema: {{n}}"
     }
   }
 }

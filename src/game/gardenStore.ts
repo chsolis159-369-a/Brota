@@ -141,8 +141,8 @@ export function createGardenStore({ storage, storageKey = GARDEN_STORAGE_KEY, sa
     care: (plotId: string, care: CareAction) => dispatch({ type: 'APPLY_CARE', plotId, care }),
     harvest: (plotId: string) => dispatch({ type: 'HARVEST_PLOT', plotId, roll: random() }),
     unlock: () => dispatch({ type: 'UNLOCK_NEXT_PARCEL' }),
-    /** Lo que se vio en una foto del guía, llevado a una parcela. `photoId`: una vez por foto. */
-    linkPhoto: (photoId: string, plotId: string, problemId: ProblemId) => dispatch({ type: 'LINK_PHOTO_PROBLEM', entryId: photoEntryId(photoId), plotId, problemId }),
+    /** Una foto del guía llevada a una parcela, una vez por foto: con un problema, o (null) un impulso. */
+    linkPhoto: (photoId: string, plotId: string, problemId: ProblemId | null) => dispatch({ type: 'LINK_PHOTO_PROBLEM', entryId: photoEntryId(photoId), plotId, problemId }),
     /** Desde la bitácora o el Agente. Se guarda enseguida: el jardín puede no estar abierto. */
     syncRealLog: async ({ entryId, kind, cropId = null }: RealLog): Promise<boolean> => {
       await hydrate();

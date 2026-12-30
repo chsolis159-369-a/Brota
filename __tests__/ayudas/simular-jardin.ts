@@ -1,7 +1,7 @@
 /** Robot que juega al jardín, para mirar el balance (docs/jardin.md). No son datos de personas. */
 import { HOUR_MS } from '@/game/brotivoSimulation';
 import { CROP_IDS } from '@/game/crops';
-import { careBlock, CARES, createGarden, fromRecommended, gardenReducer, plantCostOf, type GardenAction } from '@/game/gardenReducer';
+import { careBlock, CARES, createGarden, fromRecommended, gardenReducer, nextParcel, plantCostOf, type GardenAction } from '@/game/gardenReducer';
 import { levelAt, PROBLEMS } from '@/game/levelProblems';
 import { hoyStr } from '@/reglas/fechas';
 
@@ -14,6 +14,7 @@ export function simular({ cadaHoras, bitacora, resuelve, partidas = 20, dias = 6
   const niveles: Record<number, number[]> = {};
   let cosechas = 0;
   let conCombo = 0;
+  const hitos: Record<string, number> = {};
   let siembras = 0;
   let problemas = 0;
   for (let n = 1; n <= partidas; n++) {
@@ -38,6 +39,8 @@ export function simular({ cadaHoras, bitacora, resuelve, partidas = 20, dias = 6
           if (s.lastHarvest!.combo > 1) conCombo++;
         }
       }
+      const que = nextParcel(s);
+      if (que.reason === 'milestone' && !que.missingBrotes) hitos[que.parcelNumber] = (hitos[que.parcelNumber] ?? 0) + 1 / partidas;
       while (hacer({ type: 'UNLOCK_NEXT_PARCEL', now })) (parcelas[s.plots.length] ??= []).push(dia);
       for (const { id, cropId } of s.plots) {
         if (cropId) continue;
@@ -59,5 +62,5 @@ export function simular({ cadaHoras, bitacora, resuelve, partidas = 20, dias = 6
     }
   }
   const resumen = (x: Record<number, number[]>) => Object.fromEntries(Object.entries(x).filter(([, d]) => d.length > partidas / 2).map(([k, d]) => [k, mediana(d)]));
-  return { parcelas: resumen(parcelas), niveles: resumen(niveles), combo: conCombo / cosechas, cosechas: cosechas / partidas, problemasPorSiembra: problemas / siembras };
+  return { parcelas: resumen(parcelas), niveles: resumen(niveles), combo: conCombo / cosechas, cosechas: cosechas / partidas, problemasPorSiembra: problemas / siembras, visitasFrenadas: hitos };
 }

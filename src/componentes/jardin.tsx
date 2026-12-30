@@ -1,21 +1,21 @@
 import type { TFunction } from 'i18next';
-import { memo } from 'react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
-import { MILESTONE_LOG_ENTRIES, MILESTONE_PROBLEMS, MILESTONE_ROTATIONS, plotStage, type PlotStage } from '@/game/brotivoSimulation';
+import { MINUTE_MS } from '@/game/brotivoSimulation';
 import { CROP_IDS, CROPS, seasonAt, seasonFit, type CropId } from '@/game/crops';
-import { careBlock, CARES, COMPOST_COST, healthStateAt, milestoneProgress, minutesLeft, nextParcel, plantCostOf, progressOf, waterStateAt, type Care, type GardenState, type Plot } from '@/game/gardenReducer';
-import { levelAt, type LevelName } from '@/game/levelProblems';
-import { TAMANO_ICONO, type NombreIcono } from '@/tema/iconos';
+import { careBlock, CARES, compostCostOf, hasComposter, healthStateAt, isSealActive, milestoneProgress, minutesLeft, nextParcel, plantCostOf, progressOf, waterStateAt, type Care, type GardenState, type Plot } from '@/game/gardenReducer';
+import { levelAt } from '@/game/levelProblems';
+import { useBrotivoGarden } from '@/game/useBrotivoGarden';
+import type { NombreIcono } from '@/tema/iconos';
 import { ESPACIO, MEDIDAS, RADIO, superficie, TRAZO, useTema } from '@/tema/useTema';
 
 import { Boton, Fila, Mensaje } from './controles';
-import { DibujoParcela, EscenaNivel, type Suelo } from './dibujosJardin';
+import { DibujoParcela, FondoEscena } from './dibujosJardin';
 import { Etiqueta } from './Etiqueta';
 import { Barra } from './graficos';
 import { Icono } from './Icono';
-import { Presionable } from './Presionable';
 import { Tarjeta, TarjetaToque } from './Tarjeta';
 import { Texto } from './Texto';
 
@@ -24,86 +24,81 @@ export const textoTiempo = (t: TFunction, minutos: number) =>
 
 const ICONO_CUIDADO: Record<Care, NombreIcono> = { water: 'Riego', prune: 'Poda', compost: 'Fertilizante' };
 
-/** Nivel, escena del lugar y lo que falta para el siguiente. */
-export function NivelJardin({ xp }: { xp: number }) {
+/** Nivel, experiencia, Brotes, semillas y Sello de Huerta. */
+export function ResumenJardin({ state, ahora }: { state: GardenState; ahora: number }) {
   const { t } = useTranslation();
   const { c } = useTema();
-  const n = levelAt(xp);
-  const nombre = t(`jardin.nivel.nombres.${n.name}`);
+  const n = levelAt(state.xp);
+  const semillas = Object.values(state.seeds).reduce((suma, x) => suma + x, 0);
   return (
-    <View style={[estilos.nivel, superficie(c)]} testID="nivel-jardin">
-      <View style={estilos.escena}>
-        <EscenaNivel nivel={n.name} alto={MEDIDAS.escenaJardin} />
-      </View>
-      <View style={estilos.nivelTextos} accessible>
-        <Texto variante="subtitulo">{t('jardin.nivel.titulo', { n: n.level, nombre })}</Texto>
+    <View style={estilos.resumen}>
+      <View style={[estilos.nivel, superficie(c)]} accessible testID="nivel-jardin">
+        <Texto variante="subtitulo">{t('jardin.nivel.titulo', { n: n.level, nombre: t(`jardin.nivel.nombres.${n.name}`) })}</Texto>
         <Barra valor={n.progress} />
-        <Texto variante="secundario">{t('jardin.nivel.falta', { xp: n.nextXp - xp, n: n.level + 1 })}</Texto>
+        <Texto variante="secundario">
+          {t('jardin.nivel.xp', { xp: state.xp, total: n.nextXp })}
+          {hasComposter(state) ? ` · ${t('jardin.nivel.compostera')}` : ''}
+        </Texto>
       </View>
+      <Fila>
+        <Etiqueta icono="cultivo">{t('jardin.brotes', { n: state.brotes })}</Etiqueta>
+        <Etiqueta icono="cosecha">{t('jardin.semillasTotal', { n: semillas })}</Etiqueta>
+      </Fila>
+      {isSealActive(state, ahora) ? (
+        <View style={[estilos.sello, { backgroundColor: c.goldSoft, borderColor: c.gold }]} accessible testID="sello-activo">
+          <Icono nombre="soleado" color={c.gold} relleno />
+          <View style={estilos.flex}>
+            <Texto variante="cuerpoFuerte">{t('jardin.sello.titulo')}</Texto>
+            <Texto variante="secundario">{t('jardin.sello.activo', { tiempo: textoTiempo(t, (state.sealUntil - ahora) / MINUTE_MS) })}</Texto>
+          </View>
+        </View>
+      ) : (
+        <Texto variante="secundario">{t('jardin.sello.inactivo')}</Texto>
+      )}
     </View>
   );
 }
 
-type ParcelaProps = {
-  plot: Plot;
-  numero: number;
-  etapa: PlotStage;
-  suelo: Suelo;
-  estresada: boolean;
-  nivel: LevelName;
-  lazoDerecha: boolean;
-  lazoAbajo: boolean;
-  elegida: boolean;
-  compacta: boolean;
-  onElegir: (id: string) => void;
-};
-
-/** Una parcela de la grilla. Memorizada: con el paso del tiempo solo se redibujan las que cambian. */
-export const Parcela = memo(function Parcela({ plot, numero, etapa, suelo, estresada, nivel, lazoDerecha, lazoAbajo, elegida, compacta, onElegir }: ParcelaProps) {
+/** Entrada al jardín desde Hoy: cómo está la huerta de un vistazo. Tiene su propio reloj, así Hoy no se redibuja. */
+export function TarjetaJardin({ onAbrir }: { onAbrir: () => void }) {
   const { t } = useTranslation();
-  const { c } = useTema();
-  const nombre = plot.cropId ? t(`jardin.cultivos.${plot.cropId}`) : t('jardin.parcela', { n: numero });
-  const problema = plot.problem?.id ?? null;
-  const estado = problema ? t(`jardin.problemas.${problema}.nombre`) : t(`jardin.estados.${etapa}`);
-  const progreso = progressOf(plot);
+  const { state, ready } = useBrotivoGarden();
+  const [ancho, setAncho] = useState(0);
+  const n = levelAt(state.xp);
+  const ahora = state.lastTickAt;
+  const listas = state.plots.filter((p) => p.readyAt !== null).length;
+  const problemas = state.plots.filter((p) => p.problem).length;
   return (
-    <Presionable
-      onPress={() => onElegir(plot.id)}
-      testID={`parcela-${plot.id}`}
-      escala="tarjeta"
-      accessibilityRole="button"
-      accessibilityLabel={`${t('jardin.parcela', { n: numero })}. ${plot.cropId ? `${nombre}. ` : ''}${estado}${etapa === 'growing' ? `, ${Math.floor(progreso * 100)} %` : ''}${plot.companion ? `. ${t('jardin.companera')}` : ''}`}
-      accessibilityHint={problema ? t('jardin.ficha.abrir') : undefined}
-      accessibilityState={{ selected: elegida }}
-      style={[estilos.parcela, superficie(c), { borderWidth: TRAZO.anillo, borderColor: elegida ? c.accent : problema ? c.alert : c.border }]}>
-      {lazoDerecha ? <View style={[estilos.lazoDerecha, { backgroundColor: c.accent }]} testID={`lazo-${plot.id}-derecha`} /> : null}
-      {lazoAbajo ? <View style={[estilos.lazoAbajo, { backgroundColor: c.accent }]} testID={`lazo-${plot.id}-abajo`} /> : null}
-      <DibujoParcela cultivo={plot.cropId} progreso={progreso} lista={etapa === 'ready' || etapa === 'overripe'} pasada={etapa === 'overripe'} suelo={suelo} problema={problema} estresada={estresada} nivel={nivel} tamano={MEDIDAS.dibujoParcela} />
-      {problema ? (
-        <View style={[estilos.marca, { backgroundColor: c.alertSoft }]} testID={`problema-${plot.id}`}>
-          <Icono nombre="alerta" color={c.sobreAlertSoft} tamano={TAMANO_ICONO.chico} relleno />
-        </View>
+    <Tarjeta>
+      <View style={estilos.mini} onLayout={(e) => setAncho(e.nativeEvent.layout.width)}>
+        {ancho && ready ? (
+          <>
+            <FondoEscena nivel={n.name} ancho={ancho} alto={MEDIDAS.escenaJardin} muro={MEDIDAS.muroMini} compostera={false} />
+            <View style={estilos.miniParcelas}>
+              {state.plots.slice(0, 3).map((p) => (
+              <DibujoParcela key={p.id} cultivo={p.cropId} progreso={progressOf(p)} lista={p.readyAt !== null} suelo={p.cropId && p.readyAt === null ? waterStateAt(p, ahora) : 'normal'} problema={p.problem?.id ?? null} nivel={n.name === 'balcon' || n.name === 'patio' ? n.name : 'cantero'} tamano={MEDIDAS.parcelaMini} />
+              ))}
+            </View>
+          </>
+        ) : null}
+      </View>
+      {ready ? (
+        <Fila style={estilos.etiquetas}>
+          <Etiqueta icono="nivel">{t('jardin.nivel.titulo', { n: n.level, nombre: t(`jardin.nivel.nombres.${n.name}`) })}</Etiqueta>
+          {listas ? <Etiqueta icono="cosecha">{t('jardin.hoy.listas', { n: listas })}</Etiqueta> : null}
+          {problemas ? <Etiqueta icono="alerta">{t('jardin.hoy.problemas', { n: problemas })}</Etiqueta> : null}
+        </Fila>
       ) : null}
-      {/* Con letra grande los textos no entran en tres columnas: están en el detalle de abajo. */}
-      {compacta ? null : (
-        <>
-          <Texto variante="etiqueta" style={estilos.centro} numberOfLines={2}>
-            {nombre}
-          </Texto>
-          <Texto variante="etiqueta" color={problema ? 'alert' : etapa === 'ready' ? 'accent' : 'muted'} style={estilos.centro}>
-            {estado}
-          </Texto>
-        </>
-      )}
-      <View style={estilos.barra}>{etapa === 'growing' ? <Barra valor={progreso} /> : null}</View>
-    </Presionable>
+      <Texto variante="secundario">{t('jardin.entrada')}</Texto>
+      <Boton texto={t('jardin.abrir')} variante="secundario" icono="cosecha" onPress={onAbrir} testID="abrir-jardin" style={estilos.abrir} />
+    </Tarjeta>
   );
-});
+}
 
-type DetalleProps = { state: GardenState; plot: Plot; numero: number; ahora: number; onPlantar: (id: CropId) => void; onCuidar: (care: Care) => void; onCosechar: () => void; onVerProblema: () => void };
+type DetalleProps = { state: GardenState; plot: Plot; numero: number; ahora: number; onPlantar: (id: CropId) => void; onCuidar: (care: Care) => void };
 
-/** Lo que se puede hacer en la parcela elegida: plantar, cuidar o cosechar. */
-export function DetalleParcela({ state, plot, numero, ahora, onPlantar, onCuidar, onCosechar, onVerProblema }: DetalleProps) {
+/** Lo que se puede hacer en una parcela sin problemas: plantar o cuidar. Va adentro del panel. */
+export function DetalleParcela({ state, plot, numero, ahora, onPlantar, onCuidar }: DetalleProps) {
   const { t } = useTranslation();
   const estacion = seasonAt(ahora);
   if (!plot.cropId) {
@@ -133,60 +128,37 @@ export function DetalleParcela({ state, plot, numero, ahora, onPlantar, onCuidar
     );
   }
 
-  const etapa = plotStage(plot, ahora);
-  const creciendo = etapa === 'growing';
   const salud = healthStateAt(plot, ahora);
-  const problema = plot.problem;
-  // Con un problema, los cuidados se aplican desde su ficha.
-  const bloqueos = (problema ? [] : CARES).map((care) => [care, careBlock(state, plot, care, ahora)] as const);
+  const bloqueos = CARES.map((care) => [care, careBlock(state, plot, care, ahora)] as const);
   return (
-    <Tarjeta testID="detalle-parcela">
-      <Texto variante="subtitulo">{t(`jardin.cultivos.${plot.cropId}`)}</Texto>
-      {creciendo ? (
-        <>
-          <Texto variante="secundario">{t('jardin.falta', { tiempo: textoTiempo(t, minutesLeft(plot, ahora) ?? 0) })}</Texto>
-          <Fila style={estilos.etiquetas}>
-            <Etiqueta icono="Riego">{t(`jardin.riego.${waterStateAt(plot, ahora)}`)}</Etiqueta>
-            <Etiqueta>{t(`jardin.estacion.${seasonFit(CROPS[plot.cropId], estacion)}`)}</Etiqueta>
-            {salud === 'normal' ? null : <Etiqueta icono={salud === 'stressed' ? 'alerta' : 'puntos'}>{t(`jardin.salud.${salud}`)}</Etiqueta>}
-            {plot.companion ? <Etiqueta icono="cultivo">{t('jardin.companera')}</Etiqueta> : null}
-          </Fila>
-          {problema ? (
-            <>
-              <Texto variante="cuerpo" style={estilos.etiquetas}>
-                {t(`jardin.problemas.${problema.id}.que`)}
-              </Texto>
-              <Boton texto={t('jardin.ficha.abrir')} icono="alerta" onPress={onVerProblema} testID="ver-problema" />
-            </>
-          ) : null}
-          {bloqueos.map(([care, bloqueo]) => (
-            <Boton
-              key={care}
-              texto={care === 'compost' ? t('jardin.acciones.compost', { n: COMPOST_COST }) : t(`jardin.acciones.${care}`)}
-              icono={ICONO_CUIDADO[care]}
-              variante="secundario"
-              disabled={bloqueo !== null}
-              onPress={() => onCuidar(care)}
-              testID={`cuidar-${care}`}
-            />
-          ))}
-          {bloqueos.map(([care, bloqueo]) =>
-            bloqueo && bloqueo !== 'not_growing' && bloqueo !== 'not_needed' && bloqueo !== 'tried' ? (
-              <Texto key={care} variante="secundario">
-                {t(`jardin.bloqueos.${bloqueo === 'done' ? care : bloqueo}`)}
-              </Texto>
-            ) : null,
-          )}
-        </>
-      ) : (
-        <>
-          <Texto variante="cuerpo" style={estilos.etiquetas}>
-            {t(etapa === 'overripe' ? 'jardin.pasada' : 'jardin.lista')}
+    <View testID="detalle-parcela">
+      <Texto variante="subtitulo">{`${t('jardin.parcela', { n: numero })}: ${t(`jardin.cultivos.${plot.cropId}`)}`}</Texto>
+      <Texto variante="secundario">{t('jardin.falta', { tiempo: textoTiempo(t, minutesLeft(plot, ahora) ?? 0) })}</Texto>
+      <Fila style={estilos.etiquetas}>
+        <Etiqueta icono="Riego">{t(`jardin.riego.${waterStateAt(plot, ahora)}`)}</Etiqueta>
+        <Etiqueta>{t(`jardin.estacion.${seasonFit(CROPS[plot.cropId], estacion)}`)}</Etiqueta>
+        {salud === 'normal' ? null : <Etiqueta icono={salud === 'stressed' ? 'alerta' : 'puntos'}>{t(`jardin.salud.${salud}`)}</Etiqueta>}
+        {plot.companion ? <Etiqueta icono="cultivo">{t('jardin.companera')}</Etiqueta> : null}
+      </Fila>
+      {bloqueos.map(([care, bloqueo]) => (
+        <Boton
+          key={care}
+          texto={care === 'compost' ? t('jardin.acciones.compost', { n: compostCostOf(state) }) : t(`jardin.acciones.${care}`)}
+          icono={ICONO_CUIDADO[care]}
+          variante="secundario"
+          disabled={bloqueo !== null}
+          onPress={() => onCuidar(care)}
+          testID={`cuidar-${care}`}
+        />
+      ))}
+      {bloqueos.map(([care, bloqueo]) =>
+        bloqueo === 'wet' || bloqueo === 'done' || bloqueo === 'brotes' ? (
+          <Texto key={care} variante="secundario">
+            {t(`jardin.bloqueos.${bloqueo === 'done' && care !== 'water' ? care : bloqueo === 'brotes' ? 'brotes' : 'wet'}`)}
           </Texto>
-          <Boton texto={t('jardin.acciones.cosechar')} icono="cosecha" onPress={onCosechar} testID="cosechar" />
-        </>
+        ) : null,
       )}
-    </Tarjeta>
+    </View>
   );
 }
 
@@ -209,35 +181,32 @@ export function SiguienteParcela({ state, onAbrir }: { state: GardenState; onAbr
   const x = nextParcel(state);
   const hecho = milestoneProgress(state);
   if (x.reason === 'max') return <Texto variante="secundario">{t('jardin.desbloqueo.maximo')}</Texto>;
+  const meta = x.milestone;
   return (
-    <Tarjeta>
+    <View testID="siguiente-parcela">
       <Texto variante="subtitulo">{t('jardin.desbloqueo.titulo', { n: x.parcelNumber })}</Texto>
-      {x.milestoneMet ? null : (
+      {meta && !x.milestoneMet ? (
         <>
           <Texto variante="secundario">{t('jardin.desbloqueo.hito')}</Texto>
-          <Texto variante="secundario">{`• ${t('jardin.desbloqueo.rotaciones', { n: hecho.rotations, total: MILESTONE_ROTATIONS })}`}</Texto>
-          <Texto variante="secundario">{`• ${t('jardin.desbloqueo.encargo', { n: hecho.problemsSolved, total: MILESTONE_PROBLEMS })}`}</Texto>
-          <Texto variante="secundario">{`• ${t('jardin.desbloqueo.registros', { n: hecho.logEntries, total: MILESTONE_LOG_ENTRIES })}`}</Texto>
+          <Texto variante="secundario">{`• ${t('jardin.desbloqueo.rotaciones', { n: hecho.rotations, total: meta.rotations })}`}</Texto>
+          <Texto variante="secundario">{`• ${t('jardin.desbloqueo.registros', { n: hecho.realLogs, total: meta.realLogs })}`}</Texto>
+          <Texto variante="secundario">
+            {`• ${t(meta.resolutions ? 'jardin.desbloqueo.encargoProblemas' : 'jardin.desbloqueo.encargo', { n: Math.min(hecho.families, meta.families), total: meta.families, r: Math.min(hecho.resolutions, meta.resolutions), totalR: meta.resolutions })}`}
+          </Texto>
         </>
-      )}
+      ) : null}
       {x.missingBrotes ? <Texto variante="secundario">{t('jardin.desbloqueo.brotes', { n: x.missingBrotes })}</Texto> : null}
       <Boton texto={t('jardin.desbloqueo.boton', { n: x.cost })} icono={x.ok ? 'cultivo' : 'bloqueado'} disabled={!x.ok} onPress={onAbrir} testID="abrir-parcela" style={estilos.abrir} />
-    </Tarjeta>
+    </View>
   );
 }
 
 const estilos = StyleSheet.create({
-  // Tres columnas fijas: las vecinas de la pantalla son las mismas que usa la regla de las compañeras.
-  parcela: { width: '31%', alignItems: 'center', borderRadius: RADIO.tarjeta, padding: ESPACIO.sm, gap: ESPACIO.xxs },
-  nivel: { borderRadius: RADIO.tarjeta, marginBottom: ESPACIO.lg },
-  escena: { overflow: 'hidden', borderTopLeftRadius: RADIO.tarjeta, borderTopRightRadius: RADIO.tarjeta },
-  nivelTextos: { padding: ESPACIO.md, gap: ESPACIO.xs },
-  marca: { position: 'absolute', top: ESPACIO.xs, right: ESPACIO.xs, width: MEDIDAS.marcaProblema, height: MEDIDAS.marcaProblema, borderRadius: RADIO.pildora, alignItems: 'center', justifyContent: 'center' },
-  // El lazo cruza el espacio entre dos parcelas (ESPACIO.sm más los bordes).
-  lazoDerecha: { position: 'absolute', right: -(ESPACIO.sm + TRAZO.anillo * 2), top: '35%', width: ESPACIO.sm + TRAZO.anillo * 2, height: MEDIDAS.lazoCompanera },
-  lazoAbajo: { position: 'absolute', bottom: -(ESPACIO.sm + TRAZO.anillo * 2), left: '35%', height: ESPACIO.sm + TRAZO.anillo * 2, width: MEDIDAS.lazoCompanera },
-  barra: { alignSelf: 'stretch', minHeight: ESPACIO.sm, justifyContent: 'flex-end' },
-  centro: { textAlign: 'center' },
+  resumen: { gap: ESPACIO.sm, marginBottom: ESPACIO.md },
+  nivel: { borderRadius: RADIO.tarjeta, padding: ESPACIO.md, gap: ESPACIO.xs },
+  sello: { flexDirection: 'row', alignItems: 'center', gap: ESPACIO.sm, borderRadius: RADIO.tarjeta, borderWidth: TRAZO.fino, padding: ESPACIO.sm },
+  mini: { height: MEDIDAS.escenaJardin, borderRadius: RADIO.interno, overflow: 'hidden' },
+  miniParcelas: { flex: 1, flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-around' },
   flex: { flex: 1 },
   titulo: { marginBottom: ESPACIO.sm },
   opcion: { flexDirection: 'row', alignItems: 'center', gap: ESPACIO.md },

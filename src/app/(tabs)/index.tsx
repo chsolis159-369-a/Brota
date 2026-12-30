@@ -12,6 +12,7 @@ import { Anillo } from '@/componentes/graficos';
 import { Vacio } from '@/componentes/estados';
 import { Hero } from '@/componentes/Hero';
 import { ClimaConsejo, ListaTareas, Logros, TarjetasRecomendacion } from '@/componentes/hoy';
+import { TarjetaJardin } from '@/componentes/jardin';
 import { Pantalla } from '@/componentes/Pantalla';
 import { Tarjeta } from '@/componentes/Tarjeta';
 import { Texto } from '@/componentes/Texto';
@@ -93,10 +94,7 @@ export default function Hoy() {
       ))}
 
       <Subtitulo>{t('jardin.titulo')}</Subtitulo>
-      <Tarjeta>
-        <Texto variante="secundario">{t('jardin.entrada')}</Texto>
-        <Boton texto={t('jardin.abrir')} variante="secundario" icono="cosecha" onPress={() => router.push('/jardin')} testID="abrir-jardin" style={estilos.boton} />
-      </Tarjeta>
+      <TarjetaJardin onAbrir={() => router.push('/jardin')} />
 
       <Subtitulo>{t('hoy.logros')}</Subtitulo>
       <Logros obtenidos={r.logros} />

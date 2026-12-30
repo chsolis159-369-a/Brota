@@ -728,34 +728,32 @@
     "etiqueta": "Annonce"
   },
   "jardin": {
-    "titulo": "Ton jardin",
+    "titulo": "Jardin interactif",
     "volver": "← Retour",
     "entrada": "Un jardin de jeu qui grandit avec ce que tu fais dans ton journal.",
     "abrir": "Aller au jardin",
-    "brotes": "Pousses",
-    "xp": "Expérience",
+    "brotes": "Pousses : {{n}}",
     "recuperado": "Nous n'avons pas pu lire ton jardin enregistré et nous en avons commencé un nouveau. Une copie est restée sur ce téléphone.",
     "sello": {
-      "activo": "Sceau du Potager actif : 20 % d'expérience en plus pendant {{tiempo}}.",
-      "inactivo": "Note un soin dans ton journal ou analyse une photo avec le guide et tu gagnes le Sceau du Potager : 20 % d'expérience en plus pendant 24 heures."
+      "activo": "+20 % d’XP, encore {{tiempo}}",
+      "inactivo": "Note un soin dans ton journal ou analyse une photo avec le guide et tu gagnes le Sceau du Potager : 20 % d'XP en plus pendant 24 heures.",
+      "titulo": "Sceau du Potager actif"
     },
     "tiempo": {
       "horas": "{{n}} h",
       "minutos": "{{n}} min"
     },
     "parcela": "Parcelle {{n}}",
-    "estados": {
-      "empty": "Vide",
-      "growing": "En croissance",
-      "ready": "Prête",
-      "overripe": "Trop mûre"
-    },
     "cultivos": {
       "lechuga": "Laitue",
       "albahaca": "Basilic",
       "calendula": "Souci",
       "tomate": "Tomate cerise",
-      "limonero": "Citronnier en pot"
+      "limonero": "Citronnier en pot",
+      "rabanito": "Radis",
+      "arveja": "Petit pois",
+      "pepino": "Concombre",
+      "morron": "Poivron"
     },
     "falta": "Encore {{tiempo}} environ à ce rythme.",
     "riego": {
@@ -777,7 +775,7 @@
       "water": "Arroser",
       "prune": "Tailler",
       "compost": "Compost ({{n}} Pousses)",
-      "cosechar": "Récolter"
+      "prune_compost": "Tailler et composter ({{n}} Pousses)"
     },
     "bloqueos": {
       "wet": "La terre est déjà humide : trop d'eau asphyxie les racines.",
@@ -789,12 +787,10 @@
     "gratis": "Gratuit",
     "costo": "{{n}} Pousses",
     "semillas": "Graines gardées : {{n}}",
-    "lista": "Elle est prête. Après 48 heures elle devient trop mûre : moins de Pousses, mais plus de chances de graines.",
-    "pasada": "Elle est trop mûre mais pas perdue : moins de Pousses et plus de chances de graines.",
     "cosecha": {
       "resultado": "{{cultivo}} : +{{brotes}} Pousses et +{{xp}} d'expérience.",
       "semilla": "Elle a laissé une graine.",
-      "combo": "Diversité : {{n}} cultures différentes en 12 heures."
+      "combo": "Diversité : {{n}} familles différentes en 12 heures."
     },
     "desbloqueo": {
       "titulo": "Parcelle {{n}}",
@@ -803,17 +799,19 @@
       "maximo": "Tu as déjà ouvert toutes les parcelles.",
       "hito": "En plus des Pousses, il faut l’une de ces trois choses, comptée depuis l’ouverture de la dernière parcelle :",
       "rotaciones": "Faire une rotation : récolter dans la même parcelle une famille différente de la précédente ({{n}} sur {{total}}).",
-      "encargo": "Mission : résoudre des problèmes du jardin ({{n}} sur {{total}}).",
-      "registros": "Noter quelque chose sur une de tes cultures dans le journal, ou analyser une photo avec le guide ({{n}} sur {{total}})."
+      "encargo": "Récolter des familles différentes ({{n}} sur {{total}}).",
+      "registros": "Noter quelque chose sur une de tes cultures dans le journal, ou analyser une photo avec le guide ({{n}} sur {{total}}).",
+      "encargoProblemas": "Récolter des familles différentes ({{n}} sur {{total}}) et résoudre des problèmes ({{r}} sur {{totalR}})."
     },
     "ayuda": {
       "titulo": "Comment ça marche",
       "ausencia": "Rien ne meurt si tu ne viens pas. En ton absence, le jardin cumule jusqu'à 24 heures de croissance.",
       "tiempos": "Les durées sont celles du jeu, pas celles d'une vraie plante. Les saisons sont celles de l'hémisphère sud.",
       "problemas": "Chaque niveau apporte un nouveau problème. Aucun ne tue la plante : il la ralentit quelques heures, 12 au plus, et le résoudre lui rend cette croissance.",
-      "combo": "Récolter des cultures différentes en 12 heures donne plus de Pousses, jusqu’à 20 %. La première récolte du jour et les cultures répétées ne donnent pas de bonus.",
+      "combo": "Récolter des familles différentes en 12 heures donne plus de Pousses, jusqu’à 24 % avec la quatrième. La première récolte du jour et les familles répétées n’ont pas de bonus.",
       "bitacora": "Ce que tu notes sur tes cultures aide la parcelle de la même culture : arroser, tailler et fertiliser comptent comme des soins et peuvent résoudre un problème. Les cultures d’exemple ne comptent pas.",
-      "companeras": "Les compagnes sont la tomate avec le basilic et la laitue avec le souci. Dans un vrai potager, beaucoup d’associations relèvent de la tradition, avec peu de preuves."
+      "companeras": "Les compagnes sont la tomate avec le basilic et la laitue avec le souci. Dans un vrai potager, beaucoup d’associations relèvent de la tradition, avec peu de preuves.",
+      "compostera": "Dès le niveau 2 tu as un composteur : le compost coûte moitié moins."
     },
     "remedios": {
       "water": "Arroser",
@@ -821,46 +819,50 @@
       "compost": "Mettre du compost",
       "drainage": "Améliorer le drainage",
       "shade": "Installer un voile d'ombrage",
-      "rotate": "Prévoir une rotation"
+      "rotate": "Prévoir une rotation",
+      "prune_compost": "Tailler et composter"
     },
     "nivel": {
       "titulo": "Niveau {{n}} : {{nombre}}",
-      "falta": "Il te manque {{xp}} d'expérience pour le niveau {{n}}.",
       "nombres": {
         "balcon": "Premier balcon",
         "patio": "Pots de cour",
         "cantero": "Bac surélevé",
         "tunel": "Voile d'ombrage et tunnel",
         "invernadero": "Serre"
-      }
+      },
+      "xp": "{{xp}} / {{total}} XP",
+      "compostera": "Composteur"
     },
-    "notaCompaneras": "La bande verte entre deux parcelles signale des compagnes : elles poussent 10 % plus vite. C'est une règle du jeu, pas encore validée par un professionnel.",
+    "notaCompaneras": "Le trait pointillé relie les compagnes : elles poussent 10 % plus vite. C'est une règle du jeu, pas encore validée par un professionnel.",
     "ficha": {
-      "titulo": "Parcelle {{n}} : {{problema}}",
-      "que": "Ce qui se passe",
-      "porque": "Pourquoi cela arrive",
-      "como": "Comment le résoudre",
+      "titulo": "Diagnostic de la parcelle {{n}} : {{cultivo}}",
+      "que": "Symptôme",
+      "porque": "Pourquoi",
+      "como": "Comment résoudre",
       "aplicar": "Appliquer à cette parcelle",
       "otras": "Essayer autre chose",
-      "abrir": "Voir le problème",
       "cerrar": "Pas maintenant",
       "listo": "Terminé",
       "freno": "Elle pousse moins vite pendant {{tiempo}} au plus. Elle ne sera pas perdue.",
       "sinFreno": "Cela ne la ralentit plus, mais tu peux encore le résoudre.",
-      "resuelto": "Résolu : {{problema}}. La plante a récupéré {{tiempo}} de croissance et tu as gagné {{xp}} d'expérience."
+      "resuelto": "Résolu : {{problema}}. La plante a récupéré {{tiempo}} de croissance et tu as gagné {{xp}} d'expérience.",
+      "bitacoraSello": "Ça t’arrive chez toi ? Note-le dans ton journal (+ Sceau)",
+      "bitacora": "Ça t’arrive chez toi ? Note-le dans ton journal"
     },
     "foto": {
       "llevar": "Le pratiquer au jardin",
-      "titulo": "Qu'as-tu vu sur la photo ?",
-      "ayuda": "Choisis le problème le plus proche et une parcelle pour t’exercer à le résoudre. C’est toi qui choisis : le jardin ne lit pas la réponse du guide.",
-      "sinParcela": "Pour t’exercer, il faut une parcelle en croissance et sans problème. Plante d’abord quelque chose."
+      "titulo": "Ta photo, dans le jardin",
+      "ayuda": "Choisis le problème le plus proche pour t’entraîner à le résoudre, ou stimule une parcelle. C’est toi qui choisis : le jardin ne lit pas la réponse du guide.",
+      "sinParcela": "Il faut une parcelle en croissance. Plante d’abord quelque chose.",
+      "impulso": "Juste un coup de pouce (12 h)"
     },
     "problemas": {
       "dry_pot": {
         "nombre": "Manque d'eau",
         "que": "Les feuilles sont tombantes et la terre est sèche.",
         "porque": "Un pot contient peu de terre, donc l'eau s'épuise vite.",
-        "como": "Arrose maintenant et regarde la terre chaque jour : arrose de nouveau quand la surface est sèche.",
+        "como": "Arrose maintenant et couvre la terre de paillage (paille ou feuilles sèches) : elle sèchera moins vite.",
         "parcial": "L'ombre ralentit la perte d'eau, mais la terre reste sèche : il faut arroser.",
         "pista": "« {{accion}} » ne redonne pas d'eau à la terre. Regarde la surface."
       },
@@ -902,7 +904,32 @@
         "como": "Taille les feuilles les plus atteintes et vérifie le dessous une fois par semaine.",
         "parcial": "Changer de famille aide le prochain semis, mais les insectes sont encore là : il faut tailler.",
         "pista": "« {{accion}} » n’enlève pas les insectes. Regarde sous les feuilles."
+      },
+      "blossom_rot": {
+        "nombre": "Nécrose apicale",
+        "que": "La base du fruit noircit et se creuse.",
+        "porque": "Le fruit manque de calcium, souvent parce que l’arrosage est irrégulier.",
+        "como": "Arrose maintenant et garde un arrosage régulier, sans passer du sec au détrempé.",
+        "parcial": "Le compost apporte des nutriments, mais avec un arrosage irrégulier le calcium n’atteint pas le fruit : il faut arroser.",
+        "pista": "« {{accion}} » n’apporte pas de calcium au fruit. Pense à l’arrosage."
       }
+    },
+    "semillasTotal": "Graines : {{n}}",
+    "cartel": {
+      "vacia": "Terre prête",
+      "plantar": "Touche pour planter",
+      "creciendo": "Pousse ({{n}} %)",
+      "cosechar": "Prête ! Récolter",
+      "cosecharPasada": "Trop mûre : récolter",
+      "ganados": "+{{n}} Pousses",
+      "companeras": "Compagnes +10 %",
+      "abrir": "Prête à ouvrir",
+      "cerrada": "Fermée",
+      "costoHito": "{{n}} Pousses + défi"
+    },
+    "hoy": {
+      "listas": "À récolter : {{n}}",
+      "problemas": "Avec un problème : {{n}}"
     }
   }
 }

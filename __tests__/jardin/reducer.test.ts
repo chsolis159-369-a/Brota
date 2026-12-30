@@ -66,10 +66,8 @@ describe('plantar y cuidar', () => {
     expect(careBlock(s, s.plots[0]!, 'water', T0 + 9 * HOUR_MS)).toBeNull();
     expect(waterStateAt(s.plots[0]!, T0 + 25 * HOUR_MS)).toBe('dry');
   });
-  it('vecinas en la grilla de 3 columnas y sinergia que se recalcula', () => {
-    expect(neighborIndexes(2, 6)).toEqual([1, 5]);
-    expect(neighborIndexes(3, 6)).toEqual([4, 0]);
-    expect(neighborIndexes(1, 2)).toEqual([0]);
+  it('vecinas: la anterior y la siguiente, y sinergia que se recalcula', () => {
+    expect([0, 2, 5].map((i) => neighborIndexes(i, 6))).toEqual([[1], [1, 3], [4]]);
     let s = run(rich(), plant('lechuga'), plant('calendula', 'p2'));
     expect(s.plots.map((p) => p.companion)).toEqual([true, true]);
     s = run(s, tick(T0 + DAY_MS), { type: 'HARVEST_PLOT', now: T0 + DAY_MS, plotId: 'p1', roll: 1 });

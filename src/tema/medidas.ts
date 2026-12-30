@@ -67,11 +67,19 @@ export const MEDIDAS = {
   botonApilado: 88,
   /** Imagen o video de una tarjeta de anuncio nativo (D-50). */
   mediaAnuncio: 160,
-  /** Dibujo de una parcela del jardín en la grilla de tres columnas, y de un cultivo en la lista para plantar (D-67). */
-  dibujoParcela: 84,
+  /** Jardín (D-69): dibujo de un cultivo en la lista para plantar, y escena de la tarjeta de Hoy. */
   dibujoCultivo: 56,
-  /** Escena del nivel y marca de problema de una parcela (D-68). */
-  escenaJardin: 104,
-  marcaProblema: 24,
-  lazoCompanera: 28,
+  escenaJardin: 132,
+  muroMini: 66,
+  parcelaMini: 92,
+  /** Escena del jardín: pared del fondo, dibujo de una parcela, alto del cartel y de una parcela por abrir. */
+  muroJardin: 112,
+  parcelaJardin: 136,
+  cartelJardin: 70,
+  cartelJardinDoble: 112,
+  /** Desde este ancho de pantalla (con letra normal) los carteles entran en una línea. */
+  anchoCartelUnaLinea: 340,
+  parcelaFutura: 96,
+  /** Punta del cartel. */
+  puntaCartel: 10,
 } as const;
