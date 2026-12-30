@@ -726,5 +726,89 @@
   },
   "anuncios": {
     "etiqueta": "Ad"
+  },
+  "jardin": {
+    "titulo": "Your garden",
+    "volver": "← Back",
+    "entrada": "A garden game that grows with what you do in your journal.",
+    "abrir": "Go to the garden",
+    "brotes": "Sprouts",
+    "xp": "Experience",
+    "recuperado": "We could not read your saved garden, so we started a new one. A copy was kept on this phone.",
+    "sello": {
+      "activo": "Garden Seal active: 20% more experience for {{tiempo}}.",
+      "inactivo": "Log a care task in your journal or analyze a photo with the guide to earn the Garden Seal: 20% more experience for 24 hours."
+    },
+    "tiempo": {
+      "horas": "{{n}} h",
+      "minutos": "{{n}} min"
+    },
+    "parcela": "Plot {{n}}",
+    "estados": {
+      "empty": "Empty",
+      "growing": "Growing",
+      "ready": "Ready",
+      "overripe": "Overripe"
+    },
+    "cultivos": {
+      "lechuga": "Lettuce",
+      "albahaca": "Basil",
+      "calendula": "Calendula",
+      "tomate": "Cherry tomato",
+      "limonero": "Potted lemon tree"
+    },
+    "falta": "About {{tiempo}} left at this pace.",
+    "riego": {
+      "dry": "Dry soil",
+      "normal": "Slightly moist soil",
+      "optimal": "Moist soil"
+    },
+    "salud": {
+      "stressed": "Pests: prune or add compost",
+      "boosted": "Boosted"
+    },
+    "companera": "Companion next door",
+    "estacion": {
+      "in_season": "In season",
+      "neutral": "Not its best season",
+      "out_of_season": "Grows slowly in the cold"
+    },
+    "acciones": {
+      "water": "Water",
+      "prune": "Prune",
+      "compost": "Compost ({{n}} Sprouts)",
+      "cosechar": "Harvest"
+    },
+    "bloqueos": {
+      "wet": "The soil is already moist: overwatering drowns the roots.",
+      "prune": "You already pruned in this cycle.",
+      "compost": "You already added compost in this cycle.",
+      "brotes": "You need more Sprouts for compost."
+    },
+    "elegir": "What will you plant in plot {{n}}?",
+    "gratis": "Free",
+    "costo": "{{n}} Sprouts",
+    "semillas": "Saved seeds: {{n}}",
+    "lista": "It is ready. After 48 hours it goes overripe: fewer Sprouts, but a better chance of seeds.",
+    "pasada": "It is overripe but not lost: fewer Sprouts and a better chance of seeds.",
+    "cosecha": {
+      "resultado": "{{cultivo}}: +{{brotes}} Sprouts and +{{xp}} experience.",
+      "combo": "Diversity: {{n}} different crops in 24 hours.",
+      "semilla": "It left a seed."
+    },
+    "desbloqueo": {
+      "titulo": "Plot {{n}}",
+      "boton": "Open for {{n}} Sprouts",
+      "brotes": "You need {{n}} more Sprouts.",
+      "hito": "Besides Sprouts, it needs one of these: log a care task for one of your crops in the journal, or rotate twice (harvest a different family from the previous one in the same plot). Rotations: {{n}} of 2.",
+      "maximo": "You have opened every plot."
+    },
+    "ayuda": {
+      "titulo": "How it works",
+      "ausencia": "Nothing dies if you stay away. While you are out, the garden adds up to 24 hours of growth.",
+      "bitacora": "What you log for your crops helps the plot with the same crop: watering, pruning and fertilizing count as care. Sample crops do not count.",
+      "companeras": "Tomato with basil, and lettuce with calendula, grow 10% faster in neighboring plots. This is a game rule: in a real garden, many pairings are tradition with little evidence.",
+      "tiempos": "Times are for the game, not for a real plant. Seasons follow the Southern Hemisphere."
+    }
   }
 }

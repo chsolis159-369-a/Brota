@@ -67,4 +67,7 @@ export const MEDIDAS = {
   botonApilado: 88,
   /** Imagen o video de una tarjeta de anuncio nativo (D-50). */
   mediaAnuncio: 160,
+  /** Dibujo de una parcela del jardín en la grilla de tres columnas, y de un cultivo en la lista para plantar (D-67). */
+  dibujoParcela: 84,
+  dibujoCultivo: 56,
 } as const;

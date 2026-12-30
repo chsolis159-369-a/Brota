@@ -494,3 +494,13 @@ El usuario pidió que BROTA también funcione en iOS. Sin Mac, los builds de iOS
 - **Con el nombre anterior hasta que se cambien en su consola**: la ficha de Play Console, la app en AdMob, el proyecto de RevenueCat y el de Stitch.
 - **Sitio**: la política de privacidad y los términos aclaran que la app se llamó BROTA hasta diciembre de 2026, para que coincidan con la versión que ya está en prueba.
 - **Ícono**: sigue la plántula de D-28 y D-37. El brote de dos hojas de los infoproductos es otro dibujo; unificarlos lo decide el usuario.
+
+## D-67 · Jardín interactivo progresivo (pedido del usuario, 2026-12-30)
+- **Pedido**: un jardín de juego unido a la bitácora y a las fotos del guía, con lógica pura separada de la pantalla, guardado versionado y sin castigos por ausencia. No se tocan la cámara, la IA ni las cuentas.
+- **Entrada**: pantalla propia que se abre desde Hoy, porque ya hay cinco pestañas (el máximo).
+- **Aparte de los puntos**: Brotes y experiencia del jardín no suman puntos, niveles ni logros de la app. Sin anuncios ni compras.
+- **Lo que el pedido no definía**: 2 parcelas y 30 Brotes al empezar, 12 parcelas como máximo; desde la 4 el costo suma un 8 % por parcela; una planta se pasa 48 horas después de estar lista; el riego dura 8 horas óptimo y 24 hasta secarse; la lechuga es gratis para que nadie quede sin nada que plantar. Una plaga anotada frena la parcela 12 horas como mucho, y podar o abonar la recupera en el momento.
+- **El crecimiento se calcula por tramos** según se seca la tierra: abrir la app a cada rato rinde lo mismo que una sola vez con los mismos cuidados.
+- **Guardado**: si no se puede leer, se copia antes de empezar de nuevo; si ni siquiera se puede copiar, no se escribe encima.
+- **Contenido**: las compañeras (tomate con albahaca, lechuga con caléndula) y las estaciones del limonero y la caléndula están sin verificar contra una fuente leída; la pantalla aclara que el 10 % es una regla del juego. Los textos no están en el prototipo y van en `NUEVOS`.
+- Arquitectura, lista de comprobación, métricas y deudas: `docs/jardin.md`.

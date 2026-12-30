@@ -12,6 +12,11 @@ export const EVENTOS = [
   'paywall_visto',
   'trial_iniciado',
   'compra_ok',
+  // Jardín (D-67)
+  'jardin_abierto',
+  'jardin_regreso',
+  'jardin_cosecha',
+  'jardin_parcela',
 ] as const;
 
 export type Evento = (typeof EVENTOS)[number];

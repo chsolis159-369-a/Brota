@@ -14,6 +14,7 @@ import { Pantalla } from '@/componentes/Pantalla';
 import { Presionable } from '@/componentes/Presionable';
 import { Tarjeta } from '@/componentes/Tarjeta';
 import { Texto } from '@/componentes/Texto';
+import { syncPhotoDiagnosis } from '@/game/garden';
 import { ANUNCIO_POR_FOTO, ANUNCIOS_AGENTE, FOTO_AGENTE } from '@/config/flags';
 import { PREGUNTAS_RAPIDAS, responder, type RespuestaAgente } from '@/reglas/agente';
 import { diasDeCultivo } from '@/reglas/cultivos';
@@ -41,6 +42,7 @@ import { useApp, type MensajeChat } from '@/store/app';
 import { useClima } from '@/store/clima';
 import { useDatos, type CultivoCompleto } from '@/store/datos';
 import { useLetraGrande } from '@/store/preferencias';
+import { nuevoId } from '@/util/id';
 import { TAMANO_ICONO } from '@/tema/iconos';
 import { ESPACIO, MEDIDAS, RADIO, superficie, TRAZO, useTema } from '@/tema/useTema';
 
@@ -150,6 +152,8 @@ export default function Agente() {
         ...(foto ? { foto } : {}),
       });
       useApp.getState().agregarAlChat({ de: 'agente', t: respuesta.texto, ia: true, ...(respuesta.reconocimiento ? { reco: respuesta.reconocimiento } : {}) });
+      // Una foto analizada también cuenta en el jardín (D-67).
+      if (foto) syncPhotoDiagnosis(nuevoId());
     } catch (e) {
       const motivo = e instanceof ErrorAgente ? e.motivo : 'sin_conexion';
       const aviso =

@@ -726,5 +726,89 @@
   },
   "anuncios": {
     "etiqueta": "Annuncio"
+  },
+  "jardin": {
+    "titulo": "Il tuo giardino",
+    "volver": "← Indietro",
+    "entrada": "Un giardino di gioco che cresce con quello che fai nel tuo diario.",
+    "abrir": "Vai al giardino",
+    "brotes": "Germogli",
+    "xp": "Esperienza",
+    "recuperado": "Non siamo riusciti a leggere il giardino salvato e ne abbiamo iniziato uno nuovo. Una copia è rimasta su questo telefono.",
+    "sello": {
+      "activo": "Sigillo dell'Orto attivo: 20% di esperienza in più per {{tiempo}}.",
+      "inactivo": "Annota una cura nel diario o analizza una foto con la guida e ottieni il Sigillo dell'Orto: 20% di esperienza in più per 24 ore."
+    },
+    "tiempo": {
+      "horas": "{{n}} h",
+      "minutos": "{{n}} min"
+    },
+    "parcela": "Aiuola {{n}}",
+    "estados": {
+      "empty": "Vuota",
+      "growing": "In crescita",
+      "ready": "Pronta",
+      "overripe": "Troppo matura"
+    },
+    "cultivos": {
+      "lechuga": "Lattuga",
+      "albahaca": "Basilico",
+      "calendula": "Calendula",
+      "tomate": "Pomodoro ciliegino",
+      "limonero": "Limone in vaso"
+    },
+    "falta": "Mancano circa {{tiempo}} a questo ritmo.",
+    "riego": {
+      "dry": "Terra secca",
+      "normal": "Terra appena umida",
+      "optimal": "Terra umida"
+    },
+    "salud": {
+      "stressed": "Con parassiti: pota o aggiungi compost",
+      "boosted": "Con una spinta"
+    },
+    "companera": "Con una compagna accanto",
+    "estacion": {
+      "in_season": "Di stagione",
+      "neutral": "Non è il suo periodo migliore",
+      "out_of_season": "Cresce piano con il freddo"
+    },
+    "acciones": {
+      "water": "Annaffia",
+      "prune": "Pota",
+      "compost": "Compost ({{n}} Germogli)",
+      "cosechar": "Raccogli"
+    },
+    "bloqueos": {
+      "wet": "La terra è già umida: troppa acqua soffoca le radici.",
+      "prune": "Hai già potato in questo ciclo.",
+      "compost": "Hai già aggiunto compost in questo ciclo.",
+      "brotes": "Ti mancano Germogli per il compost."
+    },
+    "elegir": "Cosa pianti nell'aiuola {{n}}?",
+    "gratis": "Gratis",
+    "costo": "{{n}} Germogli",
+    "semillas": "Semi conservati: {{n}}",
+    "lista": "È pronta. Dopo 48 ore diventa troppo matura: meno Germogli, ma più probabilità di semi.",
+    "pasada": "È troppo matura ma non è persa: meno Germogli e più probabilità di semi.",
+    "cosecha": {
+      "resultado": "{{cultivo}}: +{{brotes}} Germogli e +{{xp}} esperienza.",
+      "combo": "Diversità: {{n}} colture diverse in 24 ore.",
+      "semilla": "Ha lasciato un seme."
+    },
+    "desbloqueo": {
+      "titulo": "Aiuola {{n}}",
+      "boton": "Apri per {{n}} Germogli",
+      "brotes": "Ti mancano {{n}} Germogli.",
+      "hito": "Oltre ai Germogli, serve una di queste due cose: annotare una cura di una tua coltura nel diario, oppure ruotare 2 volte (raccogliere nella stessa aiuola una famiglia diversa dalla precedente). Rotazioni: {{n}} di 2.",
+      "maximo": "Hai già aperto tutte le aiuole."
+    },
+    "ayuda": {
+      "titulo": "Come funziona",
+      "ausencia": "Niente muore se non entri. Mentre non ci sei, il giardino accumula fino a 24 ore di crescita.",
+      "bitacora": "Quello che annoti delle tue colture aiuta l'aiuola della stessa coltura: annaffiare, potare e concimare contano come cure. Le colture di esempio non contano.",
+      "companeras": "Pomodoro con basilico e lattuga con calendula crescono il 10% più in fretta in aiuole vicine. È una regola del gioco: in un orto vero molte consociazioni sono tradizione con poche prove.",
+      "tiempos": "I tempi sono di gioco, non quelli di una pianta vera. Le stagioni sono quelle dell'emisfero sud."
+    }
   }
 }

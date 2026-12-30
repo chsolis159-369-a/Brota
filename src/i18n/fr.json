@@ -726,5 +726,89 @@
   },
   "anuncios": {
     "etiqueta": "Annonce"
+  },
+  "jardin": {
+    "titulo": "Ton jardin",
+    "volver": "← Retour",
+    "entrada": "Un jardin de jeu qui grandit avec ce que tu fais dans ton journal.",
+    "abrir": "Aller au jardin",
+    "brotes": "Pousses",
+    "xp": "Expérience",
+    "recuperado": "Nous n'avons pas pu lire ton jardin enregistré et nous en avons commencé un nouveau. Une copie est restée sur ce téléphone.",
+    "sello": {
+      "activo": "Sceau du Potager actif : 20 % d'expérience en plus pendant {{tiempo}}.",
+      "inactivo": "Note un soin dans ton journal ou analyse une photo avec le guide et tu gagnes le Sceau du Potager : 20 % d'expérience en plus pendant 24 heures."
+    },
+    "tiempo": {
+      "horas": "{{n}} h",
+      "minutos": "{{n}} min"
+    },
+    "parcela": "Parcelle {{n}}",
+    "estados": {
+      "empty": "Vide",
+      "growing": "En croissance",
+      "ready": "Prête",
+      "overripe": "Trop mûre"
+    },
+    "cultivos": {
+      "lechuga": "Laitue",
+      "albahaca": "Basilic",
+      "calendula": "Souci",
+      "tomate": "Tomate cerise",
+      "limonero": "Citronnier en pot"
+    },
+    "falta": "Encore {{tiempo}} environ à ce rythme.",
+    "riego": {
+      "dry": "Terre sèche",
+      "normal": "Terre à peine humide",
+      "optimal": "Terre humide"
+    },
+    "salud": {
+      "stressed": "Ravageurs : taille ou ajoute du compost",
+      "boosted": "Stimulée"
+    },
+    "companera": "Compagne à côté",
+    "estacion": {
+      "in_season": "De saison",
+      "neutral": "Pas sa meilleure saison",
+      "out_of_season": "Pousse lentement avec le froid"
+    },
+    "acciones": {
+      "water": "Arroser",
+      "prune": "Tailler",
+      "compost": "Compost ({{n}} Pousses)",
+      "cosechar": "Récolter"
+    },
+    "bloqueos": {
+      "wet": "La terre est déjà humide : trop d'eau asphyxie les racines.",
+      "prune": "Tu as déjà taillé pendant ce cycle.",
+      "compost": "Tu as déjà mis du compost pendant ce cycle.",
+      "brotes": "Il te manque des Pousses pour le compost."
+    },
+    "elegir": "Que plantes-tu dans la parcelle {{n}} ?",
+    "gratis": "Gratuit",
+    "costo": "{{n}} Pousses",
+    "semillas": "Graines gardées : {{n}}",
+    "lista": "Elle est prête. Après 48 heures elle devient trop mûre : moins de Pousses, mais plus de chances de graines.",
+    "pasada": "Elle est trop mûre mais pas perdue : moins de Pousses et plus de chances de graines.",
+    "cosecha": {
+      "resultado": "{{cultivo}} : +{{brotes}} Pousses et +{{xp}} d'expérience.",
+      "combo": "Diversité : {{n}} cultures différentes en 24 heures.",
+      "semilla": "Elle a laissé une graine."
+    },
+    "desbloqueo": {
+      "titulo": "Parcelle {{n}}",
+      "boton": "Ouvrir pour {{n}} Pousses",
+      "brotes": "Il te manque {{n}} Pousses.",
+      "hito": "En plus des Pousses, il faut l'une de ces deux choses : noter un soin d'une de tes cultures dans le journal, ou faire 2 rotations (récolter dans la même parcelle une famille différente de la précédente). Rotations : {{n}} sur 2.",
+      "maximo": "Tu as déjà ouvert toutes les parcelles."
+    },
+    "ayuda": {
+      "titulo": "Comment ça marche",
+      "ausencia": "Rien ne meurt si tu ne viens pas. En ton absence, le jardin cumule jusqu'à 24 heures de croissance.",
+      "bitacora": "Ce que tu notes sur tes cultures aide la parcelle de la même culture : arroser, tailler et fertiliser comptent comme des soins. Les cultures d'exemple ne comptent pas.",
+      "companeras": "Tomate avec basilic et laitue avec souci poussent 10 % plus vite dans des parcelles voisines. C'est une règle du jeu : dans un vrai potager, beaucoup d'associations relèvent de la tradition, avec peu de preuves.",
+      "tiempos": "Les durées sont celles du jeu, pas celles d'une vraie plante. Les saisons sont celles de l'hémisphère sud."
+    }
   }
 }

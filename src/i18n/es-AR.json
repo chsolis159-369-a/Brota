@@ -726,5 +726,89 @@
   },
   "anuncios": {
     "etiqueta": "Anuncio"
+  },
+  "jardin": {
+    "titulo": "Tu jardín",
+    "volver": "← Volver",
+    "entrada": "Un jardín de juego que crece con lo que hacés en tu bitácora.",
+    "abrir": "Ir al jardín",
+    "brotes": "Brotes",
+    "xp": "Experiencia",
+    "recuperado": "No pudimos leer tu jardín guardado y empezamos uno nuevo. Quedó una copia en este teléfono.",
+    "sello": {
+      "activo": "Sello de Huerta activo: 20 % más de experiencia por {{tiempo}}.",
+      "inactivo": "Anotá un cuidado en tu bitácora o analizá una foto con el guía y ganás el Sello de Huerta: 20 % más de experiencia por 24 horas."
+    },
+    "tiempo": {
+      "horas": "{{n}} h",
+      "minutos": "{{n}} min"
+    },
+    "parcela": "Parcela {{n}}",
+    "estados": {
+      "empty": "Vacía",
+      "growing": "Creciendo",
+      "ready": "Lista",
+      "overripe": "Pasada"
+    },
+    "cultivos": {
+      "lechuga": "Lechuga",
+      "albahaca": "Albahaca",
+      "calendula": "Caléndula",
+      "tomate": "Tomate cherry",
+      "limonero": "Limonero en maceta"
+    },
+    "falta": "Faltan unas {{tiempo}} a este ritmo.",
+    "riego": {
+      "dry": "Tierra seca",
+      "normal": "Tierra apenas húmeda",
+      "optimal": "Tierra húmeda"
+    },
+    "salud": {
+      "stressed": "Con plaga: podá o poné compost",
+      "boosted": "Con impulso"
+    },
+    "companera": "Con compañera al lado",
+    "estacion": {
+      "in_season": "En temporada",
+      "neutral": "Fuera de su mejor época",
+      "out_of_season": "Crece lento con el frío"
+    },
+    "acciones": {
+      "water": "Regar",
+      "prune": "Podar",
+      "compost": "Compost ({{n}} Brotes)",
+      "cosechar": "Cosechar"
+    },
+    "bloqueos": {
+      "wet": "La tierra ya está húmeda: regar de más ahoga las raíces.",
+      "prune": "Ya podaste en este ciclo.",
+      "compost": "Ya pusiste compost en este ciclo.",
+      "brotes": "Te faltan Brotes para el compost."
+    },
+    "elegir": "¿Qué plantás en la parcela {{n}}?",
+    "gratis": "Gratis",
+    "costo": "{{n}} Brotes",
+    "semillas": "Semillas guardadas: {{n}}",
+    "lista": "Está lista. Si la dejás más de 48 horas se pasa: da menos Brotes, pero es más fácil que deje semilla.",
+    "pasada": "Se pasó, pero no se perdió: da menos Brotes y es más fácil que deje semilla.",
+    "cosecha": {
+      "resultado": "{{cultivo}}: +{{brotes}} Brotes y +{{xp}} de experiencia.",
+      "combo": "Diversidad: {{n}} cultivos distintos en 24 horas.",
+      "semilla": "Dejó una semilla."
+    },
+    "desbloqueo": {
+      "titulo": "Parcela {{n}}",
+      "boton": "Abrir por {{n}} Brotes",
+      "brotes": "Te faltan {{n}} Brotes.",
+      "hito": "Además de los Brotes, pide una de estas dos cosas: anotar un cuidado de un cultivo tuyo en la bitácora, o rotar 2 veces (cosechar en la misma parcela una familia distinta de la anterior). Rotaciones: {{n}} de 2.",
+      "maximo": "Ya tenés todas las parcelas abiertas."
+    },
+    "ayuda": {
+      "titulo": "Cómo funciona",
+      "ausencia": "Nada se muere si no entrás. Mientras no estás, el jardín suma hasta 24 horas de crecimiento.",
+      "bitacora": "Lo que anotás de tus cultivos ayuda a la parcela del mismo cultivo: regar, podar y fertilizar cuentan como cuidados. Los cultivos de ejemplo no suman.",
+      "companeras": "Tomate con albahaca y lechuga con caléndula crecen un 10 % más rápido si están en parcelas vecinas. Es una regla del juego: en una huerta real, muchas asociaciones son tradición con poca evidencia.",
+      "tiempos": "Los tiempos son de juego, no los de una planta real. Las estaciones son las del hemisferio sur."
+    }
   }
 }

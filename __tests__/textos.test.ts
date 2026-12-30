@@ -47,6 +47,8 @@ const NUEVOS = new Set([
   // Configuración y términos genéricos, pedido del usuario (D-35). El borrado se mudó a Configuración > Perfil.
   ...Object.keys(hojasDe('configuracion')),
   ...Object.keys(hojasDe('terminos')),
+  // Jardín interactivo, pedido del usuario (D-67).
+  ...Object.keys(hojasDe('jardin')),
   // Anuncios con recompensa en el Agente, pedido del usuario (D-38).
   ...['boton', 'cargando', 'listo', 'tope', 'error'].map((k) => `agente.anuncio.${k}`),
   // Exámenes en el servidor (D-39): reloj para lectores de pantalla y avisos sin conexión o sin requisitos.

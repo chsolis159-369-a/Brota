@@ -31,6 +31,7 @@ import {
   type Perfil,
   type Registro,
 } from '@/db';
+import { garden, syncJournalEntry } from '@/game/garden';
 import { limiteAlcanzado, notaRegistro, prepararNuevoCultivo, sumaPuntos } from '@/reglas/cultivos';
 import { TOPE_MED_DIA, TOPE_REG_DIA, type Etapa, type PerfilCultivo, type Plan, type TipoRegistro, type Ubicacion } from '@/reglas/dominio';
 import type { ResultadoTest } from '@/reglas/test';
@@ -217,9 +218,11 @@ export const useDatos = create<EstadoDatos>()((set, get) => ({
     const cultivo = get().cultivos.find((c) => c.id === cultivoId);
     if (!cultivo) return;
     const ahora = deps.ahora();
-    await crearRegistro(bd, { cultivoId, fecha: fechaHora(ahora), tipo, nota: notaRegistro(tipo, nota) }, ahora);
+    const registro = await crearRegistro(bd, { cultivoId, fecha: fechaHora(ahora), tipo, nota: notaRegistro(tipo, nota) }, ahora);
     if (sumaPuntos(cultivo)) await sumarAlLedger(bd, hoyStr(ahora), 'r', TOPE_REG_DIA);
     registrarEvento('registro_creado', { tipo, ejemplo: cultivo.ejemplo });
+    // El registro real ayuda en el jardín (D-67). No se espera: si falla, la bitácora sigue igual.
+    syncJournalEntry(registro, cultivo);
     await get().recargar();
   },
 
@@ -288,6 +291,8 @@ export const useDatos = create<EstadoDatos>()((set, get) => ({
     almacen.borrar(CLAVE_EXAMENES);
     // Y la memoria de los anuncios (topes del intersticial y primer día de uso, D-50).
     borrarMemoriaDeAnuncios();
+    // Y el jardín (D-67).
+    await garden.reset();
     // También la cuenta anónima y lo que guarda el servidor: uso del guía, exámenes y reportes (D-46). Si no
     // hay conexión, queda pendiente y se reintenta al abrir la app.
     void borrarCuentaServidor();

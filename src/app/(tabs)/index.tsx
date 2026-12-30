@@ -92,6 +92,12 @@ export default function Hoy() {
         <TarjetaCultivo key={c.id} c={c} ahora={ahora} onPress={() => abrirCultivo(c.id)} />
       ))}
 
+      <Subtitulo>{t('jardin.titulo')}</Subtitulo>
+      <Tarjeta>
+        <Texto variante="secundario">{t('jardin.entrada')}</Texto>
+        <Boton texto={t('jardin.abrir')} variante="secundario" icono="cosecha" onPress={() => router.push('/jardin')} testID="abrir-jardin" style={estilos.boton} />
+      </Tarjeta>
+
       <Subtitulo>{t('hoy.logros')}</Subtitulo>
       <Logros obtenidos={r.logros} />
 
