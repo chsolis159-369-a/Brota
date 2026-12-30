@@ -70,4 +70,8 @@ export const MEDIDAS = {
   /** Dibujo de una parcela del jardín en la grilla de tres columnas, y de un cultivo en la lista para plantar (D-67). */
   dibujoParcela: 84,
   dibujoCultivo: 56,
+  /** Escena del nivel y marca de problema de una parcela (D-68). */
+  escenaJardin: 104,
+  marcaProblema: 24,
+  lazoCompanera: 28,
 } as const;

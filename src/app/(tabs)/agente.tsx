@@ -151,9 +151,10 @@ export default function Agente() {
         idioma: i18n.language,
         ...(foto ? { foto } : {}),
       });
-      useApp.getState().agregarAlChat({ de: 'agente', t: respuesta.texto, ia: true, ...(respuesta.reconocimiento ? { reco: respuesta.reconocimiento } : {}) });
-      // Una foto analizada también cuenta en el jardín (D-67).
-      if (foto) syncPhotoDiagnosis(nuevoId());
+      // Una foto analizada también cuenta en el jardín (D-67) y se puede llevar a una parcela (D-68).
+      const fotoJardin = foto ? nuevoId() : null;
+      useApp.getState().agregarAlChat({ de: 'agente', t: respuesta.texto, ia: true, ...(respuesta.reconocimiento ? { reco: respuesta.reconocimiento } : {}), ...(fotoJardin ? { fotoJardin } : {}) });
+      if (fotoJardin) syncPhotoDiagnosis(fotoJardin);
     } catch (e) {
       const motivo = e instanceof ErrorAgente ? e.motivo : 'sin_conexion';
       const aviso =
@@ -336,6 +337,15 @@ export default function Agente() {
         <View key={i}>
           <Burbuja m={m} ultima={i === chat.length - 1} alt={t('agente.foto.alt')} />
           {m.ia ? <ReportarRespuesta texto={m.t} idioma={i18n.language} indice={i} /> : null}
+          {m.fotoJardin ? (
+            <Boton
+              texto={t('jardin.foto.llevar')}
+              variante="secundario"
+              icono="cultivo"
+              onPress={() => router.push({ pathname: '/jardin', params: { foto: m.fotoJardin! } })}
+              testID="foto-al-jardin"
+            />
+          ) : null}
           {m.pendiente ? (
             <Tarjeta style={estilos.pendiente}>
               <Texto variante="cuerpo">{t('agente.foto.pendiente')}</Texto>

@@ -4,9 +4,13 @@ import Jardin from '@/app/jardin';
 import { garden } from '@/game/garden';
 import '@/i18n';
 
-jest.mock('expo-router', () => ({ useRouter: () => ({ back: jest.fn(), push: jest.fn() }) }));
+let mockFoto: string | undefined;
+jest.mock('expo-router', () => ({ useRouter: () => ({ back: jest.fn(), push: jest.fn() }), useLocalSearchParams: () => (mockFoto ? { foto: mockFoto } : {}) }));
 
-beforeEach(async () => garden.reset());
+beforeEach(async () => {
+  mockFoto = undefined;
+  await garden.reset();
+});
 
 describe('pantalla del jardín', () => {
   it('planta, cuida, explica los bloqueos y cosecha', async () => {
@@ -33,6 +37,27 @@ describe('pantalla del jardín', () => {
     await render(<Jardin />);
     await act(async () => {});
     expect(screen.getByText('Te faltan 90 Brotes.')).toBeTruthy();
-    expect(screen.queryByText(/pide una de estas dos cosas/)).toBeNull();
+    expect(screen.queryByText(/pide una de estas tres cosas/)).toBeNull();
+    expect(screen.getByText('Nivel 1: Balcón inicial')).toBeTruthy();
+    expect(screen.getByTestId('nota-companeras')).toBeTruthy();
+  });
+  it('desde una foto: se elige el problema, se prueba algo que no alcanza y se resuelve desde la ficha', async () => {
+    mockFoto = 'foto-1';
+    garden.plant('p1', 'tomate');
+    await render(<Jardin />);
+    await act(async () => {});
+    await fireEvent.press(screen.getByTestId('foto-problema-sunscald'));
+    await fireEvent.press(screen.getByTestId('foto-aplicar'));
+    expect(screen.queryByTestId('llevar-foto')).toBeNull();
+    for (const x of ['Qué pasa', 'Por qué ocurre', 'Cómo resolverlo', 'Aplicar en esta parcela', 'Poné una media sombra durante las horas de sol más fuerte.']) expect(screen.getByText(x)).toBeTruthy();
+    await fireEvent.press(screen.getByTestId('ficha-otras'));
+    await fireEvent.press(screen.getByTestId('probar-drainage'));
+    expect(screen.getByText(/«Mejorar el drenaje» no baja el sol/)).toBeTruthy();
+    await fireEvent.press(screen.getByTestId('probar-water'));
+    expect(screen.getByText(/pero la hoja sigue al sol directo: falta sombra/)).toBeTruthy();
+    await fireEvent.press(screen.getByTestId('aplicar-solucion'));
+    expect(screen.getByText(/Resuelto: Exceso de sol/)).toBeTruthy();
+    await fireEvent.press(screen.getByTestId('cerrar-ficha'));
+    expect(screen.queryByTestId('ficha-problema')).toBeNull();
   });
 });

@@ -3,7 +3,7 @@ import { careBlock, createGarden, findPlotFor, gardenReducer, healthStateAt, isS
 
 const T0 = new Date(2027, 9, 10, 12).getTime(); // primavera
 const run = (s: GardenState, ...actions: GardenAction[]) => actions.reduce(gardenReducer, s);
-const plant = (cropId: 'lechuga' | 'tomate' | 'albahaca' | 'calendula' | 'limonero', plotId = 'p1', now = T0): GardenAction => ({ type: 'PLANT_CROP', now, plotId, cropId });
+const plant = (cropId: 'lechuga' | 'tomate' | 'albahaca' | 'calendula' | 'limonero', plotId = 'p1', now = T0): GardenAction => ({ type: 'PLANT_CROP', now, plotId, cropId, roll: 1 });
 const tick = (now: number): GardenAction => ({ type: 'TICK', now });
 const log = (entryId: string, kind: 'water' | 'pest' | 'note' | 'fertilize', localDay: string, now = T0, linkedPlotId?: string): GardenAction => ({ type: 'SYNC_REAL_LOG', now, entryId, kind, localDay, ...(linkedPlotId ? { linkedPlotId } : {}) });
 const rich = (): GardenState => ({ ...createGarden(T0), brotes: 5000 });
@@ -130,7 +130,7 @@ describe('bitácora real', () => {
     const s = run(rich(), log('r1', 'note', '2027-10-10'), log('r2', 'note', '2027-10-09', T0 + HOUR_MS));
     expect([s.sealUntil, s.lastSealDay]).toEqual([T0 + DAY_MS, '2027-10-10']);
   });
-  it('ayuda a la parcela vinculada; una plaga pide un cuidado que la recupera', () => {
+  it('ayuda a la parcela vinculada; una plaga anotada es un problema que se puede resolver', () => {
     let s = run(rich(), plant('tomate'));
     const id = findPlotFor(s, 'tomate')!;
     expect([id, findPlotFor(s, 'lechuga'), findPlotFor(s, null)]).toEqual(['p1', undefined, undefined]);
@@ -138,6 +138,7 @@ describe('bitácora real', () => {
     expect([waterStateAt(s.plots[0]!, T0), healthStateAt(s.plots[0]!, T0)]).toEqual(['optimal', 'stressed']);
     s = run(s, { type: 'APPLY_CARE', now: T0, plotId: id, care: 'prune' });
     expect(healthStateAt(s.plots[0]!, T0)).toBe('boosted');
+    expect(s.plots[0]!.problem).toBeNull();
     expect(run(rich(), log('r1', 'water', '2027-10-10', T0, 'p99')).realLogEntriesLinked).toBe(1);
   });
 });
@@ -147,11 +148,11 @@ describe('guardado', () => {
     const s = run(rich(), plant('lechuga'), plant('calendula', 'p2'), log('r1', 'water', '2027-10-10', T0, 'p1'), tick(T0 + 3 * HOUR_MS));
     expect(migrateGardenSave(JSON.stringify(s), T0)).toEqual({ state: s, outcome: 'ok' });
   });
-  it('v0 → v1', () => {
+  it('v0 → v2, pasando por la v1', () => {
     const v0 = { coins: 77, xp: 5, lastSavedAt: T0 - HOUR_MS, plots: [{ cropId: 'lechuga', progress: 0.5 }, { cropId: 'calendula', progress: 0 }, { cropId: 'dragón' }] };
     const { state, outcome } = migrateGardenSave(JSON.stringify(v0), T0);
     expect(outcome).toBe('migrated');
-    expect(state).toMatchObject({ schemaVersion: 1, brotes: 77, xp: 5, lastTickAt: T0 - HOUR_MS });
+    expect(state).toMatchObject({ schemaVersion: 2, brotes: 77, xp: 5, lastTickAt: T0 - HOUR_MS });
     expect(state.plots.map((p) => [p.cropId, p.growth, p.companion])).toEqual([['lechuga', 360, true], ['calendula', 0, true], [null, 0, false]]);
   });
   it.each(['', '{', 'null', '[]', '3', '{"plots":1}', '{"schemaVersion":"x","plots":[]}'])('con %p empieza de nuevo y lo avisa', (text) => {
@@ -162,6 +163,6 @@ describe('guardado', () => {
     expect(state).toMatchObject({ brotes: 5000, xp: 0, seeds: {} });
     expect(state.plots[1]!.growth).toBe(2160);
     expect(gardenReducer(state, tick(T0 + 1000)).plots[1]!.readyAt).not.toBeNull();
-    expect(migrateGardenSave(JSON.stringify({ ...rich(), schemaVersion: 2 }), T0).outcome).toBe('newer');
+    expect(migrateGardenSave(JSON.stringify({ ...rich(), schemaVersion: 3 }), T0).outcome).toBe('newer');
   });
 });

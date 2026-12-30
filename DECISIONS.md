@@ -504,3 +504,12 @@ El usuario pidió que BROTA también funcione en iOS. Sin Mac, los builds de iOS
 - **Guardado**: si no se puede leer, se copia antes de empezar de nuevo; si ni siquiera se puede copiar, no se escribe encima.
 - **Contenido**: las compañeras (tomate con albahaca, lechuga con caléndula) y las estaciones del limonero y la caléndula están sin verificar contra una fuente leída; la pantalla aclara que el 10 % es una regla del juego. Los textos no están en el prototipo y van en `NUEVOS`.
 - Arquitectura, lista de comprobación, métricas y deudas: `docs/jardin.md`.
+
+## D-68 · Niveles, problemas y balance del jardín (pedido del usuario, 2026-12-30)
+- **Pedido**: niveles con problemas visibles y una ficha con qué pasa, por qué y cómo se resuelve; hitos que cuenten desde la última parcela; un combo más difícil; métricas detrás de un adaptador.
+- **Experiencia**: ahora define el nivel. Un problema por siembra como mucho, y un solo premio por siembra, para que anotar muchas plagas no sume sin fin.
+- **Resolver siempre conviene**: devuelve por lo menos lo que frenó. Una prueba lo controla para todos los problemas.
+- **El combo**: con la ventana de 12 horas y la primera cosecha del día sin premio casi no bajaba, así que además los cultivos repetidos no llevan premio (de 79 % a 41 % en la simulación, entrando una vez por día).
+- **Encargo**: resolver 2 problemas es la alternativa para quien no usa la bitácora.
+- **Foto del guía**: no existe una ventana después de la foto, así que el vínculo es un botón debajo de la respuesta en el chat. La persona elige el problema: la app no convierte la respuesta de la IA en un diagnóstico del jardín.
+- **Guardado**: versión 2, con copia del original antes de migrar.

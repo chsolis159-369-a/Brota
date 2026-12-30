@@ -1,4 +1,4 @@
-# Jardín interactivo (D-67)
+# Jardín interactivo (D-67, D-68)
 
 Un jardín de juego que crece solo y con lo que la persona anota en la bitácora. Se abre desde Hoy.
 
@@ -8,19 +8,48 @@ Un jardín de juego que crece solo y con lo que la persona anota en la bitácora
 |---|---|
 | `src/game/crops.ts` | Catálogo: familia, compañeras, estaciones, tiempos y Brotes |
 | `src/game/brotivoSimulation.ts` | Fórmulas puras: crecimiento, cosecha, combo, parcelas |
+| `src/game/levelProblems.ts` | Niveles y problemas: qué, por qué, acciones, freno y premio |
+| `src/game/gardenTelemetry.ts` | Métricas, detrás de un adaptador |
 | `src/game/gardenReducer.ts` | Estado, acciones y migración del guardado. Puro: `now` y el azar llegan en la acción |
 | `src/game/gardenStore.ts` | Carga, guardado con espera y avisos. Vive fuera de React: la bitácora registra con el jardín cerrado |
-| `src/game/garden.ts` | El almacén de la app, los puentes con la bitácora y el guía, y las métricas |
+| `src/game/garden.ts` | El almacén de la app, y los puentes con la bitácora y el guía |
 | `src/game/useBrotivoGarden.ts` | Hook: reloj de 30 s solo en primer plano y guardado al salir |
-| `src/app/jardin.tsx`, `src/componentes/jardin.tsx`, `dibujosJardin.tsx` | Pantalla y dibujos |
+| `src/app/jardin.tsx`, `src/componentes/jardin.tsx`, `fichaJardin.tsx`, `dibujosJardin.tsx` | Pantalla, ficha del problema y dibujos |
 
 Puntos de contacto con lo que ya existía: una línea en `registrar` y otra en `borrarTodo` (`src/store/datos.ts`), una después de una foto ya analizada (`agente.tsx`) y una tarjeta en Hoy. No se tocaron la cámara, la IA ni las cuentas.
+
+## Niveles y problemas (D-68)
+
+| Nivel | Experiencia | Problema que suma | Lo resuelve | Alivia a medias | Freno máx. | Premio |
+|---|---|---|---|---|---|---|
+| 1 Balcón inicial | 0 | Falta de agua | Regar | Media sombra | 4 h | 6 |
+| 2 Macetas de patio | 80 | Exceso de agua | Drenaje | — | 6 h | 8 |
+| 3 Cantero elevado | 300 | Tierra cansada | Compost | Rotación | 8 h | 10 |
+| 4 Media sombra y túnel | 800 | Exceso de sol (primavera y verano) | Media sombra | Regar | 8 h | 10 |
+| 5 Invernadero | 1800 | Oídio | Podar | Drenaje | 10 h | 12 |
+| 6 y más | cada 1500 | Los mismos | | | | |
+
+La **plaga** (podar; a medias, rotación; 12 h; 12) no se sortea: llega de la bitácora o de una foto.
+
+- **Aparición**: uno por siembra como mucho. La falta de agua sale sola cuando la tierra se seca (regar a tiempo la evita); la tierra cansada, siempre que se repite la familia; el resto, con 50 % de probabilidad, al 35 % del crecimiento.
+- **Acción correcta**: saca el problema, devuelve por lo menos el crecimiento perdido, da impulso y experiencia. **A medias**: el freno que queda dura la mitad. **Equivocada**: solo deja una pista. Nada mata ni achica la planta.
+- **Bitácora**: anotar el riego, la poda o el fertilizante real también resuelve el problema de la parcela vinculada.
+- **Foto del guía**: debajo de la respuesta hay un botón para practicarlo en el jardín. La persona elige el problema y la parcela; el jardín no interpreta la respuesta de la IA.
+- **Contenido**: sale de `content/modulos.json` (drenaje, rotación, luz, oídio y plagas).
+
+## Hitos y combo
+- Las parcelas 4, 7 y 10 piden **una** de tres cosas, contada desde la última parcela abierta: 2 rotaciones, 1 registro real (o foto) o 2 problemas resueltos.
+- **Combo**: cultivos distintos dentro de 12 horas, ×1,05, ×1,1 y ×1,2 como tope. La primera cosecha del día y los cultivos repetidos no llevan premio.
+
+## Guardado
+`schemaVersion: 2`, en la misma clave de siempre. Antes de migrar se copia el original a `…:before_migration`; si no se puede copiar, no se escribe encima. De la versión 1: con 3 parcelas o menos se conserva lo hecho para el hito; con más, se empieza a contar.
 
 ## Fases
 1. Motor, reducer y pruebas. **Hecha.**
 2. Almacén, hook y puentes. **Hecha.**
 3. Pantalla en los cinco idiomas. **Hecha.**
-4. Prueba en teléfonos con la lista de abajo, y ajuste de números con métricas reales. **Pendiente.**
+4. Niveles, problemas, ficha y balance (D-68). **Hecha.**
+5. Prueba en teléfonos con la lista de abajo, y ajuste de números con métricas reales. **Pendiente.**
 
 ## Lista de comprobación en el teléfono
 - [ ] **Arranque sin red**: modo avión, cerrar la app del todo y abrir: el jardín carga y se puede jugar.
@@ -32,34 +61,43 @@ Puntos de contacto con lo que ya existía: una línea en `registrar` y otra en `
 - [ ] **Foto con el guía**: después de la respuesta aparece el Sello. Si la foto falla, no.
 - [ ] **Guardado dañado** (build de desarrollo, escribir `{` en `@brotivo:garden_save_v1`): avisa, empieza de nuevo y queda la copia en `…:backup`.
 - [ ] **Borrar cuenta y datos**: el jardín vuelve a cero.
+- [ ] **Ficha de un problema**: se abre al tocar la parcela, «atrás» la cierra sin salir del jardín, y con muesca y barra de gestos los botones quedan a la vista.
+- [ ] **Después de una foto**: el botón debajo de la respuesta lleva al jardín, y la misma foto no se puede llevar dos veces.
+- [ ] **Actualización desde la versión anterior** del jardín: conserva plantas, Brotes y parcelas.
 - [ ] **Batería**: 15 minutos con el jardín abierto y 15 en segundo plano; en segundo plano no debe haber actividad de la app por el jardín.
 - [ ] **Accesibilidad**: TalkBack lee parcela, cultivo, estado y avance; con letra muy grande no se corta nada; con «reducir movimiento» nada se achica.
 - [ ] **Zonas seguras**: con muesca y con gestos, ni «Volver» ni «Cómo funciona» quedan tapados.
 - [ ] Android gama baja: 12 parcelas y desplazamiento fluido.
 
 ## Métricas
-Los eventos ya se emiten con `registrarEvento`, pero **todavía no llegan a ningún lado**: PostHog no está conectado.
+Salen de `gardenTelemetry.ts`, solo de acciones que cambiaron el estado (AppState no manda eventos). **Todavía no llegan a ningún lado**: PostHog no está conectado. Cuando esté, alcanza con escuchar el registro común de la app (`escucharEventos`) o con pasar `postHogTelemetry(cliente)`; uno de los dos, no ambos.
 
 | Métrica | De dónde sale |
 |---|---|
 | Tiempo hasta la próxima parcela | Tiempo entre eventos `jardin_parcela` (`parcela`) |
 | Cosechas con combo de 2 o más | `jardin_cosecha` con `combo` ≥ 2 sobre el total |
 | Retorno a las 48 h | `jardin_regreso` con `horas` hasta 48. Cuenta también volver a la app por la bitácora |
+| Problemas entendidos | `jardin_resolucion` por `resultado` (`solved`, `partial`, `wrong`) y `problema` |
+| Avance de nivel | `jardin_nivel` |
 
-Referencia de una simulación (60 días, 40 partidas por fila, cultivos al azar, siempre regando y podando). No son datos de personas:
+Referencia de una simulación (`__tests__/ayudas/simular-jardin.ts`: 60 días, 20 partidas por fila, cultivos al azar, siempre regando y podando). No son datos de personas:
 
-| Visitas | Parcela 3 | Parcela 4 | Parcela 7 | Parcela 10 | Combo ≥ 2 |
-|---|---|---|---|---|---|
-| 2 por día | día 1,5 | día 3,5 | día 8 | día 16 | 99 % |
-| 1 por día | día 3 | día 5 | día 12 | día 25 | 79 % |
-| Cada 48 h | día 6 | día 10 | día 24 | día 50 | 73 % |
+| Visitas | Parcela 4 | Parcela 7 | Parcela 10 | Nivel 3 | Nivel 5 | Con combo | Antes (D-67) |
+|---|---|---|---|---|---|---|---|
+| 2 por día | día 3,5 | día 9 | día 19 | día 4,5 | día 12 | 44 % | 99 % |
+| 1 por día | día 5 | día 13 | día 26 | día 6 | día 18 | 41 % | 79 % |
+| 1 por día, sin bitácora | día 5 | día 13 | día 26 | día 7 | día 20 | 41 % | 79 % |
+| 1 por día, sin bitácora ni resolver problemas | día 6 | día 14 | día 30 | día 8 | día 23 | 43 % | — |
+| Cada 48 h | día 10 | día 26 | día 54 | día 12 | día 36 | 42 % | 73 % |
 
-El combo sale casi solo. Si las personas reales pasan del 80 %, conviene pedir 3 cultivos para el primer premio.
+La ventana de 12 horas y la primera cosecha sin premio, solas, dejaban el combo casi igual (71 a 79 %): lo que lo bajó es que los cultivos repetidos no lleven premio.
 
 ## Deudas
-- **El hito se cumple una vez y vale para siempre**: «2 rotaciones o 1 registro real» es acumulado, así que las parcelas 7 y 10 en la práctica solo piden Brotes. Si se quiere que pidan algo nuevo, el hito tendría que contar desde la parcela anterior.
-- **La experiencia no sirve todavía para nada**: el Sello la aumenta, pero no hay niveles del jardín.
-- **La foto no se vincula con una parcela**: el guía no devuelve de qué cultivo es la foto.
+- **El hito casi no frena a quien rota**: en la simulación, dos rotaciones salen solas entre una parcela y la siguiente. Ordena el juego, pero no obliga a usar la bitácora.
+- **La ficha muestra la respuesta**: se aprende leyendo, no adivinando. Las pistas aparecen solo al usar «Probar otra cosa».
+- **Desde el nivel 6 no hay contenido nuevo**, solo números.
+- **Repetir familia trae siempre «Tierra cansada»** desde el nivel 3, aunque en una huerta real no pase en todas las siembras.
+- **La foto se vincula a mano**: el jardín no usa la respuesta del guía para elegir el problema ni la parcela.
 - **Vínculo por nombre**: un cultivo real se reconoce por las palabras de su nombre o tipo («tomate», «albahaca»). Si hay dos parcelas iguales, se ayuda a la primera que está creciendo.
 - **Nada evita adelantar el reloj del teléfono** para crecer más rápido. No hay ranking ni compras del jardín, así que solo afecta a quien lo hace.
 - **Sin sincronización**: el jardín está solo en el teléfono; cambiar de equipo lo pierde.

@@ -38,7 +38,7 @@ const FOTO = { uri: 'file:///cache/hoja.jpg', base64: '/9j/4AAQ', tipo: 'image/j
 /** Respuesta de la IA sin reconocimiento (D-31). */
 const ia = (texto: string) => ({ texto, reconocimiento: null });
 const mockNavegar = jest.fn();
-jest.mock('expo-router', () => ({ useRouter: () => ({ navigate: mockNavegar }), useLocalSearchParams: () => ({}), useFocusEffect: () => {} }));
+jest.mock('expo-router', () => ({ useRouter: () => ({ navigate: mockNavegar, push: mockNavegar }), useLocalSearchParams: () => ({}), useFocusEffect: () => {} }));
 
 beforeEach(async () => {
   mockPreguntar.mockReset();
@@ -245,6 +245,9 @@ describe('Agente con IA', () => {
     expect(mockPreguntar.mock.calls[0][0]).toMatchObject({ pregunta: '¿Qué bichos son?', foto: { datos: '/9j/4AAQ' }, historial: [] });
     expect(screen.getByText('Veo pulgones.')).toBeTruthy();
     expect(screen.queryByText('Para analizar la foto, mirá un anuncio corto.')).toBeNull();
+    // La foto analizada se puede practicar en el jardín (D-68).
+    await fireEvent.press(screen.getByTestId('foto-al-jardin'));
+    expect(mockNavegar).toHaveBeenCalledWith({ pathname: '/jardin', params: { foto: expect.any(String) } });
   });
 
   it('si el anuncio se cierra antes, la foto sigue pendiente; si no hay anuncio, se manda igual con un aviso', async () => {
@@ -276,6 +279,7 @@ describe('Agente con IA', () => {
     mockUso.mockRejectedValueOnce(new ErrorAgente('sin_conexion'));
     await fireEvent.press(screen.getByText('Sacar foto'));
     expect(screen.getByText(/^No pude analizar la foto porque no hay conexión/)).toBeTruthy();
+    expect(screen.queryByTestId('foto-al-jardin')).toBeNull();
     expect(screen.queryByTestId('foto-ver-anuncio')).toBeNull();
     expect(mockAnuncio).not.toHaveBeenCalled();
     expect(mockPreguntar).not.toHaveBeenCalled();

@@ -764,8 +764,8 @@
       "optimal": "Terra umida"
     },
     "salud": {
-      "stressed": "Con parassiti: pota o aggiungi compost",
-      "boosted": "Con una spinta"
+      "boosted": "Con una spinta",
+      "stressed": "Con un problema"
     },
     "companera": "Con una compagna accanto",
     "estacion": {
@@ -793,22 +793,116 @@
     "pasada": "È troppo matura ma non è persa: meno Germogli e più probabilità di semi.",
     "cosecha": {
       "resultado": "{{cultivo}}: +{{brotes}} Germogli e +{{xp}} esperienza.",
-      "combo": "Diversità: {{n}} colture diverse in 24 ore.",
-      "semilla": "Ha lasciato un seme."
+      "semilla": "Ha lasciato un seme.",
+      "combo": "Diversità: {{n}} colture diverse in 12 ore."
     },
     "desbloqueo": {
       "titulo": "Aiuola {{n}}",
       "boton": "Apri per {{n}} Germogli",
       "brotes": "Ti mancano {{n}} Germogli.",
-      "hito": "Oltre ai Germogli, serve una di queste due cose: annotare una cura di una tua coltura nel diario, oppure ruotare 2 volte (raccogliere nella stessa aiuola una famiglia diversa dalla precedente). Rotazioni: {{n}} di 2.",
-      "maximo": "Hai già aperto tutte le aiuole."
+      "maximo": "Hai già aperto tutte le aiuole.",
+      "hito": "Oltre ai Germogli, serve una di queste tre cose, contata da quando hai aperto l’ultima aiuola:",
+      "rotaciones": "Ruotare: raccogliere nella stessa aiuola una famiglia diversa dalla precedente ({{n}} di {{total}}).",
+      "encargo": "Incarico: risolvere problemi del giardino ({{n}} di {{total}}).",
+      "registros": "Annotare qualcosa di una tua coltura nel diario, o analizzare una foto con la guida ({{n}} di {{total}})."
     },
     "ayuda": {
       "titulo": "Come funziona",
       "ausencia": "Niente muore se non entri. Mentre non ci sei, il giardino accumula fino a 24 ore di crescita.",
-      "bitacora": "Quello che annoti delle tue colture aiuta l'aiuola della stessa coltura: annaffiare, potare e concimare contano come cure. Le colture di esempio non contano.",
-      "companeras": "Pomodoro con basilico e lattuga con calendula crescono il 10% più in fretta in aiuole vicine. È una regola del gioco: in un orto vero molte consociazioni sono tradizione con poche prove.",
-      "tiempos": "I tempi sono di gioco, non quelli di una pianta vera. Le stagioni sono quelle dell'emisfero sud."
+      "tiempos": "I tempi sono di gioco, non quelli di una pianta vera. Le stagioni sono quelle dell'emisfero sud.",
+      "problemas": "Ogni livello porta un problema nuovo. Nessuno uccide la pianta: la rallenta per qualche ora, 12 al massimo, e risolverlo le restituisce quella crescita.",
+      "combo": "Raccogliere colture diverse entro 12 ore dà più Germogli, fino al 20%. Il primo raccolto del giorno e le colture ripetute non danno premio.",
+      "bitacora": "Quello che annoti delle tue colture aiuta l’aiuola della stessa coltura: annaffiare, potare e concimare contano come cure e possono risolvere un problema. Le colture di esempio non contano.",
+      "companeras": "Sono compagne il pomodoro con il basilico e la lattuga con la calendula. In un orto vero molte consociazioni sono tradizione con poche prove."
+    },
+    "remedios": {
+      "water": "Annaffia",
+      "prune": "Pota",
+      "compost": "Aggiungi compost",
+      "drainage": "Migliora il drenaggio",
+      "shade": "Metti una rete ombreggiante",
+      "rotate": "Pianifica una rotazione"
+    },
+    "nivel": {
+      "titulo": "Livello {{n}}: {{nombre}}",
+      "falta": "Ti mancano {{xp}} di esperienza per il livello {{n}}.",
+      "nombres": {
+        "balcon": "Primo balcone",
+        "patio": "Vasi in cortile",
+        "cantero": "Aiuola rialzata",
+        "tunel": "Rete ombreggiante e tunnel",
+        "invernadero": "Serra"
+      }
+    },
+    "notaCompaneras": "La striscia verde tra due aiuole indica le compagne: crescono il 10% più in fretta. È una regola del gioco, non ancora verificata da un professionista.",
+    "ficha": {
+      "titulo": "Aiuola {{n}}: {{problema}}",
+      "que": "Cosa succede",
+      "porque": "Perché succede",
+      "como": "Come risolverlo",
+      "aplicar": "Applica a questa aiuola",
+      "otras": "Prova qualcos'altro",
+      "abrir": "Vedi il problema",
+      "cerrar": "Non ora",
+      "listo": "Fatto",
+      "freno": "Cresce più piano per {{tiempo}} al massimo. Non si perde.",
+      "sinFreno": "Non la rallenta più, ma puoi ancora risolverlo.",
+      "resuelto": "Risolto: {{problema}}. La pianta ha recuperato {{tiempo}} di crescita e hai ottenuto {{xp}} di esperienza."
+    },
+    "foto": {
+      "llevar": "Provalo nel giardino",
+      "titulo": "Cosa hai visto nella foto?",
+      "ayuda": "Scegli il problema più simile e un’aiuola per provare a risolverlo. Scegli tu: il giardino non legge la risposta della guida.",
+      "sinParcela": "Per esercitarti serve un’aiuola in crescita e senza problemi. Pianta prima qualcosa."
+    },
+    "problemas": {
+      "dry_pot": {
+        "nombre": "Mancanza d'acqua",
+        "que": "Le foglie sono cadenti e la terra è secca.",
+        "porque": "In un vaso c'è poca terra, quindi l'acqua finisce in fretta.",
+        "como": "Annaffia ora e controlla la terra ogni giorno: annaffia di nuovo quando la superficie è asciutta.",
+        "parcial": "L'ombra rallenta la perdita d'acqua, ma la terra è ancora secca: manca l'annaffiatura.",
+        "pista": "«{{accion}}» non ridà acqua alla terra. Guarda la superficie."
+      },
+      "waterlogged": {
+        "nombre": "Troppa acqua",
+        "que": "Le foglie ingialliscono e la terra è zuppa.",
+        "porque": "L'acqua non riesce a uscire e lascia le radici senza ossigeno.",
+        "como": "Libera i fori sul fondo e non annaffiare finché la superficie non si asciuga.",
+        "pista": "«{{accion}}» non toglie l'acqua in eccesso. Guarda da dove dovrebbe uscire."
+      },
+      "tired_soil": {
+        "nombre": "Terra stanca",
+        "que": "La pianta è pallida e cresce poco.",
+        "porque": "Hai ripetuto la stessa famiglia in questa aiuola, e questo esaurisce gli stessi nutrienti.",
+        "como": "Aggiungi compost ora e, alla prossima semina, cambia famiglia.",
+        "parcial": "Cambiare famiglia serve per la prossima semina, ma questa pianta ha bisogno di nutrienti ora: manca il compost.",
+        "pista": "«{{accion}}» non ripristina i nutrienti. Pensa a quale famiglia avevi piantato qui prima."
+      },
+      "sunscald": {
+        "nombre": "Troppo sole",
+        "que": "I bordi delle foglie sono bruciati e scoloriti.",
+        "porque": "La foglia riceve più sole e calore di quanto sopporti.",
+        "como": "Metti una rete ombreggiante nelle ore di sole più forte.",
+        "parcial": "L’annaffiatura aiuta contro il caldo, ma la foglia è ancora al sole diretto: manca l’ombra.",
+        "pista": "«{{accion}}» non riduce il sole sulla foglia. Guarda i bordi bruciati."
+      },
+      "humid_fungus": {
+        "nombre": "Oidio",
+        "que": "C’è una polvere bianca sulle foglie.",
+        "porque": "L’umidità alta e la poca ventilazione favoriscono questo fungo.",
+        "como": "Pota le foglie colpite e lascia spazio perché l’aria circoli.",
+        "parcial": "Con un drenaggio migliore l’umidità scende, ma l’aria non circola ancora: manca la potatura.",
+        "pista": "«{{accion}}» non fa circolare l’aria tra le foglie. Guarda dov’è la polvere bianca."
+      },
+      "pests": {
+        "nombre": "Parassiti",
+        "que": "Ci sono piccoli insetti sul retro delle foglie.",
+        "porque": "Succhiano la linfa e indeboliscono la pianta; quando sono pochi, il controllo è più semplice.",
+        "como": "Pota le foglie più colpite e controlla il retro una volta alla settimana.",
+        "parcial": "Cambiare famiglia aiuta la prossima semina, ma gli insetti sono ancora qui: manca la potatura.",
+        "pista": "«{{accion}}» non elimina gli insetti. Guarda il retro delle foglie."
+      }
     }
   }
 }

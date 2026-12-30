@@ -764,8 +764,8 @@
       "optimal": "Moist soil"
     },
     "salud": {
-      "stressed": "Pests: prune or add compost",
-      "boosted": "Boosted"
+      "boosted": "Boosted",
+      "stressed": "Has a problem"
     },
     "companera": "Companion next door",
     "estacion": {
@@ -793,22 +793,116 @@
     "pasada": "It is overripe but not lost: fewer Sprouts and a better chance of seeds.",
     "cosecha": {
       "resultado": "{{cultivo}}: +{{brotes}} Sprouts and +{{xp}} experience.",
-      "combo": "Diversity: {{n}} different crops in 24 hours.",
-      "semilla": "It left a seed."
+      "semilla": "It left a seed.",
+      "combo": "Diversity: {{n}} different crops in 12 hours."
     },
     "desbloqueo": {
       "titulo": "Plot {{n}}",
       "boton": "Open for {{n}} Sprouts",
       "brotes": "You need {{n}} more Sprouts.",
-      "hito": "Besides Sprouts, it needs one of these: log a care task for one of your crops in the journal, or rotate twice (harvest a different family from the previous one in the same plot). Rotations: {{n}} of 2.",
-      "maximo": "You have opened every plot."
+      "maximo": "You have opened every plot.",
+      "hito": "Besides Sprouts, it needs one of these three, counted since you opened the last plot:",
+      "rotaciones": "Rotate: harvest a different family from the previous one in the same plot ({{n}} of {{total}}).",
+      "encargo": "Errand: fix garden problems ({{n}} of {{total}}).",
+      "registros": "Log something about one of your crops in the journal, or analyze a photo with the guide ({{n}} of {{total}})."
     },
     "ayuda": {
       "titulo": "How it works",
       "ausencia": "Nothing dies if you stay away. While you are out, the garden adds up to 24 hours of growth.",
-      "bitacora": "What you log for your crops helps the plot with the same crop: watering, pruning and fertilizing count as care. Sample crops do not count.",
-      "companeras": "Tomato with basil, and lettuce with calendula, grow 10% faster in neighboring plots. This is a game rule: in a real garden, many pairings are tradition with little evidence.",
-      "tiempos": "Times are for the game, not for a real plant. Seasons follow the Southern Hemisphere."
+      "tiempos": "Times are for the game, not for a real plant. Seasons follow the Southern Hemisphere.",
+      "problemas": "Each level brings a new problem. None of them kills the plant: they slow it for a few hours, 12 at most, and fixing them gives that growth back.",
+      "combo": "Harvesting different crops within 12 hours gives more Sprouts, up to 20%. The first harvest of the day and repeated crops earn no bonus.",
+      "bitacora": "What you log for your crops helps the plot with the same crop: watering, pruning and fertilizing count as care and can fix a problem. Sample crops do not count.",
+      "companeras": "Companions are tomato with basil, and lettuce with calendula. In a real garden, many pairings are tradition with little evidence."
+    },
+    "remedios": {
+      "water": "Water",
+      "prune": "Prune",
+      "compost": "Add compost",
+      "drainage": "Improve drainage",
+      "shade": "Add shade cloth",
+      "rotate": "Plan a rotation"
+    },
+    "nivel": {
+      "titulo": "Level {{n}}: {{nombre}}",
+      "falta": "{{xp}} more experience to reach level {{n}}.",
+      "nombres": {
+        "balcon": "First balcony",
+        "patio": "Patio pots",
+        "cantero": "Raised bed",
+        "tunel": "Shade cloth and tunnel",
+        "invernadero": "Greenhouse"
+      }
+    },
+    "notaCompaneras": "The green strip between two plots marks companions: they grow 10% faster. This is a game rule, not yet validated by a professional.",
+    "ficha": {
+      "titulo": "Plot {{n}}: {{problema}}",
+      "que": "What is happening",
+      "porque": "Why it happens",
+      "como": "How to fix it",
+      "aplicar": "Apply to this plot",
+      "otras": "Try something else",
+      "abrir": "See the problem",
+      "cerrar": "Not now",
+      "listo": "Done",
+      "freno": "It grows slower for {{tiempo}} at most. You will not lose it.",
+      "sinFreno": "It no longer slows it down, but you can still fix it.",
+      "resuelto": "Fixed: {{problema}}. The plant recovered {{tiempo}} of growth and you earned {{xp}} experience."
+    },
+    "foto": {
+      "llevar": "Practice it in the garden",
+      "titulo": "What did you see in the photo?",
+      "ayuda": "Choose the closest problem and a plot to practice fixing it. The choice is yours: the garden does not read the guide’s answer.",
+      "sinParcela": "To practice you need a growing plot with no problems. Plant something first."
+    },
+    "problemas": {
+      "dry_pot": {
+        "nombre": "Lack of water",
+        "que": "The leaves are drooping and the soil is dry.",
+        "porque": "A pot holds little soil, so the water runs out quickly.",
+        "como": "Water now and check the soil every day: water again when the surface is dry.",
+        "parcial": "Shade slows water loss, but the soil is still dry: it needs watering.",
+        "pista": "“{{accion}}” does not put water back in the soil. Look at the surface."
+      },
+      "waterlogged": {
+        "nombre": "Too much water",
+        "que": "The leaves are turning yellow and the soil is soaked.",
+        "porque": "Water cannot drain, which leaves the roots without oxygen.",
+        "como": "Unblock the holes at the base and do not water until the surface dries.",
+        "pista": "“{{accion}}” does not remove the extra water. Look at where it should drain."
+      },
+      "tired_soil": {
+        "nombre": "Tired soil",
+        "que": "The plant is pale and barely growing.",
+        "porque": "You repeated the same family in this plot, which uses up the same nutrients.",
+        "como": "Add compost now and change to another family for the next planting.",
+        "parcial": "Changing family helps the next planting, but this plant needs nutrients now: it needs compost.",
+        "pista": "“{{accion}}” does not restore nutrients. Think about which family you planted here before."
+      },
+      "sunscald": {
+        "nombre": "Too much sun",
+        "que": "The leaf edges are scorched and faded.",
+        "porque": "The leaf gets more sun and heat than it can take.",
+        "como": "Put up a shade cloth during the hours of strongest sun.",
+        "parcial": "Watering helps with the heat, but the leaf is still in direct sun: it needs shade.",
+        "pista": "“{{accion}}” does not reduce the sun on the leaf. Look at the scorched edges."
+      },
+      "humid_fungus": {
+        "nombre": "Powdery mildew",
+        "que": "There is a white powder on the leaves.",
+        "porque": "High humidity and poor ventilation favor this fungus.",
+        "como": "Prune the affected leaves and leave room for air to circulate.",
+        "parcial": "Better drainage lowers humidity, but the air still does not circulate: it needs pruning.",
+        "pista": "“{{accion}}” does not get air moving between the leaves. Look at where the white powder is."
+      },
+      "pests": {
+        "nombre": "Pests",
+        "que": "There are small insects on the underside of the leaves.",
+        "porque": "They suck the sap and weaken the plant; control is simpler when there are few.",
+        "como": "Prune the most affected leaves and check the undersides once a week.",
+        "parcial": "Changing family helps the next planting, but the insects are still here: it needs pruning.",
+        "pista": "“{{accion}}” does not remove the insects. Check the underside of the leaves."
+      }
     }
   }
 }

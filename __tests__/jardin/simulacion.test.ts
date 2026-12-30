@@ -33,16 +33,17 @@ describe('parcelas', () => {
   it('las parcelas 4, 7 y 10 piden un hito', () => {
     expect([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].filter(needsMilestone)).toEqual([4, 7, 10]);
   });
-  it('la 4 se abre con 2 rotaciones o con un registro real, no solo con Brotes', () => {
-    const s = { parcels: 3, brotes: 9999, completedRotations: 1, realLogEntriesLinked: 0 };
-    expect(canUnlockNextParcel(s)).toMatchObject({ ok: false, reason: 'milestone', parcelNumber: 4 });
-    expect(canUnlockNextParcel({ ...s, completedRotations: 2 }).ok).toBe(true);
-    expect(canUnlockNextParcel({ ...s, realLogEntriesLinked: 1 }).ok).toBe(true);
-    expect(canUnlockNextParcel({ ...s, realLogEntriesLinked: 1, brotes: 100 })).toMatchObject({ ok: false, reason: 'brotes', missingBrotes: 80 });
+  it('la 4 se abre con 2 rotaciones, un registro real o 2 problemas resueltos, no solo con Brotes', () => {
+    const with_ = (x: object, brotes = 9999) => canUnlockNextParcel({ parcels: 3, brotes, sinceLastUnlock: { rotations: 1, logEntries: 0, problemsSolved: 1, ...x } });
+    expect(with_({})).toMatchObject({ ok: false, reason: 'milestone', parcelNumber: 4 });
+    expect(with_({ rotations: 2 }).ok).toBe(true);
+    expect(with_({ logEntries: 1 }).ok).toBe(true);
+    expect(with_({ problemsSolved: 2 }).ok).toBe(true);
+    expect(with_({ logEntries: 1 }, 100)).toMatchObject({ ok: false, reason: 'brotes', missingBrotes: 80 });
   });
   it('la 3 no pide hito y hay un máximo', () => {
-    expect(canUnlockNextParcel({ parcels: 2, brotes: 120, completedRotations: 0, realLogEntriesLinked: 0 }).ok).toBe(true);
-    expect(canUnlockNextParcel({ parcels: 12, brotes: 1e9, completedRotations: 9, realLogEntriesLinked: 9 }).reason).toBe('max');
+    expect(canUnlockNextParcel({ parcels: 2, brotes: 120, sinceLastUnlock: { rotations: 0, logEntries: 0, problemsSolved: 0 } }).ok).toBe(true);
+    expect(canUnlockNextParcel({ parcels: 12, brotes: 1e9, sinceLastUnlock: { rotations: 9, logEntries: 9, problemsSolved: 9 } }).reason).toBe('max');
   });
 });
 
@@ -62,16 +63,17 @@ describe('cosecha', () => {
   it('calidad, combo y Sello', () => {
     expect([0, 1, 2, 3].map(qualityFromCares)).toEqual(['poor', 'good', 'good', 'great']);
     expect(harvestPlot({ ...crop, quality: 'poor' }, () => 1).brotes).toBe(90);
-    expect(harvestPlot({ ...crop, quality: 'great', combo: 4 }, () => 1).brotes).toBe(163);
+    expect(harvestPlot({ ...crop, quality: 'great', combo: 4 }, () => 1).brotes).toBe(150);
     expect(harvestPlot({ ...crop, sealActive: true }, () => 1)).toMatchObject({ brotes: 100, xp: 120 });
   });
-  it('el combo cuenta cultivos distintos de las últimas 24 h, hasta 4', () => {
+  it('el combo cuenta cultivos distintos de las últimas 12 h, hasta 4, y repetir no suma', () => {
     const now = 100 * DAY_MS;
     const h = (cropId: 'lechuga' | 'tomate' | 'albahaca' | 'limonero', hours: number) => ({ cropId, at: now - hours * HOUR_MS });
     expect(computeComboCount([], 'lechuga', now)).toBe(1);
     expect(computeComboCount([h('lechuga', 1), h('lechuga', 2)], 'lechuga', now)).toBe(1);
-    expect(computeComboCount([h('tomate', 23.9), h('albahaca', 24)], 'lechuga', now)).toBe(2);
+    expect(computeComboCount([h('tomate', 11.9), h('albahaca', 12)], 'lechuga', now)).toBe(2);
     expect(computeComboCount([h('tomate', 1), h('albahaca', 1), h('lechuga', 1), h('limonero', 1)], 'calendula', now)).toBe(4);
+    expect(computeComboCount([h('tomate', 1), h('lechuga', 2)], 'lechuga', now)).toBe(1);
     expect(computeComboCount([h('tomate', -1)], 'lechuga', now)).toBe(1);
   });
 });

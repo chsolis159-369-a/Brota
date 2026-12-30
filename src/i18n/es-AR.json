@@ -764,8 +764,8 @@
       "optimal": "Tierra húmeda"
     },
     "salud": {
-      "stressed": "Con plaga: podá o poné compost",
-      "boosted": "Con impulso"
+      "boosted": "Con impulso",
+      "stressed": "Con un problema"
     },
     "companera": "Con compañera al lado",
     "estacion": {
@@ -793,22 +793,116 @@
     "pasada": "Se pasó, pero no se perdió: da menos Brotes y es más fácil que deje semilla.",
     "cosecha": {
       "resultado": "{{cultivo}}: +{{brotes}} Brotes y +{{xp}} de experiencia.",
-      "combo": "Diversidad: {{n}} cultivos distintos en 24 horas.",
-      "semilla": "Dejó una semilla."
+      "semilla": "Dejó una semilla.",
+      "combo": "Diversidad: {{n}} cultivos distintos en 12 horas."
     },
     "desbloqueo": {
       "titulo": "Parcela {{n}}",
       "boton": "Abrir por {{n}} Brotes",
       "brotes": "Te faltan {{n}} Brotes.",
-      "hito": "Además de los Brotes, pide una de estas dos cosas: anotar un cuidado de un cultivo tuyo en la bitácora, o rotar 2 veces (cosechar en la misma parcela una familia distinta de la anterior). Rotaciones: {{n}} de 2.",
-      "maximo": "Ya tenés todas las parcelas abiertas."
+      "maximo": "Ya tenés todas las parcelas abiertas.",
+      "hito": "Además de los Brotes, pide una de estas tres cosas, contada desde que abriste la última parcela:",
+      "rotaciones": "Rotar: cosechar en la misma parcela una familia distinta de la anterior ({{n}} de {{total}}).",
+      "encargo": "Encargo: resolver problemas del jardín ({{n}} de {{total}}).",
+      "registros": "Anotar algo de un cultivo tuyo en la bitácora, o analizar una foto con el guía ({{n}} de {{total}})."
     },
     "ayuda": {
       "titulo": "Cómo funciona",
       "ausencia": "Nada se muere si no entrás. Mientras no estás, el jardín suma hasta 24 horas de crecimiento.",
-      "bitacora": "Lo que anotás de tus cultivos ayuda a la parcela del mismo cultivo: regar, podar y fertilizar cuentan como cuidados. Los cultivos de ejemplo no suman.",
-      "companeras": "Tomate con albahaca y lechuga con caléndula crecen un 10 % más rápido si están en parcelas vecinas. Es una regla del juego: en una huerta real, muchas asociaciones son tradición con poca evidencia.",
-      "tiempos": "Los tiempos son de juego, no los de una planta real. Las estaciones son las del hemisferio sur."
+      "tiempos": "Los tiempos son de juego, no los de una planta real. Las estaciones son las del hemisferio sur.",
+      "problemas": "Cada nivel trae un problema nuevo. Ninguno mata la planta: la frena unas horas, 12 como mucho, y resolverlo le devuelve ese crecimiento.",
+      "combo": "Cosechar cultivos distintos dentro de 12 horas da más Brotes, hasta un 20 %. La primera cosecha del día y los cultivos repetidos no llevan premio.",
+      "bitacora": "Lo que anotás de tus cultivos ayuda a la parcela del mismo cultivo: regar, podar y fertilizar cuentan como cuidados y pueden resolver un problema. Los cultivos de ejemplo no suman.",
+      "companeras": "Son compañeras el tomate con la albahaca y la lechuga con la caléndula. En una huerta real, muchas asociaciones son tradición con poca evidencia."
+    },
+    "remedios": {
+      "water": "Regar",
+      "prune": "Podar",
+      "compost": "Poner compost",
+      "drainage": "Mejorar el drenaje",
+      "shade": "Poner media sombra",
+      "rotate": "Anotar rotación"
+    },
+    "nivel": {
+      "titulo": "Nivel {{n}}: {{nombre}}",
+      "falta": "Te faltan {{xp}} de experiencia para el nivel {{n}}.",
+      "nombres": {
+        "balcon": "Balcón inicial",
+        "patio": "Macetas de patio",
+        "cantero": "Cantero elevado",
+        "tunel": "Media sombra y túnel",
+        "invernadero": "Invernadero"
+      }
+    },
+    "notaCompaneras": "La franja verde entre dos parcelas marca compañeras: crecen un 10 % más rápido. Es una regla del juego, sin validar todavía por un profesional.",
+    "ficha": {
+      "titulo": "Parcela {{n}}: {{problema}}",
+      "que": "Qué pasa",
+      "porque": "Por qué ocurre",
+      "como": "Cómo resolverlo",
+      "aplicar": "Aplicar en esta parcela",
+      "otras": "Probar otra cosa",
+      "abrir": "Ver el problema",
+      "cerrar": "Ahora no",
+      "listo": "Listo",
+      "freno": "Crece más lento por {{tiempo}} como mucho. No se pierde.",
+      "sinFreno": "Ya no la frena, pero todavía podés resolverlo.",
+      "resuelto": "Resuelto: {{problema}}. La planta recuperó {{tiempo}} de crecimiento y sumaste {{xp}} de experiencia."
+    },
+    "foto": {
+      "llevar": "Practicarlo en el jardín",
+      "titulo": "¿Qué viste en la foto?",
+      "ayuda": "Elegí el problema más parecido y una parcela para practicar cómo resolverlo. Lo elegís vos: el jardín no lee la respuesta del guía.",
+      "sinParcela": "Para practicar hace falta una parcela creciendo y sin problemas. Plantá algo primero."
+    },
+    "problemas": {
+      "dry_pot": {
+        "nombre": "Falta de agua",
+        "que": "Las hojas están caídas y la tierra está seca.",
+        "porque": "En una maceta entra poca tierra, así que el agua se termina rápido.",
+        "como": "Regá ahora y mirá la tierra todos los días: volvé a regar cuando la superficie esté seca.",
+        "parcial": "La sombra frena la pérdida de agua, pero la tierra sigue seca: falta regar.",
+        "pista": "«{{accion}}» no le devuelve agua a la tierra. Fijate cómo está la superficie."
+      },
+      "waterlogged": {
+        "nombre": "Exceso de agua",
+        "que": "Las hojas se ponen amarillas y la tierra está empapada.",
+        "porque": "El agua no puede salir y deja a las raíces sin oxígeno.",
+        "como": "Destapá los agujeros de la base y no riegues hasta que la superficie se seque.",
+        "pista": "«{{accion}}» no saca el agua que sobra. Fijate por dónde tendría que salir."
+      },
+      "tired_soil": {
+        "nombre": "Tierra cansada",
+        "que": "La planta está pálida y crece poco.",
+        "porque": "Repetiste la misma familia en esta parcela, y eso agota los mismos nutrientes.",
+        "como": "Sumá compost ahora y, en la próxima siembra, cambiá de familia.",
+        "parcial": "Cambiar de familia sirve para la próxima siembra, pero esta planta necesita nutrientes ahora: falta compost.",
+        "pista": "«{{accion}}» no repone nutrientes. Pensá qué familia plantaste antes acá."
+      },
+      "sunscald": {
+        "nombre": "Exceso de sol",
+        "que": "Los bordes de las hojas están quemados y descoloridos.",
+        "porque": "La hoja recibe más sol y calor de lo que aguanta.",
+        "como": "Poné una media sombra durante las horas de sol más fuerte.",
+        "parcial": "El riego ayuda con el calor, pero la hoja sigue al sol directo: falta sombra.",
+        "pista": "«{{accion}}» no baja el sol que recibe la hoja. Mirá los bordes quemados."
+      },
+      "humid_fungus": {
+        "nombre": "Oídio",
+        "que": "Hay un polvo blanco sobre las hojas.",
+        "porque": "La humedad alta y la poca ventilación favorecen a este hongo.",
+        "como": "Podá las hojas afectadas y dejá espacio para que circule el aire.",
+        "parcial": "Con mejor drenaje baja la humedad, pero el aire sigue sin circular: falta podar.",
+        "pista": "«{{accion}}» no hace circular el aire entre las hojas. Mirá dónde está el polvo blanco."
+      },
+      "pests": {
+        "nombre": "Plaga",
+        "que": "Hay insectos chicos en el envés de las hojas.",
+        "porque": "Chupan la savia y debilitan la planta; cuando son pocos, el control es más simple.",
+        "como": "Podá las hojas más afectadas y revisá el envés una vez por semana.",
+        "parcial": "Cambiar de familia ayuda en la próxima siembra, pero los insectos siguen acá: falta podar.",
+        "pista": "«{{accion}}» no saca los insectos. Fijate en el envés de las hojas."
+      }
     }
   }
 }

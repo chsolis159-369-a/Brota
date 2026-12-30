@@ -3,9 +3,11 @@ import { AppState, type AppStateStatus } from 'react-native';
 
 import { inicializarDatos, migrar } from '@/db';
 import { createGarden } from '@/game/gardenReducer';
-import { backupKey, createGardenStore, GARDEN_STORAGE_KEY as KEY } from '@/game/gardenStore';
+import { backupKey, createGardenStore, GARDEN_STORAGE_KEY as KEY, migrationBackupKey } from '@/game/gardenStore';
 import { garden } from '@/game/garden';
+import { appTelemetry, createGardenTelemetry } from '@/game/gardenTelemetry';
 import { useBrotivoGarden } from '@/game/useBrotivoGarden';
+import { escucharEventos } from '@/servicios/analytics';
 import { useDatos } from '@/store/datos';
 
 import { abrirBaseDePrueba } from '../ayudas/sqlite-node';
@@ -40,6 +42,23 @@ describe('almacén del jardín', () => {
     await s.hydrate();
     expect(s.getSnapshot()).toMatchObject({ ready: true, recovered: true });
     expect(storage.data.get(backupKey(KEY))).toBe('{roto');
+  });
+  it('antes de pasar a la versión nueva copia el guardado; si no puede, no lo pisa', async () => {
+    const viejo = JSON.stringify({ ...createGarden(Date.now()), schemaVersion: 1, brotes: 77 });
+    const storage = memory({ [KEY]: viejo });
+    const s = createGardenStore({ storage });
+    await s.hydrate();
+    await s.flushSave();
+    expect(s.getSnapshot()).toMatchObject({ recovered: false, state: { brotes: 77 } });
+    expect(storage.data.get(migrationBackupKey(KEY))).toBe(viejo);
+    expect(JSON.parse(storage.data.get(KEY)!).schemaVersion).toBe(2);
+    const lleno = memory({ [KEY]: viejo });
+    lleno.setItem.mockImplementation(() => { throw new Error('lleno'); });
+    const b = createGardenStore({ storage: lleno });
+    await b.hydrate();
+    b.plant('p1', 'lechuga');
+    await b.flushSave();
+    expect(lleno.data.get(KEY)).toBe(viejo);
   });
   it('si no se pudo leer o copiar, no pisa lo que había', async () => {
     const unreadable = memory({ [KEY]: 'sano' });
@@ -104,6 +123,25 @@ describe('useBrotivoGarden', () => {
     expect(remove).toHaveBeenCalled();
     spy.mockRestore();
     jest.useRealTimers();
+  });
+});
+
+describe('métricas y primer plano', () => {
+  it('volver a la app avisa una sola vez', async () => {
+    let change: (s: AppStateStatus) => void = () => {};
+    const spy = jest.spyOn(AppState, 'addEventListener').mockImplementation((_e, l) => { change = l as typeof change; return { remove: jest.fn() } as never; });
+    const eventos: string[] = [];
+    const quitar = escucharEventos((e) => eventos.push(e));
+    let now = Date.now();
+    const { unmount } = await renderHook(() => useBrotivoGarden({ storage: memory(), now: () => now, onChange: createGardenTelemetry(appTelemetry) }));
+    await act(async () => {});
+    await act(async () => { change('background'); });
+    now += 3 * 3_600_000;
+    await act(async () => { change('inactive'); change('active'); change('active'); });
+    expect(eventos).toEqual(['jardin_regreso']);
+    quitar();
+    await unmount();
+    spy.mockRestore();
   });
 });
 

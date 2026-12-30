@@ -18,6 +18,8 @@ export type MensajeChat = {
   reco?: Reconocimiento;
   ia?: boolean;
   pendiente?: { tipo: Foto['tipo']; datos: string };
+  /** La respuesta analizó una foto: con este id se la puede llevar a una parcela del jardín (D-68). */
+  fotoJardin?: string;
 };
 
 type EstadoApp = {
