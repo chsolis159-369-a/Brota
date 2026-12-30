@@ -1,24 +1,15 @@
 /** El jardín de la app (D-67): un solo almacén, sobre el mismo clave-valor que las preferencias, y sus puentes. */
 import type { TipoRegistro } from '@/reglas/dominio';
 import { almacen } from '@/servicios/almacen';
-import { registrarEvento } from '@/servicios/analytics';
 
-import { HOUR_MS } from './brotivoSimulation';
 import { cropFromRealName } from './crops';
 import type { RealLogKind } from './gardenReducer';
 import { createGardenStore } from './gardenStore';
+import { appTelemetry, createGardenTelemetry } from './gardenTelemetry';
 
 export const garden = createGardenStore({
   storage: { getItem: almacen.leer, setItem: almacen.guardar, removeItem: almacen.borrar },
-  onChange: (action, next, previous) => {
-    const hours = Math.floor((action.now - previous.lastTickAt) / HOUR_MS);
-    if (action.type === 'TICK' && hours >= 1) registrarEvento('jardin_regreso', { horas: hours });
-    if (action.type === 'HARVEST_PLOT' && next.lastHarvest) {
-      const { cropId, combo, quality, overripe } = next.lastHarvest;
-      registrarEvento('jardin_cosecha', { cultivo: cropId, combo, calidad: quality, pasada: overripe });
-    }
-    if (action.type === 'UNLOCK_NEXT_PARCEL') registrarEvento('jardin_parcela', { parcela: next.plots.length });
-  },
+  onChange: createGardenTelemetry(appTelemetry),
 });
 
 const KIND: Record<TipoRegistro, RealLogKind> = { Riego: 'water', Poda: 'prune', Fertilizante: 'fertilize', Plaga: 'pest', Observación: 'note' };

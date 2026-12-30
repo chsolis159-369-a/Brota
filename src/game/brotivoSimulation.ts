@@ -21,10 +21,10 @@ export const HEALTH_MULTIPLIER: Record<HealthState, number> = { stressed: 0.65, 
 export const COMPANION_MULTIPLIER = 1.1;
 
 export const QUALITY_MULTIPLIER: Record<Quality, number> = { poor: 0.9, good: 1, great: 1.25 };
-/** Multiplicador de Brotes por cosechar 1, 2, 3 o 4 cultivos distintos en 24 h. */
-export const COMBO_MULTIPLIER = [1, 1.1, 1.2, 1.3] as const;
+/** Multiplicador de Brotes por cosechar 1, 2, 3 o 4 cultivos distintos en 12 h. */
+export const COMBO_MULTIPLIER = [1, 1.05, 1.1, 1.2] as const;
 export const MAX_COMBO = COMBO_MULTIPLIER.length;
-export const COMBO_WINDOW_MS = DAY_MS;
+export const COMBO_WINDOW_MS = 12 * HOUR_MS;
 export const SEAL_XP_MULTIPLIER = 1.2;
 export const OVERRIPE_BROTES_MULTIPLIER = 0.8;
 /** Horas reales desde que está lista hasta que se pasa: volver a las 48 h todavía llega a tiempo. */
@@ -39,8 +39,11 @@ export const PARCEL_COST_FACTOR = 1.38;
 /** Desde la parcela 4, cada una suma además un 8 %. */
 export const PARCEL_PENALTY_FROM = 4;
 export const PARCEL_PENALTY_STEP = 0.08;
+/** Alcanza con uno de los tres, contado desde la última parcela abierta. */
 export const MILESTONE_ROTATIONS = 2;
 export const MILESTONE_LOG_ENTRIES = 1;
+/** El encargo: problemas resueltos con la acción correcta. Se cumple jugando, sin usar la bitácora. */
+export const MILESTONE_PROBLEMS = 2;
 
 export type GrowthInput = {
   elapsedMinutes: number;
@@ -89,22 +92,28 @@ export type UnlockCheck = {
   reason: 'max' | 'milestone' | 'brotes' | null;
 };
 
-export function canUnlockNextParcel(s: { parcels: number; brotes: number; completedRotations: number; realLogEntriesLinked: number }): UnlockCheck {
+/** Lo hecho desde que se abrió la última parcela. */
+export type MilestoneProgress = { rotations: number; logEntries: number; problemsSolved: number };
+
+export function canUnlockNextParcel(s: { parcels: number; brotes: number; sinceLastUnlock: MilestoneProgress }): UnlockCheck {
   const parcelNumber = s.parcels + 1;
   const cost = calculateParcelCost(parcelNumber);
   const missingBrotes = Math.max(0, cost - s.brotes);
   const gated = needsMilestone(parcelNumber);
-  const milestoneMet = !gated || s.completedRotations >= MILESTONE_ROTATIONS || s.realLogEntriesLinked >= MILESTONE_LOG_ENTRIES;
+  const milestoneMet = !gated || s.sinceLastUnlock.rotations >= MILESTONE_ROTATIONS || s.sinceLastUnlock.logEntries >= MILESTONE_LOG_ENTRIES || s.sinceLastUnlock.problemsSolved >= MILESTONE_PROBLEMS;
   const reason = parcelNumber > MAX_PARCELS ? 'max' : !milestoneMet ? 'milestone' : missingBrotes > 0 ? 'brotes' : null;
   return { ok: reason === null, parcelNumber, cost, missingBrotes, needsMilestone: gated, milestoneMet, reason };
 }
 
 export type HarvestRecord = { cropId: CropId; at: number };
 
-/** Cultivos distintos cosechados en las últimas 24 h, contando el que se cosecha ahora (de 1 a 4). */
+/**
+ * Cultivos distintos cosechados en las últimas 12 h, contando el que se cosecha ahora (de 1 a 4). Repetir uno que
+ * ya estaba no es diversidad: vale 1. Sin esto, con muchas parcelas casi toda cosecha llevaba premio.
+ */
 export function computeComboCount(history: readonly HarvestRecord[], cropId: CropId, nowMs: number): number {
   const recent = history.filter((h) => h.at <= nowMs && nowMs - h.at < COMBO_WINDOW_MS).map((h) => h.cropId);
-  return Math.min(MAX_COMBO, new Set([...recent, cropId]).size);
+  return recent.includes(cropId) ? 1 : Math.min(MAX_COMBO, new Set(recent).size + 1);
 }
 
 /** Sin ningún cuidado, 0,9; con los tres distintos en el ciclo, 1,25. */

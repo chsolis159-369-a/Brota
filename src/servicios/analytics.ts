@@ -17,6 +17,9 @@ export const EVENTOS = [
   'jardin_regreso',
   'jardin_cosecha',
   'jardin_parcela',
+  'jardin_problema',
+  'jardin_resolucion',
+  'jardin_nivel',
 ] as const;
 
 export type Evento = (typeof EVENTOS)[number];
