@@ -3,14 +3,15 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { MAX_PARCELS, plotStage, type PlotStage } from '@/game/brotivoSimulation';
-import { hasComposter, healthStateAt, linkedWithNext, nextParcel, progressOf, waterStateAt, type GardenState, type Plot } from '@/game/gardenReducer';
+import { linkedWithNext, nextParcel, progressOf, type GardenState, type Plot } from '@/game/gardenReducer';
 import { levelAt, type LevelName } from '@/game/levelProblems';
 import { useEscalaLetra } from '@/store/preferencias';
 import { TAMANO_ICONO, type NombreIcono } from '@/tema/iconos';
 import { DIBUJO_JARDIN as d } from '@/tema/jardin';
 import { ESPACIO, MEDIDAS, RADIO } from '@/tema/useTema';
 
-import { AIRE_CERCADO, aireArriba, DibujoCercado, DibujoFutura, DibujoParcela, FondoEscena, Lazos, type Suelo } from './dibujosJardin';
+import { AIRE_CERCADO, aireArriba, aspectoDe, type Suelo } from './arteJardin';
+import { DibujoCercado, DibujoFutura, DibujoParcela, FondoEscena, Lazos } from './dibujosJardin';
 import { Icono } from './Icono';
 import { Presionable } from './Presionable';
 import { Texto } from './Texto';
@@ -113,7 +114,7 @@ export function EscenaJardin({ state, ahora, onParcela, onSiguiente }: EscenaPro
   // Con letra grande o en un teléfono angosto, el nombre y el estado pueden ocupar dos líneas.
   const dosLineas = ancho / letra < MEDIDAS.anchoCartelUnaLinea;
   const cartel = (dosLineas ? MEDIDAS.cartelJardinDoble : MEDIDAS.cartelJardin) * letra;
-  // Entre dos carteles seguidos tiene que entrar «Compañeras».
+  // El cartel que sigue en la misma columna queda por debajo de «Compañeras».
   const paso = Math.max((cartel + MEDIDAS.parcelaJardin + ESPACIO.sm) / 2, cartel + ESPACIO.xxl * letra + ESPACIO.sm);
   const topDe = (i: number) => MEDIDAS.muroJardin - ESPACIO.xxl + i * paso;
   const xDe = (i: number) => ancho * (i % 2 ? 0.75 : 0.25);
@@ -125,28 +126,25 @@ export function EscenaJardin({ state, ahora, onParcela, onSiguiente }: EscenaPro
   const alto = Math.max(topDe(ultima) + cartel + MEDIDAS.parcelaJardin, futuras ? topDe(n + futuras) + MEDIDAS.parcelaFutura * letra : 0) + ESPACIO.lg;
   const lazos = state.plots.flatMap((_, i) => (linkedWithNext(state.plots, i) ? [{ i, x1: xDe(i), y1: yDe(i), x2: xDe(i + 1), y2: yDe(i + 1) }] : []));
 
-  // «Compañeras» va en el hueco más grande: entre los dos carteles, o debajo del segundo.
-  const baja = (i: number) => (state.plots[i] ? bajaDe(state.plots[i], nivel) : AIRE_CERCADO * MEDIDAS.parcelaJardin);
-  const topLazo = (i: number) => {
-    const huecos = [i, i + 1].map((k) => [topDe(k) + cartel + baja(k), topDe(k + 1) + baja(k + 1)] as const);
-    const [desde, hasta] = huecos[1]![1] - huecos[1]![0] > huecos[0]![1] - huecos[0]![0] ? huecos[1]! : huecos[0]!;
-    return (desde + hasta) / 2;
-  };
+  // «Compañeras» va al pie de la primera de las dos, corrido hacia su lado: ahí no tapa plantas ni carteles.
+  // Con dos líneas ocupa solo su columna.
+  const pieLazo = (i: number) => alto - topDe(i) - cartel - MEDIDAS.parcelaJardin - ESPACIO.sm;
+  const ladoLazo = (i: number) => (dosLineas ? (i % 2 ? estilos.derecha : estilos.izquierda) : { left: 0, right: 0, transform: [{ translateX: ancho * (i % 2 ? 0.14 : -0.14) }] });
 
   return (
     <View style={[estilos.escena, { height: alto }]} onLayout={(e) => setAncho(e.nativeEvent.layout.width)} testID="escena-jardin">
-      <FondoEscena nivel={nivel} ancho={ancho} alto={alto} muro={MEDIDAS.muroJardin} compostera={hasComposter(state)} />
+      <FondoEscena nivel={nivel} alto={alto} />
       <Lazos ancho={ancho} alto={alto} lazos={lazos} />
       {state.plots.map((p, i) => {
-        const creciendo = !!p.cropId && p.readyAt === null;
+        const { suelo, estresada } = aspectoDe(p, ahora);
         return (
           <Parcela
             key={p.id}
             plot={p}
             numero={i + 1}
             etapa={plotStage(p, ahora)}
-            suelo={!creciendo ? 'normal' : p.problem?.id === 'waterlogged' ? 'soaked' : waterStateAt(p, ahora)}
-            estresada={creciendo && healthStateAt(p, ahora) === 'stressed'}
+            suelo={suelo}
+            estresada={estresada}
             nivel={nivel}
             altoCartel={cartel}
             ganados={!p.cropId && state.lastHarvest?.plotId === p.id ? state.lastHarvest.brotes : null}
@@ -179,14 +177,16 @@ export function EscenaJardin({ state, ahora, onParcela, onSiguiente }: EscenaPro
       {Array.from({ length: futuras }, (_, k) => n + 1 + k).map((i) => (
         <View key={i} style={[estilos.celda, i % 2 ? estilos.derecha : estilos.izquierda, { top: topDe(i) }]} pointerEvents="none" accessible accessibilityLabel={`${t('jardin.parcela', { n: i + 1 })}. ${t('jardin.cartel.cerrada')}`}>
           <DibujoFutura alto={MEDIDAS.parcelaFutura - ESPACIO.xl} />
-          <Texto variante="etiqueta" style={{ color: d.cartelTexto }}>
-            {t('jardin.parcela', { n: i + 1 })}
-          </Texto>
+          <View style={estilos.rotulo}>
+            <Texto variante="etiqueta" style={{ color: d.scrimTexto }}>
+              {t('jardin.parcela', { n: i + 1 })}
+            </Texto>
+          </View>
         </View>
       ))}
       {lazos.map(({ i }) => (
-        <View key={i} style={[estilos.lazo, { top: topLazo(i) - ESPACIO.md * letra }]} pointerEvents="none" testID={`lazo-${i + 1}`}>
-          <Texto variante="etiqueta" style={[estilos.centro, { color: d.cartelListoTexto }]}>
+        <View key={i} style={[estilos.lazo, dosLineas ? estilos.lazoColumna : null, ladoLazo(i), { bottom: pieLazo(i) }]} pointerEvents="none" testID={`lazo-${i + 1}`}>
+          <Texto variante="etiqueta" style={[estilos.lazoTexto, { color: d.cartelListoTexto }]}>
             {t('jardin.cartel.companeras')}
           </Texto>
         </View>
@@ -206,6 +206,9 @@ const estilos = StyleSheet.create({
   estado: { flexDirection: 'row', alignItems: 'center', gap: ESPACIO.xs, maxWidth: '100%' },
   estadoTexto: { flexShrink: 1 },
   punta: { width: MEDIDAS.puntaCartel, height: MEDIDAS.puntaCartel, marginTop: -MEDIDAS.puntaCartel / 2, transform: [{ rotate: '45deg' }] },
-  lazo: { position: 'absolute', alignSelf: 'center', backgroundColor: d.cartelListo, borderRadius: RADIO.interno, paddingHorizontal: ESPACIO.sm, paddingVertical: ESPACIO.xxs },
+  lazo: { position: 'absolute', alignItems: 'center' },
+  lazoColumna: { width: '49%' },
+  lazoTexto: { textAlign: 'center', backgroundColor: d.cartelListo, borderRadius: RADIO.interno, overflow: 'hidden', paddingHorizontal: ESPACIO.sm, paddingVertical: ESPACIO.xxs },
+  rotulo: { backgroundColor: d.scrim, borderRadius: RADIO.interno, paddingHorizontal: ESPACIO.sm, paddingVertical: ESPACIO.xxs },
   centro: { textAlign: 'center' },
 });

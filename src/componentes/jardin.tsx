@@ -1,18 +1,18 @@
 import type { TFunction } from 'i18next';
-import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { MINUTE_MS } from '@/game/brotivoSimulation';
 import { CROP_IDS, CROPS, seasonAt, seasonFit, type CropId } from '@/game/crops';
-import { careBlock, CARES, compostCostOf, hasComposter, healthStateAt, isSealActive, milestoneProgress, minutesLeft, nextParcel, plantCostOf, progressOf, waterStateAt, type Care, type GardenState, type Plot } from '@/game/gardenReducer';
+import { careBlock, CARES, compostCostOf, hasComposter, healthStateAt, isSealActive, milestoneProgress, minutesLeft, nextParcel, plantCostOf, waterStateAt, type Care, type GardenState, type Plot } from '@/game/gardenReducer';
 import { levelAt } from '@/game/levelProblems';
 import { useBrotivoGarden } from '@/game/useBrotivoGarden';
 import type { NombreIcono } from '@/tema/iconos';
 import { ESPACIO, MEDIDAS, RADIO, superficie, TRAZO, useTema } from '@/tema/useTema';
 
 import { Boton, Fila, Mensaje } from './controles';
-import { DibujoParcela, FondoEscena } from './dibujosJardin';
+import { aspectoDe } from './arteJardin';
+import { DibujoParcela, FondoEscena, RetratoParcela } from './dibujosJardin';
 import { Etiqueta } from './Etiqueta';
 import { Barra } from './graficos';
 import { Icono } from './Icono';
@@ -63,20 +63,19 @@ export function ResumenJardin({ state, ahora }: { state: GardenState; ahora: num
 export function TarjetaJardin({ onAbrir }: { onAbrir: () => void }) {
   const { t } = useTranslation();
   const { state, ready } = useBrotivoGarden();
-  const [ancho, setAncho] = useState(0);
   const n = levelAt(state.xp);
   const ahora = state.lastTickAt;
   const listas = state.plots.filter((p) => p.readyAt !== null).length;
   const problemas = state.plots.filter((p) => p.problem).length;
   return (
     <Tarjeta>
-      <View style={estilos.mini} onLayout={(e) => setAncho(e.nativeEvent.layout.width)}>
-        {ancho && ready ? (
+      <View style={estilos.mini}>
+        {ready ? (
           <>
-            <FondoEscena nivel={n.name} ancho={ancho} alto={MEDIDAS.escenaJardin} muro={MEDIDAS.muroMini} compostera={false} />
+            <FondoEscena nivel={n.name} alto={MEDIDAS.escenaJardin} />
             <View style={estilos.miniParcelas}>
               {state.plots.slice(0, 3).map((p) => (
-              <DibujoParcela key={p.id} cultivo={p.cropId} progreso={progressOf(p)} lista={p.readyAt !== null} suelo={p.cropId && p.readyAt === null ? waterStateAt(p, ahora) : 'normal'} problema={p.problem?.id ?? null} nivel={n.name === 'balcon' || n.name === 'patio' ? n.name : 'cantero'} tamano={MEDIDAS.parcelaMini} />
+                <DibujoParcela key={p.id} {...aspectoDe(p, ahora)} nivel={n.name} tamano={MEDIDAS.parcelaMini} />
               ))}
             </View>
           </>
@@ -101,6 +100,7 @@ type DetalleProps = { state: GardenState; plot: Plot; numero: number; ahora: num
 export function DetalleParcela({ state, plot, numero, ahora, onPlantar, onCuidar }: DetalleProps) {
   const { t } = useTranslation();
   const estacion = seasonAt(ahora);
+  const nivel = levelAt(state.xp).name;
   if (!plot.cropId) {
     return (
       <View>
@@ -112,7 +112,7 @@ export function DetalleParcela({ state, plot, numero, ahora, onPlantar, onCuidar
           const semillas = state.seeds[id] ?? 0;
           return (
             <TarjetaToque key={id} onPress={() => onPlantar(id)} disabled={state.brotes < costo} testID={`plantar-${id}`} style={estilos.opcion}>
-              <DibujoParcela cultivo={id} tamano={MEDIDAS.dibujoCultivo} />
+              <DibujoParcela cultivo={id} nivel={nivel} tamano={MEDIDAS.dibujoCultivo} />
               <View style={estilos.flex}>
                 <Texto variante="cuerpoFuerte">{t(`jardin.cultivos.${id}`)}</Texto>
                 <Texto variante="secundario">{t(`jardin.estacion.${seasonFit(CROPS[id], estacion)}`)}</Texto>
@@ -132,7 +132,8 @@ export function DetalleParcela({ state, plot, numero, ahora, onPlantar, onCuidar
   const bloqueos = CARES.map((care) => [care, careBlock(state, plot, care, ahora)] as const);
   return (
     <View testID="detalle-parcela">
-      <Texto variante="subtitulo">{`${t('jardin.parcela', { n: numero })}: ${t(`jardin.cultivos.${plot.cropId}`)}`}</Texto>
+      <RetratoParcela nivel={nivel} aspecto={aspectoDe(plot, ahora)} />
+      <Texto variante="subtitulo" style={estilos.tituloRetrato}>{`${t('jardin.parcela', { n: numero })}: ${t(`jardin.cultivos.${plot.cropId}`)}`}</Texto>
       <Texto variante="secundario">{t('jardin.falta', { tiempo: textoTiempo(t, minutesLeft(plot, ahora) ?? 0) })}</Texto>
       <Fila style={estilos.etiquetas}>
         <Etiqueta icono="Riego">{t(`jardin.riego.${waterStateAt(plot, ahora)}`)}</Etiqueta>
@@ -209,6 +210,7 @@ const estilos = StyleSheet.create({
   miniParcelas: { flex: 1, flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-around' },
   flex: { flex: 1 },
   titulo: { marginBottom: ESPACIO.sm },
+  tituloRetrato: { marginTop: ESPACIO.sm },
   opcion: { flexDirection: 'row', alignItems: 'center', gap: ESPACIO.md },
   etiquetas: { marginVertical: ESPACIO.sm },
   abrir: { marginTop: ESPACIO.sm, marginBottom: 0 },

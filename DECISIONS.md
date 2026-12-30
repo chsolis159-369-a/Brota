@@ -523,3 +523,13 @@ El usuario pidió que BROTA también funcione en iOS. Sin Mac, los builds de iOS
 - **Niveles**: 200, 600, 1200 y 2200 XP, y la barra muestra el total sobre lo que pide el nivel que sigue, como en la referencia.
 - **Pudrición apical**: la resuelve regar parejo; abonar alivia a medias. Los módulos la explican por falta de calcio, a menudo por riego irregular.
 - **La foto**: la persona elige un problema para practicar o un impulso de 12 horas. El jardín sigue sin leer la respuesta del guía.
+
+## D-70 · Escena realista del jardín (pedido del usuario, 2026-12-30)
+- **Imágenes en capas, no una foto por pantalla**: fondo del nivel, recipiente con su tierra y planta con su estado. Así 79 archivos cubren todas las combinaciones. Los carteles, marcas y lazos siguen siendo texto y vectores.
+- **Generadas con IA** y preparadas con `tools/jardin/preparar-arte.py`. Las plagas y manchas se pintan sobre la misma planta, para que no cambie de forma al enfermarse. Los originales quedan fuera del repo por su peso.
+- **Todo dentro de la app**, sin descarga por nivel: son 3,7 MB y el jardín tiene que andar sin red. La carga diferida es de memoria: solo se lee el fondo del nivel activo.
+- **Sin desenfoque nativo**: el efecto de vidrio pide sumar `expo-blur` y es caro en Android modesto. Los carteles son casi opacos y cumplen 4,5:1 con cualquier foto detrás.
+- **Colores fijos en la escena**, iguales en claro y oscuro; en oscuro se suma un velo.
+- **Las pasadas se ven marchitas, no muertas**: se siguen cosechando.
+- **No se copiaron las erratas de la referencia** («Carceda», «analiad», «hores», la parcela 5 repetida): los textos salen de los archivos de idioma.
+- El motor, los tiempos y el guardado no cambiaron.

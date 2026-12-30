@@ -6,14 +6,16 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { HOUR_MS, MINUTE_MS } from '@/game/brotivoSimulation';
 import { CROPS } from '@/game/crops';
 import { CARE_ACTIONS, careBlock, compostCostOf, fromRecommended, resolveCare, type CareAction, type GardenState, type Plot } from '@/game/gardenReducer';
-import { PHOTO_PROBLEM_IDS, problemFits, PROBLEMS, type ProblemId } from '@/game/levelProblems';
+import { levelAt, PHOTO_PROBLEM_IDS, problemFits, PROBLEMS, type ProblemId } from '@/game/levelProblems';
 import { hoyStr } from '@/reglas/fechas';
 import type { NombreIcono } from '@/tema/iconos';
 import { DIBUJO_JARDIN } from '@/tema/jardin';
 import { useMovimientoReducido } from '@/tema/movimiento';
 import { ESPACIO, MEDIDAS, RADIO, useTema } from '@/tema/useTema';
 
+import { aspectoDe } from './arteJardin';
 import { Boton, Chip, Desplegable, Fila, Mensaje } from './controles';
+import { RetratoParcela } from './dibujosJardin';
 import { textoTiempo } from './jardin';
 import { Tarjeta } from './Tarjeta';
 import { Texto } from './Texto';
@@ -108,6 +110,7 @@ export function FichaProblema({ state, plot, numero, ahora, onAplicar, onBitacor
 
   return (
     <View style={estilos.ficha} testID="ficha-problema">
+      <RetratoParcela nivel={levelAt(state.xp).name} aspecto={aspectoDe(plot, ahora)} />
       <Texto variante="seccion" style={estilos.titulo}>
         {t('jardin.ficha.titulo', { n: numero, cultivo: plot.cropId ? t(`jardin.cultivos.${plot.cropId}`) : '' })}
       </Texto>

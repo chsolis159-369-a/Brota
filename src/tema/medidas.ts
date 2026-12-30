@@ -70,16 +70,19 @@ export const MEDIDAS = {
   /** Jardín (D-69): dibujo de un cultivo en la lista para plantar, y escena de la tarjeta de Hoy. */
   dibujoCultivo: 56,
   escenaJardin: 132,
-  muroMini: 66,
   parcelaMini: 92,
-  /** Escena del jardín: pared del fondo, dibujo de una parcela, alto del cartel y de una parcela por abrir. */
-  muroJardin: 112,
-  parcelaJardin: 136,
+  /** Escena del jardín: pared del fondo, cuadro de una parcela, alto del cartel y de una parcela por abrir. */
+  muroJardin: 118,
+  parcelaJardin: 156,
   cartelJardin: 70,
   cartelJardinDoble: 112,
   /** Desde este ancho de pantalla (con letra normal) los carteles entran en una línea. */
   anchoCartelUnaLinea: 340,
-  parcelaFutura: 96,
+  parcelaFutura: 112,
+  /** Círculo con un ícono sobre la tierra de una parcela vacía o cerrada. */
+  marcaParcela: 34,
+  /** La parcela de cerca, arriba del panel. */
+  retratoJardin: 168,
   /** Punta del cartel. */
   puntaCartel: 10,
 } as const;

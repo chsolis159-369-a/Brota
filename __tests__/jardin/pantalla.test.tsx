@@ -1,6 +1,7 @@
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 
 import Jardin from '@/app/jardin';
+import { FONDO_NIVEL, PLANTAS } from '@/componentes/arteJardin';
 import { TarjetaJardin } from '@/componentes/jardin';
 import { garden } from '@/game/garden';
 import '@/i18n';
@@ -8,6 +9,14 @@ import '@/i18n';
 const mockIr = jest.fn();
 let mockFoto: string | undefined;
 jest.mock('expo-router', () => ({ useRouter: () => ({ back: jest.fn(), push: jest.fn(), dismissTo: (x: string) => mockIr(x) }), useLocalSearchParams: () => (mockFoto ? { foto: mockFoto } : {}) }));
+
+const mockFotos: number[] = [];
+jest.mock('expo-image', () => ({
+  Image: ({ source }: { source: number }) => {
+    mockFotos.push(source);
+    return null;
+  },
+}));
 
 beforeEach(async () => {
   mockFoto = undefined;
@@ -52,6 +61,26 @@ describe('pantalla del jardín', () => {
     expect(screen.getByText('Te faltan 90 Brotes.')).toBeTruthy();
     expect(screen.queryByText(/pide una de estas tres cosas/)).toBeNull();
     expect(screen.getByTestId('abrir-parcela').props.accessibilityState).toMatchObject({ disabled: true });
+  });
+  it('con el paso del tiempo solo se redibuja la parcela que cambió: ni el fondo ni las demás (D-70)', async () => {
+    const real = Date.now();
+    const reloj = jest.spyOn(Date, 'now');
+    garden.plant('p1', 'lechuga');
+    for (const dias of [1, 2]) {
+      reloj.mockReturnValue(real + dias * 86_400_000);
+      garden.tick();
+    }
+    garden.plant('p2', 'limonero');
+    mockFotos.length = 0;
+    await abrir();
+    expect(mockFotos.filter((x) => Object.values(FONDO_NIVEL).includes(x))).toEqual([FONDO_NIVEL.balcon]);
+    expect(mockFotos).toContain(PLANTAS.lechuga.lista);
+    mockFotos.length = 0;
+    reloj.mockReturnValue(real + 2 * 86_400_000 + 7_200_000);
+    await act(async () => void garden.tick());
+    // Tierra y planta del limonero: nada más.
+    expect(mockFotos).toHaveLength(2);
+    reloj.mockRestore();
   });
   it('un lazo une a las compañeras', async () => {
     garden.plant('p1', 'lechuga');

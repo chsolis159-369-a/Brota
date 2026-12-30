@@ -1,4 +1,4 @@
-# Jardín interactivo (D-67 a D-69)
+# Jardín interactivo (D-67 a D-70)
 
 Un jardín de juego que crece solo y con lo que la persona anota en la bitácora. Se abre desde Hoy.
 
@@ -18,9 +18,28 @@ Un jardín de juego que crece solo y con lo que la persona anota en la bitácora
 | `src/componentes/escenaJardin.tsx` | La huerta en perspectiva: parcelas en zigzag, carteles, lazos y parcela cercada |
 | `src/componentes/fichaJardin.tsx` | Panel, diagnóstico (síntoma, por qué, cómo resolver) y vínculo de una foto |
 | `src/componentes/jardin.tsx` | Resumen, cuidados, próxima parcela y tarjeta de Hoy |
-| `src/componentes/dibujosJardin.tsx` | Dibujos vectoriales: cultivos, macetas, canteros, fondos por nivel |
+| `src/componentes/arteJardin.ts` | Qué imagen va con cada nivel, tierra, cultivo y problema, y a qué tamaño |
+| `src/componentes/dibujosJardin.tsx` | Capas: foto del nivel, recipiente, planta y, encima, marcas y lazos vectoriales |
+| `tools/jardin/preparar-arte.py` | Prepara las imágenes de `assets/jardin/` a partir de los originales |
 
 Puntos de contacto con lo que ya existía: una línea en `registrar` y otra en `borrarTodo` (`src/store/datos.ts`), una después de una foto ya analizada (`agente.tsx`) y una tarjeta en Hoy. No se tocaron la cámara, la IA ni las cuentas.
+
+## Imágenes (D-70)
+Imágenes realistas **generadas con IA**: no son fotos de cultivos reales ni sirven para diagnosticar. Los síntomas de hongo, sol, plaga, hoja amarilla y planta pasada se pintan sobre la misma planta con el script; la pudrición apical y las tierras seca y empapada son ediciones hechas también con IA.
+
+| Carpeta | Contenido | Archivos | Peso |
+|---|---|---|---|
+| `assets/jardin/niveles/` | Un fondo por nivel (828 × 2484) | 5 | 1,36 MB |
+| `assets/jardin/recipientes/` | Maceta y cajón con tierra normal, seca y empapada; cercado y parcela futura | 8 | 0,19 MB |
+| `assets/jardin/cultivos/` | 9 cultivos en 7 estados, brote y pudrición apical (372 × 372) | 66 | 2,15 MB |
+
+- **Descarga**: 3,7 MB más en la app. El código JS crece 14 KB (medido con `expo export` para Android, antes y después).
+- **Memoria**: solo se decodifica lo que se dibuja. Por cálculo (ancho × alto × 4), un fondo ocupa 7,9 MB, cada recipiente 0,7 y cada planta 0,5: unos 18 MB con 12 parcelas distintas. Falta medirlo en un teléfono.
+- **Arranque**: solo se lee lo que se dibuja: el fondo del nivel activo y las plantas de la tarjeta de Hoy o del jardín. Los otros cuatro fondos no se cargan.
+- **Paso del tiempo**: un `TICK` vuelve a dibujar solo las parcelas que cambiaron, no el fondo (hay una prueba).
+- **Contraste**: cada texto va sobre un cartel casi opaco o un velo; las pruebas exigen 4,5:1 con blanco o negro puros detrás.
+- **Movimiento**: las imágenes aparecen sin transición.
+- **Para cambiarlas**: `python3 tools/jardin/preparar-arte.py <carpeta de originales>` (pide Pillow y numpy). Los originales no están en el repo.
 
 ## Niveles y problemas
 
@@ -64,7 +83,8 @@ El estado guarda la marca de cada contador: `rotationsAtLastUnlock`, `realLogsAt
 3. Pantalla en los cinco idiomas. **Hecha.**
 4. Niveles, problemas, ficha y balance (D-68). **Hecha.**
 5. Escena en perspectiva, cultivos nuevos e hitos por parcela (D-69). **Hecha.**
-6. Prueba en teléfonos con la lista de abajo, y ajuste de números con métricas reales. **Pendiente.**
+6. Escena realista por nivel y por estado (D-70). **Hecha.**
+7. Prueba en teléfonos con la lista de abajo, y ajuste de números con métricas reales. **Pendiente.**
 
 ## Lista de comprobación en el teléfono
 - [ ] **Arranque sin red**: modo avión, cerrar la app del todo y abrir: el jardín carga y se puede jugar.
@@ -86,6 +106,11 @@ El estado guarda la marca de cada contador: `rotationsAtLastUnlock`, `realLogsAt
 - [ ] **Accesibilidad**: TalkBack lee parcela, cultivo, estado y avance; con letra muy grande no se corta nada; con «reducir movimiento» nada se achica.
 - [ ] **Zonas seguras**: con muesca y con gestos, ni «Volver» ni «Cómo funciona» quedan tapados.
 - [ ] Android gama baja: 12 parcelas y desplazamiento fluido.
+- [ ] **Imágenes, Android**: en los 5 niveles el fondo llega a los bordes, sin franjas ni parpadeo al entrar. Con 12 parcelas, anotar cuánto sube la memoria (Android Studio, Profiler; lo calculado son 18 MB) y si baja al salir.
+- [ ] **Imágenes, iOS**: lo mismo en un iPhone con muesca y en uno chico (Instruments, Allocations). Los bordes de las plantas no muestran halo claro.
+- [ ] **Estados**: tierra seca, empapada, hongo, sol, plaga, pudrición apical y «Pasada» se distinguen a brillo bajo y al sol.
+- [ ] **Subir de nivel** con el jardín abierto: cambian el fondo y los recipientes sin cerrar la pantalla.
+- [ ] **Tiempo de arranque** en frío, antes y después: sin diferencia que se note.
 
 ## Métricas
 Salen de `gardenTelemetry.ts`, solo de acciones que cambiaron el estado (AppState no manda eventos). **Todavía no llegan a ningún lado**: PostHog no está conectado. Cuando esté, alcanza con escuchar el registro común de la app (`escucharEventos`) o con pasar `postHogTelemetry(cliente)`; uno de los dos, no ambos.
@@ -111,6 +136,8 @@ Referencia de una simulación (`__tests__/ayudas/simular-jardin.ts`: 60 días, 4
 La ventana de 12 horas y la primera cosecha sin premio no alcanzan para bajar el combo. Con siete familias, además, daba 47 a 50 %; vuelve a la banda buscada (35 a 45 %) porque con el combo completo tampoco hay premio.
 
 ## Deudas
+- **Las imágenes no las revisó un agrónomo**: los síntomas son una representación de juego.
+- **La planta no cambia de forma de a poco**: pasa de brote a joven, se agranda y al final muestra el fruto.
 - **El hito casi no frena a quien rota**: en la simulación solo la parcela 4 hizo esperar alguna vez (unas 15 de cada 100 partidas sin bitácora). Ordena el juego, pero no obliga a usar la bitácora.
 - **La ficha muestra la respuesta**: se aprende leyendo, no adivinando. Las pistas aparecen solo al usar «Probar otra cosa».
 - **Desde el nivel 6 no hay contenido nuevo**, solo números.
